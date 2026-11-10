@@ -1,0 +1,99 @@
+// src/app/layout.tsx
+import GAProvider from "@/components/GAProvider";
+import DeferredClarityLoader from "@/components/DeferredClarityLoader";
+import DeferredGtagLoader from "@/components/DeferredGtagLoader";
+import "./globals.css";
+import type { Metadata } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
+import { getSiteConfig } from "@/lib/siteConfig";
+import { DEFAULT_SITE_URL } from "@/lib/siteUrl";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
+const site = getSiteConfig();
+const defaultTitle = `${site.brand.name}｜${site.filters.defaultGenreNames.join("・")}特化`;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: defaultTitle,
+    template: "%s",
+  },
+  description: site.brand.description,
+  applicationName: site.brand.name,
+  icons: {
+    icon: "/favicon.ico",
+  },
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    siteName: site.brand.name,
+    title: defaultTitle,
+    description: site.brand.description,
+    url: siteUrl,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: site.brand.description,
+  },
+  alternates: {
+    languages: {
+      "ja-JP": siteUrl,
+    },
+  },
+  other: {
+    "content-language": "ja",
+  },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
+
+  return (
+    <html lang="ja" className="dark">
+      <head>
+        <link
+          rel="preconnect"
+          href="https://ebook-assets.dmm.co.jp"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://ebook-assets.dmm.co.jp" />
+        <link
+          rel="preconnect"
+          href="https://pics.dmm.co.jp"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://pics.dmm.co.jp" />
+        {/* GA: インラインでキュー化。gtag/js は DeferredGtagLoader で操作・アイドル後に注入（強制リフローを初動から外す） */}
+        {gaId && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config',${JSON.stringify(gaId)},{send_page_view:false,page_path:typeof location!=='undefined'?location.pathname:''});
+`,
+            }}
+          />
+        )}
+
+        <meta name="google-site-verification" content="ux3ImeSUleLU8ne5wnCmNbkxNywByJzC7g0xygpkGEg" />
+        <meta name="msvalidate.01" content="C366FD43EB67A726D5EFE6A7C5A37D1F" />
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+        <link rel="describedby" href={`${siteUrl}/llms.txt`} type="text/plain" />
+        <meta name="apple-mobile-web-app-title" content={site.brand.shortName} />
+      </head>
+      <body className="min-h-screen">
+        {children}
+        {gaId ? <DeferredGtagLoader gaId={gaId} /> : null}
+        {clarityId ? <DeferredClarityLoader projectId={clarityId} /> : null}
+        <GAProvider />
+        <SpeedInsights />
+        <Analytics />
+      </body>
+    </html>
+  );
+}

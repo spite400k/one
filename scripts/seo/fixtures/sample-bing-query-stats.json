@@ -1,0 +1,70 @@
+{
+  "queryStats": [
+    {
+      "Query": "本郷愛 av",
+      "Date": "/Date(1792886400000+0000)/",
+      "Clicks": 1,
+      "Impressions": 12,
+      "AvgImpressionPosition": 18.5,
+      "AvgClickPosition": 12
+    },
+    {
+      "Query": "ふぁんざ ポータル",
+      "Date": "/Date(1792886400000+0000)/",
+      "Clicks": 0,
+      "Impressions": 9,
+      "AvgImpressionPosition": 32.0,
+      "AvgClickPosition": 0
+    },
+    {
+      "Query": "凪ひかる av",
+      "Date": "2026-10-20",
+      "Clicks": 0,
+      "Impressions": 4,
+      "AvgImpressionPosition": 41.2,
+      "AvgClickPosition": 0
+    }
+  ],
+  "pageQueryStats": {
+    "/actress/1085397": [
+      {
+        "Query": "本郷愛 av",
+        "Date": "/Date(1792886400000+0000)/",
+        "Clicks": 1,
+        "Impressions": 10,
+        "AvgImpressionPosition": 17.0,
+        "AvgClickPosition": 11
+      },
+      {
+        "Query": "ほんごうあい av",
+        "Date": "2026-10-26",
+        "Clicks": 0,
+        "Impressions": 3,
+        "AvgImpressionPosition": 28.0,
+        "AvgClickPosition": 0
+      }
+    ],
+    "/actress/1080873": [
+      {
+        "Query": "凪ひかる av",
+        "Date": "2026-10-20",
+        "Clicks": 0,
+        "Impressions": 4,
+        "AvgImpressionPosition": 41.2,
+        "AvgClickPosition": 0
+      }
+    ]
+  },
+  "rankAndTrafficStats": [
+    {
+      "Date": "/Date(1792886400000+0000)/",
+      "Clicks": 3,
+      "Impressions": 40
+    },
+    {
+      "Date": "2026-10-20",
+      "Clicks": 1,
+      "Impressions": 15
+    }
+  ]
+}

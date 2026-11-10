@@ -1,0 +1,83 @@
+[
+  {
+    "keyword": "本郷愛 av",
+    "targetPath": "/actress/1085397",
+    "priority": "high",
+    "status": "observing",
+    "intent": "本郷愛のAV出演作品一覧を見たい",
+    "potential": "high",
+    "improvementCount": 1,
+    "nextReviewDate": "2026-11-09",
+    "note": "唯一の非ブランド表示履歴（〜2026-10-05・impr1/pos~46）。2026-10-26 レビュー insufficient_data（施策後26日・28d impr0）。observing 継続。"
+  },
+  {
+    "keyword": "ほんごうあい av",
+    "targetPath": "/actress/1085397",
+    "priority": "medium",
+    "status": "active",
+    "intent": "本郷愛（ひらがな）でAV出演作品を探したい",
+    "potential": "medium",
+    "improvementCount": 0,
+    "note": "表記ゆれ。同一 targetPath。過去 28d で impr1/pos59 の痕跡あり"
+  },
+  {
+    "keyword": "凪ひかる av",
+    "targetPath": "/actress/1080873",
+    "priority": "high",
+    "status": "active",
+    "intent": "凪ひかるのAV出演作品一覧を見たい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "search-query-plan クラスタ1。seo-priority-pages・GSC indexed 済み女優。ライブ表示は未確認（種まき）"
+  },
+  {
+    "keyword": "兒玉七海 作品",
+    "targetPath": "/actress/1087701",
+    "priority": "medium",
+    "status": "active",
+    "intent": "兒玉七海の出演作品一覧を見たい",
+    "potential": "medium",
+    "improvementCount": 0,
+    "note": "search-query-plan クラスタ1。seo-priority-pages・indexed 済み。ライブ表示は未確認（種まき）"
+  },
+  {
+    "keyword": "gqhb00022",
+    "targetPath": "/videoa/gqhb00022",
+    "priority": "high",
+    "status": "active",
+    "intent": "品番 GQHB-00022 の作品詳細を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "品番クラスタ。過去 Performance で高順位表示の痕跡・indexed 済み。2026-09 以前 watch にもあった語を復帰"
+  },
+  {
+    "keyword": "sone00543",
+    "targetPath": "/videoa/sone00543",
+    "priority": "medium",
+    "status": "active",
+    "intent": "品番 SONE-00543 の作品詳細を探したい",
+    "potential": "medium",
+    "improvementCount": 0,
+    "note": "品番クラスタ。高順位・低 CTR 監視リスト。2026-08 indexed 書き出しには無いが Performance 痕跡あり"
+  },
+  {
+    "keyword": "fanza",
+    "targetPath": "/",
+    "priority": "low",
+    "status": "blocked",
+    "intent": "公式FANZAを探している可能性が高いブランドクエリ",
+    "potential": "low",
+    "improvementCount": 0,
+    "note": "改善対象外。履歴比較用に blocked で残置。施策しない"
+  },
+  {
+    "keyword": "ふぁんざ",
+    "targetPath": "/",
+    "priority": "low",
+    "status": "blocked",
+    "intent": "FANZAのひらがな表記ゆれ（ブランド誤入力）",
+    "potential": "low",
+    "improvementCount": 0,
+    "note": "改善対象外。blocked で残置"
+  }
+]

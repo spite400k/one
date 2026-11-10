@@ -1,0 +1,20 @@
+# Component Rules
+
+## 基本
+- 再利用可能に設計する
+- UIとロジックを分離
+
+---
+
+## Client Component
+- 必要最小限のみ使用
+
+```tsx
+"use client";
+```
+
+---
+
+## 命名
+- PascalCase
+- 意味が明確な名前にする

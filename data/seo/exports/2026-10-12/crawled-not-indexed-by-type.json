@@ -1,0 +1,104 @@
+{
+  "source": "data/seo/exports/2026-10-12/クロール済み - インデックス未登録/表.csv",
+  "total": 1000,
+  "byType": {
+    "actress_detail": 422,
+    "genre_detail": 269,
+    "videoa_detail": 138,
+    "digital_doujin_detail": 75,
+    "videoc_detail": 51,
+    "comic_detail": 37,
+    "legacy_or_subdomain": 4,
+    "genre_hub": 1,
+    "home": 1,
+    "ranking": 1,
+    "other": 1
+  },
+  "byFloor": {
+    "videoa": 194,
+    "digital_doujin": 189,
+    "videoc": 86,
+    "comic": 102
+  },
+  "samplesByType": {
+    "actress_detail": [
+      "/actress/1055595",
+      "/actress/1025419",
+      "/actress/1041897",
+      "/actress/1064392",
+      "/actress/1065327",
+      "/actress/1068125",
+      "/actress/1102199",
+      "/actress/1065525"
+    ],
+    "genre_detail": [
+      "/digital_doujin/genre/160008",
+      "/comic/genre/3003",
+      "/digital_doujin/genre/160051",
+      "/videoa/genre/5020",
+      "/digital_doujin/genre/160158",
+      "/digital_doujin/genre/153019",
+      "/comic/genre/308791",
+      "/digital_doujin/genre/154026"
+    ],
+    "videoa_detail": [
+      "/videoa/hjmo00606",
+      "/videoa/hjmo00606",
+      "/videoa/atkd00354",
+      "/videoa/achj00022",
+      "/videoa/adn00714",
+      "/videoa/sqte00600",
+      "/videoa/miab00452",
+      "/videoa/ajvr00290"
+    ],
+    "digital_doujin_detail": [
+      "/digital_doujin/d_677550",
+      "/digital_doujin/d_677129",
+      "/digital_doujin/d_671963",
+      "/digital_doujin/d_666066",
+      "/digital_doujin/d_673173",
+      "/digital_doujin/d_689069",
+      "/digital_doujin/d_335503",
+      "/digital_doujin/d_633298"
+    ],
+    "videoc_detail": [
+      "/videoc/erk100",
+      "/videoc/oremo406",
+      "/videoc/spay639",
+      "/videoc/smub044",
+      "/videoc/mfc348",
+      "/videoc/nekr001",
+      "/videoc/orev096",
+      "/videoc/hoi380"
+    ],
+    "comic_detail": [
+      "/comic/s011akamj02496",
+      "/comic/b915awnmg03925",
+      "/comic/k568agotp01909",
+      "/comic/b079akroe01664",
+      "/comic/b915awnmg03755",
+      "/comic/b104atint02362",
+      "/comic/b390bleed04217",
+      "/comic/b351ammrc11070"
+    ],
+    "legacy_or_subdomain": [
+      "/bl/k972abrhs01140",
+      "/bl/k804annbn19032",
+      "/bl/b266agrph11644",
+      "/digital_doujin_tl/d_711180"
+    ],
+    "genre_hub": [
+      "/videoc/genre"
+    ],
+    "home": [
+      "/"
+    ],
+    "ranking": [
+      "/ranking/access"
+    ],
+    "other": [
+      "/comics/k740aplst08144"
+    ]
+  },
+  "generatedAt": "2026-11-01T23:23:17.338Z"
+}

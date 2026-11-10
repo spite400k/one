@@ -1,0 +1,57 @@
+{
+  "results": [
+    {
+      "inspectionUrl": "https://www.fanzaportal.com/comic",
+      "inspectionResult": {
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Submitted and indexed",
+          "indexingState": "INDEXING_ALLOWED",
+          "robotsTxtState": "ALLOWED",
+          "pageFetchState": "SUCCESSFUL",
+          "lastCrawlTime": "2026-10-01T00:00:00Z",
+          "googleCanonical": "https://www.fanzaportal.com/comic",
+          "userCanonical": "https://www.fanzaportal.com/comic"
+        }
+      }
+    },
+    {
+      "inspectionUrl": "https://www.fanzaportal.com/new",
+      "inspectionResult": {
+        "indexStatusResult": {
+          "verdict": "NEUTRAL",
+          "coverageState": "Crawled - currently not indexed",
+          "indexingState": "INDEXING_ALLOWED",
+          "robotsTxtState": "ALLOWED",
+          "pageFetchState": "SUCCESSFUL",
+          "lastCrawlTime": "2026-09-20T00:00:00Z"
+        }
+      }
+    },
+    {
+      "inspectionUrl": "https://www.fanzaportal.com/ranking/videoa/weekly",
+      "inspectionResult": {
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Submitted and indexed",
+          "indexingState": "INDEXING_ALLOWED",
+          "robotsTxtState": "ALLOWED",
+          "pageFetchState": "SUCCESSFUL",
+          "lastCrawlTime": "2026-10-08T00:00:00Z"
+        }
+      }
+    },
+    {
+      "inspectionUrl": "https://www.fanzaportal.com/actress",
+      "inspectionResult": {
+        "indexStatusResult": {
+          "verdict": "FAIL",
+          "coverageState": "Excluded by ‘noindex’ tag",
+          "indexingState": "BLOCKED_BY_META_TAG",
+          "robotsTxtState": "ALLOWED",
+          "pageFetchState": "SUCCESSFUL"
+        }
+      }
+    }
+  ]
+}

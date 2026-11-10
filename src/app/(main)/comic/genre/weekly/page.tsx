@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import GenreWeeklyIndexPage from "@/components/genre/GenreWeeklyPages";
+import { buildGenreWeeklyIndexMetadata } from "@/lib/seo/genreWeeklyMetadata";
+
+export const revalidate = 3600;
+
+export const metadata: Metadata = buildGenreWeeklyIndexMetadata("ebook_comic");
+
+export default function Page() {
+  return <GenreWeeklyIndexPage gridType="ebook_comic" />;
+}

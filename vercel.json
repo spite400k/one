@@ -1,0 +1,104 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": {
+            "re": "(?i)(?:YandexBot|YandexImages|Yandex|360Spider|Bytespider|PetalBot|Sogou|Baiduspider|DotBot|SemrushBot|AhrefsBot|MJ12bot|BLEXBot)"
+          }
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": {
+            "re": "(?i)(?:Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
+          }
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "cf-ipcountry",
+          "value": {
+            "neq": "JP"
+          }
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": {
+            "re": "(?i)(?:Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
+          }
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "missing": [
+        {
+          "type": "header",
+          "key": "cf-ipcountry"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": {
+            "re": "(?i)(?:Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
+          }
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": {
+            "neq": "JP"
+          }
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "cf-ipcountry"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": {
+            "re": "(?i)(?:Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
+          }
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    }
+  ]
+}

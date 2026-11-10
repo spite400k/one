@@ -1,0 +1,122 @@
+# Daily Vercel Web Analytics measure-only (no app code changes).
+# Commits data updates directly to master (no PR).
+# Requires secrets:
+#   VERCEL_TOKEN        — Vercel access token
+#   VERCEL_PROJECT_ID   — project id or name
+#   VERCEL_TEAM_ID      — optional team id
+#   VERCEL_TEAM_SLUG    — optional team slug (alternative to team id)
+
+name: Web Analytics Daily
+
+on:
+  schedule:
+    # Daily UTC 1:00 ≈ JST 10:00 (after SEO rank watch at 0:00)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Skip commit/push (fetch + summary only)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      window_days:
+        description: "Rolling window length in days"
+        required: false
+        default: "7"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-analytics-daily
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          ref: master
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check Vercel credentials
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "Missing secret: VERCEL_TOKEN"
+            exit 1
+          fi
+          if [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "Missing secret: VERCEL_PROJECT_ID"
+            exit 1
+          fi
+
+      - name: Fetch Web Analytics
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          VERCEL_TEAM_SLUG: ${{ secrets.VERCEL_TEAM_SLUG }}
+        run: |
+          WINDOW_DAYS="${{ github.event.inputs.window_days || '7' }}"
+          node scripts/analytics/fetch_web_analytics.mjs \
+            --repo "$GITHUB_WORKSPACE" \
+            --append \
+            --window-days "$WINDOW_DAYS"
+
+      - name: Build daily summary
+        run: |
+          WINDOW_DAYS="${{ github.event.inputs.window_days || '7' }}"
+          node scripts/analytics/summarize_web_analytics.mjs \
+            --repo "$GITHUB_WORKSPACE" \
+            --window-days "$WINDOW_DAYS" \
+            --out "$RUNNER_TEMP/web-analytics-summary.md"
+
+      - name: Commit and push to master
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run != 'true' }}
+        run: |
+          set -euo pipefail
+          DATE_UTC="$(date -u +'%Y-%m-%d')"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add data/analytics/history.json
+
+          if git diff --cached --quiet; then
+            echo "No analytics data changes"
+            exit 0
+          fi
+
+          git commit -m "chore(analytics): append web analytics history ${DATE_UTC}"
+          git push origin HEAD:master
+
+      - name: Write job summary
+        run: |
+          {
+            echo "## Web Analytics Daily"
+            echo ""
+            echo "- date (UTC): $(date -u +'%Y-%m-%d %H:%M')"
+            echo "- mode: measure-only (rolling window)"
+            echo "- ship: commit + push to master (no PR)"
+            echo ""
+            cat "$RUNNER_TEMP/web-analytics-summary.md"
+          } >> "$GITHUB_STEP_SUMMARY"

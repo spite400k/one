@@ -1,0 +1,46 @@
+[
+  {
+    "keyword": "本郷愛 av",
+    "targetPath": "/actress/1085397",
+    "status": "observing",
+    "nextReviewDate": "2026-11-09",
+    "potential": "high",
+    "improvementCount": 1,
+    "actions": [
+      {
+        "date": "2026-09-30",
+        "rankAtAction": 46,
+        "impressionsAtAction": 1,
+        "clicksAtAction": 0,
+        "ctrAtAction": 0,
+        "intent": "本郷愛のAV出演作品一覧・プロフィールを見たい",
+        "gap": "競合（AV女優コレナビ等）は title/見出しで AV を明示するが、自ページは「出演動画」のみで「av」クエリとの語彙一致が弱い",
+        "hypothesis": "女優ページの title / H1 / description / 作品一覧見出しに「AV」を明示すると、「本郷愛 av」との関連性が上がり 46位から20位台へ近づく",
+        "actionType": "title_optimization",
+        "done": "buildActressProfileDocumentTitle / buildActressProfileH1 / buildActressMetaDescription と女優詳細の H2・JSON-LD name に「AV出演動画」を追加（ヘルパー一括）"
+      }
+    ],
+    "reviews": [
+      {
+        "date": "2026-10-12",
+        "effect": "insufficient_data",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0,
+        "window": "28d ending 2026-10-10",
+        "note": "施策日2026-09-30から12日超。28d窓で impr0/pos null（10-05まで impr1/pos46、10-06以降ゼロ）。効果断定不可のため observing 継続。再改善なし。"
+      },
+      {
+        "date": "2026-10-26",
+        "effect": "insufficient_data",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0,
+        "window": "28d ending 2026-10-24",
+        "note": "施策日2026-09-30から26日。28d窓で impr0/pos null/clicks0（最終 non-zero は 2026-10-05・impr1/pos46）。データ不足のため効果断定せず observing 継続。再改善なし。nextReviewDate→2026-11-09。"
+      }
+    ]
+  }
+]

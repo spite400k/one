@@ -1,0 +1,1210 @@
+[
+  {
+    "date": "2026-10-12",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-12T02:55:48.061Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-07-20T00:16:22Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL が Google に認識されていません",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-13",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-13T04:11:04.472Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL が Google に認識されていません",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-14",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-14T02:24:26.757Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-15",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-15T02:05:18.945Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-16",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-16T01:55:38.031Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-17",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-17T01:50:28.282Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-18",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-18T01:48:35.215Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-19",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-19T02:05:34.428Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-20",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-20T02:22:00.378Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-21",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-21T02:15:29.774Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL が Google に認識されていません",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-22",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-22T02:09:35.034Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-23",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-23T02:15:12.098Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-24",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-24T02:13:15.694Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-25",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-25T01:59:56.680Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL が Google に認識されていません",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-26",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-26T02:01:31.526Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL が Google に認識されていません",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-10-27",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-10-27T02:38:58.857Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:33Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-11-02",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-11-02T01:04:21.265Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-30T21:59:57Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "クロール済み - インデックス未登録",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "クロール済み - インデックス未登録",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/videoa",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-18T04:28:55Z",
+        "googleCanonical": "https://www.fanzaportal.com/videoa",
+        "userCanonical": "https://www.fanzaportal.com/videoa",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:31Z",
+        "googleCanonical": "https://www.fanzaportal.com/ranking",
+        "userCanonical": "https://www.fanzaportal.com/ranking",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/comic/weekly",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-30T07:59:30Z",
+        "googleCanonical": "https://www.fanzaportal.com/ranking/comic/weekly",
+        "userCanonical": "https://www.fanzaportal.com/ranking/comic/weekly",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/digital_doujin/weekly",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-28T09:36:47Z",
+        "googleCanonical": "https://www.fanzaportal.com/ranking/digital_doujin/weekly",
+        "userCanonical": "https://www.fanzaportal.com/ranking/digital_doujin/weekly",
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-11-03",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-11-03T05:20:45.864Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-30T21:59:57Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "クロール済み - インデックス未登録",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "クロール済み - インデックス未登録",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-09-04T04:13:08Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/videoa",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-18T04:28:55Z",
+        "googleCanonical": "https://www.fanzaportal.com/videoa",
+        "userCanonical": "https://www.fanzaportal.com/videoa",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:31Z",
+        "googleCanonical": "https://www.fanzaportal.com/ranking",
+        "userCanonical": "https://www.fanzaportal.com/ranking",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/comic/weekly",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-30T07:59:30Z",
+        "googleCanonical": "https://www.fanzaportal.com/ranking/comic/weekly",
+        "userCanonical": "https://www.fanzaportal.com/ranking/comic/weekly",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/digital_doujin/weekly",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-28T09:36:47Z",
+        "googleCanonical": "https://www.fanzaportal.com/ranking/digital_doujin/weekly",
+        "userCanonical": "https://www.fanzaportal.com/ranking/digital_doujin/weekly",
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-11-04",
+    "siteUrl": "sc-domain:fanzaportal.com",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-11-04T04:50:31.814Z",
+    "rows": [
+      {
+        "url": "https://www.fanzaportal.com/comic",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-03T15:57:36Z",
+        "googleCanonical": "https://www.fanzaportal.com/comic",
+        "userCanonical": "https://www.fanzaportal.com/comic",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "クロール済み - インデックス未登録",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-29T08:28:17Z",
+        "googleCanonical": "https://www.fanzaportal.com/new",
+        "userCanonical": "https://www.fanzaportal.com/new",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-03T08:38:38Z",
+        "googleCanonical": "https://www.fanzaportal.com/actress",
+        "userCanonical": "https://www.fanzaportal.com/actress",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/videoa",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-08-18T04:28:55Z",
+        "googleCanonical": "https://www.fanzaportal.com/videoa",
+        "userCanonical": "https://www.fanzaportal.com/videoa",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-12T06:17:31Z",
+        "googleCanonical": "https://www.fanzaportal.com/ranking",
+        "userCanonical": "https://www.fanzaportal.com/ranking",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/videoa/weekly",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL が Google に認識されていません",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/comic/weekly",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-30T07:59:30Z",
+        "googleCanonical": "https://www.fanzaportal.com/ranking/comic/weekly",
+        "userCanonical": "https://www.fanzaportal.com/ranking/comic/weekly",
+        "error": null
+      },
+      {
+        "url": "https://www.fanzaportal.com/ranking/digital_doujin/weekly",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-10-28T09:36:47Z",
+        "googleCanonical": "https://www.fanzaportal.com/ranking/digital_doujin/weekly",
+        "userCanonical": "https://www.fanzaportal.com/ranking/digital_doujin/weekly",
+        "error": null
+      }
+    ]
+  }
+]

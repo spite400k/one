@@ -1,0 +1,44 @@
+import type { GridType } from "@/lib/typeMapping";
+
+export type SiteFloorKey = GridType;
+
+export type SiteSidebarKey = "genres" | "makers" | "series" | "actresses" | "directors";
+
+export interface SiteBrandConfig {
+  name: string;
+  shortName: string;
+  logoPath: string;
+  ogImagePath: string;
+  titleSuffix: string;
+  description: string;
+}
+
+export interface SiteDmmConfig {
+  gridType: SiteFloorKey;
+  service: string;
+  floor: string;
+  homeIsListing: boolean;
+}
+
+export interface SiteFiltersConfig {
+  defaultGenreNames: string[];
+  /** Optional FANZA genre_id for deep links; name filter remains primary */
+  defaultGenreId?: number | null;
+  lockGenreFilter: boolean;
+  sidebar: SiteSidebarKey[];
+}
+
+export interface SiteFeaturesConfig {
+  floors: SiteFloorKey[];
+  showActressHub: boolean;
+  showMultiFloorHome: boolean;
+  showGenreIndex: boolean;
+}
+
+export interface SiteConfig {
+  id: string;
+  brand: SiteBrandConfig;
+  dmm: SiteDmmConfig;
+  filters: SiteFiltersConfig;
+  features: SiteFeaturesConfig;
+}

@@ -1,0 +1,400 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { DMMItem } from "@/types/dmm";
+import FanzaButton from "@/components/button/FanzaButton";
+import { ArrowUpCircle, ChevronDown, ChevronRight, XCircle, Menu } from "lucide-react";
+import { typeMapping } from "@/lib/typeMapping";
+import AccessLogger from "@/components/AccessLogger";
+
+type DailyCount = {
+  date?: string;
+  period?: string;
+  count: number;
+};
+
+const CATEGORY_OPTIONS = [
+  { key: typeMapping.digital_videoa.floor, label: "🎬動画(AV)" },
+  { key: typeMapping.digital_videoc.floor, label: "🎬動画(素人)" },
+  { key: typeMapping.ebook_comic.floor, label: "📖コミック" },
+  { key: typeMapping.ebook_photo.floor, label: "📷写真集" },
+  { key: typeMapping.doujin_digital_doujin.floor, label: "🖋同人誌" },
+];
+
+type Props = {
+  initialArticles: DMMItem[];
+};
+
+export default function NewListClient({ initialArticles }: Props) {
+  const [articles, setArticles] = useState<DMMItem[]>(initialArticles);
+  const [comicImages, setComicImages] = useState<Record<string, string[]>>({});
+  const [page, setPage] = useState(initialArticles.length > 0 ? 1 : 0);
+  const [loading, setLoading] = useState(false);
+  const [hasMore, setHasMore] = useState(initialArticles.length > 0);
+  const [showPageTop, setShowPageTop] = useState(false);
+  const [dailyCounts, setDailyCounts] = useState<DailyCount[]>([]);
+  const [expandedMonths, setExpandedMonths] = useState<string[]>([]);
+  const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [skipInitialFetch, setSkipInitialFetch] = useState(initialArticles.length > 0);
+
+  const loaderRef = useRef<HTMLDivElement | null>(null);
+  const filterInitialized = useRef(false);
+  const limit = 1;
+
+  const fetchArticles = async (pageNum: number, period?: string, category?: string) => {
+    if (loading) return;
+    setLoading(true);
+
+    try {
+      const params = new URLSearchParams({ page: String(pageNum), limit: String(limit) });
+      if (period) params.append("period", period);
+      if (category) params.append("category", category);
+
+      const res = await fetch(`/api/new?${params.toString()}`);
+      const data: DMMItem[] = await res.json();
+      if (!Array.isArray(data)) {
+        setHasMore(false);
+        return;
+      }
+
+      if (pageNum === 1) setArticles(data);
+      else setArticles((prev) => [...prev, ...data]);
+      setHasMore(data.length === limit);
+
+      const comicArticles = data.filter((a) => a.floor === "comic");
+      if (comicArticles.length > 0) {
+        const comicImagesMap: Record<string, string[]> = {};
+        await Promise.all(
+          comicArticles.map(async (comic) => {
+            try {
+              const res = await fetch(
+                `/api/dmm/image?floor=${comic.floor}&contentId=${comic.content_id}`
+              );
+              if (!res.ok) throw new Error("Supabase fetch failed");
+              const json = await res.json();
+              if (json?.images?.length > 0) {
+                comicImagesMap[comic.content_id] = json.images;
+              }
+            } catch (err) {
+              console.error("Failed to fetch comic preview:", err);
+            }
+          })
+        );
+        setComicImages((prev) => ({ ...prev, ...comicImagesMap }));
+      }
+    } catch (error) {
+      console.error("Fetch error:", error);
+      setHasMore(false);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchDailyCounts = async () => {
+    try {
+      const res = await fetch("/api/new/daily-counts");
+      const data = await res.json();
+      if (Array.isArray(data)) setDailyCounts(data);
+    } catch (e) {
+      console.error("daily-counts error:", e);
+    }
+  };
+
+  useEffect(() => {
+    fetchDailyCounts();
+    if (!skipInitialFetch) {
+      fetchArticles(1);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!loaderRef.current || !hasMore || loading) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) setPage((p) => p + 1);
+      },
+      { threshold: 1.0 }
+    );
+    observer.observe(loaderRef.current);
+    return () => observer.disconnect();
+  }, [loaderRef, hasMore, loading]);
+
+  useEffect(() => {
+    if (page > 1) {
+      fetchArticles(page, selectedPeriod ?? undefined, selectedCategory ?? undefined);
+    }
+  }, [page]);
+
+  useEffect(() => {
+    if (!filterInitialized.current) {
+      filterInitialized.current = true;
+      if (!selectedPeriod && !selectedCategory && initialArticles.length > 0) {
+        return;
+      }
+    }
+    setSkipInitialFetch(false);
+    setPage(1);
+    fetchArticles(1, selectedPeriod ?? undefined, selectedCategory ?? undefined);
+  }, [selectedPeriod, selectedCategory]);
+
+  useEffect(() => {
+    const handleScroll = () => setShowPageTop(window.scrollY > 600);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const getDetailPath = (floor: string, contentId: string) => `/${floor}/${contentId}`;
+
+  const grouped: Record<string, DailyCount[]> = {};
+  dailyCounts.forEach((d) => {
+    const key = d.period ?? d.date;
+    if (!key) return;
+    const month = key.slice(0, 7);
+    if (!grouped[month]) grouped[month] = [];
+    grouped[month].push(d);
+  });
+  Object.keys(grouped).forEach((k) => {
+    grouped[k].sort((a, b) => (a.date! < b.date! ? 1 : -1));
+  });
+
+  const toggleMonth = (month: string) => {
+    setExpandedMonths((prev) =>
+      prev.includes(month) ? prev.filter((m) => m !== month) : [...prev, month]
+    );
+  };
+
+  const formatToMonthDay = (d: DailyCount): string => {
+    const date = d.date ?? "";
+    const period = d.period ?? "";
+    if (date === period && period !== "") {
+      const [, month] = period.split("-");
+      return `${Number(month)}月`;
+    }
+    if (date.length === 10) {
+      const parsed = new Date(date);
+      if (!isNaN(parsed.getTime())) {
+        return parsed.toLocaleDateString("ja-JP", { month: "long", day: "numeric" });
+      }
+    }
+    return "";
+  };
+
+  const filterLabel =
+    selectedPeriod || selectedCategory
+      ? `（${[selectedPeriod, selectedCategory ? CATEGORY_OPTIONS.find((c) => c.key === selectedCategory)?.label : ""]
+          .filter(Boolean)
+          .join(" × ")}）`
+      : "";
+
+  return (
+    <div className="relative max-w-7xl mx-auto p-4 flex flex-col md:flex-row gap-8">
+      <div className="flex-1 space-y-4">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-xl font-bold text-neutral-100">
+            🆕 新着記事一覧{filterLabel}
+          </h2>
+
+          {(selectedPeriod || selectedCategory) && (
+            <button
+              onClick={() => {
+                setSelectedPeriod(null);
+                setSelectedCategory(null);
+              }}
+              className="text-sm flex items-center text-neutral-300 hover:text-sky-400"
+            >
+              <XCircle className="w-4 h-4 mr-1" /> フィルタ解除
+            </button>
+          )}
+
+          <button
+            className="fixed top-25 right-6 z-50 p-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg md:hidden transition-all"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="サイドバーを開く"
+          >
+            <Menu className="w-6 h-6" />
+          </button>
+        </div>
+
+        {articles.map((article) => (
+          <article key={article.content_id} className="elev-1 overflow-hidden pb-4">
+            <AccessLogger accessType="display" screenId="New" itemId={article.content_id} />
+            <div className="elev-2 m-4 space-y-2 rounded-lg p-4">
+              <Link
+                href={getDetailPath(article.floor, article.content_id)}
+                className="block transition hover:opacity-90"
+              >
+                <h3 className="text-xl font-semibold text-neutral-100 hover:text-rose-400">
+                  {article.title}
+                </h3>
+              </Link>
+              <p className="text-sm text-neutral-400">
+                {new Date(article.created_at).toLocaleDateString()}
+              </p>
+              <p className="line-clamp-3 text-neutral-300">{article.auto_comment}</p>
+            </div>
+
+            {article.sample_movie_url &&
+              (article.floor === "videoa" || article.floor === "videoc") && (
+                <div className="relative mx-4 mt-3 w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-md border border-white/10">
+                  <div className="relative aspect-video w-full overflow-hidden">
+                    <iframe
+                      src={article.sample_movie_url}
+                      title={`${article.title} サンプル動画`}
+                      className="absolute inset-x-0 top-0 h-[calc(100%+18px)] w-full border-0"
+                      scrolling="no"
+                      allow="autoplay; fullscreen"
+                      allowFullScreen
+                      sandbox="allow-scripts allow-same-origin allow-popups"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                </div>
+              )}
+
+            {article.sample_images?.map((src, idx) => (
+              <Image
+                key={`sample-${idx}`}
+                src={src ?? "/img/dmm-portal240.webp"}
+                alt={article.title}
+                width={384}
+                height={192}
+                className="rounded-md mt-2 object-cover ml-4 border"
+                priority={false}
+              />
+            ))}
+
+            {(comicImages[article.content_id] ?? []).length > 0 ? (
+              (comicImages[article.content_id] ?? []).map((src, idx) => (
+                <Image
+                  key={`comic-sample-${idx}`}
+                  src={src ?? "/img/dmm-portal240.webp"}
+                  alt={article.title}
+                  width={384}
+                  height={192}
+                  className="rounded-md mt-2 object-cover items-center ml-4 border-2 shadow-2xs"
+                  priority={false}
+                />
+              ))
+            ) : article.floor === "comic" ? (
+              <p className="text-neutral-500 mt-2 ml-4">立ち読み画像を読み込み中...</p>
+            ) : null}
+
+            <div className="px-4">
+              <Link
+                href={getDetailPath(article.floor, article.content_id)}
+                className="elev-3 mt-4 block p-4 text-center font-medium text-sky-400 transition hover:text-sky-300"
+              >
+                無料でもっと見る
+              </Link>
+              <FanzaButton
+                url={article.affiliate_url}
+                title={article.title}
+                contentId={article.content_id}
+                screenId="New"
+              />
+            </div>
+          </article>
+        ))}
+
+        <div ref={loaderRef} className="h-16 flex justify-center items-center">
+          {loading ? (
+            <p className="text-neutral-400">読み込み中...</p>
+          ) : !hasMore ? (
+            <p className="text-neutral-500">すべての記事を表示しました。</p>
+          ) : null}
+        </div>
+      </div>
+
+      <aside
+        className={`fixed top-10 left-0 z-40 w-64 h-screen overflow-y-auto border-r border-white/10 bg-neutral-900 text-neutral-200 shadow-lg shadow-black/40 transform transition-transform duration-300 md:relative md:top-auto md:h-auto md:max-h-[calc(100vh-8rem)] md:rounded-xl md:border md:border-white/10 md:shadow-none ${
+          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        <div className="flex justify-end p-2 md:hidden">
+          <button
+            onClick={() => setSidebarOpen(false)}
+            className="p-2 rounded-md text-neutral-300 hover:bg-neutral-800 hover:text-neutral-100"
+          >
+            <XCircle className="w-6 h-6" />
+          </button>
+        </div>
+
+        <div className="p-4">
+          <h3 className="font-semibold mb-2 text-neutral-100">📂 カテゴリ</h3>
+          <ul className="space-y-1">
+            {CATEGORY_OPTIONS.map((cat) => (
+              <li
+                key={cat.key}
+                onClick={() => setSelectedCategory(cat.key)}
+                className={`cursor-pointer rounded-md px-3 py-2 text-sm transition ${
+                  selectedCategory === cat.key
+                    ? "bg-rose-500/15 font-semibold text-rose-300 ring-1 ring-rose-500/30"
+                    : "text-neutral-300 hover:bg-neutral-800 hover:text-rose-300"
+                }`}
+              >
+                {cat.label}
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="font-semibold mb-2 mt-5 text-neutral-100">📅 投稿数一覧</h3>
+          {Object.entries(grouped).map(([month, days]) => (
+            <div key={month} className="mb-2">
+              <button
+                onClick={() => toggleMonth(month)}
+                className="flex w-full items-center rounded-md px-3 py-2 text-left text-sm text-neutral-300 transition hover:bg-neutral-800 hover:text-rose-300"
+              >
+                {expandedMonths.includes(month) ? (
+                  <ChevronDown className="mr-1 h-4 w-4 shrink-0 text-neutral-400" />
+                ) : (
+                  <ChevronRight className="mr-1 h-4 w-4 shrink-0 text-neutral-400" />
+                )}
+                <span className="font-medium text-neutral-200">{month}</span>
+                <span className="ml-auto text-neutral-400">
+                  {days.reduce((sum, d) => sum + d.count, 0)}
+                </span>
+              </button>
+              {expandedMonths.includes(month) && (
+                <ul className="mt-1 space-y-0.5 border-l border-white/10 pl-4">
+                  {days.map((d) => {
+                    const dateStr = d.date ?? d.period;
+                    if (!dateStr || d.date === d.period) return null;
+                    return (
+                      <li
+                        key={dateStr}
+                        onClick={() => setSelectedPeriod(dateStr)}
+                        className={`flex cursor-pointer justify-between rounded-md px-3 py-1.5 text-sm transition ${
+                          selectedPeriod === dateStr
+                            ? "bg-rose-500/15 font-semibold text-rose-300 ring-1 ring-rose-500/30"
+                            : "text-neutral-400 hover:bg-neutral-800 hover:text-rose-300"
+                        }`}
+                      >
+                        <span>{formatToMonthDay(d)}</span>
+                        <span className="tabular-nums">{d.count}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          ))}
+        </div>
+      </aside>
+
+      {showPageTop && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-10 right-6 bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg transition-all"
+          aria-label="ページトップへ戻る"
+        >
+          <ArrowUpCircle className="w-6 h-6" />
+        </button>
+      )}
+    </div>
+  );
+}

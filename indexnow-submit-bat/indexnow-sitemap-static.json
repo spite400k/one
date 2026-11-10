@@ -1,0 +1,33 @@
+{
+  "host": "www.fanzaportal.com",
+  "key": "978d277ffa3b41118c9d4f04792fabe8",
+  "keyLocation": "https://www.fanzaportal.com/978d277ffa3b41118c9d4f04792fabe8.txt",
+  "urlList": [
+    "https://www.fanzaportal.com",
+    "https://www.fanzaportal.com/about",
+    "https://www.fanzaportal.com/campaigns",
+    "https://www.fanzaportal.com/dmm-premium",
+    "https://www.fanzaportal.com/videoa",
+    "https://www.fanzaportal.com/videoc",
+    "https://www.fanzaportal.com/comic",
+    "https://www.fanzaportal.com/digital_doujin",
+    "https://www.fanzaportal.com/actress",
+    "https://www.fanzaportal.com/ranking/access",
+    "https://www.fanzaportal.com/ranking/likes",
+    "https://www.fanzaportal.com/ranking/videoa/access",
+    "https://www.fanzaportal.com/ranking/videoa/likes",
+    "https://www.fanzaportal.com/ranking/videoa/weekly",
+    "https://www.fanzaportal.com/ranking/videoc/access",
+    "https://www.fanzaportal.com/ranking/videoc/likes",
+    "https://www.fanzaportal.com/ranking/videoc/weekly",
+    "https://www.fanzaportal.com/ranking/comic/access",
+    "https://www.fanzaportal.com/ranking/comic/likes",
+    "https://www.fanzaportal.com/ranking/comic/weekly",
+    "https://www.fanzaportal.com/ranking/digital_doujin/access",
+    "https://www.fanzaportal.com/ranking/digital_doujin/likes",
+    "https://www.fanzaportal.com/ranking/digital_doujin/weekly",
+    "https://www.fanzaportal.com/ranking/actress/access",
+    "https://www.fanzaportal.com/ranking/actress/likes",
+    "https://www.fanzaportal.com/ranking/actress/weekly"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "rows": [
+    {
+      "keys": [
+        "dmm 写真集 ランキング",
+        "https://www.dmmportal.jp/ebook/photo/ranking"
+      ],
+      "clicks": 42,
+      "impressions": 1200,
+      "ctr": 0.035,
+      "position": 8.2
+    },
+    {
+      "keys": [
+        "dmm 写真集",
+        "https://www.dmmportal.jp/ebook/photo"
+      ],
+      "clicks": 10,
+      "impressions": 400,
+      "ctr": 0.025,
+      "position": 15.1
+    },
+    {
+      "keys": [
+        "グラビア ランキング 無料",
+        "https://www.dmmportal.jp/ebook/photo/ranking"
+      ],
+      "clicks": 3,
+      "impressions": 220,
+      "ctr": 0.0136,
+      "position": 18.4
+    }
+  ]
+}

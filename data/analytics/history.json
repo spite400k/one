@@ -1,0 +1,8152 @@
+[
+  {
+    "date": "2026-10-06",
+    "startDate": "2026-09-30",
+    "endDate": "2026-10-06",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-06T23:26:02.713Z",
+    "totals": {
+      "pageviews": 435,
+      "visitors": 45
+    },
+    "daily": [
+      {
+        "key": "2026-10-02",
+        "pageviews": 221,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-04",
+        "pageviews": 60,
+        "visitors": 6
+      },
+      {
+        "key": "2026-10-01",
+        "pageviews": 52,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-03",
+        "pageviews": 37,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-05",
+        "pageviews": 26,
+        "visitors": 8
+      },
+      {
+        "key": "2026-09-30",
+        "pageviews": 22,
+        "visitors": 8
+      },
+      {
+        "key": "2026-10-06",
+        "pageviews": 17,
+        "visitors": 8
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 64,
+        "visitors": 25
+      },
+      {
+        "key": "/actress/1072127",
+        "pageviews": 50,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 29,
+        "visitors": 7
+      },
+      {
+        "key": "/actress",
+        "pageviews": 10,
+        "visitors": 7
+      },
+      {
+        "key": "/new",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 8,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mida00479",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 6,
+        "visitors": 5
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 6,
+        "visitors": 5
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mida00213",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mird00281",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/1start00578",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00322",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/actress/1093791",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/13dsvr02026",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/1dldss00515",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/ipzz00290",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mida00024",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoc/e007",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoc/pwife1260",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoc/pwife1264",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 151,
+        "visitors": 17
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 71,
+        "visitors": 12
+      },
+      {
+        "key": "/",
+        "pageviews": 64,
+        "visitors": 25
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 32,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 29,
+        "visitors": 7
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 11,
+        "visitors": 5
+      },
+      {
+        "key": "/actress",
+        "pageviews": 10,
+        "visitors": 7
+      },
+      {
+        "key": "/new",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 8,
+        "visitors": 2
+      },
+      {
+        "key": "/photo",
+        "pageviews": 7,
+        "visitors": 1
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/actress/access",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "so.com",
+        "pageviews": 20,
+        "visitors": 16
+      },
+      {
+        "key": "m.so.com",
+        "pageviews": 8,
+        "visitors": 6
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "cn.bing.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "perplexity.ai",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "avmaniacs.doorblog.jp",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 397,
+        "visitors": 27
+      },
+      {
+        "key": "JP",
+        "pageviews": 19,
+        "visitors": 8
+      },
+      {
+        "key": "HK",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "US",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 270,
+        "visitors": 15
+      },
+      {
+        "key": "desktop",
+        "pageviews": 148,
+        "visitors": 22
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-07",
+    "startDate": "2026-10-01",
+    "endDate": "2026-10-07",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-07T06:50:01.032Z",
+    "totals": {
+      "pageviews": 417,
+      "visitors": 38
+    },
+    "daily": [
+      {
+        "key": "2026-10-02",
+        "pageviews": 221,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-04",
+        "pageviews": 60,
+        "visitors": 6
+      },
+      {
+        "key": "2026-10-01",
+        "pageviews": 52,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-03",
+        "pageviews": 37,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-05",
+        "pageviews": 26,
+        "visitors": 8
+      },
+      {
+        "key": "2026-10-06",
+        "pageviews": 17,
+        "visitors": 8
+      },
+      {
+        "key": "2026-10-07",
+        "pageviews": 4,
+        "visitors": 1
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 61,
+        "visitors": 26
+      },
+      {
+        "key": "/actress/1072127",
+        "pageviews": 50,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 30,
+        "visitors": 8
+      },
+      {
+        "key": "/actress",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/new",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 8,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mida00479",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 6,
+        "visitors": 5
+      },
+      {
+        "key": "/photo/b600zsgk36718",
+        "pageviews": 6,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 5,
+        "visitors": 4
+      },
+      {
+        "key": "/photo/b556aesdt00171",
+        "pageviews": 5,
+        "visitors": 2
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mida00213",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mird00281",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/1start00578",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/actress/1093791",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/13dsvr02026",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/1dldss00515",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/ipzz00290",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mida00024",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoc/pwife1260",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00488",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 146,
+        "visitors": 16
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 72,
+        "visitors": 13
+      },
+      {
+        "key": "/",
+        "pageviews": 61,
+        "visitors": 26
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 35,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 30,
+        "visitors": 8
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 10,
+        "visitors": 4
+      },
+      {
+        "key": "/actress",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/new",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 8,
+        "visitors": 2
+      },
+      {
+        "key": "/photo",
+        "pageviews": 7,
+        "visitors": 1
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/access",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/actress/access",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "so.com",
+        "pageviews": 20,
+        "visitors": 16
+      },
+      {
+        "key": "m.so.com",
+        "pageviews": 8,
+        "visitors": 6
+      },
+      {
+        "key": "cn.bing.com",
+        "pageviews": 5,
+        "visitors": 5
+      },
+      {
+        "key": "perplexity.ai",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "search.brave.com",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "avmaniacs.doorblog.jp",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 396,
+        "visitors": 29
+      },
+      {
+        "key": "JP",
+        "pageviews": 18,
+        "visitors": 6
+      },
+      {
+        "key": "US",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "HK",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 270,
+        "visitors": 14
+      },
+      {
+        "key": "desktop",
+        "pageviews": 147,
+        "visitors": 24
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-08",
+    "startDate": "2026-10-02",
+    "endDate": "2026-10-08",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-08T06:58:49.274Z",
+    "totals": {
+      "pageviews": 376,
+      "visitors": 42
+    },
+    "daily": [
+      {
+        "key": "2026-10-02",
+        "pageviews": 221,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-04",
+        "pageviews": 60,
+        "visitors": 6
+      },
+      {
+        "key": "2026-10-03",
+        "pageviews": 37,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-05",
+        "pageviews": 26,
+        "visitors": 8
+      },
+      {
+        "key": "2026-10-06",
+        "pageviews": 17,
+        "visitors": 8
+      },
+      {
+        "key": "2026-10-07",
+        "pageviews": 15,
+        "visitors": 9
+      },
+      {
+        "key": "2026-10-08",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 63,
+        "visitors": 27
+      },
+      {
+        "key": "/actress/1072127",
+        "pageviews": 50,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 28,
+        "visitors": 7
+      },
+      {
+        "key": "/new",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/actress",
+        "pageviews": 8,
+        "visitors": 5
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 8,
+        "visitors": 2
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 7,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 7,
+        "visitors": 6
+      },
+      {
+        "key": "/videoa/mida00479",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "/photo/b600zsgk36718",
+        "pageviews": 6,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 5,
+        "visitors": 4
+      },
+      {
+        "key": "/photo/b556aesdt00171",
+        "pageviews": 5,
+        "visitors": 2
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mida00213",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mird00281",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/1start00578",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/actress/1093791",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/13dsvr02026",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoc/pwife1260",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/13dsvr01921",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mdvr00353",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mdvr00415",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ofje00712",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 104,
+        "visitors": 15
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 74,
+        "visitors": 15
+      },
+      {
+        "key": "/",
+        "pageviews": 63,
+        "visitors": 27
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 35,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 28,
+        "visitors": 7
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 10,
+        "visitors": 4
+      },
+      {
+        "key": "/new",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/actress",
+        "pageviews": 8,
+        "visitors": 5
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 8,
+        "visitors": 2
+      },
+      {
+        "key": "/photo",
+        "pageviews": 7,
+        "visitors": 1
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/access",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/actress/access",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "so.com",
+        "pageviews": 20,
+        "visitors": 16
+      },
+      {
+        "key": "m.so.com",
+        "pageviews": 9,
+        "visitors": 7
+      },
+      {
+        "key": "cn.bing.com",
+        "pageviews": 8,
+        "visitors": 8
+      },
+      {
+        "key": "perplexity.ai",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "search.brave.com",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "avmaniacs.doorblog.jp",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 355,
+        "visitors": 33
+      },
+      {
+        "key": "JP",
+        "pageviews": 18,
+        "visitors": 6
+      },
+      {
+        "key": "US",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "HK",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 274,
+        "visitors": 16
+      },
+      {
+        "key": "desktop",
+        "pageviews": 102,
+        "visitors": 26
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-09",
+    "startDate": "2026-10-03",
+    "endDate": "2026-10-09",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-09T07:07:19.974Z",
+    "totals": {
+      "pageviews": 171,
+      "visitors": 47
+    },
+    "daily": [
+      {
+        "key": "2026-10-04",
+        "pageviews": 60,
+        "visitors": 6
+      },
+      {
+        "key": "2026-10-03",
+        "pageviews": 37,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-05",
+        "pageviews": 26,
+        "visitors": 8
+      },
+      {
+        "key": "2026-10-06",
+        "pageviews": 17,
+        "visitors": 8
+      },
+      {
+        "key": "2026-10-07",
+        "pageviews": 15,
+        "visitors": 9
+      },
+      {
+        "key": "2026-10-08",
+        "pageviews": 13,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-09",
+        "pageviews": 3,
+        "visitors": 2
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 53,
+        "visitors": 28
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 18,
+        "visitors": 7
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 11,
+        "visitors": 9
+      },
+      {
+        "key": "/actress",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "/videoa/mida00479",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 5,
+        "visitors": 5
+      },
+      {
+        "key": "/new",
+        "pageviews": 5,
+        "visitors": 4
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/1start00578",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/actress/1072127",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1093791",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/13dsvr02026",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoc/pwife1260",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/pred00356",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/s005atoks00405",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/1dldss00515",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/h_237nacx00178",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mida00213",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/midv00583",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/midv00725",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mird00281",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 53,
+        "visitors": 28
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 41,
+        "visitors": 13
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 19,
+        "visitors": 15
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 18,
+        "visitors": 7
+      },
+      {
+        "key": "/actress",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "/new",
+        "pageviews": 5,
+        "visitors": 4
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/access",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "so.com",
+        "pageviews": 23,
+        "visitors": 19
+      },
+      {
+        "key": "cn.bing.com",
+        "pageviews": 9,
+        "visitors": 9
+      },
+      {
+        "key": "m.so.com",
+        "pageviews": 6,
+        "visitors": 5
+      },
+      {
+        "key": "perplexity.ai",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "search.brave.com",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "avmaniacs.doorblog.jp",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 152,
+        "visitors": 36
+      },
+      {
+        "key": "JP",
+        "pageviews": 13,
+        "visitors": 6
+      },
+      {
+        "key": "US",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "HK",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 110,
+        "visitors": 32
+      },
+      {
+        "key": "mobile",
+        "pageviews": 58,
+        "visitors": 13
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-10",
+    "startDate": "2026-10-04",
+    "endDate": "2026-10-10",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-10T06:40:22.847Z",
+    "totals": {
+      "pageviews": 148,
+      "visitors": 47
+    },
+    "daily": [
+      {
+        "key": "2026-10-04",
+        "pageviews": 60,
+        "visitors": 6
+      },
+      {
+        "key": "2026-10-05",
+        "pageviews": 26,
+        "visitors": 8
+      },
+      {
+        "key": "2026-10-06",
+        "pageviews": 17,
+        "visitors": 8
+      },
+      {
+        "key": "2026-10-07",
+        "pageviews": 15,
+        "visitors": 9
+      },
+      {
+        "key": "2026-10-08",
+        "pageviews": 13,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-09",
+        "pageviews": 12,
+        "visitors": 5
+      },
+      {
+        "key": "2026-10-10",
+        "pageviews": 5,
+        "visitors": 4
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 42,
+        "visitors": 26
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 18,
+        "visitors": 9
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 11,
+        "visitors": 9
+      },
+      {
+        "key": "/videoa/mida00479",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 2
+      },
+      {
+        "key": "/new",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/1start00578",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/actress/1072127",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1093791",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/pred00356",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/s005atoks00405",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/1dldss00515",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/dazd00187",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ebwh00223",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00310",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/midv00583",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/midv00725",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mird00281",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/vrkm01777",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 42,
+        "visitors": 26
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 35,
+        "visitors": 12
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 19,
+        "visitors": 15
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 18,
+        "visitors": 9
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 2
+      },
+      {
+        "key": "/new",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/access",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "so.com",
+        "pageviews": 20,
+        "visitors": 18
+      },
+      {
+        "key": "cn.bing.com",
+        "pageviews": 9,
+        "visitors": 9
+      },
+      {
+        "key": "m.so.com",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "perplexity.ai",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "search.brave.com",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "avmaniacs.doorblog.jp",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 130,
+        "visitors": 36
+      },
+      {
+        "key": "JP",
+        "pageviews": 13,
+        "visitors": 6
+      },
+      {
+        "key": "HK",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "US",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 97,
+        "visitors": 32
+      },
+      {
+        "key": "mobile",
+        "pageviews": 48,
+        "visitors": 12
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-11",
+    "startDate": "2026-10-05",
+    "endDate": "2026-10-11",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-11T06:47:14.252Z",
+    "totals": {
+      "pageviews": 89,
+      "visitors": 42
+    },
+    "daily": [
+      {
+        "key": "2026-10-05",
+        "pageviews": 26,
+        "visitors": 8
+      },
+      {
+        "key": "2026-10-06",
+        "pageviews": 17,
+        "visitors": 8
+      },
+      {
+        "key": "2026-10-07",
+        "pageviews": 15,
+        "visitors": 9
+      },
+      {
+        "key": "2026-10-08",
+        "pageviews": 13,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-09",
+        "pageviews": 12,
+        "visitors": 5
+      },
+      {
+        "key": "2026-10-10",
+        "pageviews": 5,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-11",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 32,
+        "visitors": 25
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 12,
+        "visitors": 7
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 10,
+        "visitors": 8
+      },
+      {
+        "key": "/ranking/access",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/midv00572",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1093791",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/pred00356",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1041963",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1059308",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/b079akroe01865",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/new",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/s005atoks00405",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/1dldss00515",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/1start00578",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/dazd00187",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ebwh00223",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00310",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mida00479",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/midv00583",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/midv00725",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ofje00608",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/vrkm01777",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 32,
+        "visitors": 25
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 21,
+        "visitors": 10
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 14,
+        "visitors": 12
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 12,
+        "visitors": 7
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/access",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/new",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "so.com",
+        "pageviews": 19,
+        "visitors": 18
+      },
+      {
+        "key": "cn.bing.com",
+        "pageviews": 8,
+        "visitors": 8
+      },
+      {
+        "key": "m.so.com",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "search.brave.com",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "avmaniacs.doorblog.jp",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 82,
+        "visitors": 36
+      },
+      {
+        "key": "JP",
+        "pageviews": 5,
+        "visitors": 4
+      },
+      {
+        "key": "US",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 47,
+        "visitors": 30
+      },
+      {
+        "key": "mobile",
+        "pageviews": 41,
+        "visitors": 11
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-12",
+    "startDate": "2026-10-06",
+    "endDate": "2026-10-12",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-12T06:56:14.843Z",
+    "totals": {
+      "pageviews": 110,
+      "visitors": 44
+    },
+    "daily": [
+      {
+        "key": "2026-10-12",
+        "pageviews": 29,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-11",
+        "pageviews": 19,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-06",
+        "pageviews": 17,
+        "visitors": 8
+      },
+      {
+        "key": "2026-10-07",
+        "pageviews": 15,
+        "visitors": 9
+      },
+      {
+        "key": "2026-10-08",
+        "pageviews": 13,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-09",
+        "pageviews": 12,
+        "visitors": 5
+      },
+      {
+        "key": "2026-10-10",
+        "pageviews": 5,
+        "visitors": 4
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 35,
+        "visitors": 28
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 9,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 8,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "/ranking/access",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/photo",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/actress",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1059308",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1096999",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/b079akroe01865",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/b556aesdt00171",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/b600zsgk36718",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/k740aplst08977",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/s005atoks00405",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/1dldss00515",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/cjvr00038",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/dazd00187",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00310",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ofje00608",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/snos00095",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/snos00299",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/urvrsp00477",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/urvrsp00559",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/vrkm01777",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 35,
+        "visitors": 28
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 15,
+        "visitors": 11
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 11,
+        "visitors": 9
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 8,
+        "visitors": 7
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/ranking/access",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/photo",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/actress",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "so.com",
+        "pageviews": 21,
+        "visitors": 20
+      },
+      {
+        "key": "cn.bing.com",
+        "pageviews": 7,
+        "visitors": 7
+      },
+      {
+        "key": "m.so.com",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "search.brave.com",
+        "pageviews": 2,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 77,
+        "visitors": 37
+      },
+      {
+        "key": "JP",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "US",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 60,
+        "visitors": 32
+      },
+      {
+        "key": "mobile",
+        "pageviews": 21,
+        "visitors": 8
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-13",
+    "startDate": "2026-10-07",
+    "endDate": "2026-10-13",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-13T07:20:10.732Z",
+    "totals": {
+      "pageviews": 160,
+      "visitors": 43
+    },
+    "daily": [
+      {
+        "key": "2026-10-12",
+        "pageviews": 96,
+        "visitors": 11
+      },
+      {
+        "key": "2026-10-11",
+        "pageviews": 19,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-07",
+        "pageviews": 15,
+        "visitors": 9
+      },
+      {
+        "key": "2026-10-08",
+        "pageviews": 13,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-09",
+        "pageviews": 12,
+        "visitors": 5
+      },
+      {
+        "key": "2026-10-10",
+        "pageviews": 5,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-13",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 47,
+        "visitors": 30
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 19,
+        "visitors": 8
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 7,
+        "visitors": 5
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 5,
+        "visitors": 5
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "/photo",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mvg00162",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00131",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00189",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00095",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00299",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/genre/weekly/2026-w41",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/2026-w42",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mism00333",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/k740aplst08977",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00281",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00310",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mukc00033",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sivr00525",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/snos00377",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sone00295",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/vrkm01777",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 47,
+        "visitors": 30
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 41,
+        "visitors": 15
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 19,
+        "visitors": 8
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 13,
+        "visitors": 11
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 6,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/[date]",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "/photo",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/comic",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "so.com",
+        "pageviews": 22,
+        "visitors": 21
+      },
+      {
+        "key": "cn.bing.com",
+        "pageviews": 5,
+        "visitors": 5
+      },
+      {
+        "key": "m.so.com",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 151,
+        "visitors": 38
+      },
+      {
+        "key": "JP",
+        "pageviews": 9,
+        "visitors": 5
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 139,
+        "visitors": 34
+      },
+      {
+        "key": "mobile",
+        "pageviews": 21,
+        "visitors": 9
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-14",
+    "startDate": "2026-10-08",
+    "endDate": "2026-10-14",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-14T05:47:00.429Z",
+    "totals": {
+      "pageviews": 146,
+      "visitors": 35
+    },
+    "daily": [
+      {
+        "key": "2026-10-12",
+        "pageviews": 96,
+        "visitors": 11
+      },
+      {
+        "key": "2026-10-11",
+        "pageviews": 19,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-08",
+        "pageviews": 13,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-09",
+        "pageviews": 12,
+        "visitors": 5
+      },
+      {
+        "key": "2026-10-10",
+        "pageviews": 5,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-13",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-14",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 42,
+        "visitors": 26
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 18,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 5,
+        "visitors": 5
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/photo",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mvg00162",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00131",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00189",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00095",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00299",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/genre/weekly/2026-w41",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/2026-w42",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/k740aplst08977",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/atid00665",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/dass00777",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00310",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mukc00033",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sivr00525",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/snos00384",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sone00295",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/vrkm01777",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 42,
+        "visitors": 26
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 37,
+        "visitors": 12
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 18,
+        "visitors": 7
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 10,
+        "visitors": 8
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 6,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/[date]",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "/photo",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/comic",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "so.com",
+        "pageviews": 18,
+        "visitors": 17
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "cn.bing.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "m.so.com",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 136,
+        "visitors": 29
+      },
+      {
+        "key": "JP",
+        "pageviews": 10,
+        "visitors": 6
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 128,
+        "visitors": 27
+      },
+      {
+        "key": "mobile",
+        "pageviews": 18,
+        "visitors": 8
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-15",
+    "startDate": "2026-10-09",
+    "endDate": "2026-10-15",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-15T05:32:19.580Z",
+    "totals": {
+      "pageviews": 143,
+      "visitors": 33
+    },
+    "daily": [
+      {
+        "key": "2026-10-12",
+        "pageviews": 96,
+        "visitors": 11
+      },
+      {
+        "key": "2026-10-11",
+        "pageviews": 19,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-09",
+        "pageviews": 12,
+        "visitors": 5
+      },
+      {
+        "key": "2026-10-14",
+        "pageviews": 10,
+        "visitors": 5
+      },
+      {
+        "key": "2026-10-10",
+        "pageviews": 5,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-13",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-15",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 40,
+        "visitors": 24
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 17,
+        "visitors": 6
+      },
+      {
+        "key": "/photo",
+        "pageviews": 6,
+        "visitors": 5
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 5,
+        "visitors": 5
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/sone00704",
+        "pageviews": 5,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mvg00162",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00131",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00189",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00095",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00299",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/2026-w41",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/2026-w42",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/k740aplst08977",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/s924aomgq00176",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/comic/weekly/2026-w42",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/atid00665",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/dass00777",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00310",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mukc00033",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sivr00525",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/snos00384",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 40,
+        "visitors": 24
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 40,
+        "visitors": 13
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 17,
+        "visitors": 6
+      },
+      {
+        "key": "/photo",
+        "pageviews": 6,
+        "visitors": 5
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 6,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 5,
+        "visitors": 5
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/[date]",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/comic",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "so.com",
+        "pageviews": 15,
+        "visitors": 14
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "com.google.android.googlequicksearchbox",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "m.so.com",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "t.co",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 124,
+        "visitors": 23
+      },
+      {
+        "key": "JP",
+        "pageviews": 19,
+        "visitors": 10
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 120,
+        "visitors": 21
+      },
+      {
+        "key": "mobile",
+        "pageviews": 23,
+        "visitors": 12
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-16",
+    "startDate": "2026-10-10",
+    "endDate": "2026-10-16",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-16T05:24:56.740Z",
+    "totals": {
+      "pageviews": 138,
+      "visitors": 32
+    },
+    "daily": [
+      {
+        "key": "2026-10-12",
+        "pageviews": 96,
+        "visitors": 11
+      },
+      {
+        "key": "2026-10-11",
+        "pageviews": 19,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-14",
+        "pageviews": 10,
+        "visitors": 5
+      },
+      {
+        "key": "2026-10-15",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-10",
+        "pageviews": 5,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-13",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-16",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 37,
+        "visitors": 22
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 14,
+        "visitors": 3
+      },
+      {
+        "key": "/photo",
+        "pageviews": 6,
+        "visitors": 5
+      },
+      {
+        "key": "/videoa/sone00704",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "/videoa/mvg00162",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00131",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00189",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00095",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00299",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/2026-w41",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/2026-w42",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/k740aplst08977",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/s924aomgq00176",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/comic/weekly/2026-w42",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/atid00665",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/dass00777",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mukc00033",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sivr00525",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 38,
+        "visitors": 12
+      },
+      {
+        "key": "/",
+        "pageviews": 37,
+        "visitors": 22
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 14,
+        "visitors": 3
+      },
+      {
+        "key": "/photo",
+        "pageviews": 6,
+        "visitors": 5
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 6,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 5,
+        "visitors": 5
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/[date]",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/comic",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "so.com",
+        "pageviews": 13,
+        "visitors": 12
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "com.google.android.googlequicksearchbox",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "t.co",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "m.so.com",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "search.brave.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 112,
+        "visitors": 18
+      },
+      {
+        "key": "JP",
+        "pageviews": 26,
+        "visitors": 14
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 116,
+        "visitors": 18
+      },
+      {
+        "key": "mobile",
+        "pageviews": 22,
+        "visitors": 14
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-17",
+    "startDate": "2026-10-11",
+    "endDate": "2026-10-17",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-17T05:18:08.167Z",
+    "totals": {
+      "pageviews": 134,
+      "visitors": 29
+    },
+    "daily": [
+      {
+        "key": "2026-10-12",
+        "pageviews": 96,
+        "visitors": 11
+      },
+      {
+        "key": "2026-10-11",
+        "pageviews": 19,
+        "visitors": 7
+      },
+      {
+        "key": "2026-10-14",
+        "pageviews": 10,
+        "visitors": 5
+      },
+      {
+        "key": "2026-10-15",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-13",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-16",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-17",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 33,
+        "visitors": 19
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 14,
+        "visitors": 3
+      },
+      {
+        "key": "/photo",
+        "pageviews": 6,
+        "visitors": 5
+      },
+      {
+        "key": "/videoa/sone00704",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "/videoa/mvg00162",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00131",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00189",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00095",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00299",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/2026-w41",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/2026-w42",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/k740aplst08977",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/s924aomgq00176",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/comic/weekly/2026-w42",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/atid00665",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/dass00777",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mukc00033",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sivr00525",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 38,
+        "visitors": 12
+      },
+      {
+        "key": "/",
+        "pageviews": 33,
+        "visitors": 19
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 14,
+        "visitors": 3
+      },
+      {
+        "key": "/photo",
+        "pageviews": 6,
+        "visitors": 5
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 6,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 5,
+        "visitors": 5
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/[date]",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/comic",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "so.com",
+        "pageviews": 10,
+        "visitors": 9
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 5,
+        "visitors": 5
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "com.google.android.googlequicksearchbox",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "t.co",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "search.brave.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 107,
+        "visitors": 14
+      },
+      {
+        "key": "JP",
+        "pageviews": 27,
+        "visitors": 15
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 113,
+        "visitors": 15
+      },
+      {
+        "key": "mobile",
+        "pageviews": 21,
+        "visitors": 14
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-18",
+    "startDate": "2026-10-12",
+    "endDate": "2026-10-18",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-18T05:23:48.194Z",
+    "totals": {
+      "pageviews": 125,
+      "visitors": 25
+    },
+    "daily": [
+      {
+        "key": "2026-10-12",
+        "pageviews": 96,
+        "visitors": 11
+      },
+      {
+        "key": "2026-10-14",
+        "pageviews": 10,
+        "visitors": 5
+      },
+      {
+        "key": "2026-10-17",
+        "pageviews": 9,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-15",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-13",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-16",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-18",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 28,
+        "visitors": 15
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 12,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/sone00704",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "/photo",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/mvg00162",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00131",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/midv00189",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/snos00334",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/1027",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/2026-w41",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/atid00665",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/dass00777",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00281",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mida00821",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mukc00033",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sivr00525",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/snos00095",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/snos00384",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/vrkm01885",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 35,
+        "visitors": 10
+      },
+      {
+        "key": "/",
+        "pageviews": 28,
+        "visitors": 15
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 12,
+        "visitors": 2
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 6,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "/photo",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly/[date]",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/comic",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/guide/international-purchase",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/[content_id]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/dmm-premium",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "vercel.com",
+        "pageviews": 6,
+        "visitors": 6
+      },
+      {
+        "key": "so.com",
+        "pageviews": 5,
+        "visitors": 5
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "com.google.android.googlequicksearchbox",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "t.co",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "ecosia.org",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "search.brave.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "CN",
+        "pageviews": 88,
+        "visitors": 7
+      },
+      {
+        "key": "JP",
+        "pageviews": 37,
+        "visitors": 18
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 105,
+        "visitors": 12
+      },
+      {
+        "key": "mobile",
+        "pageviews": 20,
+        "visitors": 13
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-19",
+    "startDate": "2026-10-13",
+    "endDate": "2026-10-19",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-19T05:41:47.707Z",
+    "totals": {
+      "pageviews": 29,
+      "visitors": 14
+    },
+    "daily": [
+      {
+        "key": "2026-10-14",
+        "pageviews": 10,
+        "visitors": 5
+      },
+      {
+        "key": "2026-10-17",
+        "pageviews": 9,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-15",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-13",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-16",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-18",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-19",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 9,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/sone00704",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/photo",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/genre/1027",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mida00821",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 9,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 8,
+        "visitors": 5
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "/photo",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "vercel.com",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "com.google.android.googlequicksearchbox",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "t.co",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "ecosia.org",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "search.brave.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 29,
+        "visitors": 14
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 18,
+        "visitors": 11
+      },
+      {
+        "key": "desktop",
+        "pageviews": 11,
+        "visitors": 3
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-20",
+    "startDate": "2026-10-14",
+    "endDate": "2026-10-20",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-20T05:39:35.588Z",
+    "totals": {
+      "pageviews": 32,
+      "visitors": 16
+    },
+    "daily": [
+      {
+        "key": "2026-10-14",
+        "pageviews": 10,
+        "visitors": 5
+      },
+      {
+        "key": "2026-10-17",
+        "pageviews": 9,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-15",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-19",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-16",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-18",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-20",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 9,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/sone00704",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/photo",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/genre/1027",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00281",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mida00821",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 9,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "/photo",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "bing.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "com.google.android.googlequicksearchbox",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "t.co",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "ecosia.org",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "search.brave.com",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "so.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 28,
+        "visitors": 13
+      },
+      {
+        "key": "CN",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "US",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 17,
+        "visitors": 10
+      },
+      {
+        "key": "desktop",
+        "pageviews": 14,
+        "visitors": 5
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-21",
+    "startDate": "2026-10-15",
+    "endDate": "2026-10-21",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-21T05:42:13.468Z",
+    "totals": {
+      "pageviews": 23,
+      "visitors": 12
+    },
+    "daily": [
+      {
+        "key": "2026-10-17",
+        "pageviews": 9,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-15",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-19",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-16",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-18",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-20",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-21",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 8,
+        "visitors": 6
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/genre/1027",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00281",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mida00821",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sone00704",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 8,
+        "visitors": 6
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 4,
+        "visitors": 4
+      },
+      {
+        "key": "/videoa/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "bing.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "ecosia.org",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "search.brave.com",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "so.com",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "t.co",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 19,
+        "visitors": 9
+      },
+      {
+        "key": "CN",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "US",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 14,
+        "visitors": 5
+      },
+      {
+        "key": "mobile",
+        "pageviews": 8,
+        "visitors": 6
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-22",
+    "startDate": "2026-10-16",
+    "endDate": "2026-10-22",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-22T05:44:52.242Z",
+    "totals": {
+      "pageviews": 23,
+      "visitors": 9
+    },
+    "daily": [
+      {
+        "key": "2026-10-17",
+        "pageviews": 9,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-22",
+        "pageviews": 7,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-19",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-16",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-18",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-20",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-21",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/genre/1027",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00281",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mida00821",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "bing.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "ecosia.org",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "so.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 20,
+        "visitors": 7
+      },
+      {
+        "key": "CN",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "US",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 20,
+        "visitors": 6
+      },
+      {
+        "key": "mobile",
+        "pageviews": 3,
+        "visitors": 3
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-23",
+    "startDate": "2026-10-17",
+    "endDate": "2026-10-23",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-23T05:43:11.068Z",
+    "totals": {
+      "pageviews": 24,
+      "visitors": 10
+    },
+    "daily": [
+      {
+        "key": "2026-10-17",
+        "pageviews": 9,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-22",
+        "pageviews": 8,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-19",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-18",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-20",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-21",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-23",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/genre/1027",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00281",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mida00821",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "bing.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "ecosia.org",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "so.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 20,
+        "visitors": 7
+      },
+      {
+        "key": "CN",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "US",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 21,
+        "visitors": 7
+      },
+      {
+        "key": "mobile",
+        "pageviews": 2,
+        "visitors": 2
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-24",
+    "startDate": "2026-10-18",
+    "endDate": "2026-10-24",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-24T05:22:18.020Z",
+    "totals": {
+      "pageviews": 25,
+      "visitors": 10
+    },
+    "daily": [
+      {
+        "key": "2026-10-23",
+        "pageviews": 11,
+        "visitors": 3
+      },
+      {
+        "key": "2026-10-22",
+        "pageviews": 8,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-19",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-18",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-20",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-21",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-24",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/comic/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/digital_doujin/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/digital_doujin/weekly/2026-w42",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00281",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "vercel.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "so.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 22,
+        "visitors": 8
+      },
+      {
+        "key": "CN",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "US",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 23,
+        "visitors": 8
+      },
+      {
+        "key": "mobile",
+        "pageviews": 2,
+        "visitors": 2
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-25",
+    "startDate": "2026-10-19",
+    "endDate": "2026-10-25",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-25T05:38:43.302Z",
+    "totals": {
+      "pageviews": 25,
+      "visitors": 10
+    },
+    "daily": [
+      {
+        "key": "2026-10-23",
+        "pageviews": 11,
+        "visitors": 3
+      },
+      {
+        "key": "2026-10-22",
+        "pageviews": 8,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-19",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-20",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-21",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-24",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-25",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 8,
+        "visitors": 5
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/comic/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/digital_doujin/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/digital_doujin/weekly/2026-w42",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/juvr00281",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sone00846",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 8,
+        "visitors": 5
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/digital_doujin",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "bing.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "so.com",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "t.co",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 22,
+        "visitors": 8
+      },
+      {
+        "key": "CN",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "US",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 22,
+        "visitors": 7
+      },
+      {
+        "key": "mobile",
+        "pageviews": 3,
+        "visitors": 3
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-26",
+    "startDate": "2026-10-20",
+    "endDate": "2026-10-26",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-26T05:45:16.017Z",
+    "totals": {
+      "pageviews": 23,
+      "visitors": 9
+    },
+    "daily": [
+      {
+        "key": "2026-10-23",
+        "pageviews": 11,
+        "visitors": 3
+      },
+      {
+        "key": "2026-10-22",
+        "pageviews": 8,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-20",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-21",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-24",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-25",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-26",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1020973",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/comic/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/digital_doujin/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/digital_doujin/weekly/2026-w42",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sone00846",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "bing.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "t.co",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 23,
+        "visitors": 9
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 20,
+        "visitors": 6
+      },
+      {
+        "key": "mobile",
+        "pageviews": 3,
+        "visitors": 3
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-27",
+    "startDate": "2026-10-21",
+    "endDate": "2026-10-27",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-27T05:58:01.735Z",
+    "totals": {
+      "pageviews": 23,
+      "visitors": 9
+    },
+    "daily": [
+      {
+        "key": "2026-10-23",
+        "pageviews": 11,
+        "visitors": 3
+      },
+      {
+        "key": "2026-10-22",
+        "pageviews": 8,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-21",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-24",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-25",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-26",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-27",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1020973",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/comic/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/digital_doujin/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/digital_doujin/weekly/2026-w42",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sone00846",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "bing.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "eroweb-ranking.com",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "t.co",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 23,
+        "visitors": 9
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 20,
+        "visitors": 6
+      },
+      {
+        "key": "mobile",
+        "pageviews": 3,
+        "visitors": 3
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-28",
+    "startDate": "2026-10-22",
+    "endDate": "2026-10-28",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-28T06:36:32.654Z",
+    "totals": {
+      "pageviews": 37,
+      "visitors": 11
+    },
+    "daily": [
+      {
+        "key": "2026-10-27",
+        "pageviews": 15,
+        "visitors": 3
+      },
+      {
+        "key": "2026-10-23",
+        "pageviews": 11,
+        "visitors": 3
+      },
+      {
+        "key": "2026-10-22",
+        "pageviews": 8,
+        "visitors": 2
+      },
+      {
+        "key": "2026-10-24",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-25",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-26",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-28",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 12,
+        "visitors": 7
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/comic/b453ahbzi01323",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/2001",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ssis00859",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1020973",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/comic/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/digital_doujin/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/digital_doujin/weekly/2026-w42",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ipzz00313",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sone00846",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 12,
+        "visitors": 7
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 6,
+        "visitors": 3
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "eroweb-ranking.com",
+        "pageviews": 5,
+        "visitors": 3
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "avmaniacs.doorblog.jp",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "t.co",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 37,
+        "visitors": 11
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 20,
+        "visitors": 6
+      },
+      {
+        "key": "mobile",
+        "pageviews": 17,
+        "visitors": 5
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-29",
+    "startDate": "2026-10-23",
+    "endDate": "2026-10-29",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-29T06:44:24.813Z",
+    "totals": {
+      "pageviews": 38,
+      "visitors": 13
+    },
+    "daily": [
+      {
+        "key": "2026-10-27",
+        "pageviews": 15,
+        "visitors": 3
+      },
+      {
+        "key": "2026-10-23",
+        "pageviews": 11,
+        "visitors": 3
+      },
+      {
+        "key": "2026-10-28",
+        "pageviews": 9,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-24",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-25",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-26",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-29",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 11,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/hjbb00182",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/b453ahbzi01323",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/2001",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ssis00859",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1020973",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/s540awujz02871",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/comic/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/digital_doujin/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/digital_doujin/weekly/2026-w42",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ipzz00313",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sone00846",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 11,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 8,
+        "visitors": 5
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/photo/genre",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/genre/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "eroweb-ranking.com",
+        "pageviews": 7,
+        "visitors": 5
+      },
+      {
+        "key": "t.co",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "avmaniacs.doorblog.jp",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 38,
+        "visitors": 13
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 22,
+        "visitors": 7
+      },
+      {
+        "key": "desktop",
+        "pageviews": 16,
+        "visitors": 6
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-30",
+    "startDate": "2026-10-24",
+    "endDate": "2026-10-30",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-30T06:46:04.026Z",
+    "totals": {
+      "pageviews": 28,
+      "visitors": 11
+    },
+    "daily": [
+      {
+        "key": "2026-10-27",
+        "pageviews": 15,
+        "visitors": 3
+      },
+      {
+        "key": "2026-10-28",
+        "pageviews": 9,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-24",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-25",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-26",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-29",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-30",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 10,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/hjbb00182",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/b453ahbzi01323",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/2001",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ssis00859",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1020973",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/s540awujz02871",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ipzz00313",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/sone00846",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 10,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 8,
+        "visitors": 5
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "eroweb-ranking.com",
+        "pageviews": 8,
+        "visitors": 6
+      },
+      {
+        "key": "t.co",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "avmaniacs.doorblog.jp",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 28,
+        "visitors": 11
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 21,
+        "visitors": 6
+      },
+      {
+        "key": "desktop",
+        "pageviews": 7,
+        "visitors": 5
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-10-31",
+    "startDate": "2026-10-25",
+    "endDate": "2026-10-31",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-10-31T06:36:49.980Z",
+    "totals": {
+      "pageviews": 27,
+      "visitors": 10
+    },
+    "daily": [
+      {
+        "key": "2026-10-27",
+        "pageviews": 15,
+        "visitors": 3
+      },
+      {
+        "key": "2026-10-28",
+        "pageviews": 9,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-25",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-26",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-29",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-30",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-10-31",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 10,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/hjbb00182",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/b453ahbzi01323",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/2001",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ssis00859",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1020973",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/s540awujz02871",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ipzz00313",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 10,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "eroweb-ranking.com",
+        "pageviews": 8,
+        "visitors": 6
+      },
+      {
+        "key": "t.co",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "avmaniacs.doorblog.jp",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 27,
+        "visitors": 10
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 20,
+        "visitors": 5
+      },
+      {
+        "key": "desktop",
+        "pageviews": 7,
+        "visitors": 5
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-11-01",
+    "startDate": "2026-10-26",
+    "endDate": "2026-11-01",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-11-01T07:07:18.250Z",
+    "totals": {
+      "pageviews": 37,
+      "visitors": 10
+    },
+    "daily": [
+      {
+        "key": "2026-10-27",
+        "pageviews": 15,
+        "visitors": 3
+      },
+      {
+        "key": "2026-11-01",
+        "pageviews": 11,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-28",
+        "pageviews": 9,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-26",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-29",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-30",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-10-31",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 10,
+        "visitors": 7
+      },
+      {
+        "key": "/videoa/hjbb00182",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/b453ahbzi01323",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/2001",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w35",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w36",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w37",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w41",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ssis00859",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/s540awujz02871",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/new",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ipzz00313",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 10,
+        "visitors": 7
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 8,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/new",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "eroweb-ranking.com",
+        "pageviews": 8,
+        "visitors": 6
+      },
+      {
+        "key": "t.co",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "avmaniacs.doorblog.jp",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 37,
+        "visitors": 10
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 31,
+        "visitors": 6
+      },
+      {
+        "key": "desktop",
+        "pageviews": 6,
+        "visitors": 4
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-11-02",
+    "startDate": "2026-10-27",
+    "endDate": "2026-11-02",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-11-02T07:12:08.673Z",
+    "totals": {
+      "pageviews": 37,
+      "visitors": 10
+    },
+    "daily": [
+      {
+        "key": "2026-10-27",
+        "pageviews": 15,
+        "visitors": 3
+      },
+      {
+        "key": "2026-11-01",
+        "pageviews": 11,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-28",
+        "pageviews": 9,
+        "visitors": 4
+      },
+      {
+        "key": "2026-10-29",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-11-02",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-30",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-10-31",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/videoa/hjbb00182",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/b453ahbzi01323",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/2001",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w35",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w36",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w37",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w41",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ssis00859",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/s540awujz02871",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/new",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/ipzz00313",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 9,
+        "visitors": 6
+      },
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 8,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 7,
+        "visitors": 4
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 4,
+        "visitors": 2
+      },
+      {
+        "key": "/comic/genre/[genreId]",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/new",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "eroweb-ranking.com",
+        "pageviews": 7,
+        "visitors": 5
+      },
+      {
+        "key": "t.co",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "avmaniacs.doorblog.jp",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 36,
+        "visitors": 9
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 30,
+        "visitors": 5
+      },
+      {
+        "key": "desktop",
+        "pageviews": 6,
+        "visitors": 4
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-11-03",
+    "startDate": "2026-10-28",
+    "endDate": "2026-11-03",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-11-03T07:32:58.305Z",
+    "totals": {
+      "pageviews": 27,
+      "visitors": 10
+    },
+    "daily": [
+      {
+        "key": "2026-11-01",
+        "pageviews": 11,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-28",
+        "pageviews": 9,
+        "visitors": 4
+      },
+      {
+        "key": "2026-11-02",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "2026-11-03",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-29",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-30",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-10-31",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/hjbb00182",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/ranking/videoc/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w35",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w36",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w37",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w41",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/s540awujz02871",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/new",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/mikr00117",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/spay806",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 8,
+        "visitors": 1
+      },
+      {
+        "key": "/",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 4,
+        "visitors": 3
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/about",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/comic/[content_id]",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/new",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "eroweb-ranking.com",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "t.co",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "bing.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 24,
+        "visitors": 9
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 17,
+        "visitors": 4
+      },
+      {
+        "key": "desktop",
+        "pageviews": 7,
+        "visitors": 5
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  },
+  {
+    "date": "2026-11-04",
+    "startDate": "2026-10-29",
+    "endDate": "2026-11-04",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "projectId": "prj_0ceApguckzWAd3qTABj8ojxk9hkj",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-11-04T07:14:10.933Z",
+    "totals": {
+      "pageviews": 22,
+      "visitors": 7
+    },
+    "daily": [
+      {
+        "key": "2026-11-01",
+        "pageviews": 11,
+        "visitors": 1
+      },
+      {
+        "key": "2026-11-03",
+        "pageviews": 7,
+        "visitors": 2
+      },
+      {
+        "key": "2026-11-02",
+        "pageviews": 3,
+        "visitors": 3
+      },
+      {
+        "key": "2026-10-29",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-10-30",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-10-31",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-11-04",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/actress",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w35",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w36",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w37",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoc/weekly/2026-w41",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1069697",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/actress/1080339",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/new",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/videoa/weekly",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/spay806",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/ranking/[floor]/weekly/[date]",
+        "pageviews": 8,
+        "visitors": 1
+      },
+      {
+        "key": "/ranking/[floor]/weekly",
+        "pageviews": 3,
+        "visitors": 2
+      },
+      {
+        "key": "/",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/actress/[id]",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "/actress",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/new",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "bing.com",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "eroweb-ranking.com",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "vercel.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 22,
+        "visitors": 7
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 12,
+        "visitors": 2
+      },
+      {
+        "key": "desktop",
+        "pageviews": 10,
+        "visitors": 5
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  }
+]

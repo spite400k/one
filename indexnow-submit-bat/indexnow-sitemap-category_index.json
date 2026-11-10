@@ -1,0 +1,11 @@
+{
+  "host": "www.fanzaportal.com",
+  "key": "978d277ffa3b41118c9d4f04792fabe8",
+  "keyLocation": "https://www.fanzaportal.com/978d277ffa3b41118c9d4f04792fabe8.txt",
+  "urlList": [
+    "https://www.fanzaportal.com/videoa",
+    "https://www.fanzaportal.com/videoc",
+    "https://www.fanzaportal.com/comic",
+    "https://www.fanzaportal.com/digital_doujin"
+  ]
+}

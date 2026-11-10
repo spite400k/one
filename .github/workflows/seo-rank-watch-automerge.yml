@@ -1,0 +1,63 @@
+# Auto-merge PRs labeled `seo-rank-watch` after required checks pass.
+# Used by Layer1 (daily) fallback and future Layer2 (weekly improvement) PRs.
+
+name: SEO Rank Watch Automerge
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  group: seo-rank-watch-automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  automerge:
+    if: >
+      !github.event.pull_request.draft &&
+      contains(github.event.pull_request.labels.*.name, 'seo-rank-watch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Enable auto-merge (squash)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          sleep 5
+          if gh pr merge "$PR" --squash --delete-branch --auto; then
+            echo "Auto-merge enabled for #$PR"
+            exit 0
+          fi
+
+          echo "Native auto-merge unavailable; polling checks then merge"
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            STATE="$(gh pr view "$PR" --json mergeable,statusCheckRollup,state --jq '{mergeable,state,checks:(.statusCheckRollup // [] | map({name:.name,status:.status,conclusion:.conclusion}))}')"
+            echo "$STATE"
+            MERGEABLE="$(echo "$STATE" | jq -r .mergeable)"
+            PR_STATE="$(echo "$STATE" | jq -r .state)"
+            if [ "$PR_STATE" != "OPEN" ]; then
+              echo "PR not open; done"
+              exit 0
+            fi
+            PENDING="$(echo "$STATE" | jq '[.checks[] | select(.status != "COMPLETED")] | length')"
+            FAILING="$(echo "$STATE" | jq '[.checks[] | select(.conclusion != null and .conclusion != "SUCCESS" and .conclusion != "NEUTRAL" and .conclusion != "SKIPPED")] | length')"
+            if [ "$FAILING" -gt 0 ]; then
+              echo "Checks failing; skip merge"
+              exit 0
+            fi
+            if [ "$MERGEABLE" = "MERGEABLE" ] && [ "$PENDING" -eq 0 ]; then
+              gh pr merge "$PR" --squash --delete-branch || \
+                gh pr merge "$PR" --squash --delete-branch --admin
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "Timed out waiting for checks; leave PR open"
+          exit 0

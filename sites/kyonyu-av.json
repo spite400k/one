@@ -1,0 +1,28 @@
+{
+  "id": "kyonyu-av",
+  "brand": {
+    "name": "巨乳AVナビ",
+    "shortName": "巨乳AV",
+    "logoPath": "/img/FANZAPORTAL_240.webp",
+    "ogImagePath": "/img/FANZAPortal_840_1280.webp",
+    "titleSuffix": "｜巨乳AVナビ",
+    "description": "巨乳ジャンルのAV作品を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
+  },
+  "dmm": {
+    "gridType": "digital_videoa",
+    "service": "digital",
+    "floor": "videoa",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["巨乳"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series", "actresses", "directors"]
+  },
+  "features": {
+    "floors": ["digital_videoa"],
+    "showActressHub": true,
+    "showMultiFloorHome": false,
+    "showGenreIndex": true
+  }
+}

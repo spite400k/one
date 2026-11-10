@@ -1,0 +1,20 @@
+# Data Fetching Rules
+
+## ❌ NG
+- useEffectで初回データ取得
+- クライアントから直接Supabaseアクセス
+
+---
+
+## ✅ OK
+- Server Componentで取得
+- API Route経由で取得
+
+```ts
+const data = await fetch("/api/items");
+```
+
+---
+
+## SSR優先
+- 可能な限りSSR / SSGを使う

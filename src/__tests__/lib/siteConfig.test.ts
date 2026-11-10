@@ -1,0 +1,70 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  DEFAULT_SITE_ID,
+  getBrandTitle,
+  getSiteConfig,
+  isFloorAllowed,
+  listRegisteredSiteIds,
+  mergeDefaultGenres,
+  resolveSiteId,
+} from "@/lib/siteConfig";
+
+describe("siteConfig", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("defaults SITE_ID to kyonyu-av", () => {
+    vi.stubEnv("SITE_ID", "");
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "");
+    expect(resolveSiteId({} as NodeJS.ProcessEnv)).toBe(DEFAULT_SITE_ID);
+  });
+
+  it("prefers NEXT_PUBLIC_SITE_ID over SITE_ID", () => {
+    expect(
+      resolveSiteId({
+        NEXT_PUBLIC_SITE_ID: "kyonyu-av",
+        SITE_ID: "other",
+      } as NodeJS.ProcessEnv),
+    ).toBe("kyonyu-av");
+  });
+
+  it("loads kyonyu-av config with 巨乳 default genre", () => {
+    const config = getSiteConfig("kyonyu-av");
+    expect(config.id).toBe("kyonyu-av");
+    expect(config.brand.name).toBe("巨乳AVナビ");
+    expect(config.dmm.gridType).toBe("digital_videoa");
+    expect(config.dmm.homeIsListing).toBe(true);
+    expect(config.filters.defaultGenreNames).toEqual(["巨乳"]);
+    expect(config.filters.lockGenreFilter).toBe(true);
+    expect(config.features.floors).toEqual(["digital_videoa"]);
+  });
+
+  it("throws on unknown SITE_ID", () => {
+    expect(() => getSiteConfig("does-not-exist")).toThrow(/Unknown SITE_ID/);
+  });
+
+  it("lists registered site ids", () => {
+    expect(listRegisteredSiteIds()).toContain("kyonyu-av");
+  });
+
+  it("merges default genres ahead of request genres without duplicates", () => {
+    const config = getSiteConfig("kyonyu-av");
+    expect(mergeDefaultGenres(["人妻", "巨乳"], config)).toEqual([
+      "巨乳",
+      "人妻",
+    ]);
+    expect(mergeDefaultGenres([], config)).toEqual(["巨乳"]);
+    expect(mergeDefaultGenres(null, config)).toEqual(["巨乳"]);
+  });
+
+  it("allows only configured floors", () => {
+    const config = getSiteConfig("kyonyu-av");
+    expect(isFloorAllowed("digital_videoa", config)).toBe(true);
+    expect(isFloorAllowed("ebook_comic", config)).toBe(false);
+  });
+
+  it("builds brand title with titleSuffix", () => {
+    expect(getBrandTitle("巨乳AV作品一覧")).toBe("巨乳AV作品一覧｜巨乳AVナビ");
+  });
+});

@@ -1,0 +1,51 @@
+# SEO Rules（厳守）
+
+## クエリ戦略
+- **主キーワードは作品名・女優名・ジャンル名**（「fanza」ブランド名での上位表示は狙わない）
+- **「FANZA」は title 末尾の `｜FANZA Portal` のみ**に置く
+- **H1 / description の先頭に「FANZA」「FANZAの」を置かない**
+- H1 は title からブランド suffix を除いた文言と意味を揃える
+
+## title / description
+- 全ページで generateMetadata を実装する
+- 共通ヘルパー: `generatePageMeta` / `buildGenreListingMetadata` / `buildActressProfileDocumentTitle`
+- **一覧・ジャンル**: title は 30〜40 文字を目安（短い場合は `｜人気・新着作品まとめ` で補完）
+- **女優・作品**: 信号（女優名・品番・本数）を落とさないため title 全体上限 **58 文字**（`｜FANZA Portal` 込み）
+- description は **80〜120 文字**を目標（ハード上限 155 文字）
+- title の先頭 20 文字以内に主要キーワードを含める
+- ジャンル取得失敗時は `buildMissingGenreListingMetadata`（FANZA 先頭の root default に落とさない）
+- 作品の H1 は `buildItemDetailH1`（document title コアと共有）。品番は `formatProductCode`
+
+```ts
+// ジャンル詳細の例
+title: "「制服とスーツ」同人誌作品一覧｜FANZA Portal"
+description: "「制服とスーツ」ジャンルの同人誌を人気順・新着順で一覧。…"
+h1: "「制服とスーツ」同人誌作品一覧"
+```
+
+---
+
+## h1
+- ページ内に 1 つのみ
+- 主キーワードを含める
+- 一覧ページは `ListingPageHero` または `GenreDetailHero` 経由で `pageMeta.h1Text` と揃える
+
+```tsx
+<h1>{pageTitle}</h1>
+```
+
+---
+
+## 内部リンク
+- 最低 3 つ以上設置
+- 関連作品・女優・ランキングへのリンク必須
+
+---
+
+## URL設計
+- 英単語・ID で構成（例: `/actress/1101001`）
+- ハイフン区入りの ASCII slug は任意（日本語パーセントエンコードURLは避ける）
+- 検索キーワードは URL ではなく title / h1 / description に日本語で配置する
+- 女優詳細の h1 は `buildActressProfileH1` を使う（本数≥3: `三上悠亜の出演動画・作品一覧（42本）｜サンプル比較`）
+- 作品詳細の h1 は `buildItemDetailH1` を使う（document title コアと同一。例: `制服とスーツ（山田花子）【IPZZ-00893】｜…`）
+- 品番は `formatProductCode` で検索されやすい表記に揃える（`gqhb00022` → `GQHB-00022`）

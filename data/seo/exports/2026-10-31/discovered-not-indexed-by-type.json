@@ -1,0 +1,97 @@
+{
+  "source": "data/seo/exports/2026-10-31/検出 - インデックス未登録/表.csv",
+  "total": 634,
+  "byType": {
+    "digital_doujin_detail": 557,
+    "photo_detail": 23,
+    "ranking": 18,
+    "comic_detail": 14,
+    "videoa_detail": 11,
+    "genre_detail": 4,
+    "actress_detail": 3,
+    "static": 2,
+    "other": 1,
+    "floor": 1
+  },
+  "byFloor": {
+    "comic": 14,
+    "digital_doujin": 560,
+    "photo": 23,
+    "videoa": 11,
+    "videoc": 2
+  },
+  "samplesByType": {
+    "digital_doujin_detail": [
+      "/digital_doujin/d_098113",
+      "/digital_doujin/d_098503",
+      "/digital_doujin/d_113643",
+      "/digital_doujin/d_121943",
+      "/digital_doujin/d_133584",
+      "/digital_doujin/d_139750",
+      "/digital_doujin/d_190663",
+      "/digital_doujin/d_213575"
+    ],
+    "photo_detail": [
+      "/photo/b330ftksb13809",
+      "/photo/b350eftdb20591",
+      "/photo/b350eftdb36633",
+      "/photo/b551aftms01941",
+      "/photo/b600dsgk27761",
+      "/photo/b600dsgk44474",
+      "/photo/b600dsgk44481",
+      "/photo/b600esgk10032"
+    ],
+    "ranking": [
+      "/ranking/actress/access",
+      "/ranking/comic/access",
+      "/ranking/comic/likes",
+      "/ranking/comic/weekly/2026-w41",
+      "/ranking/digital_doujin/access",
+      "/ranking/digital_doujin/likes",
+      "/ranking/digital_doujin/weekly/2026-w41",
+      "/ranking/likes"
+    ],
+    "comic_detail": [
+      "/comic/b390bleed05327",
+      "/comic/b390bleed05329",
+      "/comic/b472abnen04297",
+      "/comic/b915awnmg04410",
+      "/comic/b915awnmg04420",
+      "/comic/b915awnmg04463",
+      "/comic/b915awnmg04493",
+      "/comic/b915awnmg04520"
+    ],
+    "videoa_detail": [
+      "/videoa/ipzz00893",
+      "/videoa/jur00093",
+      "/videoa/juvr00281",
+      "/videoa/mida00812",
+      "/videoa/mikr00117",
+      "/videoa/sivr00494",
+      "/videoa/snos00299",
+      "/videoa/snos00334"
+    ],
+    "genre_detail": [
+      "/digital_doujin/genre/160010",
+      "/digital_doujin/genre/160162",
+      "/digital_doujin/genre/4076",
+      "/videoc/genre/307966"
+    ],
+    "actress_detail": [
+      "/actress/1059333",
+      "/actress/1069441",
+      "/actress/1086961"
+    ],
+    "static": [
+      "/about",
+      "/dmm-premium"
+    ],
+    "other": [
+      "/guide/international-purchase"
+    ],
+    "floor": [
+      "/videoc"
+    ]
+  },
+  "generatedAt": "2026-11-01T23:23:17.304Z"
+}

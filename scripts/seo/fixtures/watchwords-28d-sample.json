@@ -1,0 +1,67 @@
+{
+  "rows": [
+    {
+      "keys": ["制服とスーツ", "https://www.fanzaportal.com/digital_doujin/genre/3036"],
+      "clicks": 2,
+      "impressions": 12,
+      "ctr": 0.1667,
+      "position": 16.2
+    },
+    {
+      "keys": ["gqhb00022", "https://www.fanzaportal.com/videoa/gqhb00022"],
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 1.5
+    },
+    {
+      "keys": ["ipzz00143", "https://www.fanzaportal.com/videoa/ipzz00143"],
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8.0
+    },
+    {
+      "keys": ["sone00543", "https://www.fanzaportal.com/videoa/sone00543"],
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 2.0
+    },
+    {
+      "keys": ["neki002", "https://www.fanzaportal.com/videoc/neki002"],
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 0.3333,
+      "position": 4.0
+    },
+    {
+      "keys": ["動画(av) 人気", "https://www.fanzaportal.com/videoa"],
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 42.0
+    },
+    {
+      "keys": ["コミック 人気", "https://www.fanzaportal.com/comic"],
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 55.0
+    },
+    {
+      "keys": ["fanza", "https://www.fanzaportal.com/"],
+      "clicks": 12,
+      "impressions": 1572,
+      "ctr": 0.0076,
+      "position": 104.0
+    },
+    {
+      "keys": ["未登録高表示クエリ例", "https://www.fanzaportal.com/actress/1080873"],
+      "clicks": 0,
+      "impressions": 40,
+      "ctr": 0,
+      "position": 28.0
+    }
+  ]
+}

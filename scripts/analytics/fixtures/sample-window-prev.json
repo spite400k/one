@@ -1,0 +1,42 @@
+{
+  "totals": {
+    "pageviews": 3600,
+    "visitors": 2500
+  },
+  "daily": [
+    { "key": "2026-09-14", "pageviews": 480, "visitors": 320 },
+    { "key": "2026-09-15", "pageviews": 510, "visitors": 340 },
+    { "key": "2026-09-16", "pageviews": 490, "visitors": 330 },
+    { "key": "2026-09-17", "pageviews": 520, "visitors": 350 },
+    { "key": "2026-09-18", "pageviews": 550, "visitors": 370 },
+    { "key": "2026-09-19", "pageviews": 530, "visitors": 360 },
+    { "key": "2026-09-20", "pageviews": 520, "visitors": 430 }
+  ],
+  "topPaths": [
+    { "key": "/", "pageviews": 1600, "visitors": 1300 },
+    { "key": "/videoa", "pageviews": 500, "visitors": 400 },
+    { "key": "/comic", "pageviews": 280, "visitors": 230 },
+    { "key": "/digital_doujin", "pageviews": 190, "visitors": 150 },
+    { "key": "/videoa/gqhb00022", "pageviews": 80, "visitors": 70 }
+  ],
+  "topRoutes": [
+    { "key": "/", "pageviews": 1600, "visitors": 1300 },
+    { "key": "/videoa", "pageviews": 500, "visitors": 400 },
+    { "key": "/videoa/[contentId]", "pageviews": 480, "visitors": 390 }
+  ],
+  "topReferrers": [
+    { "key": "www.google.com", "pageviews": 800, "visitors": 700 },
+    { "key": "", "pageviews": 650, "visitors": 520 },
+    { "key": "t.co", "pageviews": 120, "visitors": 100 }
+  ],
+  "topCountries": [
+    { "key": "JP", "pageviews": 2700, "visitors": 2000 },
+    { "key": "US", "pageviews": 380, "visitors": 280 },
+    { "key": "CN", "pageviews": 220, "visitors": 110 }
+  ],
+  "topDevices": [
+    { "key": "mobile", "pageviews": 2200, "visitors": 1700 },
+    { "key": "desktop", "pageviews": 1200, "visitors": 700 },
+    { "key": "tablet", "pageviews": 200, "visitors": 100 }
+  ]
+}

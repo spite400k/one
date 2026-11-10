@@ -1,0 +1,30 @@
+---
+description: Next.js フロントエンド規約
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Frontend (Next.js)
+
+App Router + TypeScript + Tailwind CSS。ルートは `src/`。
+
+## パターン
+
+- **App Router**: `src/app/` にページ、`layout.tsx` で共通レイアウト
+- **コンポーネント**: `src/components/` に UI 部品
+- **ユーティリティ**: `src/lib/`（`siteConfig` / Supabase / fetch）
+- **パスエイリアス**: `@/` を `src/` にマッピング
+
+## 規約
+
+- 関数コンポーネント + hooks
+- クライアントコンポーネントは `"use client"` を明示
+- 環境変数は `NEXT_PUBLIC_` プレフィックス（クライアント公開時のみ）
+- クライアントから Supabase を直接叩かない（API Route / Server Component）
+- サイト固有値は `getSiteConfig()` 経由。`FANZA Portal` 等のブランド文字列を直書きしない
+
+## 自動テスト
+
+- **Vitest** + **Testing Library**
+- テスト配置: `src/__tests__/`
+- `npm test` で実行

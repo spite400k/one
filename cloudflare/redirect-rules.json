@@ -1,0 +1,38 @@
+{
+  "description": "Cloudflare Dashboard > Rules > Redirect Rules に設定する Single Redirect（apex → www）。エッジで 301 し、Vercel 到達前にクロール予算を節約する。",
+  "rules": [
+    {
+      "name": "Apex to www (301)",
+      "enabled": true,
+      "when": {
+        "mode": "custom_filter_expression",
+        "expression": "http.host eq \"fanzaportal.com\""
+      },
+      "then": {
+        "type": "dynamic",
+        "expression": "concat(\"https://www.fanzaportal.com\", http.request.uri.path)",
+        "status_code": 301,
+        "preserve_query_string": true
+      },
+      "notes": "http/https 両方の apex を www へ。パスは維持、クエリは Preserve query string で維持。www・bltl・av には当てない。"
+    }
+  ],
+  "dashboardSteps": [
+    "Cloudflare Dashboard → ゾーン fanzaportal.com",
+    "Rules → Redirect Rules → Create rule → Redirect Rule",
+    "Rule name: Apex to www (301)",
+    "When incoming requests match → Custom filter expression",
+    "Expression: http.host eq \"fanzaportal.com\"",
+    "URL redirect → Dynamic",
+    "Expression: concat(\"https://www.fanzaportal.com\", http.request.uri.path)",
+    "Status code: 301",
+    "Preserve query string: ON",
+    "Deploy"
+  ],
+  "verify": [
+    "curl -sI https://fanzaportal.com/videoa | rg -i 'HTTP|location|cf-ray'",
+    "期待: HTTP/2 301 かつ Location: https://www.fanzaportal.com/videoa",
+    "curl -sI https://www.fanzaportal.com/videoa | rg -i 'HTTP|location|cf-ray'",
+    "期待: HTTP/2 200（リダイレクトしない）"
+  ]
+}

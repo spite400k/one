@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-03",
+  "windowDays": 28,
+  "generatedAt": "2026-11-04T04:49:37.395Z",
+  "note": "Not auto-registered. Review before adding to watchwords.json.",
+  "candidates": [
+    {
+      "keyword": "fanjza",
+      "page": "/",
+      "position": 84,
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0
+    },
+    {
+      "keyword": "fanza.",
+      "page": "/",
+      "position": 58,
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0
+    },
+    {
+      "keyword": "ファンザ",
+      "page": "/",
+      "position": 31,
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0
+    },
+    {
+      "keyword": "フェンザ",
+      "page": "/",
+      "position": 116,
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0
+    }
+  ]
+}

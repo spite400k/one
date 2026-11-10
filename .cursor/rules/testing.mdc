@@ -1,0 +1,23 @@
+---
+description: 自動テスト導入・維持の方針
+alwaysApply: true
+---
+
+# 自動テスト
+
+## スタック
+
+| スタック | ツール | 実行例 |
+|----------|--------|--------|
+| Next.js / TS | Vitest + Testing Library | `npm test` |
+
+## 方針
+
+- 機能追加・バグ修正時はテストを追加する
+- 外部依存（API, DB, S3）はモックで差し替え、実接続しない
+- サイト設定（`siteConfig`）・固定ジャンルマージは必ずユニットテストする
+- 自明なテスト（getter のみ等）は書かない
+
+```powershell
+npm test
+```

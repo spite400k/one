@@ -1,0 +1,66 @@
+{
+  "source": "data/seo/exports/2026-10-31/アクセス禁止（403）/表.csv",
+  "total": 35,
+  "byType": {
+    "digital_doujin_detail": 11,
+    "genre_detail": 10,
+    "videoa_detail": 6,
+    "videoc_detail": 3,
+    "actress_detail": 2,
+    "other": 2,
+    "comic_detail": 1
+  },
+  "byFloor": {
+    "comic": 4,
+    "digital_doujin": 17,
+    "videoa": 7,
+    "videoc": 3
+  },
+  "samplesByType": {
+    "digital_doujin_detail": [
+      "/digital_doujin/d_714174",
+      "/digital_doujin/d_701764",
+      "/digital_doujin/d_704726",
+      "/digital_doujin/d_677600",
+      "/digital_doujin/d_673732",
+      "/digital_doujin/d_499012",
+      "/digital_doujin/d_499012",
+      "/digital_doujin/d_690440"
+    ],
+    "genre_detail": [
+      "/comic/genre/5",
+      "/digital_doujin/genre/160035",
+      "/digital_doujin/genre/154006",
+      "/digital_doujin/genre/160156",
+      "/comic/genre/563",
+      "/digital_doujin/genre/154025",
+      "/comic/genre/1022",
+      "/digital_doujin/genre/160156"
+    ],
+    "videoa_detail": [
+      "/videoa/jfb00448",
+      "/videoa/jfb00448",
+      "/videoa/juvr00235",
+      "/videoa/juvr00235",
+      "/videoa/urvrsp00502",
+      "/videoa/1svvrt00064"
+    ],
+    "videoc_detail": [
+      "/videoc/mfc350",
+      "/videoc/spay637",
+      "/videoc/deth008"
+    ],
+    "actress_detail": [
+      "/actress/1077523",
+      "/actress/1100674"
+    ],
+    "other": [
+      "/comics/b915awnmg02300",
+      "/comics/b915awnmg02300"
+    ],
+    "comic_detail": [
+      "/comic/b472abnen03038"
+    ]
+  },
+  "generatedAt": "2026-11-02T00:38:05.358Z"
+}

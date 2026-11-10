@@ -1,0 +1,160 @@
+# Layer1: daily GSC measure-only (no SEO code changes).
+# Commits data updates directly to master (no PR).
+# Requires secrets:
+#   GSC_SERVICE_ACCOUNT_JSON  — Search Console API service account JSON
+#   GSC_SITE_URL              — optional, default sc-domain:fanzaportal.com
+# Optional (skipped when unset — does not fail the GSC job):
+#   BING_WEBMASTER_API_KEY    — Bing Webmaster Tools API key
+#   BING_SITE_URL             — optional, default https://www.fanzaportal.com/
+
+name: SEO Rank Watch Daily
+
+on:
+  schedule:
+    # Daily UTC 0:00 ≈ JST 09:00
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Skip commit/push (fetch + summary only)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-rank-watch-daily
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          ref: master
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Write GSC credentials
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$GSC_SERVICE_ACCOUNT_JSON" ]; then
+            echo "Missing secret: GSC_SERVICE_ACCOUNT_JSON"
+            exit 1
+          fi
+          mkdir -p .secrets
+          printf '%s' "$GSC_SERVICE_ACCOUNT_JSON" > .secrets/gsc-service-account.json
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$PWD/.secrets/gsc-service-account.json" >> "$GITHUB_ENV"
+
+      - name: Fetch GSC ranks (daily + 28d window)
+        env:
+          GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+        run: |
+          node scripts/seo/fetch_gsc_ranks.mjs \
+            --repo "$GITHUB_WORKSPACE" \
+            --append \
+            --window-days 28 \
+            --site-url "${GSC_SITE_URL:-sc-domain:fanzaportal.com}"
+          node scripts/seo/fetch_url_inspection.mjs \
+            --repo "$GITHUB_WORKSPACE" \
+            --append \
+            --site-url "${GSC_SITE_URL:-sc-domain:fanzaportal.com}"
+
+      - name: Fetch Bing ranks (optional)
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          BING_SITE_URL: ${{ secrets.BING_SITE_URL }}
+        run: |
+          if [ -z "$BING_WEBMASTER_API_KEY" ]; then
+            echo "BING_WEBMASTER_API_KEY is unset; skipping Bing fetch"
+            exit 0
+          fi
+          node scripts/seo/fetch_bing_ranks.mjs \
+            --repo "$GITHUB_WORKSPACE" \
+            --append \
+            --window-days 28 \
+            --site-url "${BING_SITE_URL:-https://www.fanzaportal.com/}"
+
+      - name: Build daily summary
+        run: |
+          node scripts/seo/summarize_rank_delta.mjs \
+            --repo "$GITHUB_WORKSPACE" \
+            --window-days 28 \
+            --out "$RUNNER_TEMP/seo-daily-summary.md"
+          if [ -f data/seo/bing-rank-history.json ]; then
+            node scripts/seo/summarize_rank_delta.mjs \
+              --repo "$GITHUB_WORKSPACE" \
+              --window-days 28 \
+              --history data/seo/bing-rank-history.json \
+              --candidates data/seo/bing-discovered-candidates.json \
+              --skip-inspection \
+              --out "$RUNNER_TEMP/seo-bing-summary.md" || true
+          fi
+
+      - name: Commit and push to master
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run != 'true' }}
+        run: |
+          set -euo pipefail
+          DATE_UTC="$(date -u +'%Y-%m-%d')"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add \
+            data/seo/watchwords.json \
+            data/seo/rank-history.json \
+            data/seo/improvement-log.json \
+            data/seo/discovered-candidates.json \
+            data/seo/index-inspection.json
+          # Bing files only appear after BING_WEBMASTER_API_KEY is configured.
+          for f in data/seo/bing-rank-history.json data/seo/bing-discovered-candidates.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+
+          if git diff --cached --quiet; then
+            echo "No SEO data changes"
+            exit 0
+          fi
+
+          git commit -m "chore(seo): append GSC/Bing rank history ${DATE_UTC}"
+          git push origin HEAD:master
+
+      - name: Write job summary
+        run: |
+          {
+            echo "## SEO Rank Watch Daily"
+            echo ""
+            echo "- date (UTC): $(date -u +'%Y-%m-%d %H:%M')"
+            echo "- mode: measure-only (daily + 28d window)"
+            echo "- ship: commit + push to master (no PR)"
+            echo ""
+            cat "$RUNNER_TEMP/seo-daily-summary.md"
+            if [ -f "$RUNNER_TEMP/seo-bing-summary.md" ]; then
+              echo ""
+              echo "### Bing Webmaster"
+              echo ""
+              cat "$RUNNER_TEMP/seo-bing-summary.md"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Scrub credentials
+        if: always()
+        run: rm -rf .secrets
