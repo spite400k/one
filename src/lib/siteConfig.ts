@@ -1,8 +1,16 @@
 import type { SiteConfig, SiteFloorKey } from "@/types/siteConfig";
+import chikubiAv from "../../sites/chikubi-av.json";
+import hitodzumaAv from "../../sites/hitodzuma-av.json";
 import kyonyuAv from "../../sites/kyonyu-av.json";
+import nakadashiAv from "../../sites/nakadashi-av.json";
+import ntrAv from "../../sites/ntr-av.json";
 
 const SITE_REGISTRY: Record<string, SiteConfig> = {
+  "chikubi-av": chikubiAv as SiteConfig,
+  "hitodzuma-av": hitodzumaAv as SiteConfig,
   "kyonyu-av": kyonyuAv as SiteConfig,
+  "nakadashi-av": nakadashiAv as SiteConfig,
+  "ntr-av": ntrAv as SiteConfig,
 };
 
 export const DEFAULT_SITE_ID = "kyonyu-av";

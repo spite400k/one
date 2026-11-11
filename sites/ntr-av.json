@@ -1,0 +1,28 @@
+{
+  "id": "ntr-av",
+  "brand": {
+    "name": "NTR・寝取りAVナビ",
+    "shortName": "NTR AV",
+    "logoPath": "/img/FANZAPORTAL_240.webp",
+    "ogImagePath": "/img/FANZAPortal_840_1280.webp",
+    "titleSuffix": "｜NTR・寝取りAVナビ",
+    "description": "寝取り・寝取られジャンルのAV作品を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
+  },
+  "dmm": {
+    "gridType": "digital_videoa",
+    "service": "digital",
+    "floor": "videoa",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["寝取り・寝取られ"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series", "actresses", "directors"]
+  },
+  "features": {
+    "floors": ["digital_videoa"],
+    "showActressHub": true,
+    "showMultiFloorHome": false,
+    "showGenreIndex": true
+  }
+}
