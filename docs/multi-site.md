@@ -2,11 +2,17 @@
 
 このリポジトリは **1コードベース × `sites/<id>.json` × デプロイごとの `SITE_ID`** でジャンル特化サイトを量産します。
 
-## 第1サイト（巨乳AV）
+## FANZA 検索キーワード上位サイト（動画）
 
-- 設定: [`sites/kyonyu-av.json`](../sites/kyonyu-av.json)
-- フロア: `digital` / `videoa`
-- 固定ジャンル: `巨乳`（`lockGenreFilter: true`）
+いずれもフロア `digital` / `videoa`、`lockGenreFilter: true`。
+
+| 順位 | キーワード | SITE_ID | 設定 |
+|------|------------|---------|------|
+| 1 | 人妻・主婦 | `hitodzuma-av` | [`sites/hitodzuma-av.json`](../sites/hitodzuma-av.json) |
+| 2 | 中出し | `nakadashi-av` | [`sites/nakadashi-av.json`](../sites/nakadashi-av.json) |
+| 3 | 巨乳 | `kyonyu-av` | [`sites/kyonyu-av.json`](../sites/kyonyu-av.json) |
+| 4 | 寝取り・寝取られ | `ntr-av` | [`sites/ntr-av.json`](../sites/ntr-av.json) |
+| 5 | 乳首 | `chikubi-av` | [`sites/chikubi-av.json`](../sites/chikubi-av.json) |
 
 ## 新しいサイトを追加する
 
@@ -14,7 +20,7 @@
 2. 少なくとも次を変更する
    - `id`
    - `brand.name` / `shortName` / `titleSuffix` / `description`
-   - `filters.defaultGenreNames`（例: `["人妻"]`）
+   - `filters.defaultGenreNames`（例: `["人妻・主婦"]`）
    - 必要なら `dmm.gridType` / `service` / `floor`
 3. `src/lib/siteConfig.ts` の `SITE_REGISTRY` に JSON を import して登録する
 4. Vercel（など）で同リポジトリを新規プロジェクトとしてデプロイし、環境変数を設定する
@@ -42,9 +48,10 @@ DMM_AFFILIATE_ID=...
 
 ```powershell
 copy .env.example .env
+# SITE_ID / NEXT_PUBLIC_SITE_ID を切り替えたいサイト ID にする
 # Supabase / DMM の値をベースサイトと同じく設定
 npm install
 npm run dev
 ```
 
-`http://localhost:3000/` で巨乳固定の一覧が出ることを確認する。
+`http://localhost:3000/` で固定ジャンル一覧が出ることを確認する。

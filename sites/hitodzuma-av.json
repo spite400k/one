@@ -1,0 +1,28 @@
+{
+  "id": "hitodzuma-av",
+  "brand": {
+    "name": "人妻AVナビ",
+    "shortName": "人妻AV",
+    "logoPath": "/img/FANZAPORTAL_240.webp",
+    "ogImagePath": "/img/FANZAPortal_840_1280.webp",
+    "titleSuffix": "｜人妻AVナビ",
+    "description": "人妻・主婦ジャンルのAV作品を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
+  },
+  "dmm": {
+    "gridType": "digital_videoa",
+    "service": "digital",
+    "floor": "videoa",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["人妻・主婦"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series", "actresses", "directors"]
+  },
+  "features": {
+    "floors": ["digital_videoa"],
+    "showActressHub": true,
+    "showMultiFloorHome": false,
+    "showGenreIndex": true
+  }
+}

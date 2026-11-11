@@ -40,12 +40,61 @@ describe("siteConfig", () => {
     expect(config.features.floors).toEqual(["digital_videoa"]);
   });
 
+  it.each([
+    {
+      id: "hitodzuma-av",
+      brandName: "人妻AVナビ",
+      genres: ["人妻・主婦"],
+    },
+    {
+      id: "nakadashi-av",
+      brandName: "中出しAVナビ",
+      genres: ["中出し"],
+    },
+    {
+      id: "kyonyu-av",
+      brandName: "巨乳AVナビ",
+      genres: ["巨乳"],
+    },
+    {
+      id: "ntr-av",
+      brandName: "NTR・寝取りAVナビ",
+      genres: ["寝取り・寝取られ"],
+    },
+    {
+      id: "chikubi-av",
+      brandName: "乳首AVナビ",
+      genres: ["乳首"],
+    },
+  ] as const)(
+    "registers FANZA keyword site $id with locked genre",
+    ({ id, brandName, genres }) => {
+      const config = getSiteConfig(id);
+      expect(config.id).toBe(id);
+      expect(config.brand.name).toBe(brandName);
+      expect(config.filters.defaultGenreNames).toEqual([...genres]);
+      expect(config.filters.lockGenreFilter).toBe(true);
+      expect(config.dmm.gridType).toBe("digital_videoa");
+      expect(config.dmm.homeIsListing).toBe(true);
+      expect(config.features.floors).toEqual(["digital_videoa"]);
+    },
+  );
+
   it("throws on unknown SITE_ID", () => {
     expect(() => getSiteConfig("does-not-exist")).toThrow(/Unknown SITE_ID/);
   });
 
-  it("lists registered site ids", () => {
-    expect(listRegisteredSiteIds()).toContain("kyonyu-av");
+  it("lists registered site ids for top FANZA keyword sites", () => {
+    const ids = listRegisteredSiteIds();
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        "hitodzuma-av",
+        "nakadashi-av",
+        "kyonyu-av",
+        "ntr-av",
+        "chikubi-av",
+      ]),
+    );
   });
 
   it("merges default genres ahead of request genres without duplicates", () => {
