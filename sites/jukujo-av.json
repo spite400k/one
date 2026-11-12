@@ -1,0 +1,28 @@
+{
+  "id": "jukujo-av",
+  "brand": {
+    "name": "熟女AVナビ",
+    "shortName": "熟女AV",
+    "logoPath": "/img/FANZAPORTAL_240.webp",
+    "ogImagePath": "/img/FANZAPortal_840_1280.webp",
+    "titleSuffix": "｜熟女AVナビ",
+    "description": "熟女ジャンルのAV作品を新着・人気から比較。人妻・主婦とは別に、熟女特化で無料サンプルを確認して気になる作品を探せます。"
+  },
+  "dmm": {
+    "gridType": "digital_videoa",
+    "service": "digital",
+    "floor": "videoa",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["熟女"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series", "actresses", "directors"]
+  },
+  "features": {
+    "floors": ["digital_videoa"],
+    "showActressHub": true,
+    "showMultiFloorHome": false,
+    "showGenreIndex": true
+  }
+}
