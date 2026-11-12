@@ -125,7 +125,7 @@ function RankingCard({
           </div>
         )}
         {item.price > 0 && (
-          <p className="mt-auto pt-2 text-lg font-bold text-rose-400">
+          <p className="mt-auto pt-2 text-lg font-bold text-site-accent">
             ¥{item.price.toLocaleString()}
           </p>
         )}

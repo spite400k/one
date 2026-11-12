@@ -22,38 +22,43 @@ export async function filterLinkableActressIds(
   ];
   if (unique.length === 0) return [];
 
-  const { data, error } = await supabaseServer
-    .from("mst_actress")
-    .select("actress_id, ai_summary, ai_career, ai_appeal")
-    .in("actress_id", unique);
+  try {
+    const { data, error } = await supabaseServer
+      .from("mst_actress")
+      .select("actress_id, ai_summary, ai_career, ai_appeal")
+      .in("actress_id", unique);
 
-  if (error) {
-    console.error("[filterLinkableActressIds] mst_actress error:", error);
+    if (error) {
+      console.error("[filterLinkableActressIds] mst_actress error:", error);
+      return [];
+    }
+
+    const linkable: number[] = [];
+    await Promise.all(
+      (data ?? []).map(async (row) => {
+        const works = await fetchActressWorks(
+          row.actress_id,
+          INDEXING_POLICY.MIN_ACTRESS_WORK_COUNT,
+        );
+        if (
+          isIndexableActressBySignals(
+            {
+              actress_id: row.actress_id,
+              ai_summary: row.ai_summary,
+              ai_career: row.ai_career,
+              ai_appeal: row.ai_appeal,
+            },
+            works.length,
+          )
+        ) {
+          linkable.push(Number(row.actress_id));
+        }
+      }),
+    );
+
+    return linkable;
+  } catch (e) {
+    console.error("[filterLinkableActressIds] fetch failed:", e);
     return [];
   }
-
-  const linkable: number[] = [];
-  await Promise.all(
-    (data ?? []).map(async (row) => {
-      const works = await fetchActressWorks(
-        row.actress_id,
-        INDEXING_POLICY.MIN_ACTRESS_WORK_COUNT,
-      );
-      if (
-        isIndexableActressBySignals(
-          {
-            actress_id: row.actress_id,
-            ai_summary: row.ai_summary,
-            ai_career: row.ai_career,
-            ai_appeal: row.ai_appeal,
-          },
-          works.length,
-        )
-      ) {
-        linkable.push(Number(row.actress_id));
-      }
-    }),
-  );
-
-  return linkable;
 }

@@ -52,11 +52,11 @@ export default async function DigitalDoujinPage() {
             </p>
             <p className="mb-3 sm:text-base">
               左のフィルターで絞り込み、気になる作品の詳細ページで無料立ち読みを確認できます。ジャンル別の深掘りは
-              <Link href="/digital_doujin/genre" className="text-rose-400 underline hover:text-rose-300">
+              <Link href="/digital_doujin/genre" className="text-site-accent underline hover:text-site-accent">
                 同人ジャンル一覧
               </Link>
               、新着は
-              <Link href="/new" className="text-rose-400 underline hover:text-rose-300">
+              <Link href="/new" className="text-site-accent underline hover:text-site-accent">
                 新着一覧
               </Link>
               からも探せます。

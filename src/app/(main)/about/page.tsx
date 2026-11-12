@@ -11,7 +11,7 @@ export const metadata: Metadata = generatePageMeta({
 export default function AboutPage() {
   return (
     <main className="max-w-2xl mx-auto p-6 text-neutral-300 space-y-6">
-      <h1 className="text-2xl font-bold text-rose-500 mb-4">サイトについて</h1>
+      <h1 className="text-2xl font-bold text-site-accent mb-4">サイトについて</h1>
 
       {/* 運営者情報 */}
       <section className="elev-1 space-y-2 p-5">

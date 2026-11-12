@@ -90,7 +90,7 @@ export default function ItemCard({ item, type, highPriority = false }: ItemCardP
           <div className="absolute inset-0 bg-yellow-100 opacity-0 group-hover:opacity-40 transition" />
 
           {/* タイトル */}
-          <h3 className="mt-2 text-sm font-semibold line-clamp-2 grow relative z-10 p-1 text-neutral-100 group-hover:text-rose-400">
+          <h3 className="mt-2 text-sm font-semibold line-clamp-2 grow relative z-10 p-1 text-neutral-100 group-hover:text-site-accent">
             {item.title}
           </h3>
         </div>
@@ -120,7 +120,7 @@ export default function ItemCard({ item, type, highPriority = false }: ItemCardP
       <div className="flex items-center gap-2 mt-1">
         {/* 価格 */}
         {item.price && (
-          <p className="text-xs font-bold text-rose-400 whitespace-nowrap">
+          <p className="text-xs font-bold text-site-accent whitespace-nowrap">
             {item.price.toLocaleString()}円
           </p>
         )}

@@ -22,10 +22,10 @@ export default function GenreActressLinks({ genreName, actresses }: Props) {
           <li key={actress.actress_id}>
             <Link
               href={`/actress/${actress.actress_id}`}
-              className="inline-flex items-center rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-sm text-rose-100 transition hover:border-rose-400/60 hover:bg-rose-500/20"
+              className="inline-flex items-center rounded-full border border-site-primary/30 bg-site-primary/10 px-3 py-1.5 text-sm text-site-accent transition hover:border-site-accent/60 hover:bg-site-primary-hover/20"
             >
               {actress.name}
-              <span className="ml-2 text-xs text-rose-200/80">
+              <span className="ml-2 text-xs text-site-accent/80">
                 {actress.work_count}作品
               </span>
             </Link>

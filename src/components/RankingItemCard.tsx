@@ -52,7 +52,7 @@ export default function RankingItemCard({ item, type }: Props) {
 
       {/* 価格（強調） */}
       {item.price && (
-        <div className="text-rose-400 text-lg font-bold mb-1">
+        <div className="text-site-accent text-lg font-bold mb-1">
           {item.price.toLocaleString()}円
         </div>
       )}

@@ -8,6 +8,11 @@
     "titleSuffix": "｜人妻AVナビ",
     "description": "人妻・主婦ジャンルのAV作品を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
   },
+  "theme": {
+    "primary": "#e11d48",
+    "primaryHover": "#be123c",
+    "accent": "#fb7185"
+  },
   "dmm": {
     "gridType": "digital_videoa",
     "service": "digital",
@@ -15,12 +20,21 @@
     "homeIsListing": true
   },
   "filters": {
-    "defaultGenreNames": ["人妻・主婦"],
+    "defaultGenreNames": [
+      "人妻・主婦"
+    ],
     "lockGenreFilter": true,
-    "sidebar": ["makers", "series", "actresses", "directors"]
+    "sidebar": [
+      "makers",
+      "series",
+      "actresses",
+      "directors"
+    ]
   },
   "features": {
-    "floors": ["digital_videoa"],
+    "floors": [
+      "digital_videoa"
+    ],
     "showActressHub": true,
     "showMultiFloorHome": false,
     "showGenreIndex": true

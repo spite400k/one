@@ -139,21 +139,21 @@ export default function DMMPremiumPage() {
           期間限定のお得情報は
           <Link
             href="/campaigns"
-            className="mx-1 text-rose-400 underline hover:text-rose-300"
+            className="mx-1 text-site-accent underline hover:text-site-accent"
           >
             セール・キャンペーン一覧
           </Link>
           、人気作品は
           <Link
             href="/ranking/videoa/weekly"
-            className="mx-1 text-rose-400 underline hover:text-rose-300"
+            className="mx-1 text-site-accent underline hover:text-site-accent"
           >
             週間ランキング
           </Link>
           、新作の流れは
           <Link
             href="/new"
-            className="mx-1 text-rose-400 underline hover:text-rose-300"
+            className="mx-1 text-site-accent underline hover:text-site-accent"
           >
             新着一覧
           </Link>

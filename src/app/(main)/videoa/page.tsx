@@ -53,15 +53,15 @@ export default async function VideoaPage() {
             </p>
             <p className="mb-3 sm:text-base">
               左のフィルターで絞り込み、気になる作品の詳細ページで無料サンプルを確認したうえで購入・視聴へ進めます。ジャンル別の深掘りは
-              <Link href="/videoa/genre" className="text-rose-400 underline hover:text-rose-300">
+              <Link href="/videoa/genre" className="text-site-accent underline hover:text-site-accent">
                 動画(AV)ジャンル一覧
               </Link>
               、新着は
-              <Link href="/new" className="text-rose-400 underline hover:text-rose-300">
+              <Link href="/new" className="text-site-accent underline hover:text-site-accent">
                 新着一覧
               </Link>
               、人気傾向は
-              <Link href="/ranking/videoa/weekly" className="text-rose-400 underline hover:text-rose-300">
+              <Link href="/ranking/videoa/weekly" className="text-site-accent underline hover:text-site-accent">
                 週間ランキング
               </Link>
               からも探せます。

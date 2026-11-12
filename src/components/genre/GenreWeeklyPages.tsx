@@ -63,7 +63,7 @@ export default async function GenreWeeklyIndexPage({ gridType }: Props) {
           <div className="mt-4">
             <Link
               href={`${cfg.href}/genre/weekly/${pageData.week.year}-w${String(pageData.week.week).padStart(2, "0")}`}
-              className="text-rose-400 hover:underline"
+              className="text-site-accent hover:underline"
             >
               最新週のアーカイブを見る →
             </Link>

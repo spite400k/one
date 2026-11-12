@@ -24,7 +24,7 @@ function starRounded(rating: number | undefined) {
 }
 
 function scoreAccent(score: number) {
-  if (score >= 85) return "text-rose-400";
+  if (score >= 85) return "text-site-accent";
   if (score >= 70) return "text-orange-400";
   if (score >= 50) return "text-amber-400";
   return "text-neutral-300";
@@ -125,9 +125,9 @@ export default function PurchaseStickyBox({
       {weeklyRank ? <ProductWeeklyRankBadge rank={weeklyRank} /> : null}
 
       {/* L2: 価格（アクセント面） */}
-      <section className="border-t elev-divider bg-rose-500/10 px-5 py-4">
+      <section className="border-t elev-divider bg-site-primary/10 px-5 py-4">
         <p className="text-xs font-medium text-neutral-400">価格（税込・目安）</p>
-        <p className="mt-1 text-3xl font-extrabold text-rose-400">{priceText}</p>
+        <p className="mt-1 text-3xl font-extrabold text-site-accent">{priceText}</p>
       </section>
 
       {/* L3: CTA */}

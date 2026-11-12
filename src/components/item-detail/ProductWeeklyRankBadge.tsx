@@ -23,7 +23,7 @@ export default function ProductWeeklyRankBadge({ rank }: Props) {
             第{rank.rank}位
           </span>
           {rank.isNew ? (
-            <span className="rounded-full bg-rose-500/20 px-2 py-0.5 text-[10px] font-bold text-rose-200">
+            <span className="rounded-full bg-site-primary/20 px-2 py-0.5 text-[10px] font-bold text-site-accent">
               NEW 初登場
             </span>
           ) : null}

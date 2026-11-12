@@ -6,6 +6,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-site-primary: var(--site-primary);
+  --color-site-primary-hover: var(--site-primary-hover);
+  --color-site-accent: var(--site-accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -44,6 +47,10 @@
 }
 
 :root {
+  /* Site accent defaults (overridden per SITE_ID on <html style>) */
+  --site-primary: #e11d48;
+  --site-primary-hover: #be123c;
+  --site-accent: #fb7185;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

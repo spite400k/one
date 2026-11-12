@@ -33,8 +33,8 @@ export default function ActressKanaNav({ className }: Props) {
               className={cn(
                 "min-w-[2.5rem] rounded-lg border px-3 py-1.5 text-center text-sm font-semibold transition",
                 isActive
-                  ? "border-rose-500 bg-rose-600/20 text-rose-300"
-                  : "border-white/10 bg-neutral-900/60 text-neutral-200 hover:border-rose-500/40 hover:text-rose-300",
+                  ? "border-site-primary bg-site-primary/20 text-site-accent"
+                  : "border-white/10 bg-neutral-900/60 text-neutral-200 hover:border-site-primary/40 hover:text-site-accent",
               )}
             >
               {row.label}

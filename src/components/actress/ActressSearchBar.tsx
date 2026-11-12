@@ -50,7 +50,7 @@ export default function ActressSearchBar({ actresses, onFilter }: Props) {
         value={query}
         onChange={(e) => handleChange(e.target.value)}
         placeholder="女優名・かな・英字で検索"
-        className="w-full rounded-xl border border-white/10 bg-neutral-900/80 px-4 py-2.5 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-rose-500/50 focus:outline-none focus:ring-2 focus:ring-rose-500/20"
+        className="w-full rounded-xl border border-white/10 bg-neutral-900/80 px-4 py-2.5 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-site-primary/50 focus:outline-none focus:ring-2 focus:ring-site-primary/20"
       />
       {query && (
         <p className="mt-2 text-xs text-neutral-400">

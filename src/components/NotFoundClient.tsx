@@ -44,7 +44,7 @@ export default function NotFoundClient() {
           />
         </div>
 
-        <h1 className="text-6xl font-extrabold text-rose-400 mb-2">404</h1>
+        <h1 className="text-6xl font-extrabold text-site-accent mb-2">404</h1>
 
         <h2 className="text-2xl font-semibold text-neutral-100 mb-3">
           ページが見つかりません

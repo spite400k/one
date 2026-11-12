@@ -62,35 +62,41 @@ describe("siteConfig", () => {
       id: "jukujo-av",
       brandName: "熟女AVナビ",
       genres: ["熟女"],
+      primary: "#c45c26",
     },
     {
       id: "hitodzuma-av",
       brandName: "人妻AVナビ",
       genres: ["人妻・主婦"],
+      primary: "#e11d48",
     },
     {
       id: "nakadashi-av",
       brandName: "中出しAVナビ",
       genres: ["中出し"],
+      primary: "#dc2626",
     },
     {
       id: "kyonyu-av",
       brandName: "巨乳AVナビ",
       genres: ["巨乳"],
+      primary: "#db2777",
     },
     {
       id: "ntr-av",
       brandName: "NTR・寝取りAVナビ",
       genres: ["寝取り・寝取られ"],
+      primary: "#7c3aed",
     },
     {
       id: "chikubi-av",
       brandName: "乳首AVナビ",
       genres: ["乳首"],
+      primary: "#f97316",
     },
   ] as const)(
     "registers FANZA keyword site $id with locked genre",
-    ({ id, brandName, genres }) => {
+    ({ id, brandName, genres, primary }) => {
       const config = getSiteConfig(id);
       expect(config.id).toBe(id);
       expect(config.brand.name).toBe(brandName);
@@ -99,6 +105,9 @@ describe("siteConfig", () => {
       expect(config.dmm.gridType).toBe("digital_videoa");
       expect(config.dmm.homeIsListing).toBe(true);
       expect(config.features.floors).toEqual(["digital_videoa"]);
+      expect(config.theme.primary).toBe(primary);
+      expect(config.theme.primaryHover).toMatch(/^#[0-9a-fA-F]{6}$/);
+      expect(config.theme.accent).toMatch(/^#[0-9a-fA-F]{6}$/);
     },
   );
 

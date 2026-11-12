@@ -27,7 +27,7 @@ export default function TachiyomiButton({ url, title, contentId }: TachiyomiButt
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-3 bg-pink-600 text-white px-6 py-2 rounded-lg shadow-lg hover:bg-pink-700 relative overflow-hidden"
+      className="inline-flex items-center gap-3 bg-site-primary text-white px-6 py-2 rounded-lg shadow-lg hover:bg-site-primary-hover relative overflow-hidden"
         whileHover={{
           scale: 1.05,
           boxShadow: "0 0 15px rgba(255,192,203,0.7)",

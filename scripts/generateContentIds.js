@@ -68,10 +68,15 @@ const defaultGenreNames = siteConfig.filters?.defaultGenreNames ?? [];
 // =======================
 // Supabase 設定
 // =======================
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+if (!supabaseUrl || !supabaseKey) {
+  console.warn(
+    "[generate:content] NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY が無いためスキップします",
+  );
+  process.exit(0);
+}
+const supabase = createClient(supabaseUrl, supabaseKey);
 
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||

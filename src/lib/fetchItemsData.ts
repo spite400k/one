@@ -127,108 +127,129 @@ export async function fetchItemsFromDb(
   const page = filters?.page ?? 1;
   const offset = (page - 1) * limit;
 
-  const { service, floor } = typeMapping[type];
-  const includePeopleFacets =
-    floor === typeMapping.digital_videoa.floor ||
-    floor === typeMapping.ebook_photo.floor;
-
-  const [genreRes, makerList, seriesList, actressList, directorList] =
-    await Promise.all([
-      supabase
-        .from("vw_posted_dmm_genres")
-        .select("genre")
-        .eq("service", service)
-        .eq("floor", floor),
-      genres.length > 0
-        ? fetchScalarFacetFromItems("maker", service, floor, genres)
-        : supabase
-            .from("vw_posted_dmm_makers")
-            .select("maker")
-            .eq("service", service)
-            .eq("floor", floor)
-            .then(({ data, error }) => {
-              if (error) throw error;
-              return uniqueSortedStrings((data ?? []).map((row) => row.maker));
-            }),
-      genres.length > 0
-        ? fetchScalarFacetFromItems("series", service, floor, genres)
-        : supabase
-            .from("vw_posted_dmm_series")
-            .select("series")
-            .eq("service", service)
-            .eq("floor", floor)
-            .then(({ data, error }) => {
-              if (error) throw error;
-              return uniqueSortedStrings((data ?? []).map((row) => row.series));
-            }),
-      includePeopleFacets
-        ? genres.length > 0
-          ? fetchNameFacetFromItems("actress", service, floor, genres)
-          : supabase
-              .from("mst_actress")
-              .select("name")
-              .order("name", { ascending: true })
-              .then(({ data, error }) => {
-                if (error) throw error;
-                return uniqueSortedStrings((data ?? []).map((row) => row.name));
-              })
-        : Promise.resolve([] as string[]),
-      includePeopleFacets
-        ? genres.length > 0
-          ? fetchNameFacetFromItems("director", service, floor, genres)
-          : supabase
-              .from("mst_director")
-              .select("name")
-              .order("name", { ascending: true })
-              .then(({ data, error }) => {
-                if (error) throw error;
-                return uniqueSortedStrings((data ?? []).map((row) => row.name));
-              })
-        : Promise.resolve([] as string[]),
-    ]);
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let query: any = supabase
-    .from("vw_posted_dmm_items")
-    .select("*")
-    .eq("service", service)
-    .eq("floor", floor);
-
-  if (genres.length > 0) query = query.overlaps("genres", genres);
-  if (makers.length > 0) query = query.in("maker", makers);
-  if (series.length > 0) query = query.in("series", series);
-
-  if (actresses.length > 0) {
-    query = query.or(
-      actresses
-        .map((a) => sanitizeFilterName(a))
-        .filter(Boolean)
-        .map((a) => `actress.ilike.%${a}%`)
-        .join(",")
-    );
-  }
-  if (directors.length > 0) {
-    query = query.or(
-      directors
-        .map((d) => sanitizeFilterName(d))
-        .filter(Boolean)
-        .map((d) => `director.ilike.%${d}%`)
-        .join(",")
-    );
-  }
-
-  const { data: itemData, error: itemError } = await query
-    .order("created_at", { ascending: false })
-    .range(offset, offset + limit - 1);
-  if (itemError) throw itemError;
-
-  return {
-    items: withAffiliateUrlsList(itemData || []),
-    genres: (genreRes.data || []).map((g) => g.genre),
-    makers: makerList,
-    series: seriesList,
-    actresses: actressList,
-    directors: directorList,
-    hasMore: (itemData?.length ?? 0) === limit,
+  const empty: FetchItemsResult = {
+    items: [],
+    genres: [],
+    makers: [],
+    series: [],
+    actresses: [],
+    directors: [],
+    hasMore: false,
   };
+
+  try {
+    const { service, floor } = typeMapping[type];
+    const includePeopleFacets =
+      floor === typeMapping.digital_videoa.floor ||
+      floor === typeMapping.ebook_photo.floor;
+
+    const [genreRes, makerList, seriesList, actressList, directorList] =
+      await Promise.all([
+        supabase
+          .from("vw_posted_dmm_genres")
+          .select("genre")
+          .eq("service", service)
+          .eq("floor", floor),
+        genres.length > 0
+          ? fetchScalarFacetFromItems("maker", service, floor, genres)
+          : supabase
+              .from("vw_posted_dmm_makers")
+              .select("maker")
+              .eq("service", service)
+              .eq("floor", floor)
+              .then(({ data, error }) => {
+                if (error) throw error;
+                return uniqueSortedStrings((data ?? []).map((row) => row.maker));
+              }),
+        genres.length > 0
+          ? fetchScalarFacetFromItems("series", service, floor, genres)
+          : supabase
+              .from("vw_posted_dmm_series")
+              .select("series")
+              .eq("service", service)
+              .eq("floor", floor)
+              .then(({ data, error }) => {
+                if (error) throw error;
+                return uniqueSortedStrings(
+                  (data ?? []).map((row) => row.series),
+                );
+              }),
+        includePeopleFacets
+          ? genres.length > 0
+            ? fetchNameFacetFromItems("actress", service, floor, genres)
+            : supabase
+                .from("mst_actress")
+                .select("name")
+                .order("name", { ascending: true })
+                .then(({ data, error }) => {
+                  if (error) throw error;
+                  return uniqueSortedStrings(
+                    (data ?? []).map((row) => row.name),
+                  );
+                })
+          : Promise.resolve([] as string[]),
+        includePeopleFacets
+          ? genres.length > 0
+            ? fetchNameFacetFromItems("director", service, floor, genres)
+            : supabase
+                .from("mst_director")
+                .select("name")
+                .order("name", { ascending: true })
+                .then(({ data, error }) => {
+                  if (error) throw error;
+                  return uniqueSortedStrings(
+                    (data ?? []).map((row) => row.name),
+                  );
+                })
+          : Promise.resolve([] as string[]),
+      ]);
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let query: any = supabase
+      .from("vw_posted_dmm_items")
+      .select("*")
+      .eq("service", service)
+      .eq("floor", floor);
+
+    if (genres.length > 0) query = query.overlaps("genres", genres);
+    if (makers.length > 0) query = query.in("maker", makers);
+    if (series.length > 0) query = query.in("series", series);
+
+    if (actresses.length > 0) {
+      query = query.or(
+        actresses
+          .map((a) => sanitizeFilterName(a))
+          .filter(Boolean)
+          .map((a) => `actress.ilike.%${a}%`)
+          .join(","),
+      );
+    }
+    if (directors.length > 0) {
+      query = query.or(
+        directors
+          .map((d) => sanitizeFilterName(d))
+          .filter(Boolean)
+          .map((d) => `director.ilike.%${d}%`)
+          .join(","),
+      );
+    }
+
+    const { data: itemData, error: itemError } = await query
+      .order("created_at", { ascending: false })
+      .range(offset, offset + limit - 1);
+    if (itemError) throw itemError;
+
+    return {
+      items: withAffiliateUrlsList(itemData || []),
+      genres: (genreRes.data || []).map((g) => g.genre),
+      makers: makerList,
+      series: seriesList,
+      actresses: actressList,
+      directors: directorList,
+      hasMore: (itemData?.length ?? 0) === limit,
+    };
+  } catch (e) {
+    console.error(`[fetchItemsFromDb] ${type}:`, e);
+    return empty;
+  }
 }

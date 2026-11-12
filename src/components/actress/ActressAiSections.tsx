@@ -47,7 +47,7 @@ export default function ActressAiSections({ actress }: Props) {
       <h2 className="text-xl font-bold text-neutral-100">女優解説</h2>
       {sections.map((section) => (
         <div key={section.id}>
-          <h3 className="mb-2 text-base font-semibold text-rose-300">
+          <h3 className="mb-2 text-base font-semibold text-site-accent">
             {actress.name}の{section.label}
           </h3>
           <div className="leading-relaxed text-neutral-300">

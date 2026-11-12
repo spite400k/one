@@ -9,7 +9,7 @@ interface Props {
 function TrendingBadge({ genre }: { genre: TrendingGenre }) {
   if (genre.is_new) {
     return (
-      <span className="rounded bg-rose-500/20 px-2 py-0.5 text-xs font-bold text-rose-300">
+      <span className="rounded bg-site-primary/20 px-2 py-0.5 text-xs font-bold text-site-accent">
         NEW
       </span>
     );
@@ -40,10 +40,10 @@ export default function GenreTrendingSection({ floor, trending }: Props) {
           <li key={genre.genre_id}>
             <Link
               href={`/${floor}/genre/${genre.genre_id}`}
-              className="flex items-center justify-between rounded-lg border border-white/10 bg-neutral-900/60 px-4 py-3 transition hover:border-rose-500/30"
+              className="flex items-center justify-between rounded-lg border border-white/10 bg-neutral-900/60 px-4 py-3 transition hover:border-site-primary/30"
             >
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-rose-400">#{genre.sort}</span>
+                <span className="text-sm font-bold text-site-accent">#{genre.sort}</span>
                 <span className="font-medium text-neutral-100">{genre.genres_name}</span>
               </div>
               <TrendingBadge genre={genre} />

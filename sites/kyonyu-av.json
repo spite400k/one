@@ -8,6 +8,11 @@
     "titleSuffix": "｜巨乳AVナビ",
     "description": "巨乳ジャンルのAV作品を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
   },
+  "theme": {
+    "primary": "#db2777",
+    "primaryHover": "#be185d",
+    "accent": "#f472b6"
+  },
   "dmm": {
     "gridType": "digital_videoa",
     "service": "digital",
@@ -15,12 +20,21 @@
     "homeIsListing": true
   },
   "filters": {
-    "defaultGenreNames": ["巨乳"],
+    "defaultGenreNames": [
+      "巨乳"
+    ],
     "lockGenreFilter": true,
-    "sidebar": ["makers", "series", "actresses", "directors"]
+    "sidebar": [
+      "makers",
+      "series",
+      "actresses",
+      "directors"
+    ]
   },
   "features": {
-    "floors": ["digital_videoa"],
+    "floors": [
+      "digital_videoa"
+    ],
     "showActressHub": true,
     "showMultiFloorHome": false,
     "showGenreIndex": true

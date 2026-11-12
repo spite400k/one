@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { getSiteConfig } from "@/lib/siteConfig";
+import { getSiteThemeStyle } from "@/lib/siteTheme";
 import { DEFAULT_SITE_URL } from "@/lib/siteUrl";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
@@ -50,9 +51,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
+  const themeStyle = getSiteThemeStyle(site);
 
   return (
-    <html lang="ja" className="dark">
+    <html lang="ja" className="dark" style={themeStyle}>
       <head>
         <link
           rel="preconnect"

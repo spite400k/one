@@ -228,7 +228,7 @@ export default function NewListClient({ initialArticles }: Props) {
                 href={getDetailPath(article.floor, article.content_id)}
                 className="block transition hover:opacity-90"
               >
-                <h3 className="text-xl font-semibold text-neutral-100 hover:text-rose-400">
+                <h3 className="text-xl font-semibold text-neutral-100 hover:text-site-accent">
                   {article.title}
                 </h3>
               </Link>
@@ -333,8 +333,8 @@ export default function NewListClient({ initialArticles }: Props) {
                 onClick={() => setSelectedCategory(cat.key)}
                 className={`cursor-pointer rounded-md px-3 py-2 text-sm transition ${
                   selectedCategory === cat.key
-                    ? "bg-rose-500/15 font-semibold text-rose-300 ring-1 ring-rose-500/30"
-                    : "text-neutral-300 hover:bg-neutral-800 hover:text-rose-300"
+                    ? "bg-site-primary/15 font-semibold text-site-accent ring-1 ring-site-primary/30"
+                    : "text-neutral-300 hover:bg-neutral-800 hover:text-site-accent"
                 }`}
               >
                 {cat.label}
@@ -347,7 +347,7 @@ export default function NewListClient({ initialArticles }: Props) {
             <div key={month} className="mb-2">
               <button
                 onClick={() => toggleMonth(month)}
-                className="flex w-full items-center rounded-md px-3 py-2 text-left text-sm text-neutral-300 transition hover:bg-neutral-800 hover:text-rose-300"
+                className="flex w-full items-center rounded-md px-3 py-2 text-left text-sm text-neutral-300 transition hover:bg-neutral-800 hover:text-site-accent"
               >
                 {expandedMonths.includes(month) ? (
                   <ChevronDown className="mr-1 h-4 w-4 shrink-0 text-neutral-400" />
@@ -370,8 +370,8 @@ export default function NewListClient({ initialArticles }: Props) {
                         onClick={() => setSelectedPeriod(dateStr)}
                         className={`flex cursor-pointer justify-between rounded-md px-3 py-1.5 text-sm transition ${
                           selectedPeriod === dateStr
-                            ? "bg-rose-500/15 font-semibold text-rose-300 ring-1 ring-rose-500/30"
-                            : "text-neutral-400 hover:bg-neutral-800 hover:text-rose-300"
+                            ? "bg-site-primary/15 font-semibold text-site-accent ring-1 ring-site-primary/30"
+                            : "text-neutral-400 hover:bg-neutral-800 hover:text-site-accent"
                         }`}
                       >
                         <span>{formatToMonthDay(d)}</span>

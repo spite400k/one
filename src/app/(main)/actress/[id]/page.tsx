@@ -161,7 +161,7 @@ export default async function ActressDetailPage({ params }: Props) {
                 href={actress.listURL.digital}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-500"
+                className="rounded-lg bg-site-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-site-primary-hover"
               >
                 FANZAで{actress.name}の動画を見る
               </a>
@@ -196,22 +196,22 @@ export default async function ActressDetailPage({ params }: Props) {
         <p className="mb-2 font-semibold text-neutral-100">関連ページ</p>
         <ul className="flex flex-wrap gap-x-4 gap-y-2">
           <li>
-            <Link href="/actress" className="text-rose-400 hover:text-rose-300">
+            <Link href="/actress" className="text-site-accent hover:text-site-accent">
               女優一覧
             </Link>
           </li>
           <li>
-            <Link href="/videoa" className="text-rose-400 hover:text-rose-300">
+            <Link href="/videoa" className="text-site-accent hover:text-site-accent">
               動画(AV)一覧
             </Link>
           </li>
           <li>
-            <Link href="/ranking/actress/access" className="text-rose-400 hover:text-rose-300">
+            <Link href="/ranking/actress/access" className="text-site-accent hover:text-site-accent">
               女優ランキング
             </Link>
           </li>
           <li>
-            <Link href="/ranking/videoa/weekly" className="text-rose-400 hover:text-rose-300">
+            <Link href="/ranking/videoa/weekly" className="text-site-accent hover:text-site-accent">
               週間ランキング
             </Link>
           </li>

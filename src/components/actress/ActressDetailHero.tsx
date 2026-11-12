@@ -47,7 +47,7 @@ export default function ActressDetailHero({ actress, workCount }: Props) {
       </div>
 
       <div className="relative z-10 flex flex-col items-center gap-6 p-6 md:flex-row md:items-end md:p-10">
-        <div className="relative h-56 w-40 shrink-0 overflow-hidden rounded-2xl ring-2 ring-rose-500/30 shadow-2xl md:h-72 md:w-52">
+        <div className="relative h-56 w-40 shrink-0 overflow-hidden rounded-2xl ring-2 ring-site-primary/30 shadow-2xl md:h-72 md:w-52">
           <Image
             src={img}
             alt={actress.name}
@@ -79,7 +79,7 @@ export default function ActressDetailHero({ actress, workCount }: Props) {
           <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
             <a
               href="#works"
-              className="rounded-lg bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-500"
+              className="rounded-lg bg-site-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-site-primary-hover"
             >
               出演作品を見る
             </a>

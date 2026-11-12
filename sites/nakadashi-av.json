@@ -8,6 +8,11 @@
     "titleSuffix": "｜中出しAVナビ",
     "description": "中出しジャンルのAV作品を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
   },
+  "theme": {
+    "primary": "#dc2626",
+    "primaryHover": "#b91c1c",
+    "accent": "#f87171"
+  },
   "dmm": {
     "gridType": "digital_videoa",
     "service": "digital",
@@ -15,12 +20,21 @@
     "homeIsListing": true
   },
   "filters": {
-    "defaultGenreNames": ["中出し"],
+    "defaultGenreNames": [
+      "中出し"
+    ],
     "lockGenreFilter": true,
-    "sidebar": ["makers", "series", "actresses", "directors"]
+    "sidebar": [
+      "makers",
+      "series",
+      "actresses",
+      "directors"
+    ]
   },
   "features": {
-    "floors": ["digital_videoa"],
+    "floors": [
+      "digital_videoa"
+    ],
     "showActressHub": true,
     "showMultiFloorHome": false,
     "showGenreIndex": true

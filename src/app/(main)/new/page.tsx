@@ -58,11 +58,11 @@ export default async function NewPage() {
             </p>
             <p className="text-neutral-400 sm:text-base">
               価格・割引・視聴可否は公式の最新表示が正となります。セールやキャンペーンは
-              <Link href="/campaigns" className="text-rose-400 underline hover:text-rose-300">
+              <Link href="/campaigns" className="text-site-accent underline hover:text-site-accent">
                 キャンペーン一覧
               </Link>
               、週次の人気傾向は
-              <Link href="/ranking/videoa/weekly" className="text-rose-400 underline hover:text-rose-300">
+              <Link href="/ranking/videoa/weekly" className="text-site-accent underline hover:text-site-accent">
                 週間ランキング
               </Link>
               もあわせてご利用ください。

@@ -16,7 +16,7 @@ export default function ManualCampaignCard({ campaign: c }: Props) {
       href={c.feature_url}
       target="_blank"
       rel="noopener noreferrer"
-      className="elev-1 group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-xl hover:ring-rose-500/30"
+      className="elev-1 group flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-xl hover:ring-site-primary/30"
     >
       <div className="relative h-36 overflow-hidden sm:h-40">
         {c.picture_url ? (
@@ -29,7 +29,7 @@ export default function ManualCampaignCard({ campaign: c }: Props) {
             className="object-cover transition duration-300 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-gradient-to-br from-red-500 via-rose-500 to-orange-400">
+          <div className="flex h-full items-center justify-center bg-gradient-to-br from-red-500 via-site-primary to-orange-400">
             <span className="text-4xl" aria-hidden>
               🎉
             </span>
@@ -41,7 +41,7 @@ export default function ManualCampaignCard({ campaign: c }: Props) {
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <p className="font-semibold text-neutral-100 transition group-hover:text-rose-400">
+        <p className="font-semibold text-neutral-100 transition group-hover:text-site-accent">
           {c.title}
         </p>
         {c.description && (
@@ -49,7 +49,7 @@ export default function ManualCampaignCard({ campaign: c }: Props) {
             {c.description}
           </p>
         )}
-        <span className="mt-auto pt-3 text-xs font-medium text-rose-400 group-hover:text-rose-300">
+        <span className="mt-auto pt-3 text-xs font-medium text-site-accent group-hover:text-site-accent">
           詳細を見る →
         </span>
       </div>

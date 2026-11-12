@@ -54,15 +54,15 @@ export default async function PhotosPage() {
             </p>
             <p className="mb-3 sm:text-base">
               左のフィルターでジャンルやメーカーを絞り込み、気になる作品の詳細ページでサンプル画像やあらすじを確認したうえで、FANZA公式サイトへ進めます。ジャンル別の深掘りは
-              <Link href="/photo/genre" className="text-rose-400 underline hover:text-rose-300">
+              <Link href="/photo/genre" className="text-site-accent underline hover:text-site-accent">
                 写真集ジャンル一覧
               </Link>
               、新着は
-              <Link href="/new" className="text-rose-400 underline hover:text-rose-300">
+              <Link href="/new" className="text-site-accent underline hover:text-site-accent">
                 新着一覧
               </Link>
               、人気傾向は
-              <Link href="/ranking/photo/access" className="text-rose-400 underline hover:text-rose-300">
+              <Link href="/ranking/photo/access" className="text-site-accent underline hover:text-site-accent">
                 アクセス数ランキング
               </Link>
               からも探せます。

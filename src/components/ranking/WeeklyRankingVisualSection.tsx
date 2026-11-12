@@ -66,7 +66,7 @@ function parseSampleImages(raw: WeeklyRankingItem["sample_images"]): string[] {
 function RankMovement({ item }: { item: WeeklyRankingItem }) {
   if (item.is_new) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-rose-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+      <span className="inline-flex items-center gap-1 rounded-full bg-site-primary px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
         NEW 初登場
       </span>
     );
@@ -214,7 +214,7 @@ function WeeklyRankCard({
       <div className="border-b border-white/10 bg-neutral-950/40 px-3 py-2">
         <Link
           href={detailHref}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-rose-400 hover:text-rose-300 hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-site-accent hover:text-site-accent hover:underline"
         >
           サイト内でサンプル・詳細を見る
           <span aria-hidden>→</span>
@@ -252,7 +252,7 @@ function WeeklyRankCard({
             isChampion ? "text-lg sm:text-xl" : "text-base"
           }`}
         >
-          <Link href={detailHref} className="hover:text-rose-400 hover:underline">
+          <Link href={detailHref} className="hover:text-site-accent hover:underline">
             {item.title}
           </Link>
         </h2>
@@ -297,7 +297,7 @@ function WeeklyRankCard({
         <div className="mt-2 flex flex-wrap items-baseline gap-2">
           {item.price != null && (
             <p
-              className={`font-extrabold text-rose-400 tabular-nums ${
+              className={`font-extrabold text-site-accent tabular-nums ${
                 isChampion ? "text-xl sm:text-2xl" : "text-lg"
               }`}
             >
@@ -316,7 +316,7 @@ function WeeklyRankCard({
               url={item.affiliate_url}
               title={item.title}
               contentId={item.content_id}
-              className={`block w-full rounded-xl bg-linear-to-r from-rose-600 to-red-600 text-center font-bold text-white shadow-md shadow-rose-600/25 transition hover:from-rose-700 hover:to-red-700 ${
+              className={`block w-full rounded-xl bg-linear-to-r from-site-primary to-site-primary-hover text-center font-bold text-white shadow-md shadow-site-primary/25 transition hover:from-site-primary-hover hover:to-site-primary-hover ${
                 isChampion
                   ? "py-3.5 text-sm sm:text-base"
                   : "py-3 text-sm"

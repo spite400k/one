@@ -22,7 +22,7 @@ export default function Footer() {
 
   const navItemClass = (active: boolean) =>
     `flex flex-col items-center flex-1 text-xs transition-colors ${
-      active ? "text-rose-400 font-semibold" : "text-neutral-400 hover:text-rose-300"
+      active ? "text-site-accent font-semibold" : "text-neutral-400 hover:text-site-accent"
     }`;
 
   return (
@@ -104,7 +104,7 @@ export default function Footer() {
             <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">ランキング</h4>
             <Link
               href="/ranking"
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -112,7 +112,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/ranking/access"
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -120,7 +120,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/ranking/likes"
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -135,7 +135,7 @@ export default function Footer() {
             </h4>
             <Link
               href="/videoa/genre"
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -143,7 +143,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/videoc/genre"
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -151,7 +151,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/comic/genre"
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -159,7 +159,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/photo/genre"
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -167,7 +167,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/digital_doujin/genre"
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -181,7 +181,7 @@ export default function Footer() {
             <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">動画カテゴリ</h4>
             <Link
               href={typeMapping.digital_videoa.href}
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -189,7 +189,7 @@ export default function Footer() {
             </Link>
             <Link
               href={typeMapping.digital_videoc.href}
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -198,7 +198,7 @@ export default function Footer() {
             <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">コミックカテゴリ</h4>
             <Link
               href={typeMapping.ebook_comic.href}
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -206,7 +206,7 @@ export default function Footer() {
             </Link>
             <Link
               href={typeMapping.ebook_photo.href}
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -214,7 +214,7 @@ export default function Footer() {
             </Link>
             <Link
               href={typeMapping.doujin_digital_doujin.href}
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -223,7 +223,7 @@ export default function Footer() {
             <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">女優カテゴリ</h4>
             <Link
               href="/actress"
-              className={`hover:underline hover:text-rose-300 py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
               <ChevronRight size={14} className="text-neutral-500" />
@@ -234,18 +234,18 @@ export default function Footer() {
         {menuOpen === "other" && (
           <div className="flex flex-col gap-2 p-4">
             <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">その他</h4>
-            <Link href="/campaigns" className={`hover:underline hover:text-rose-300 py-1 px-2 rounded ${menuBg}`} onClick={() => setMenuOpen("none")}>
+            <Link href="/campaigns" className={`hover:underline hover:text-site-accent py-1 px-2 rounded ${menuBg}`} onClick={() => setMenuOpen("none")}>
               キャンペーン一覧
             </Link>
-            <Link href="/dmm-premium" className={`hover:underline hover:text-rose-300 py-1 px-2 rounded ${menuBg}`} onClick={() => setMenuOpen("none")}>
+            <Link href="/dmm-premium" className={`hover:underline hover:text-site-accent py-1 px-2 rounded ${menuBg}`} onClick={() => setMenuOpen("none")}>
               DMMプレミアム
             </Link>
             {isChinese && (
-              <Link href="/guide/international-purchase" className={`hover:underline hover:text-rose-300 py-1 px-2 rounded ${menuBg}`} onClick={() => setMenuOpen("none")}>
+              <Link href="/guide/international-purchase" className={`hover:underline hover:text-site-accent py-1 px-2 rounded ${menuBg}`} onClick={() => setMenuOpen("none")}>
                 海外購入ガイド（ZenMarket / Play-Asia）
               </Link>
             )}
-            <Link href="/about" className={`hover:underline hover:text-rose-300 py-1 px-2 rounded ${menuBg}`} onClick={() => setMenuOpen("none")}>
+            <Link href="/about" className={`hover:underline hover:text-site-accent py-1 px-2 rounded ${menuBg}`} onClick={() => setMenuOpen("none")}>
               サイトについて
             </Link>
           </div>

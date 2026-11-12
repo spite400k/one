@@ -14,7 +14,7 @@ export default function CampaignsError({
       <button
         type="button"
         onClick={reset}
-        className="rounded-full bg-rose-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-rose-700"
+        className="rounded-full bg-site-primary px-4 py-2 text-sm font-medium text-white transition hover:bg-site-primary-hover"
       >
         再読み込み
       </button>

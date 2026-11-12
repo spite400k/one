@@ -52,7 +52,7 @@ export default function Header() {
           <Link
             key={item.href}
             href={item.href}
-            className="px-3 py-2 rounded-md transition-all hover:bg-rose-500/10 hover:text-rose-400 hover:underline flex flex-col items-center text-center"
+            className="px-3 py-2 rounded-md transition-all hover:bg-site-primary/10 hover:text-site-accent hover:underline flex flex-col items-center text-center"
           >
             <span className="text-base">{item.icon}</span>
             <span className="text-xs">{item.label}</span>
@@ -63,7 +63,7 @@ export default function Header() {
         <div className="relative">
           <button
             onClick={() => setRankingOpen(!rankingOpen)}
-            className="px-3 py-2 rounded-md transition-all hover:bg-rose-500/10 hover:text-rose-400 flex flex-col items-center text-center gap-1"
+            className="px-3 py-2 rounded-md transition-all hover:bg-site-primary/10 hover:text-site-accent flex flex-col items-center text-center gap-1"
           >
             <span className="text-base">📊</span>
             <span className="text-xs">ランキング ▼</span>
@@ -140,7 +140,7 @@ export default function Header() {
           <Link
             key={item.href}
             href={item.href}
-            className="px-3 py-2 rounded-md transition-all hover:bg-rose-500/10 hover:text-rose-400 hover:underline flex flex-col items-center text-center"
+            className="px-3 py-2 rounded-md transition-all hover:bg-site-primary/10 hover:text-site-accent hover:underline flex flex-col items-center text-center"
           >
             <span className="text-base">{item.icon}</span>
             <span className="text-xs">{item.label}</span>
@@ -163,8 +163,8 @@ export default function Header() {
             href={item.href}
             className={`px-3 py-2 rounded-md transition-all hover:underline  flex flex-col items-center text-center ${
               item.highlight
-                ? "bg-rose-500/15 text-rose-400 font-semibold"
-                : "hover:bg-rose-500/10 hover:text-rose-400"
+                ? "bg-site-primary/15 text-site-accent font-semibold"
+                : "hover:bg-site-primary/10 hover:text-site-accent"
             }`}
           >
             <span className="text-base">{item.icon}</span>
@@ -194,8 +194,8 @@ function MenuItem({ href, children, close, highlight = false }: MenuItemProps) {
       onClick={() => close(false)}
       className={`block py-2 px-3 rounded transition-all ${
         highlight
-          ? "bg-rose-500/15 text-rose-400 font-semibold"
-          : "text-neutral-200 hover:bg-rose-500/10 hover:text-rose-400"
+          ? "bg-site-primary/15 text-site-accent font-semibold"
+          : "text-neutral-200 hover:bg-site-primary/10 hover:text-site-accent"
       }`}
     >
       {children}

@@ -59,7 +59,7 @@ export default function ActressRankingList({
             return (
               <div
                 key={item.actress_id}
-                className="w-36 shrink-0 snap-start rounded-xl elev-1 ring-1 ring-white/10 transition hover:ring-rose-500/30 sm:w-40"
+                className="w-36 shrink-0 snap-start rounded-xl elev-1 ring-1 ring-white/10 transition hover:ring-site-primary/30 sm:w-40"
               >
                 <Link
                   href={profileHref}
@@ -95,11 +95,11 @@ export default function ActressRankingList({
                       sizes="160px"
                       className="object-cover transition group-hover:scale-105"
                     />
-                    <span className="absolute right-1 top-1 rounded bg-neutral-950/80 px-1.5 py-0.5 text-[9px] font-semibold text-rose-300">
+                    <span className="absolute right-1 top-1 rounded bg-neutral-950/80 px-1.5 py-0.5 text-[9px] font-semibold text-site-accent">
                       {item.access_score.toLocaleString()}
                     </span>
                   </div>
-                  <p className="line-clamp-2 min-h-[2rem] text-[11px] leading-snug text-neutral-300 group-hover:text-rose-300">
+                  <p className="line-clamp-2 min-h-[2rem] text-[11px] leading-snug text-neutral-300 group-hover:text-site-accent">
                     {item.top_work_title ?? "プロフィールを見る"}
                   </p>
                 </Link>
@@ -119,7 +119,7 @@ export default function ActressRankingList({
                 <Link
                   key={item.actress_id}
                   href={href}
-                  className="group elev-1 flex flex-col overflow-hidden rounded-2xl transition hover:ring-1 hover:ring-rose-500/30"
+                  className="group elev-1 flex flex-col overflow-hidden rounded-2xl transition hover:ring-1 hover:ring-site-primary/30"
                 >
                   <div className="relative flex items-center gap-4 p-4">
                     <span
@@ -138,13 +138,13 @@ export default function ActressRankingList({
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-lg font-bold text-neutral-100 group-hover:text-rose-300">
+                      <p className="truncate text-lg font-bold text-neutral-100 group-hover:text-site-accent">
                         {item.name}
                       </p>
                       {item.name_kana && (
                         <p className="truncate text-xs text-neutral-400">{item.name_kana}</p>
                       )}
-                      <p className="mt-1 text-xs font-semibold text-rose-400">
+                      <p className="mt-1 text-xs font-semibold text-site-accent">
                         スコア {item.access_score.toLocaleString()}
                       </p>
                     </div>
@@ -188,11 +188,11 @@ export default function ActressRankingList({
                   <Link
                     key={item.actress_id}
                     href={href}
-                    className="group elev-1 rounded-xl p-3 transition hover:ring-1 hover:ring-rose-500/30"
+                    className="group elev-1 rounded-xl p-3 transition hover:ring-1 hover:ring-site-primary/30"
                   >
                     <div className="mb-2 flex items-center justify-between">
                       <span className="text-xs font-bold text-neutral-400">{rank}位</span>
-                      <span className="text-[10px] text-rose-400">
+                      <span className="text-[10px] text-site-accent">
                         {item.access_score.toLocaleString()}
                       </span>
                     </div>
@@ -206,7 +206,7 @@ export default function ActressRankingList({
                         className="object-cover transition group-hover:scale-105"
                       />
                     </div>
-                    <p className="line-clamp-2 text-center text-sm font-semibold text-neutral-100 group-hover:text-rose-300">
+                    <p className="line-clamp-2 text-center text-sm font-semibold text-neutral-100 group-hover:text-site-accent">
                       {item.name}
                     </p>
                   </Link>
@@ -221,7 +221,7 @@ export default function ActressRankingList({
         <div className="mt-3 text-right">
           <Link
             href={moreHref}
-            className="text-sm font-medium text-rose-400 underline underline-offset-4 hover:text-rose-300"
+            className="text-sm font-medium text-site-accent underline underline-offset-4 hover:text-site-accent"
           >
             女優ランキングをもっと見る →
           </Link>

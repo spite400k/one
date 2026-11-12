@@ -38,9 +38,9 @@ export function WeeklyRankingIntroSection({ label }: IntroProps) {
         </p>
         <p className="text-neutral-400">
           購入・視聴は FANZA 公式サイトで行ってください。
-          <a href="/new" className="ml-1 text-rose-400 underline hover:text-rose-300">新着</a>
+          <a href="/new" className="ml-1 text-site-accent underline hover:text-site-accent">新着</a>
           ・
-          <a href="/campaigns" className="text-rose-400 underline hover:text-rose-300">キャンペーン</a>
+          <a href="/campaigns" className="text-site-accent underline hover:text-site-accent">キャンペーン</a>
           もあわせてご覧ください。
         </p>
       </div>

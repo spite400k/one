@@ -267,8 +267,8 @@ export default function SampleImagesViewer({
   if (loading) {
     return (
       <div className="relative w-full h-48 ">
-        <div className="absolute inset-0 flex items-center justify-center bg-pink-500/10 backdrop-blur-sm z-50">
-          <div className="animate-spin h-10 w-10 border-4 border-pink-500 border-t-transparent rounded-full"></div>
+        <div className="absolute inset-0 flex items-center justify-center bg-site-primary/10 backdrop-blur-sm z-50">
+          <div className="animate-spin h-10 w-10 border-4 border-site-primary border-t-transparent rounded-full"></div>
         </div>
       </div>
     );
@@ -283,7 +283,7 @@ export default function SampleImagesViewer({
           {allImages.map((img, idx) => (
             <div
               key={idx}
-              className="flex-shrink-0 w-32 snap-center cursor-pointer relative aspect-[2/3] bg-pink-500/10 mx-4"
+              className="flex-shrink-0 w-32 snap-center cursor-pointer relative aspect-[2/3] bg-site-primary/10 mx-4"
               onClick={() => setCurrentIndex(idx)}
             >
               <Image
@@ -300,7 +300,7 @@ export default function SampleImagesViewer({
           {/* FANZAリンク */}
           {affiliateUrl && (
             <div
-              className="flex-shrink-0 w-32 h-48 flex flex-col items-center justify-center bg-pink-600 text-white rounded-lg shadow-lg snap-center cursor-pointer"
+              className="flex-shrink-0 w-32 h-48 flex flex-col items-center justify-center bg-site-primary text-white rounded-lg shadow-lg snap-center cursor-pointer"
               onClick={() => setCurrentIndex(allImages.length)}
             >
               <span className="text-sm font-bold">FANZA公式</span>

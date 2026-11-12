@@ -45,7 +45,7 @@ export default function ActressPickupCard({
 
   return (
     <div
-      className={`flex w-36 shrink-0 snap-start flex-col rounded-xl ring-1 ring-white/10 bg-neutral-900/80 transition hover:ring-rose-500/40 sm:w-40 ${className}`}
+      className={`flex w-36 shrink-0 snap-start flex-col rounded-xl ring-1 ring-white/10 bg-neutral-900/80 transition hover:ring-site-primary/40 sm:w-40 ${className}`}
     >
       <Link
         href={`/actress/${actress.actress_id}`}
@@ -65,12 +65,12 @@ export default function ActressPickupCard({
             className="object-cover transition duration-300 group-hover:scale-105"
           />
           {work && (
-            <span className="absolute left-1 top-1 rounded bg-rose-600/90 px-1.5 py-0.5 text-[9px] font-bold text-white">
+            <span className="absolute left-1 top-1 rounded bg-site-primary/90 px-1.5 py-0.5 text-[9px] font-bold text-white">
               最新作
             </span>
           )}
         </div>
-        <p className="line-clamp-2 min-h-[2rem] text-[11px] leading-snug text-neutral-300 group-hover:text-rose-300">
+        <p className="line-clamp-2 min-h-[2rem] text-[11px] leading-snug text-neutral-300 group-hover:text-site-accent">
           {work?.title ?? "出演作品を見る"}
         </p>
       </Link>

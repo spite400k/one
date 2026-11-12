@@ -17,17 +17,22 @@ export type ActressPageResult = {
 };
 
 async function fetchAllActressesFromDb(): Promise<MstActress[]> {
-  const { data, error } = await supabase
-    .from("mst_actress")
-    .select("*")
-    .order("name", { ascending: true });
+  try {
+    const { data, error } = await supabase
+      .from("mst_actress")
+      .select("*")
+      .order("name", { ascending: true });
 
-  if (error) {
-    console.error("[fetchActresses] Supabase error:", error);
+    if (error) {
+      console.error("[fetchActresses] Supabase error:", error);
+      return [];
+    }
+
+    return (data ?? []) as MstActress[];
+  } catch (e) {
+    console.error("[fetchActresses] Supabase fetch failed:", e);
     return [];
   }
-
-  return (data ?? []) as MstActress[];
 }
 
 function withResolvedImages(actresses: MstActress[]): MstActress[] {
