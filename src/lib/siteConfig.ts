@@ -15,15 +15,23 @@ const SITE_REGISTRY: Record<string, SiteConfig> = {
 
 export const DEFAULT_SITE_ID = "kyonyu-av";
 
+/**
+ * Next.js inlines only a direct `process.env.NEXT_PUBLIC_*` read into the
+ * client bundle. `env.NEXT_PUBLIC_SITE_ID` stays undefined in the browser,
+ * so client UI would keep the kyonyu-av defaults (巨乳).
+ */
+function readPublicSiteId(env: NodeJS.ProcessEnv): string | undefined {
+  if (env === process.env) {
+    return process.env.NEXT_PUBLIC_SITE_ID?.trim() || undefined;
+  }
+  return env.NEXT_PUBLIC_SITE_ID?.trim() || undefined;
+}
+
 /** Resolve active site id from env (client uses NEXT_PUBLIC_SITE_ID). */
 export function resolveSiteId(
   env: NodeJS.ProcessEnv = process.env,
 ): string {
-  return (
-    env.NEXT_PUBLIC_SITE_ID?.trim() ||
-    env.SITE_ID?.trim() ||
-    DEFAULT_SITE_ID
-  );
+  return readPublicSiteId(env) || env.SITE_ID?.trim() || DEFAULT_SITE_ID;
 }
 
 export function getSiteConfig(

@@ -21,12 +21,17 @@ describe("POST /api/dmm/items", () => {
   });
 
   it("returns items with filters and lists", async () => {
+    // genres view → maker/series/actress/director facets from items → items
     mockFrom
       .mockReturnValueOnce(chainable({ data: [{ genre: "g1" }], error: null }))
       .mockReturnValueOnce(chainable({ data: [{ maker: "m1" }], error: null }))
       .mockReturnValueOnce(chainable({ data: [{ series: "s1" }], error: null }))
-      .mockReturnValueOnce(chainable({ data: [{ name: "act1" }], error: null }))
-      .mockReturnValueOnce(chainable({ data: [{ name: "dir1" }], error: null }))
+      .mockReturnValueOnce(
+        chainable({ data: [{ actress: ["act1"] }], error: null }),
+      )
+      .mockReturnValueOnce(
+        chainable({ data: [{ director: ["dir1"] }], error: null }),
+      )
       .mockReturnValueOnce(
         chainable({
           data: [

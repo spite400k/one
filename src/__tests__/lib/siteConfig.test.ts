@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   DEFAULT_SITE_ID,
@@ -27,6 +29,21 @@ describe("siteConfig", () => {
         SITE_ID: "other",
       } as NodeJS.ProcessEnv),
     ).toBe("kyonyu-av");
+  });
+
+  it("reads NEXT_PUBLIC_SITE_ID from process.env when called with no override", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "hitodzuma-av");
+    vi.stubEnv("SITE_ID", "kyonyu-av");
+    expect(resolveSiteId()).toBe("hitodzuma-av");
+    expect(getSiteConfig().filters.defaultGenreNames).toEqual(["人妻・主婦"]);
+  });
+
+  it("references process.env.NEXT_PUBLIC_SITE_ID directly so the client bundle can inline it", () => {
+    const source = readFileSync(
+      path.join(process.cwd(), "src/lib/siteConfig.ts"),
+      "utf8",
+    );
+    expect(source).toContain("process.env.NEXT_PUBLIC_SITE_ID");
   });
 
   it("loads kyonyu-av config with 巨乳 default genre", () => {

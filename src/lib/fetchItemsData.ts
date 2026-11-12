@@ -21,6 +21,82 @@ export interface FetchItemsResult {
 
 export type FetchItemsType = keyof typeof typeMapping;
 
+/** PostgREST 既定上限を超えない範囲で、固定ジャンル内の候補を拾う */
+const FACET_ROW_LIMIT = 10000;
+
+function uniqueSortedStrings(
+  values: Iterable<string | null | undefined>,
+): string[] {
+  const set = new Set<string>();
+  for (const value of values) {
+    if (value) set.add(value);
+  }
+  return [...set].sort((a, b) => a.localeCompare(b, "ja"));
+}
+
+function flattenNameArrays(
+  rows: Array<{ actress?: string[] | null; director?: string[] | null }>,
+  key: "actress" | "director",
+): string[] {
+  const set = new Set<string>();
+  for (const row of rows) {
+    for (const name of row[key] ?? []) {
+      if (name) set.add(name);
+    }
+  }
+  return [...set].sort((a, b) => a.localeCompare(b, "ja"));
+}
+
+async function fetchScalarFacetFromItems(
+  column: "maker" | "series",
+  service: string,
+  floor: string,
+  genres: string[],
+): Promise<string[]> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let query: any = supabase
+    .from("vw_posted_dmm_items")
+    .select(column)
+    .eq("service", service)
+    .eq("floor", floor)
+    .not(column, "is", null)
+    .limit(FACET_ROW_LIMIT);
+
+  if (genres.length > 0) {
+    query = query.overlaps("genres", genres);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+  return uniqueSortedStrings(
+    (data ?? []).map((row: Record<string, string | null>) => row[column]),
+  );
+}
+
+async function fetchNameFacetFromItems(
+  column: "actress" | "director",
+  service: string,
+  floor: string,
+  genres: string[],
+): Promise<string[]> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let query: any = supabase
+    .from("vw_posted_dmm_items")
+    .select(column)
+    .eq("service", service)
+    .eq("floor", floor)
+    .not(column, "is", null)
+    .limit(FACET_ROW_LIMIT);
+
+  if (genres.length > 0) {
+    query = query.overlaps("genres", genres);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+  return flattenNameArrays(data ?? [], column);
+}
+
 export async function fetchItemsFromDb(
   type: FetchItemsType,
   filters?: {
@@ -48,41 +124,64 @@ export async function fetchItemsFromDb(
   const offset = (page - 1) * limit;
 
   const { service, floor } = typeMapping[type];
+  const includePeopleFacets =
+    floor === typeMapping.digital_videoa.floor ||
+    floor === typeMapping.ebook_photo.floor;
 
-  const [{ data: genreData }, { data: makerData }, { data: seriesData }] =
+  const [genreRes, makerList, seriesList, actressList, directorList] =
     await Promise.all([
       supabase
         .from("vw_posted_dmm_genres")
         .select("genre")
         .eq("service", service)
         .eq("floor", floor),
-      supabase
-        .from("vw_posted_dmm_makers")
-        .select("maker")
-        .eq("service", service)
-        .eq("floor", floor),
-      supabase
-        .from("vw_posted_dmm_series")
-        .select("series")
-        .eq("service", service)
-        .eq("floor", floor),
+      genres.length > 0
+        ? fetchScalarFacetFromItems("maker", service, floor, genres)
+        : supabase
+            .from("vw_posted_dmm_makers")
+            .select("maker")
+            .eq("service", service)
+            .eq("floor", floor)
+            .then(({ data, error }) => {
+              if (error) throw error;
+              return uniqueSortedStrings((data ?? []).map((row) => row.maker));
+            }),
+      genres.length > 0
+        ? fetchScalarFacetFromItems("series", service, floor, genres)
+        : supabase
+            .from("vw_posted_dmm_series")
+            .select("series")
+            .eq("service", service)
+            .eq("floor", floor)
+            .then(({ data, error }) => {
+              if (error) throw error;
+              return uniqueSortedStrings((data ?? []).map((row) => row.series));
+            }),
+      includePeopleFacets
+        ? genres.length > 0
+          ? fetchNameFacetFromItems("actress", service, floor, genres)
+          : supabase
+              .from("mst_actress")
+              .select("name")
+              .order("name", { ascending: true })
+              .then(({ data, error }) => {
+                if (error) throw error;
+                return uniqueSortedStrings((data ?? []).map((row) => row.name));
+              })
+        : Promise.resolve([] as string[]),
+      includePeopleFacets
+        ? genres.length > 0
+          ? fetchNameFacetFromItems("director", service, floor, genres)
+          : supabase
+              .from("mst_director")
+              .select("name")
+              .order("name", { ascending: true })
+              .then(({ data, error }) => {
+                if (error) throw error;
+                return uniqueSortedStrings((data ?? []).map((row) => row.name));
+              })
+        : Promise.resolve([] as string[]),
     ]);
-
-  let actressData: { name: string }[] = [];
-  let directorData: { name: string }[] = [];
-
-  if (
-    floor === typeMapping.digital_videoa.floor ||
-    floor === typeMapping.ebook_photo.floor
-  ) {
-    const [actressRes, directorRes] = await Promise.all([
-      supabase.from("mst_actress").select("name").order("name", { ascending: true }),
-      supabase.from("mst_director").select("name").order("name", { ascending: true }),
-    ]);
-
-    actressData = actressRes.data ?? [];
-    directorData = directorRes.data ?? [];
-  }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let query: any = supabase
@@ -121,11 +220,11 @@ export async function fetchItemsFromDb(
 
   return {
     items: withAffiliateUrlsList(itemData || []),
-    genres: (genreData || []).map((g) => g.genre),
-    makers: (makerData || []).map((m) => m.maker),
-    series: (seriesData || []).map((s) => s.series),
-    actresses: actressData.map((a) => a.name),
-    directors: directorData.map((d) => d.name),
+    genres: (genreRes.data || []).map((g) => g.genre),
+    makers: makerList,
+    series: seriesList,
+    actresses: actressList,
+    directors: directorList,
     hasMore: (itemData?.length ?? 0) === limit,
   };
 }

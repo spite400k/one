@@ -1,52 +1,105 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const overlaps = vi.fn();
+const overlapsCalls: unknown[][] = [];
 
-function createFacetBuilder() {
+function createThenableResult(result: { data: unknown; error: unknown }) {
   const builder: Record<string, unknown> = {};
-  builder.select = vi.fn(() => builder);
-  builder.eq = vi.fn(() => builder);
-  // thenable for Promise.all
-  builder.then = (resolve: (v: unknown) => unknown) =>
-    Promise.resolve({ data: [], error: null }).then(resolve);
-  return builder;
-}
-
-function createItemsBuilder() {
-  const builder: Record<string, unknown> = {};
-  builder.select = vi.fn(() => builder);
-  builder.eq = vi.fn(() => builder);
+  const methods = [
+    "select",
+    "eq",
+    "not",
+    "in",
+    "or",
+    "order",
+    "range",
+    "limit",
+  ] as const;
+  for (const method of methods) {
+    builder[method] = vi.fn(() => builder);
+  }
   builder.overlaps = (...args: unknown[]) => {
-    overlaps(...args);
+    overlapsCalls.push(args);
     return builder;
   };
-  builder.in = vi.fn(() => builder);
-  builder.or = vi.fn(() => builder);
-  builder.order = vi.fn(() => builder);
-  builder.range = vi.fn(() =>
-    Promise.resolve({
-      data: [{ content_id: "abc", genres: ["巨乳"] }],
-      error: null,
-    }),
-  );
-  return builder;
-}
-
-function createNameBuilder() {
-  const builder: Record<string, unknown> = {};
-  builder.select = vi.fn(() => builder);
-  builder.order = vi.fn(() =>
-    Promise.resolve({ data: [], error: null }),
-  );
+  builder.then = (resolve: (v: unknown) => unknown) =>
+    Promise.resolve(result).then(resolve);
   return builder;
 }
 
 const from = vi.fn((table: string) => {
-  if (table === "vw_posted_dmm_items") return createItemsBuilder();
-  if (table === "mst_actress" || table === "mst_director") {
-    return createNameBuilder();
+  if (table === "vw_posted_dmm_genres") {
+    return createThenableResult({
+      data: [{ genre: "巨乳" }, { genre: "人妻・主婦" }],
+      error: null,
+    });
   }
-  return createFacetBuilder();
+  if (table === "vw_posted_dmm_makers" || table === "vw_posted_dmm_series") {
+    return createThenableResult({ data: [], error: null });
+  }
+  if (table === "mst_actress" || table === "mst_director") {
+    return createThenableResult({ data: [], error: null });
+  }
+  if (table === "vw_posted_dmm_items") {
+    // select() 引数で返す内容を切り替える
+    const builder: Record<string, unknown> = {};
+    let mode: "maker" | "series" | "actress" | "director" | "items" = "items";
+    builder.select = vi.fn((cols: string) => {
+      if (cols === "maker") mode = "maker";
+      else if (cols === "series") mode = "series";
+      else if (cols === "actress") mode = "actress";
+      else if (cols === "director") mode = "director";
+      else mode = "items";
+      return builder;
+    });
+    for (const method of ["eq", "not", "in", "or", "order", "limit"] as const) {
+      builder[method] = vi.fn(() => builder);
+    }
+    builder.overlaps = (...args: unknown[]) => {
+      overlapsCalls.push(args);
+      return builder;
+    };
+    builder.range = vi.fn(() =>
+      Promise.resolve({
+        data: [{ content_id: "abc", genres: ["巨乳"] }],
+        error: null,
+      }),
+    );
+    builder.then = (resolve: (v: unknown) => unknown) => {
+      if (mode === "maker") {
+        return Promise.resolve({
+          data: [{ maker: "SOD" }, { maker: "SOD" }, { maker: "プレステージ" }],
+          error: null,
+        }).then(resolve);
+      }
+      if (mode === "series") {
+        return Promise.resolve({
+          data: [{ series: "シリーズB" }, { series: "シリーズA" }],
+          error: null,
+        }).then(resolve);
+      }
+      if (mode === "actress") {
+        return Promise.resolve({
+          data: [
+            { actress: ["AIKA", "橋本ありな"] },
+            { actress: ["AIKA"] },
+          ],
+          error: null,
+        }).then(resolve);
+      }
+      if (mode === "director") {
+        return Promise.resolve({
+          data: [{ director: ["監督A"] }, { director: ["監督B", "監督A"] }],
+          error: null,
+        }).then(resolve);
+      }
+      return Promise.resolve({
+        data: [{ content_id: "abc", genres: ["巨乳"] }],
+        error: null,
+      }).then(resolve);
+    };
+    return builder;
+  }
+  return createThenableResult({ data: [], error: null });
 });
 
 vi.mock("@/lib/supabaseServer", () => ({
@@ -60,6 +113,7 @@ vi.mock("@/lib/dmmAffiliate", () => ({
 describe("fetchItemsFromDb site defaults", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    overlapsCalls.length = 0;
   });
 
   it("always overlaps with site defaultGenreNames even when request genres empty", async () => {
@@ -70,8 +124,32 @@ describe("fetchItemsFromDb site defaults", () => {
       page: 1,
     });
 
-    expect(overlaps).toHaveBeenCalledWith("genres", ["巨乳"]);
+    expect(overlapsCalls.length).toBeGreaterThanOrEqual(1);
+    for (const args of overlapsCalls) {
+      expect(args).toEqual(["genres", ["巨乳"]]);
+    }
     expect(result.items).toHaveLength(1);
+  });
+
+  it("scopes maker/series/actress/director facets to site default genres", async () => {
+    const { fetchItemsFromDb } = await import("@/lib/fetchItemsData");
+    const result = await fetchItemsFromDb("digital_videoa", {
+      genres: [],
+      limit: 30,
+      page: 1,
+    });
+
+    expect(result.makers).toEqual(["SOD", "プレステージ"]);
+    expect(result.series).toEqual(["シリーズA", "シリーズB"]);
+    expect(result.actresses).toEqual(["AIKA", "橋本ありな"]);
+    expect(result.directors).toEqual(["監督A", "監督B"]);
+    expect(from).not.toHaveBeenCalledWith("vw_posted_dmm_makers");
+    expect(from).not.toHaveBeenCalledWith("vw_posted_dmm_series");
+    expect(from).not.toHaveBeenCalledWith("mst_actress");
+    expect(from).not.toHaveBeenCalledWith("mst_director");
+    expect(
+      overlapsCalls.filter((args) => args[0] === "genres").length,
+    ).toBeGreaterThanOrEqual(5);
   });
 
   it("rejects floors not enabled for the site", async () => {
