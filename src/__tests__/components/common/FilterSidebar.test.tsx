@@ -34,9 +34,8 @@ describe("FilterSidebar", () => {
     fireEvent.click(screen.getByRole("button", { name: "フィルター" }));
     expect(screen.getByRole("button", { name: "閉じる" })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("checkbox", { name: "g1" }));
+    fireEvent.click(screen.getAllByRole("checkbox", { name: "g1" })[0]);
     expect(setSelectedGenres).toHaveBeenCalled();
-    // モバイルでは選択と同時にドロワーを閉じる
     expect(screen.queryByRole("button", { name: "閉じる" })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "フィルター" }));
@@ -45,8 +44,8 @@ describe("FilterSidebar", () => {
     expect(screen.queryByRole("button", { name: "閉じる" })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "フィルター" }));
-    fireEvent.click(screen.getByText(/さらに2件表示/));
-    expect(screen.getByRole("checkbox", { name: "g12" })).toBeInTheDocument();
+    fireEvent.click(screen.getAllByText(/さらに2件表示/)[0]);
+    expect(screen.getAllByRole("checkbox", { name: "g12" }).length).toBeGreaterThan(0);
   });
 
   it("closes drawer when overlay is clicked and notifies parent", () => {
@@ -77,7 +76,7 @@ describe("FilterSidebar", () => {
     expect(onMobileDrawerClosed).toHaveBeenCalledTimes(1);
   });
 
-  it("uses sticky independent scroll classes on desktop sidebar", () => {
+  it("keeps desktop sidebar in normal flow with independent scroll styles", () => {
     render(
       <FilterSidebar
         genres={["g1"]}
@@ -91,12 +90,16 @@ describe("FilterSidebar", () => {
         setSelectedSeries={() => {}}
       />,
     );
-    const aside = screen.getByTestId("filter-sidebar");
-    // NewListClient と同じ生成済みユーティリティ（md:sticky / max-md:* は CSS に出ない）
-    expect(aside.className).toContain("md:relative");
-    expect(aside.className).toContain("md:max-h-[calc(100vh-8rem)]");
-    expect(aside.className).toContain("overflow-y-auto");
-    expect(aside.className).toContain("md:translate-x-0");
+    const desktop = screen.getByTestId("filter-sidebar");
+    expect(desktop.className).toContain("filter-sidebar-desktop");
+    expect(desktop.className).toContain("md:block");
+    expect(desktop.className).toContain("hidden");
+    expect(desktop.style.maxHeight).toBe("calc(100vh - 8rem)");
+    expect(desktop.className).not.toContain("fixed");
+
+    const mobile = screen.getByTestId("filter-sidebar-mobile");
+    expect(mobile.className).toContain("fixed");
+    expect(mobile.className).toContain("md:hidden");
   });
 
   it("does not render optional sections when handlers are missing", () => {

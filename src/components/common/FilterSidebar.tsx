@@ -66,6 +66,121 @@ function CheckboxList({ label, items, selected, setSelected }: CheckboxListProps
   );
 }
 
+type FilterBodyProps = {
+  genres: string[];
+  makers: string[];
+  series: string[];
+  actresses: string[];
+  directors: string[];
+  selectedGenres: string[];
+  selectedMakers: string[];
+  selectedSeries: string[];
+  selectedActresses: string[];
+  selectedDirectors: string[];
+  setSelectedGenres: (val: string[]) => void;
+  setSelectedMakers: (val: string[]) => void;
+  setSelectedSeries: (val: string[]) => void;
+  setSelectedActresses?: (val: string[]) => void;
+  setSelectedDirectors?: (val: string[]) => void;
+  hideGenres: boolean;
+  showMakers: boolean;
+  showSeries: boolean;
+  showActresses: boolean;
+  showDirectors: boolean;
+  lockedGenreLabels: string[];
+  showTitle: boolean;
+};
+
+function FilterBody({
+  genres,
+  makers,
+  series,
+  actresses,
+  directors,
+  selectedGenres,
+  selectedMakers,
+  selectedSeries,
+  selectedActresses,
+  selectedDirectors,
+  setSelectedGenres,
+  setSelectedMakers,
+  setSelectedSeries,
+  setSelectedActresses,
+  setSelectedDirectors,
+  hideGenres,
+  showMakers,
+  showSeries,
+  showActresses,
+  showDirectors,
+  lockedGenreLabels,
+  showTitle,
+}: FilterBodyProps) {
+  return (
+    <>
+      {showTitle && (
+        <h2 className="mb-4 font-semibold text-neutral-100">絞り込み</h2>
+      )}
+
+      {lockedGenreLabels.length > 0 && (
+        <div className="mb-4">
+          <h3 className="mb-2 font-bold text-neutral-100">固定ジャンル</h3>
+          <ul className="space-y-1">
+            {lockedGenreLabels.map((label) => (
+              <li
+                key={label}
+                className="rounded-md bg-rose-500/15 px-2 py-1.5 text-sm text-rose-300 ring-1 ring-rose-500/30"
+              >
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {!hideGenres && genres.length > 0 && (
+        <CheckboxList
+          label="ジャンル"
+          items={genres}
+          selected={selectedGenres}
+          setSelected={setSelectedGenres}
+        />
+      )}
+      {showMakers && makers.length > 0 && (
+        <CheckboxList
+          label="メーカー"
+          items={makers}
+          selected={selectedMakers}
+          setSelected={setSelectedMakers}
+        />
+      )}
+      {showSeries && series.length > 0 && (
+        <CheckboxList
+          label="シリーズ"
+          items={series}
+          selected={selectedSeries}
+          setSelected={setSelectedSeries}
+        />
+      )}
+      {showActresses && actresses.length > 0 && setSelectedActresses && (
+        <CheckboxList
+          label="出演女優"
+          items={actresses}
+          selected={selectedActresses}
+          setSelected={setSelectedActresses}
+        />
+      )}
+      {showDirectors && directors.length > 0 && setSelectedDirectors && (
+        <CheckboxList
+          label="監督"
+          items={directors}
+          selected={selectedDirectors}
+          setSelected={setSelectedDirectors}
+        />
+      )}
+    </>
+  );
+}
+
 interface FilterSidebarProps {
   genres: string[];
   makers: string[];
@@ -132,9 +247,32 @@ export default function FilterSidebar({
       if (isOpen) closeDrawer();
     };
 
+  const bodyProps: Omit<FilterBodyProps, "showTitle"> = {
+    genres,
+    makers,
+    series,
+    actresses,
+    directors,
+    selectedGenres,
+    selectedMakers,
+    selectedSeries,
+    selectedActresses,
+    selectedDirectors,
+    setSelectedGenres,
+    setSelectedMakers,
+    setSelectedSeries,
+    setSelectedActresses,
+    setSelectedDirectors,
+    hideGenres,
+    showMakers,
+    showSeries,
+    showActresses,
+    showDirectors,
+    lockedGenreLabels,
+  };
+
   return (
     <>
-      {/* モバイル用トグルボタン */}
       <button
         type="button"
         className="
@@ -149,28 +287,21 @@ export default function FilterSidebar({
         フィルター
       </button>
 
-      {/* モバイルオーバーレイ */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/60"
+          className="fixed inset-0 z-40 bg-black/60 md:hidden"
           data-testid="filter-backdrop"
           onClick={closeDrawer}
         />
       )}
 
-      {/*
-        Tailwind v4 は未使用ユーティリティを出さないことがあるため、
-        既存の NewListClient と同じ「生成済み」クラスのみ使う。
-        - モバイル: fixed ドロワー
-        - デスクトップ: md:relative でフロー内 + max-h + overflow-y-auto で内スクロール
-      */}
+      {/* モバイル専用: fixed ドロワー（デスクトップでは非表示） */}
       <aside
-        data-testid="filter-sidebar"
-        className={`fixed top-0 left-0 z-50 h-full w-72 overflow-y-auto border-r border-white/10 bg-neutral-900 p-4 text-neutral-200 shadow-lg shadow-black/40 transform transition-transform duration-300 ease-in-out md:relative md:top-auto md:z-0 md:h-auto md:max-h-[calc(100vh-8rem)] md:w-64 md:translate-x-0 md:rounded-xl md:border md:border-white/10 md:shadow-none ${
-          isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+        data-testid="filter-sidebar-mobile"
+        className={`fixed top-0 left-0 z-50 h-full w-72 overflow-y-auto border-r border-white/10 bg-neutral-900 p-4 text-neutral-200 shadow-lg shadow-black/40 transition-transform duration-300 ease-in-out md:hidden ${
+          isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        {/* モバイル用閉じるボタン */}
         {isOpen && (
           <button
             type="button"
@@ -180,67 +311,36 @@ export default function FilterSidebar({
             閉じる
           </button>
         )}
+        <FilterBody
+          {...bodyProps}
+          showTitle={false}
+          setSelectedGenres={bindMobileClose(setSelectedGenres)}
+          setSelectedMakers={bindMobileClose(setSelectedMakers)}
+          setSelectedSeries={bindMobileClose(setSelectedSeries)}
+          setSelectedActresses={
+            setSelectedActresses
+              ? bindMobileClose(setSelectedActresses)
+              : undefined
+          }
+          setSelectedDirectors={
+            setSelectedDirectors
+              ? bindMobileClose(setSelectedDirectors)
+              : undefined
+          }
+        />
+      </aside>
 
-        <h2 className="mb-4 hidden font-semibold text-neutral-100 md:block">
-          絞り込み
-        </h2>
-
-        {lockedGenreLabels.length > 0 && (
-          <div className="mb-4">
-            <h3 className="mb-2 font-bold text-neutral-100">固定ジャンル</h3>
-            <ul className="space-y-1">
-              {lockedGenreLabels.map((label) => (
-                <li
-                  key={label}
-                  className="rounded-md bg-rose-500/15 px-2 py-1.5 text-sm text-rose-300 ring-1 ring-rose-500/30"
-                >
-                  {label}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {!hideGenres && genres.length > 0 && (
-          <CheckboxList
-            label="ジャンル"
-            items={genres}
-            selected={selectedGenres}
-            setSelected={bindMobileClose(setSelectedGenres)}
-          />
-        )}
-        {showMakers && makers.length > 0 && (
-          <CheckboxList
-            label="メーカー"
-            items={makers}
-            selected={selectedMakers}
-            setSelected={bindMobileClose(setSelectedMakers)}
-          />
-        )}
-        {showSeries && series.length > 0 && (
-          <CheckboxList
-            label="シリーズ"
-            items={series}
-            selected={selectedSeries}
-            setSelected={bindMobileClose(setSelectedSeries)}
-          />
-        )}
-        {showActresses && actresses.length > 0 && setSelectedActresses && (
-          <CheckboxList
-            label="出演女優"
-            items={actresses}
-            selected={selectedActresses}
-            setSelected={bindMobileClose(setSelectedActresses)}
-          />
-        )}
-        {showDirectors && directors.length > 0 && setSelectedDirectors && (
-          <CheckboxList
-            label="監督"
-            items={directors}
-            selected={selectedDirectors}
-            setSelected={bindMobileClose(setSelectedDirectors)}
-          />
-        )}
+      {/*
+        デスクトップ専用: 通常フローの左帯。
+        fixed と md:relative を同一要素に載せない（Tailwind v4 で上書きが落ち、一覧の裏に回るため）。
+        max-height は inline + globals.css で二重に保証する。
+      */}
+      <aside
+        data-testid="filter-sidebar"
+        className="filter-sidebar-desktop hidden w-64 shrink-0 self-start overflow-y-auto rounded-xl border border-white/10 bg-neutral-900 p-4 text-neutral-200 md:block"
+        style={{ maxHeight: "calc(100vh - 8rem)" }}
+      >
+        <FilterBody {...bodyProps} showTitle />
       </aside>
     </>
   );

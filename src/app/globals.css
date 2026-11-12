@@ -200,6 +200,19 @@ h1, h2, h3 {
   }
 }
 
+/*
+ * 一覧フィルター左帯（デスクトップ）
+ * Tailwind の fixed + md:relative 同一要素だと上書きが効かず一覧の裏に回るため、
+ * デスクトップ用 aside を分離し、ここでも max-height / overflow を保証する。
+ */
+.filter-sidebar-desktop {
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  position: relative;
+  z-index: 0;
+}
+
 /* 商品詳細: DOM 先頭は SEO、表示は hero → seo → body（@layer 外 — Tailwind v4 で raw CSS が落ちるため） */
 .item-detail-article {
   display: grid;
