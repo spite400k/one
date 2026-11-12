@@ -5,9 +5,13 @@ import ActressRankingList from "@/components/actress/ActressRankingList";
 import { generateBreadcrumbJsonLd, generatePageMeta } from "@/lib/metadata";
 import { fetchActressAccessRanking } from "@/lib/actress/fetchActressRanking";
 import { filterLinkableActressIds } from "@/lib/actress/filterLinkableActressIds";
+import { requireActressHub } from "@/lib/requireFloorAllowed";
+import { actressHubRouteConfig } from "@/lib/siteRouteConfig";
 import { getSiteUrl } from "@/lib/siteUrl";
 
-export const revalidate = 3600;
+const route = actressHubRouteConfig();
+export const dynamic = route.dynamic;
+export const revalidate = route.revalidate;
 
 const DAYS = 7;
 const LIMIT = 30;
@@ -21,6 +25,7 @@ const pageMeta = generatePageMeta({
 export const metadata: Metadata = pageMeta.metadata;
 
 export default async function ActressAccessRankingPage() {
+  requireActressHub();
   const ranking = await fetchActressAccessRanking(DAYS, LIMIT);
   // JSON-LD のみ index 可能な女優に限定（UI リンクは全員。薄いページは noindex）
   const indexableActressIds = await filterLinkableActressIds(

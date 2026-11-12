@@ -8,12 +8,15 @@ import {
 } from "@/lib/metadata";
 import { requireFloorAllowed } from "@/lib/requireFloorAllowed";
 import { buildFloorListingPageMeta } from "@/lib/seo/floorListingMeta";
+import { floorRouteConfig } from "@/lib/siteRouteConfig";
 import Breadcrumb from "@/components/common/Breadcrumb";
 import ListingPageHero from "@/components/common/ListingPageHero";
 import DigitalDoujinClient from "./DigitalDoujinClient";
 import { typeMapping } from "@/lib/typeMapping";
 
-export const revalidate = 3600;
+const route = floorRouteConfig("doujin_digital_doujin");
+export const dynamic = route.dynamic;
+export const revalidate = route.revalidate;
 
 const pageMeta = buildFloorListingPageMeta("digital_doujin");
 

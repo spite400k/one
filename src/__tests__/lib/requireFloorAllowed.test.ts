@@ -28,4 +28,10 @@ describe("requireFloorAllowed", () => {
     );
     expect(notFoundMock).toHaveBeenCalled();
   });
+
+  it("allows actress hub when enabled", async () => {
+    const { requireActressHub } = await import("@/lib/requireFloorAllowed");
+    expect(() => requireActressHub()).not.toThrow();
+    expect(notFoundMock).not.toHaveBeenCalled();
+  });
 });

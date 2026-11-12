@@ -119,6 +119,7 @@ describe("fetchItemsFromDb site defaults", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     overlapsCalls.length = 0;
+    delete process.env.NEXT_PHASE;
   });
 
   it("always overlaps with site defaultGenreNames even when request genres empty", async () => {
@@ -157,6 +158,39 @@ describe("fetchItemsFromDb site defaults", () => {
     expect(
       overlapsCalls.filter((args) => args[0] === "genres").length,
     ).toBeGreaterThanOrEqual(5);
+  });
+
+  it("skips facet queries during production build by default", async () => {
+    process.env.NEXT_PHASE = "phase-production-build";
+    const { fetchItemsFromDb } = await import("@/lib/fetchItemsData");
+    const result = await fetchItemsFromDb("digital_videoa", {
+      genres: [],
+      limit: 30,
+      page: 1,
+    });
+
+    expect(result.items).toHaveLength(1);
+    expect(result.makers).toEqual([]);
+    expect(result.series).toEqual([]);
+    expect(result.actresses).toEqual([]);
+    expect(result.directors).toEqual([]);
+    expect(result.genres).toEqual([]);
+    expect(from).not.toHaveBeenCalledWith("vw_posted_dmm_genres");
+    expect(from).toHaveBeenCalledWith("vw_posted_dmm_items");
+  });
+
+  it("fetches facets when includeFacets is true even during production build", async () => {
+    process.env.NEXT_PHASE = "phase-production-build";
+    const { fetchItemsFromDb } = await import("@/lib/fetchItemsData");
+    const result = await fetchItemsFromDb("digital_videoa", {
+      genres: [],
+      limit: 30,
+      page: 1,
+      includeFacets: true,
+    });
+
+    expect(result.makers).toEqual(["SOD", "プレステージ"]);
+    expect(from).toHaveBeenCalledWith("vw_posted_dmm_genres");
   });
 
   it("rejects floors not enabled for the site", async () => {

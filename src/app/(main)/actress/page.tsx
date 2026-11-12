@@ -21,14 +21,19 @@ import {
 import { enrichActressesWithLatestWorks } from "@/lib/actress/enrichActressesWithLatestWorks";
 import { fetchActressAccessRanking } from "@/lib/actress/fetchActressRanking";
 import { filterLinkableActressIds } from "@/lib/actress/filterLinkableActressIds";
+import { requireActressHub } from "@/lib/requireFloorAllowed";
+import { actressHubRouteConfig } from "@/lib/siteRouteConfig";
 
-export const revalidate = 3600;
+const route = actressHubRouteConfig();
+export const dynamic = route.dynamic;
+export const revalidate = route.revalidate;
 
 const pageMeta = buildFloorListingPageMeta("actress");
 
 export const metadata: Metadata = pageMeta.metadata;
 
 export default async function ActressPage() {
+  requireActressHub();
   const [{ items: actresses }, featured, pickup, newest, ranking] = await Promise.all([
     fetchActressesPage({ page: 1, hits: 30 }),
     fetchFeaturedActress(),

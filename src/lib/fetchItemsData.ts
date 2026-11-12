@@ -101,6 +101,11 @@ async function fetchNameFacetFromItems(
   return flattenPersonNameFacets(data ?? [], column);
 }
 
+/** next build の prerender 中は重いファセット取得を省略する */
+function defaultIncludeFacets(): boolean {
+  return process.env.NEXT_PHASE !== "phase-production-build";
+}
+
 export async function fetchItemsFromDb(
   type: FetchItemsType,
   filters?: {
@@ -111,6 +116,8 @@ export async function fetchItemsFromDb(
     directors?: string[];
     limit?: number;
     page?: number;
+    /** false なら作品一覧のみ。未指定時は production build 中だけ false */
+    includeFacets?: boolean;
   }
 ): Promise<FetchItemsResult> {
   const site = getSiteConfig();
@@ -126,6 +133,7 @@ export async function fetchItemsFromDb(
   const limit = filters?.limit ?? 30;
   const page = filters?.page ?? 1;
   const offset = (page - 1) * limit;
+  const includeFacets = filters?.includeFacets ?? defaultIncludeFacets();
 
   const empty: FetchItemsResult = {
     items: [],
@@ -139,6 +147,54 @@ export async function fetchItemsFromDb(
 
   try {
     const { service, floor } = typeMapping[type];
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let query: any = supabase
+      .from("vw_posted_dmm_items")
+      .select("*")
+      .eq("service", service)
+      .eq("floor", floor);
+
+    if (genres.length > 0) query = query.overlaps("genres", genres);
+    if (makers.length > 0) query = query.in("maker", makers);
+    if (series.length > 0) query = query.in("series", series);
+
+    if (actresses.length > 0) {
+      query = query.or(
+        actresses
+          .map((a) => sanitizeFilterName(a))
+          .filter(Boolean)
+          .map((a) => `actress.ilike.%${a}%`)
+          .join(","),
+      );
+    }
+    if (directors.length > 0) {
+      query = query.or(
+        directors
+          .map((d) => sanitizeFilterName(d))
+          .filter(Boolean)
+          .map((d) => `director.ilike.%${d}%`)
+          .join(","),
+      );
+    }
+
+    const { data: itemData, error: itemError } = await query
+      .order("created_at", { ascending: false })
+      .range(offset, offset + limit - 1);
+    if (itemError) throw itemError;
+
+    if (!includeFacets) {
+      return {
+        items: withAffiliateUrlsList(itemData || []),
+        genres: [],
+        makers: [],
+        series: [],
+        actresses: [],
+        directors: [],
+        hasMore: (itemData?.length ?? 0) === limit,
+      };
+    }
+
     const includePeopleFacets =
       floor === typeMapping.digital_videoa.floor ||
       floor === typeMapping.ebook_photo.floor;
@@ -203,41 +259,6 @@ export async function fetchItemsFromDb(
                 })
           : Promise.resolve([] as string[]),
       ]);
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let query: any = supabase
-      .from("vw_posted_dmm_items")
-      .select("*")
-      .eq("service", service)
-      .eq("floor", floor);
-
-    if (genres.length > 0) query = query.overlaps("genres", genres);
-    if (makers.length > 0) query = query.in("maker", makers);
-    if (series.length > 0) query = query.in("series", series);
-
-    if (actresses.length > 0) {
-      query = query.or(
-        actresses
-          .map((a) => sanitizeFilterName(a))
-          .filter(Boolean)
-          .map((a) => `actress.ilike.%${a}%`)
-          .join(","),
-      );
-    }
-    if (directors.length > 0) {
-      query = query.or(
-        directors
-          .map((d) => sanitizeFilterName(d))
-          .filter(Boolean)
-          .map((d) => `director.ilike.%${d}%`)
-          .join(","),
-      );
-    }
-
-    const { data: itemData, error: itemError } = await query
-      .order("created_at", { ascending: false })
-      .range(offset, offset + limit - 1);
-    if (itemError) throw itemError;
 
     return {
       items: withAffiliateUrlsList(itemData || []),
