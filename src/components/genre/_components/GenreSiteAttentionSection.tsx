@@ -48,7 +48,7 @@ export default function GenreSiteAttentionSection({
               <span className="text-sm font-bold text-sky-400">#{genre.sort}</span>
               <Link
                 href={`/${floor}/genre/${genre.genre_id}`}
-                className="font-medium text-neutral-100 hover:text-rose-300"
+                className="font-medium text-neutral-100 hover:text-site-accent"
               >
                 {genre.genres_name}
               </Link>

@@ -43,8 +43,8 @@ function ChampionCard({ entry }: { entry: RankingHubChampion }) {
           )}
         </div>
         <div className="p-2.5">
-          <p className="text-xs font-semibold text-rose-400">{entry.title}</p>
-          <p className="mt-1 line-clamp-2 text-xs leading-snug text-neutral-200 group-hover:text-rose-200">
+          <p className="text-xs font-semibold text-site-accent">{entry.title}</p>
+          <p className="mt-1 line-clamp-2 text-xs leading-snug text-neutral-200 group-hover:text-site-accent">
             {item?.title ?? "集計中"}
           </p>
         </div>
@@ -71,7 +71,7 @@ function HubFloorStatCard({ stat }: { stat: RankingHubFloorStat }) {
       ) : null}
       <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-neutral-300">
         {stat.newEntryCount > 0 ? (
-          <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-rose-200">
+          <span className="rounded-full bg-site-primary/15 px-2 py-0.5 text-site-accent">
             初登場 {stat.newEntryCount}
           </span>
         ) : null}
@@ -94,7 +94,7 @@ function HubHighlightCard({ item }: { item: RankingHubHighlight }) {
   return (
     <Link
       href={item.detailHref}
-      className="block min-w-[14rem] shrink-0 snap-start rounded-xl border border-white/10 bg-neutral-900 px-3 py-3 transition hover:border-rose-500/30"
+      className="block min-w-[14rem] shrink-0 snap-start rounded-xl border border-white/10 bg-neutral-900 px-3 py-3 transition hover:border-site-primary/30"
     >
       <div className="mb-1 flex items-center gap-2 text-[11px]">
         <span className="font-semibold text-neutral-300">
@@ -106,7 +106,7 @@ function HubHighlightCard({ item }: { item: RankingHubHighlight }) {
             +{item.rankDiff}
           </span>
         ) : (
-          <span className="inline-flex items-center gap-0.5 text-rose-300">
+          <span className="inline-flex items-center gap-0.5 text-site-accent">
             <Sparkles size={11} aria-hidden />
             NEW
           </span>
@@ -129,7 +129,7 @@ const RANKING_TYPES = [
     href: "/ranking/likes",
     title: "いいね数",
     desc: "直近7日間のユーザーいいね",
-    accent: "from-rose-600/20 to-neutral-900",
+    accent: "from-site-primary/20 to-neutral-900",
   },
   {
     href: "/ranking/videoa/weekly",
@@ -221,7 +221,7 @@ export default function RankingHubContent({
           )}
           {newHighlights.length > 0 && (
             <div>
-              <h3 className="mb-2 text-sm font-semibold text-rose-300">初登場</h3>
+              <h3 className="mb-2 text-sm font-semibold text-site-accent">初登場</h3>
               <div className="overflow-x-auto no-scrollbar snap-x">
                 <div className="flex gap-3 pb-1">
                   {newHighlights.map((item) => (
@@ -246,11 +246,11 @@ export default function RankingHubContent({
             <Link
               key={t.href}
               href={t.href}
-              className={`rounded-2xl border border-white/10 bg-linear-to-br ${t.accent} p-5 transition hover:-translate-y-0.5 hover:border-rose-500/30`}
+              className={`rounded-2xl border border-white/10 bg-linear-to-br ${t.accent} p-5 transition hover:-translate-y-0.5 hover:border-site-primary/30`}
             >
               <h3 className="font-bold text-neutral-100">{t.title}</h3>
               <p className="mt-2 text-sm text-neutral-400">{t.desc}</p>
-              <span className="mt-3 inline-block text-sm font-medium text-rose-400">
+              <span className="mt-3 inline-block text-sm font-medium text-site-accent">
                 見る →
               </span>
             </Link>
@@ -297,7 +297,7 @@ export default function RankingHubContent({
             </ul>
           </div>
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-rose-400">いいね数</h3>
+            <h3 className="mb-3 text-sm font-semibold text-site-accent">いいね数</h3>
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {RANKING_HUB_DISPLAY_FLOORS.map((g) => (
                 <li key={`l-${g.floor}`}>

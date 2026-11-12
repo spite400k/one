@@ -20,7 +20,7 @@ export default function ActressFaqSection({ faq, actressName }: Props) {
             className="group rounded-xl border border-white/10 bg-neutral-900/50 px-4 py-3 open:bg-neutral-900/80"
           >
             <summary className="cursor-pointer list-none font-medium text-neutral-100 marker:content-none [&::-webkit-details-marker]:hidden">
-              <span className="text-rose-400">Q.</span> {item.question}
+              <span className="text-site-accent">Q.</span> {item.question}
             </summary>
             <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-relaxed text-neutral-300">
               <span className="font-medium text-neutral-400">A.</span> {item.answer}

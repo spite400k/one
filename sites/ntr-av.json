@@ -8,6 +8,11 @@
     "titleSuffix": "｜NTR・寝取りAVナビ",
     "description": "寝取り・寝取られジャンルのAV作品を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
   },
+  "theme": {
+    "primary": "#7c3aed",
+    "primaryHover": "#6d28d9",
+    "accent": "#a78bfa"
+  },
   "dmm": {
     "gridType": "digital_videoa",
     "service": "digital",
@@ -15,12 +20,21 @@
     "homeIsListing": true
   },
   "filters": {
-    "defaultGenreNames": ["寝取り・寝取られ"],
+    "defaultGenreNames": [
+      "寝取り・寝取られ"
+    ],
     "lockGenreFilter": true,
-    "sidebar": ["makers", "series", "actresses", "directors"]
+    "sidebar": [
+      "makers",
+      "series",
+      "actresses",
+      "directors"
+    ]
   },
   "features": {
-    "floors": ["digital_videoa"],
+    "floors": [
+      "digital_videoa"
+    ],
     "showActressHub": true,
     "showMultiFloorHome": false,
     "showGenreIndex": true

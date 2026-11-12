@@ -22,7 +22,7 @@ export default function DarkShelf({ title, emoji, moreHref, items }: Props) {
         </h2>
         <Link
           href={moreHref}
-          className="shrink-0 py-1 text-xs font-medium text-rose-400 underline underline-offset-4 md:text-sm"
+          className="shrink-0 py-1 text-xs font-medium text-site-accent underline underline-offset-4 md:text-sm"
         >
           もっと見る →
         </Link>
@@ -47,7 +47,7 @@ export default function DarkShelf({ title, emoji, moreHref, items }: Props) {
                   className="h-36 w-full object-cover"
                 />
                 {item.isNew && (
-                  <span className="absolute left-1 top-1 rounded bg-rose-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  <span className="absolute left-1 top-1 rounded bg-site-primary px-1.5 py-0.5 text-[10px] font-bold text-white">
                     NEW
                   </span>
                 )}
@@ -56,7 +56,7 @@ export default function DarkShelf({ title, emoji, moreHref, items }: Props) {
                 {item.title}
               </p>
               {item.price != null && (
-                <p className="mt-0.5 text-[11px] font-bold text-rose-400">
+                <p className="mt-0.5 text-[11px] font-bold text-site-accent">
                   ¥{item.price.toLocaleString()}
                 </p>
               )}

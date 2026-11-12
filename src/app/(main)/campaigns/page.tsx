@@ -25,7 +25,7 @@ export default async function CampaignsPage() {
       {autoCampaigns ? (
         <CampaignDiscountSection campaigns={autoCampaigns} />
       ) : (
-        <p className="py-6 text-center text-sm text-rose-400">
+        <p className="py-6 text-center text-sm text-site-accent">
           割引キャンペーン情報の取得に失敗しました。しばらくしてから再度お試しください。
         </p>
       )}

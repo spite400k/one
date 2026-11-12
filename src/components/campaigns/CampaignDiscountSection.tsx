@@ -45,8 +45,8 @@ export default function CampaignDiscountSection({ campaigns }: Props) {
             onClick={() => setActiveTab(tab.key)}
             className={`rounded-full px-4 py-2 text-sm font-medium transition ${
               activeTab === tab.key
-                ? "bg-rose-600 text-white shadow-sm"
-                : "elev-3 text-neutral-300 hover:text-rose-300"
+                ? "bg-site-primary text-white shadow-sm"
+                : "elev-3 text-neutral-300 hover:text-site-accent"
             }`}
           >
             {tab.label}
@@ -64,19 +64,19 @@ export default function CampaignDiscountSection({ campaigns }: Props) {
           >
             <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="rounded-full bg-rose-600 px-3 py-1 text-sm font-bold text-white">
+                <span className="rounded-full bg-site-primary px-3 py-1 text-sm font-bold text-white">
                   {group.discount_percent}% OFF
                 </span>
                 {group.campaign_date_end && (
-                  <span className="text-sm font-medium text-rose-300">
+                  <span className="text-sm font-medium text-site-accent">
                     {new Date(group.campaign_date_end).toLocaleDateString("ja-JP")}
                     まで
                   </span>
                 )}
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-rose-500/20 sm:max-w-xs">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-site-primary/20 sm:max-w-xs">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-red-500 to-rose-500"
+                  className="h-full rounded-full bg-gradient-to-r from-red-500 to-site-primary"
                   style={{ width: `${group.discount_percent}%` }}
                 />
               </div>
@@ -84,7 +84,7 @@ export default function CampaignDiscountSection({ campaigns }: Props) {
 
             {group.campaigns.map((c) => (
               <div key={c.campaign_title} className="mb-6 last:mb-0">
-                <h3 className="mb-3 border-l-4 border-rose-500 pl-3 text-base font-semibold text-neutral-100">
+                <h3 className="mb-3 border-l-4 border-site-primary pl-3 text-base font-semibold text-neutral-100">
                   {c.campaign_title}
                 </h3>
 

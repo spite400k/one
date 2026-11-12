@@ -54,7 +54,7 @@ export default function HeroSpotlight({ item, categoryLabel }: Props) {
             fetchPriority="high"
             unoptimized
             sizes="(max-width: 768px) 85vw, 280px"
-            className="mx-auto h-auto w-auto max-h-[50vh] max-w-[min(280px,85vw)] rounded-xl object-contain shadow-2xl shadow-rose-950/60 ring-1 ring-white/20"
+            className="mx-auto h-auto w-auto max-h-[50vh] max-w-[min(280px,85vw)] rounded-xl object-contain shadow-2xl shadow-site-primary/60 ring-1 ring-white/20"
           />
         </Link>
 
@@ -73,7 +73,7 @@ export default function HeroSpotlight({ item, categoryLabel }: Props) {
             </span>
           )}
           {item.price != null && (
-            <span className="font-bold text-rose-400">
+            <span className="font-bold text-site-accent">
               ¥{item.price.toLocaleString()}
             </span>
           )}
@@ -91,7 +91,7 @@ export default function HeroSpotlight({ item, categoryLabel }: Props) {
               href={item.affiliateUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 rounded-full bg-gradient-to-r from-rose-600 to-pink-500 py-2.5 text-sm font-bold text-white shadow-lg shadow-rose-900/50 transition active:scale-95"
+              className="flex-1 rounded-full bg-gradient-to-r from-site-primary to-site-primary-hover py-2.5 text-sm font-bold text-white shadow-lg shadow-site-primary/50 transition active:scale-95"
               onClick={() => {
                 sendAccessLog({
                   accessType: "click",

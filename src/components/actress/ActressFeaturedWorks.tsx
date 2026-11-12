@@ -59,7 +59,7 @@ export default function ActressFeaturedWorks({ works, actressName }: Props) {
           <WorkImage work={hero} priority className="transition duration-500 group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5">
-            <span className="mb-2 inline-block rounded-full bg-rose-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
+            <span className="mb-2 inline-block rounded-full bg-site-primary px-2.5 py-0.5 text-[11px] font-bold text-white">
               おすすめ No.1
             </span>
             <p className="line-clamp-2 text-lg font-bold text-white md:text-2xl">
@@ -84,7 +84,7 @@ export default function ActressFeaturedWorks({ works, actressName }: Props) {
             <WorkImage work={work} className="transition duration-300 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-3">
-              <span className="text-[10px] font-bold text-rose-300">
+              <span className="text-[10px] font-bold text-site-accent">
                 おすすめ No.{index + 2}
               </span>
               <p className="line-clamp-2 text-sm font-semibold text-white">

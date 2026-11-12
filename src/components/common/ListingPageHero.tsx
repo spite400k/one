@@ -36,7 +36,7 @@ export function ListingIntroLink({
   children: React.ReactNode;
 }) {
   return (
-    <Link href={href} className="text-rose-400 underline hover:text-rose-300">
+    <Link href={href} className="text-site-accent underline hover:text-site-accent">
       {children}
     </Link>
   );

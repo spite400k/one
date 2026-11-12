@@ -31,7 +31,7 @@ export default function CampaignStrip({ campaigns }: Props) {
         </h2>
         <Link
           href="/campaigns"
-          className="shrink-0 py-1 text-xs font-medium text-rose-400 underline underline-offset-4 md:text-sm"
+          className="shrink-0 py-1 text-xs font-medium text-site-accent underline underline-offset-4 md:text-sm"
         >
           すべて見る →
         </Link>
@@ -68,7 +68,7 @@ export default function CampaignStrip({ campaigns }: Props) {
                       className="object-cover"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center bg-gradient-to-br from-rose-600 via-pink-600 to-orange-500">
+                    <div className="flex h-full items-center justify-center bg-gradient-to-br from-site-primary via-site-primary-hover to-orange-500">
                       <span className="text-4xl" aria-hidden>
                         🎉
                       </span>
@@ -77,7 +77,7 @@ export default function CampaignStrip({ campaigns }: Props) {
                   <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/20 to-transparent" />
 
                   <div className="absolute left-2 top-2 flex gap-1.5">
-                    <span className="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white shadow">
+                    <span className="rounded-full bg-site-primary px-2 py-0.5 text-[10px] font-bold text-white shadow">
                       開催中
                     </span>
                     {left != null && left <= 7 && (

@@ -89,7 +89,7 @@ export default async function ActressKanaPage({ params }: Props) {
           <p className="mt-2 text-sm text-neutral-400">
             {label}行の女優・モデルを一覧しています（{actresses.length}名）。
             他の行は
-            <Link href="/actress" className="text-rose-400 underline hover:text-rose-300">
+            <Link href="/actress" className="text-site-accent underline hover:text-site-accent">
               女優一覧トップ
             </Link>
             からも探せます。

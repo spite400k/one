@@ -24,7 +24,7 @@ export default function CampaignsLayout({
         </h1>
       </header>
       <section
-        className="mx-auto mb-8 max-w-6xl rounded-2xl border border-rose-500/30 bg-gradient-to-br from-rose-500/10 via-neutral-900 to-orange-500/10 px-4 py-6 leading-relaxed text-neutral-300 sm:px-6"
+        className="mx-auto mb-8 max-w-6xl rounded-2xl border border-site-primary/30 bg-gradient-to-br from-site-primary/10 via-neutral-900 to-orange-500/10 px-4 py-6 leading-relaxed text-neutral-300 sm:px-6"
         aria-labelledby="campaigns-page-intro-heading"
       >
         <h2 id="campaigns-page-intro-heading" className="mb-3 text-lg font-semibold text-neutral-100">
@@ -39,15 +39,15 @@ export default function CampaignsLayout({
         </p>
         <p className="text-sm sm:text-base text-neutral-400">
           特典内容・対象期間・価格は変更されることがあります。購入前は必ず公式サイトの表示をご確認ください。新着作品の流れだけを追いたい場合は
-          <Link href="/new" className="text-rose-400 underline hover:text-rose-300">
+          <Link href="/new" className="text-site-accent underline hover:text-site-accent">
             新着一覧
           </Link>
           、ジャンル内の人気作を知りたい場合は
-          <Link href="/ranking/videoa/weekly" className="text-rose-400 underline hover:text-rose-300">
+          <Link href="/ranking/videoa/weekly" className="text-site-accent underline hover:text-site-accent">
             週間ランキング
           </Link>
           、月額での見放題・ポイント特典は
-          <Link href="/dmm-premium" className="text-rose-400 underline hover:text-rose-300">
+          <Link href="/dmm-premium" className="text-site-accent underline hover:text-site-accent">
             DMMプレミアム
           </Link>
           も参照できます。

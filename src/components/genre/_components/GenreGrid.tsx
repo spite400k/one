@@ -32,7 +32,7 @@ function RankBadge({ rank }: { rank: number }) {
   };
 
   return (
-    <span className="flex items-center gap-1 text-sm font-bold text-rose-400">
+    <span className="flex items-center gap-1 text-sm font-bold text-site-accent">
       {map[rank] ?? `#${rank}`}
     </span>
   );
@@ -48,7 +48,7 @@ function RankDiffBadge({
 }) {
   if (isNew) {
     return (
-      <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-xs font-bold text-rose-300">
+      <span className="rounded bg-site-primary/20 px-1.5 py-0.5 text-xs font-bold text-site-accent">
         NEW
       </span>
     );
@@ -87,7 +87,7 @@ export default function GenreGrid({
         return (
           <section
             key={genre.genre_id}
-            className={`elev-1 p-5 ${isTop3 ? "ring-1 ring-rose-500/25" : ""}`}
+            className={`elev-1 p-5 ${isTop3 ? "ring-1 ring-site-primary/25" : ""}`}
           >
             {/* ヘッダー */}
             <div className="mb-4 flex items-center justify-between">
@@ -144,7 +144,7 @@ export default function GenreGrid({
             <div className="mt-4 sm:flex justify-end">
               <Link
                 href={`/${category}/genre/${genre.genre_id}`}
-                className="text-base font-bold text-rose-400 transition hover:text-rose-300 hover:underline"
+                className="text-base font-bold text-site-accent transition hover:text-site-accent hover:underline"
               >
                 {genre.genres_name}のジャンルをもっと見る →
               </Link>

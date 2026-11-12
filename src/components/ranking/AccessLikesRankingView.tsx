@@ -105,7 +105,7 @@ function AccessLikesCard({
           </div>
         )}
         <div className="mt-auto flex items-center gap-2 pt-2">
-          <p className="text-lg font-bold text-rose-400">
+          <p className="text-lg font-bold text-site-accent">
             ¥{item.price.toLocaleString()}
           </p>
           {discount != null && (

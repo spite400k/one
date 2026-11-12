@@ -85,15 +85,15 @@ export default async function ActressPage() {
               </p>
               <p className="mb-3 sm:text-base">
                 気になる女優を選び、人気作や新着作を比較したうえで、FANZA公式の無料サンプル動画や購入ページへ進めます。動画作品の探索は
-                <Link href="/videoa" className="text-rose-400 underline hover:text-rose-300">
+                <Link href="/videoa" className="text-site-accent underline hover:text-site-accent">
                   動画(AV)一覧
                 </Link>
                 、週間の人気作は
-                <Link href="/ranking/videoa/weekly" className="text-rose-400 underline hover:text-rose-300">
+                <Link href="/ranking/videoa/weekly" className="text-site-accent underline hover:text-site-accent">
                   週間ランキング
                 </Link>
                 、女優の人気傾向は
-                <Link href="/ranking/actress/access" className="text-rose-400 underline hover:text-rose-300">
+                <Link href="/ranking/actress/access" className="text-site-accent underline hover:text-site-accent">
                   女優ランキング
                 </Link>
                 からも辿れます。

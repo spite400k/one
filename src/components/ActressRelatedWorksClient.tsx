@@ -43,7 +43,7 @@ export default function ActressRelatedWorksClient({ actorId }: Props) {
     return <p className="mt-2 text-neutral-400">作品情報を読み込み中…</p>;
   }
   if (error) {
-    return <p className="mt-2 text-rose-400">{error}</p>;
+    return <p className="mt-2 text-site-accent">{error}</p>;
   }
   if (!works.length) {
     return <p className="mt-2 text-neutral-400">作品情報が見つかりません。</p>;
@@ -71,7 +71,7 @@ export default function ActressRelatedWorksClient({ actorId }: Props) {
                 sizes="(max-width: 768px) 100px, (max-width: 1024px) 125px, 150px"
               />
             </div>
-            <p className="mt-1 line-clamp-2 text-center text-sm transition-colors group-hover:text-pink-400">
+            <p className="mt-1 line-clamp-2 text-center text-sm transition-colors group-hover:text-site-accent">
               {work.title}
             </p>
           </div>

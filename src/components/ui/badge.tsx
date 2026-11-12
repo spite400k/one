@@ -29,7 +29,7 @@ const variantStyles: Record<BadgeVariant, string> = {
   maker:
     "border border-violet-500/50 bg-violet-500/15 text-violet-200 shadow-sm shadow-black/20",
   actress:
-    "border border-pink-500/50 bg-pink-500/15 text-pink-200 shadow-sm shadow-black/20",
+    "border border-site-primary/50 bg-site-primary/15 text-site-accent shadow-sm shadow-black/20",
   series:
     "border border-amber-500/50 bg-amber-500/15 text-amber-200 shadow-sm shadow-black/20",
   meta: "border border-white/20 bg-neutral-700 text-neutral-100 shadow-sm shadow-black/20",

@@ -117,14 +117,14 @@ async function GenreListingHome() {
               同じ一覧は
               <Link
                 href={floorHref}
-                className="text-rose-400 underline hover:text-rose-300"
+                className="text-site-accent underline hover:text-site-accent"
               >
                 {typeMapping[gridType].label.ja}フロア
               </Link>
               からも閲覧できます。人気傾向は
               <Link
                 href={`/ranking/${site.dmm.floor}/weekly`}
-                className="text-rose-400 underline hover:text-rose-300"
+                className="text-site-accent underline hover:text-site-accent"
               >
                 週間ランキング
               </Link>
@@ -234,7 +234,7 @@ export default async function HomePage() {
         />
       ))}
 
-      <h1 className="mb-2 px-4 pt-3 bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300 bg-clip-text text-center text-sm font-bold tracking-wide text-transparent md:text-base">
+      <h1 className="mb-2 px-4 pt-3 bg-gradient-to-r from-site-primary via-site-primary-hover to-amber-300 bg-clip-text text-center text-sm font-bold tracking-wide text-transparent md:text-base">
         {h1Text}
       </h1>
       <HomeKeywordLinks />

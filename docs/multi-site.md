@@ -21,6 +21,7 @@
 2. 少なくとも次を変更する
    - `id`
    - `brand.name` / `shortName` / `titleSuffix` / `description`
+   - `theme.primary` / `primaryHover` / `accent`（`#RRGGBB`。CTA・選択色・リンク）
    - `filters.defaultGenreNames`（例: `["人妻・主婦"]`）
    - 必要なら `dmm.gridType` / `service` / `floor`
 3. `src/lib/siteConfig.ts` の `SITE_REGISTRY` に JSON を import して登録する
@@ -44,6 +45,7 @@ DMM_AFFILIATE_ID=...
 - `features.floors` に無いフロアの API リクエストは 403
 - `homeIsListing: true` のときホーム `/` が固定ジャンル一覧になる
 - sitemap / `generate:content` も同じ `SITE_ID` と固定ジャンルで絞り込む
+- `theme` は `<html>` の CSS 変数（`--site-primary` 等）に載り、Tailwind の `bg-site-primary` / `text-site-accent` などで参照する
 
 ## ローカル起動
 

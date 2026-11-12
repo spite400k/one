@@ -39,7 +39,7 @@ export default function ActiveFilterChips({
           <button
             type="button"
             onClick={clearAll}
-            className="text-xs text-rose-400 hover:text-rose-300"
+            className="text-xs text-site-accent hover:text-site-accent"
           >
             すべて解除
           </button>
@@ -49,7 +49,7 @@ export default function ActiveFilterChips({
         {lockedLabels.map((label) => (
           <li
             key={`locked-${label}`}
-            className="rounded-full bg-rose-500/15 px-2.5 py-1 text-xs text-rose-300 ring-1 ring-rose-500/30"
+            className="rounded-full bg-site-primary/15 px-2.5 py-1 text-xs text-site-accent ring-1 ring-site-primary/30"
           >
             {label}
           </li>
@@ -65,7 +65,7 @@ export default function ActiveFilterChips({
               >
                 <span className="text-neutral-500">{group.label}</span>
                 <span>{value}</span>
-                <span aria-hidden className="text-rose-300">
+                <span aria-hidden className="text-site-accent">
                   ×
                 </span>
               </button>

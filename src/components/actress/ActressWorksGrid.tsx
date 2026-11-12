@@ -27,7 +27,7 @@ export default function ActressWorksGrid({ works, actressName }: Props) {
           rel={productDiscoveryRel(work)}
           className="group"
         >
-          <div className="overflow-hidden rounded-xl bg-neutral-900 ring-1 ring-white/10 transition hover:ring-rose-500/30">
+          <div className="overflow-hidden rounded-xl bg-neutral-900 ring-1 ring-white/10 transition hover:ring-site-primary/30">
             <div className="relative aspect-[3/4] w-full overflow-hidden">
               <Image
                 src={resolveDmmImageUrl(work.image_small_url, work.image_large_url)}
@@ -39,7 +39,7 @@ export default function ActressWorksGrid({ works, actressName }: Props) {
                 sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 180px"
               />
             </div>
-            <p className="line-clamp-2 px-2 py-2 text-center text-xs text-neutral-200 transition group-hover:text-rose-300 sm:text-sm">
+            <p className="line-clamp-2 px-2 py-2 text-center text-xs text-neutral-200 transition group-hover:text-site-accent sm:text-sm">
               {work.title}
             </p>
           </div>

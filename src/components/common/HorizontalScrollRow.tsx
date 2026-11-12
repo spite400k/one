@@ -48,7 +48,7 @@ export default function HorizontalScrollRow({
       aria-label={ariaLabel}
       tabIndex={0}
       className={cn(
-        "horizontal-scroll-row w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain scroll-smooth scroll-px-4 pb-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40",
+        "horizontal-scroll-row w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain scroll-smooth scroll-px-4 pb-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-site-primary/40",
         className,
       )}
     >

@@ -31,12 +31,12 @@ export default function ActressMagazineHero({ actress }: Props) {
 
       <div className="relative z-10 flex flex-col gap-5 p-5 md:flex-row md:items-stretch md:gap-8 md:p-8">
         <div className="flex min-w-0 flex-1 flex-col justify-center">
-          <span className="mb-3 inline-flex w-fit items-center gap-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 px-3 py-1 text-xs font-extrabold text-white shadow-lg shadow-rose-900/40">
+          <span className="mb-3 inline-flex w-fit items-center gap-1 rounded-full bg-gradient-to-r from-site-primary to-site-primary-hover px-3 py-1 text-xs font-extrabold text-white shadow-lg shadow-site-primary/40">
             注目の女優
           </span>
 
           <div className="mb-3 flex items-center gap-3">
-            <div className="relative h-14 w-11 shrink-0 overflow-hidden rounded-lg ring-2 ring-rose-500/30">
+            <div className="relative h-14 w-11 shrink-0 overflow-hidden rounded-lg ring-2 ring-site-primary/30">
               <Image
                 src={faceUrl}
                 alt={actress.name}
@@ -51,7 +51,7 @@ export default function ActressMagazineHero({ actress }: Props) {
               <h2 className="text-2xl font-bold text-neutral-50 md:text-3xl">
                 <Link
                   href={`/actress/${actress.actress_id}`}
-                  className="transition-colors hover:text-rose-300"
+                  className="transition-colors hover:text-site-accent"
                 >
                   {actress.name}
                 </Link>
@@ -64,12 +64,12 @@ export default function ActressMagazineHero({ actress }: Props) {
 
           {work ? (
             <div className="mb-4">
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-rose-400">
+              <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-site-accent">
                 最新作
               </p>
               <Link
                 href={`/${work.floor}/${work.content_id}`}
-                className="line-clamp-2 text-sm font-medium text-neutral-200 transition hover:text-rose-300 md:text-base"
+                className="line-clamp-2 text-sm font-medium text-neutral-200 transition hover:text-site-accent md:text-base"
               >
                 {work.title}
               </Link>
@@ -83,7 +83,7 @@ export default function ActressMagazineHero({ actress }: Props) {
           <div className="flex flex-wrap gap-3">
             <Link
               href={`/actress/${actress.actress_id}`}
-              className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-rose-900/30 transition hover:bg-rose-500"
+              className="rounded-lg bg-site-primary px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-site-primary/30 transition hover:bg-site-primary-hover"
             >
               プロフィールを見る
             </Link>
@@ -120,7 +120,7 @@ export default function ActressMagazineHero({ actress }: Props) {
                 className="object-cover transition duration-500 group-hover:scale-105"
                 priority
               />
-              <span className="absolute left-2 top-2 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white">
+              <span className="absolute left-2 top-2 rounded-full bg-site-primary px-2 py-0.5 text-[10px] font-bold text-white">
                 最新作
               </span>
             </div>

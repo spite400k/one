@@ -25,7 +25,7 @@ export default function GenreTop10Tabs({ shelves }: Props) {
       <div className="sticky top-0 z-30 -mx-4 border-b border-white/5 bg-neutral-950/90 px-4 py-2 backdrop-blur md:top-24 md:mx-0 md:rounded-full md:border md:border-white/10">
         <div className="flex min-w-0 items-center gap-2 overflow-x-auto no-scrollbar">
           <span className="mr-1 shrink-0 text-sm font-extrabold tracking-wide text-neutral-400">
-            今週の<span className="text-rose-400">TOP10</span>
+            今週の<span className="text-site-accent">TOP10</span>
           </span>
           {shelves.map((s) => {
             const active = s.key === current.key;
@@ -35,7 +35,7 @@ export default function GenreTop10Tabs({ shelves }: Props) {
                 onClick={() => setActiveKey(s.key)}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
                   active
-                    ? "bg-gradient-to-r from-rose-600 to-pink-500 text-white shadow-lg shadow-rose-900/40"
+                    ? "bg-gradient-to-r from-site-primary to-site-primary-hover text-white shadow-lg shadow-site-primary/40"
                     : "bg-neutral-800/80 text-neutral-300 active:scale-95"
                 }`}
               >
@@ -63,7 +63,7 @@ export default function GenreTop10Tabs({ shelves }: Props) {
       <div className="mt-3 flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-sm">
         <Link
           href={current.rankingHref}
-          className="font-medium text-rose-400 underline underline-offset-4 active:text-rose-300"
+          className="font-medium text-site-accent underline underline-offset-4 active:text-site-accent"
         >
           {current.label}ランキングをすべて見る →
         </Link>
@@ -134,7 +134,7 @@ function RankCard({ item }: { item: ShowcaseItem }) {
             className="h-36 w-full object-cover"
           />
           {item.isNew ? (
-            <span className="absolute left-1.5 top-1.5 rounded bg-rose-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+            <span className="absolute left-1.5 top-1.5 rounded bg-site-primary px-1.5 py-0.5 text-[10px] font-bold text-white">
               初登場
             </span>
           ) : (item.rankDiff ?? 0) > 0 ? (
@@ -152,7 +152,7 @@ function RankCard({ item }: { item: ShowcaseItem }) {
             <span className="text-amber-400">★ {item.reviewAverage.toFixed(1)}</span>
           )}
           {item.price != null && (
-            <span className="font-bold text-rose-400">
+            <span className="font-bold text-site-accent">
               ¥{item.price.toLocaleString()}
             </span>
           )}

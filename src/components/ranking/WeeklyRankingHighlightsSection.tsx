@@ -28,7 +28,7 @@ function HighlightCard({
   return (
     <Link
       href={href}
-      className="group flex w-[10.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-white/10 bg-neutral-900/80 transition hover:-translate-y-0.5 hover:border-rose-500/30 hover:shadow-lg hover:shadow-black/40 sm:w-[11.5rem]"
+      className="group flex w-[10.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-white/10 bg-neutral-900/80 transition hover:-translate-y-0.5 hover:border-site-primary/30 hover:shadow-lg hover:shadow-black/40 sm:w-[11.5rem]"
     >
       <div className="relative aspect-[2/3] w-full overflow-hidden bg-neutral-800">
         <Image
@@ -45,7 +45,7 @@ function HighlightCard({
         <div className="absolute right-2 top-2">{badge}</div>
       </div>
       <div className="flex flex-1 flex-col p-2.5">
-        <p className="line-clamp-2 text-xs font-semibold leading-snug text-neutral-100 group-hover:text-rose-300">
+        <p className="line-clamp-2 text-xs font-semibold leading-snug text-neutral-100 group-hover:text-site-accent">
           {item.title}
         </p>
       </div>
@@ -80,7 +80,7 @@ function HighlightRow({
       className={`rounded-2xl border border-white/10 p-4 sm:p-5 ${ringClass}`}
     >
       <div className="mb-3 flex items-start gap-2">
-        <span className="mt-0.5 text-rose-400">{icon}</span>
+        <span className="mt-0.5 text-site-accent">{icon}</span>
         <div>
           <h2 id={id} className="text-base font-bold text-neutral-100 sm:text-lg">
             {title}
@@ -137,11 +137,11 @@ export default function WeeklyRankingHighlightsSection({ items, gridType }: Prop
         title="今週の初登場"
         description="今週チャートに初めて入った作品（4位以下）。新顔の注目作をチェック。"
         icon={<Sparkles size={18} aria-hidden />}
-        ringClass="bg-rose-950/20 ring-1 ring-rose-500/20"
+        ringClass="bg-site-primary/20 ring-1 ring-site-primary/20"
         items={newcomers}
         gridType={gridType}
         renderBadge={() => (
-          <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-bold uppercase text-white">
+          <span className="rounded-full bg-site-primary px-2 py-0.5 text-[10px] font-bold uppercase text-white">
             NEW
           </span>
         )}

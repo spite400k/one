@@ -126,7 +126,7 @@ export default function RelatedCarousel({
                 {actressProfileId ? (
                   <Link
                     href={`/actress/${actressProfileId}`}
-                    className="text-rose-400 hover:underline"
+                    className="text-site-accent hover:underline"
                   >
                     {displayLabel}
                   </Link>
@@ -148,7 +148,7 @@ export default function RelatedCarousel({
         {type === "actress" && actressProfileId ? (
           <Link
             href={`/actress/${actressProfileId}`}
-            className="text-sm text-rose-400 hover:underline"
+            className="text-sm text-site-accent hover:underline"
           >
             プロフィールを見る →
           </Link>

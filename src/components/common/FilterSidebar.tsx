@@ -24,7 +24,7 @@ function CheckboxList({ label, items, selected, setSelected }: CheckboxListProps
               <label
                 className={`flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-sm transition ${
                   isChecked
-                    ? "bg-rose-500/15 text-rose-300 ring-1 ring-rose-500/30"
+                    ? "bg-site-primary/15 text-site-accent ring-1 ring-site-primary/30"
                     : "text-neutral-300 hover:bg-neutral-800 hover:text-neutral-100"
                 }`}
               >
@@ -38,7 +38,7 @@ function CheckboxList({ label, items, selected, setSelected }: CheckboxListProps
                         : [...selected, item]
                     )
                   }
-                  className="mt-0.5 shrink-0 accent-rose-500"
+                  className="mt-0.5 shrink-0 accent-site-primary"
                 />
                 <span className="leading-snug">{item}</span>
               </label>
@@ -58,7 +58,7 @@ function CheckboxList({ label, items, selected, setSelected }: CheckboxListProps
       <button
         type="button"
         onClick={() => setSelected([])}
-        className="ml-2 mt-1 text-xs text-rose-400 hover:text-rose-300"
+        className="ml-2 mt-1 text-xs text-site-accent hover:text-site-accent"
       >
         解除
       </button>
@@ -128,7 +128,7 @@ function FilterBody({
             {lockedGenreLabels.map((label) => (
               <li
                 key={label}
-                className="rounded-md bg-rose-500/15 px-2 py-1.5 text-sm text-rose-300 ring-1 ring-rose-500/30"
+                className="rounded-md bg-site-primary/15 px-2 py-1.5 text-sm text-site-accent ring-1 ring-site-primary/30"
               >
                 {label}
               </li>
@@ -277,10 +277,10 @@ export default function FilterSidebar({
         type="button"
         className="
           fixed top-22 right-2 z-50 md:hidden
-          rounded-full bg-gradient-to-r from-rose-600 to-pink-500
-          px-4 py-2 font-semibold text-white shadow-lg shadow-rose-900/40
+          rounded-full bg-gradient-to-r from-site-primary to-site-primary-hover
+          px-4 py-2 font-semibold text-white shadow-lg shadow-site-primary/40
           transition hover:scale-105 hover:shadow-xl
-          focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-offset-2 focus:ring-offset-neutral-950
+          focus:outline-none focus:ring-2 focus:ring-site-accent focus:ring-offset-2 focus:ring-offset-neutral-950
         "
         onClick={() => setIsOpen(true)}
       >

@@ -128,7 +128,7 @@ export default function ManualCampaignsSection({
         {showViewAllLink && (
           <Link
             href="/campaigns"
-            className="shrink-0 text-sm font-medium text-rose-400 underline underline-offset-2 transition hover:text-rose-300"
+            className="shrink-0 text-sm font-medium text-site-accent underline underline-offset-2 transition hover:text-site-accent"
           >
             すべてのセールを見る
           </Link>

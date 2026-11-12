@@ -42,7 +42,7 @@ export default function StoriesRow() {
             title={"title" in s ? s.title : s.label}
             className="flex w-[3.75rem] shrink-0 flex-col items-center gap-1 active:scale-95 transition"
           >
-            <span className="rounded-full bg-gradient-to-tr from-rose-600 via-pink-500 to-amber-400 p-[2.5px]">
+            <span className="rounded-full bg-gradient-to-tr from-site-primary via-site-primary-hover to-amber-400 p-[2.5px]">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-neutral-900 text-lg ring-2 ring-neutral-950">
                 {s.emoji}
               </span>

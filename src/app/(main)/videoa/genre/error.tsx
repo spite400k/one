@@ -28,7 +28,7 @@ export default function Error({
       <div className="flex justify-center gap-4">
         <button
           onClick={() => reset()}
-          className="px-6 py-2 rounded bg-rose-600 text-white hover:bg-rose-500"
+          className="px-6 py-2 rounded bg-site-primary text-white hover:bg-site-primary-hover"
         >
           再読み込み
         </button>

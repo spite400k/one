@@ -31,7 +31,7 @@ function getScoreTierStyle(score: number | undefined) {
   if (score >= 90) {
     return {
       container:
-        "rounded-xl border border-fuchsia-500/45 bg-linear-to-br from-fuchsia-500/25 via-rose-500/15 to-pink-500/15 shadow-md shadow-fuchsia-500/20 ring-1 ring-fuchsia-400/25",
+        "rounded-xl border border-fuchsia-500/45 bg-linear-to-br from-fuchsia-500/25 via-site-primary/15 to-site-primary-hover/15 shadow-md shadow-fuchsia-500/20 ring-1 ring-fuchsia-400/25",
       label: "text-fuchsia-300/85",
       score: "text-fuchsia-200",
       denominator: "text-fuchsia-400/65",

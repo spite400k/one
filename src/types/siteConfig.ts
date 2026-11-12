@@ -13,6 +13,16 @@ export interface SiteBrandConfig {
   description: string;
 }
 
+/** Per-site accent palette (CTA / selection / links). Dark base stays shared. */
+export interface SiteThemeConfig {
+  /** Main CTA and selected surfaces (hex) */
+  primary: string;
+  /** Hover / pressed CTA (hex) */
+  primaryHover: string;
+  /** Soft text / link accents (hex) */
+  accent: string;
+}
+
 export interface SiteDmmConfig {
   gridType: SiteFloorKey;
   service: string;
@@ -38,6 +48,7 @@ export interface SiteFeaturesConfig {
 export interface SiteConfig {
   id: string;
   brand: SiteBrandConfig;
+  theme: SiteThemeConfig;
   dmm: SiteDmmConfig;
   filters: SiteFiltersConfig;
   features: SiteFeaturesConfig;

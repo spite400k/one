@@ -65,11 +65,11 @@ export default async function ActressAccessRankingPage() {
           プロフィール・出演作品は各女優ページから確認できます。
         </p>
         <p className="mt-3 text-sm">
-          <Link href="/actress" className="text-rose-400 underline hover:text-rose-300">
+          <Link href="/actress" className="text-site-accent underline hover:text-site-accent">
             女優一覧へ
           </Link>
           <span className="mx-2 text-neutral-600">|</span>
-          <Link href="/ranking/access" className="text-rose-400 underline hover:text-rose-300">
+          <Link href="/ranking/access" className="text-site-accent underline hover:text-site-accent">
             作品アクセスランキング
           </Link>
         </p>
