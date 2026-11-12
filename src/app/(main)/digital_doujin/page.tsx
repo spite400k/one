@@ -6,6 +6,7 @@ import {
   generateCollectionJsonLd,
   generateBreadcrumbJsonLd,
 } from "@/lib/metadata";
+import { requireFloorAllowed } from "@/lib/requireFloorAllowed";
 import { buildFloorListingPageMeta } from "@/lib/seo/floorListingMeta";
 import Breadcrumb from "@/components/common/Breadcrumb";
 import ListingPageHero from "@/components/common/ListingPageHero";
@@ -19,6 +20,7 @@ const pageMeta = buildFloorListingPageMeta("digital_doujin");
 export const metadata: Metadata = pageMeta.metadata;
 
 export default async function DigitalDoujinPage() {
+  requireFloorAllowed("doujin_digital_doujin");
   const data: FetchItemsResult = await fetchItemsFromDb("doujin_digital_doujin", {
     limit: 30,
   });

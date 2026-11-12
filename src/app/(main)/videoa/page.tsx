@@ -7,6 +7,7 @@ import {
   generateCollectionJsonLd,
   generateBreadcrumbJsonLd,
 } from "@/lib/metadata";
+import { requireFloorAllowed } from "@/lib/requireFloorAllowed";
 import { buildFloorListingPageMeta } from "@/lib/seo/floorListingMeta";
 import Breadcrumb from "@/components/common/Breadcrumb";
 import ListingPageHero from "@/components/common/ListingPageHero";
@@ -20,6 +21,7 @@ const pageMeta = buildFloorListingPageMeta("videoa");
 export const metadata: Metadata = pageMeta.metadata;
 
 export default async function VideoaPage() {
+  requireFloorAllowed("digital_videoa");
   const data: FetchItemsResult = await fetchItemsFromDb("digital_videoa", {
     limit: 30,
   });

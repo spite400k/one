@@ -10,6 +10,7 @@ import GenreTrendingSection from "@/components/genre/_components/GenreTrendingSe
 import { fetchGenrePageData, fetchGenreTopByDate, fetchGenreWeekList } from "@/lib/fetchGenreTop";
 import { getGenreItemLayout } from "@/lib/genre/genreItemLayout";
 import { formatGenreWeekLabel } from "@/lib/genre/weeklyGenreRanking";
+import { requireFloorAllowed } from "@/lib/requireFloorAllowed";
 import type { GenreListingGridType } from "@/lib/seo/genreListingMetadata";
 import { typeMapping } from "@/lib/typeMapping";
 
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export default async function GenreWeeklyIndexPage({ gridType }: Props) {
+  requireFloorAllowed(gridType);
   const cfg = typeMapping[gridType];
   const pageData = await fetchGenrePageData(gridType);
   const recentWeeks = await fetchGenreWeekList(cfg.service, cfg.floor, 12);
@@ -100,6 +102,7 @@ interface ArchiveProps {
 }
 
 export async function GenreWeeklyArchivePage({ gridType, date }: ArchiveProps) {
+  requireFloorAllowed(gridType);
   const cfg = typeMapping[gridType];
   const itemLayout = getGenreItemLayout(cfg.floor);
   const match = date.match(/^(\d{4})-w(\d{1,2})$/);

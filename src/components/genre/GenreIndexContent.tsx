@@ -8,6 +8,7 @@ import GenreSiteAttentionSection from "@/components/genre/_components/GenreSiteA
 import GenreTrendingSection from "@/components/genre/_components/GenreTrendingSection";
 import { fetchGenrePageData } from "@/lib/fetchGenreTop";
 import { getGenreItemLayout } from "@/lib/genre/genreItemLayout";
+import { requireFloorAllowed } from "@/lib/requireFloorAllowed";
 import type { GenreListingGridType } from "@/lib/seo/genreListingMetadata";
 import { typeMapping } from "@/lib/typeMapping";
 
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export default async function GenreIndexContent({ gridType }: Props) {
+  requireFloorAllowed(gridType);
   const config = typeMapping[gridType];
   const pageData = await fetchGenrePageData(gridType);
   const itemLayout = getGenreItemLayout(config.floor);

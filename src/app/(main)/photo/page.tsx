@@ -6,6 +6,7 @@ import {
   generateBreadcrumbJsonLd,
   generatePageMeta,
 } from "@/lib/metadata";
+import { requireFloorAllowed } from "@/lib/requireFloorAllowed";
 import Breadcrumb from "@/components/common/Breadcrumb";
 import ListingPageHero from "@/components/common/ListingPageHero";
 import PhotoClient from "./PhotoClient";
@@ -23,6 +24,7 @@ const pageMeta = generatePageMeta({
 export const metadata: Metadata = pageMeta.metadata;
 
 export default async function PhotosPage() {
+  requireFloorAllowed("ebook_photo");
   const data: FetchItemsResult = await fetchItemsFromDb("ebook_photo", { limit: 30 });
 
   const breadcrumbs = [
