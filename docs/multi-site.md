@@ -45,6 +45,9 @@ DMM_AFFILIATE_ID=...
 - `features.floors` に無いフロアの API リクエストは 403
 - `homeIsListing: true` のときホーム `/` が固定ジャンル一覧になる
 - sitemap / `generate:content` も同じ `SITE_ID` と固定ジャンルで絞り込む
+  - 作品 URL は `defaultGenreNames` で overlaps 絞り込み
+  - ジャンル詳細はサイトの固定ジャンルのみ掲載し、ファイル名も `sitemap-genre-<SITE_ID>.xml` に分ける
+  - 無効フロアの旧 `sitemap-*.xml` は生成時に削除する
 - `theme` は `<html>` の CSS 変数（`--site-primary` 等）に載り、Tailwind の `bg-site-primary` / `text-site-accent` などで参照する
 
 ## ローカル起動

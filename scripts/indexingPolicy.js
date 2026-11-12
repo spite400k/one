@@ -236,16 +236,32 @@ export async function fetchWeeklyRankingContentIds(supabase) {
   }
 }
 
-/** 掲載作品ごとの女優出演本数 Map（actress_id 文字列 → 件数） */
-export async function fetchActressWorkCounts(supabase) {
+/**
+ * 掲載作品ごとの女優出演本数 Map（actress_id 文字列 → 件数）。
+ * genreNames 指定時は固定ジャンル作品のみを数える（ジャンル特化サイト用）。
+ * @param {import("@supabase/supabase-js").SupabaseClient} supabase
+ * @param {{ genreNames?: string[] }} [options]
+ */
+export async function fetchActressWorkCounts(supabase, options = {}) {
+  const genreNames = (options.genreNames ?? []).filter(Boolean);
   try {
     const data = await fetchAllRows(
-      () =>
-        supabase
+      () => {
+        let q = supabase
           .from("vw_posted_dmm_items")
           .select("actress_ids")
-          .not("actress_ids", "is", null),
-      { label: "posted items with actress_ids" },
+          .not("actress_ids", "is", null);
+        if (genreNames.length > 0) {
+          q = q.overlaps("genres", genreNames);
+        }
+        return q;
+      },
+      {
+        label:
+          genreNames.length > 0
+            ? `posted items with actress_ids (genres: ${genreNames.join(",")})`
+            : "posted items with actress_ids",
+      },
     );
 
     const counts = new Map();
