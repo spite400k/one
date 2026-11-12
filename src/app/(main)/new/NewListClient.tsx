@@ -6,7 +6,10 @@ import Image from "next/image";
 import { DMMItem } from "@/types/dmm";
 import FanzaButton from "@/components/button/FanzaButton";
 import { ArrowUpCircle, ChevronDown, ChevronRight, XCircle, Menu } from "lucide-react";
+import { getNewListFloors } from "@/lib/newListScope";
+import { getSiteConfig } from "@/lib/siteConfig";
 import { typeMapping } from "@/lib/typeMapping";
+import type { SiteFloorKey } from "@/types/siteConfig";
 import AccessLogger from "@/components/AccessLogger";
 
 type DailyCount = {
@@ -15,19 +18,33 @@ type DailyCount = {
   count: number;
 };
 
-const CATEGORY_OPTIONS = [
-  { key: typeMapping.digital_videoa.floor, label: "🎬動画(AV)" },
-  { key: typeMapping.digital_videoc.floor, label: "🎬動画(素人)" },
-  { key: typeMapping.ebook_comic.floor, label: "📖コミック" },
-  { key: typeMapping.ebook_photo.floor, label: "📷写真集" },
-  { key: typeMapping.doujin_digital_doujin.floor, label: "🖋同人誌" },
-];
+const FLOOR_CATEGORY_ICONS: Record<string, string> = {
+  videoa: "🎬",
+  videoc: "🎬",
+  comic: "📖",
+  photo: "📷",
+  digital_doujin: "🖋",
+};
+
+function buildCategoryOptions() {
+  const site = getSiteConfig();
+  return site.features.floors
+    .filter((key): key is SiteFloorKey => key !== "actress" && Boolean(typeMapping[key]))
+    .map((key) => {
+      const t = typeMapping[key];
+      const icon = FLOOR_CATEGORY_ICONS[t.floor] ?? "📁";
+      return { key: t.floor, label: `${icon}${t.label.ja}` };
+    });
+}
 
 type Props = {
   initialArticles: DMMItem[];
 };
 
 export default function NewListClient({ initialArticles }: Props) {
+  const categoryOptions = buildCategoryOptions();
+  const showCategoryFilter = categoryOptions.length > 1;
+  const allowedFloors = getNewListFloors();
   const [articles, setArticles] = useState<DMMItem[]>(initialArticles);
   const [comicImages, setComicImages] = useState<Record<string, string[]>>({});
   const [page, setPage] = useState(initialArticles.length > 0 ? 1 : 0);
@@ -186,7 +203,12 @@ export default function NewListClient({ initialArticles }: Props) {
 
   const filterLabel =
     selectedPeriod || selectedCategory
-      ? `（${[selectedPeriod, selectedCategory ? CATEGORY_OPTIONS.find((c) => c.key === selectedCategory)?.label : ""]
+      ? `（${[
+          selectedPeriod,
+          selectedCategory
+            ? categoryOptions.find((c) => c.key === selectedCategory)?.label
+            : "",
+        ]
           .filter(Boolean)
           .join(" × ")}）`
       : "";
@@ -325,24 +347,35 @@ export default function NewListClient({ initialArticles }: Props) {
         </div>
 
         <div className="p-4">
-          <h3 className="font-semibold mb-2 text-neutral-100">📂 カテゴリ</h3>
-          <ul className="space-y-1">
-            {CATEGORY_OPTIONS.map((cat) => (
-              <li
-                key={cat.key}
-                onClick={() => setSelectedCategory(cat.key)}
-                className={`cursor-pointer rounded-md px-3 py-2 text-sm transition ${
-                  selectedCategory === cat.key
-                    ? "bg-site-primary/15 font-semibold text-site-accent ring-1 ring-site-primary/30"
-                    : "text-neutral-300 hover:bg-neutral-800 hover:text-site-accent"
-                }`}
-              >
-                {cat.label}
-              </li>
-            ))}
-          </ul>
+          {showCategoryFilter && (
+            <>
+              <h3 className="font-semibold mb-2 text-neutral-100">📂 カテゴリ</h3>
+              <ul className="space-y-1">
+                {categoryOptions.map((cat) => (
+                  <li
+                    key={cat.key}
+                    onClick={() => {
+                      if (!allowedFloors.includes(cat.key)) return;
+                      setSelectedCategory(cat.key);
+                    }}
+                    className={`cursor-pointer rounded-md px-3 py-2 text-sm transition ${
+                      selectedCategory === cat.key
+                        ? "bg-site-primary/15 font-semibold text-site-accent ring-1 ring-site-primary/30"
+                        : "text-neutral-300 hover:bg-neutral-800 hover:text-site-accent"
+                    }`}
+                  >
+                    {cat.label}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
-          <h3 className="font-semibold mb-2 mt-5 text-neutral-100">📅 投稿数一覧</h3>
+          <h3
+            className={`font-semibold mb-2 text-neutral-100 ${showCategoryFilter ? "mt-5" : ""}`}
+          >
+            📅 投稿数一覧
+          </h3>
           {Object.entries(grouped).map(([month, days]) => (
             <div key={month} className="mb-2">
               <button
