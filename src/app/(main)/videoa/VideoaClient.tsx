@@ -1,8 +1,11 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
+import ActiveFilterChips from "@/components/common/ActiveFilterChips";
 import FilterSidebar from "@/components/common/FilterSidebar";
 import ItemGrid from "@/components/ItemGrid";
 import { fetchItems } from "@/lib/fetchItem";
+import { buildListingFilterChipGroups } from "@/lib/listingFilterChips";
+import { scrollListingResults } from "@/lib/scrollListingResults";
 import { getSiteConfig, mergeDefaultGenres } from "@/lib/siteConfig";
 import { DMMItem } from "@/types/dmm";
 import { typeMapping } from "@/lib/typeMapping";
@@ -43,6 +46,7 @@ export default function VideoaClient({
   const [selectedDirectors, setSelectedDirectors] = useState<string[]>([]);
 
   const loadMoreRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   const requestGenres = () =>
     mergeDefaultGenres(lockGenreFilter ? [] : selectedGenres, site);
@@ -135,7 +139,7 @@ export default function VideoaClient({
   const type :ItemType = typeMapping.digital_videoa.keyword as ItemType;
 
   return (
-    <div className="flex relative">
+    <div className="relative flex items-start">
       <FilterSidebar
         genres={genres}
         makers={makers}
@@ -158,9 +162,25 @@ export default function VideoaClient({
         showActresses={sidebar.has("actresses")}
         showDirectors={sidebar.has("directors")}
         lockedGenreLabels={lockGenreFilter ? lockedGenres : []}
+        onMobileDrawerClosed={() => scrollListingResults(resultsRef.current)}
       />
 
-      <div className="flex-1 p-4 md:ml-10">
+      <div ref={resultsRef} className="flex-1 scroll-mt-24 p-4 md:ml-10">
+        <ActiveFilterChips
+          lockedLabels={lockGenreFilter ? lockedGenres : []}
+          groups={buildListingFilterChipGroups({
+            selectedGenres,
+            selectedMakers,
+            selectedSeries,
+            selectedActresses,
+            selectedDirectors,
+            setSelectedGenres,
+            setSelectedMakers,
+            setSelectedSeries,
+            setSelectedActresses,
+            setSelectedDirectors,
+          })}
+        />
         <ItemGrid items={videoc} type={type} />
         <div ref={loadMoreRef} className="h-1"></div>
         {isLoading && <p className="text-center my-4">読み込み中...</p>}

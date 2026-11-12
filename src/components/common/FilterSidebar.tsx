@@ -48,6 +48,7 @@ function CheckboxList({ label, items, selected, setSelected }: CheckboxListProps
       </ul>
       {hiddenCount > 0 && (
         <button
+          type="button"
           onClick={() => setExpanded(!expanded)}
           className="mt-1 text-xs text-sky-400 hover:text-sky-300"
         >
@@ -55,6 +56,7 @@ function CheckboxList({ label, items, selected, setSelected }: CheckboxListProps
         </button>
       )}
       <button
+        type="button"
         onClick={() => setSelected([])}
         className="ml-2 mt-1 text-xs text-rose-400 hover:text-rose-300"
       >
@@ -87,6 +89,8 @@ interface FilterSidebarProps {
   showActresses?: boolean;
   showDirectors?: boolean;
   lockedGenreLabels?: string[];
+  /** モバイルドロワーを閉じたとき（選択・閉じる・背面タップ） */
+  onMobileDrawerClosed?: () => void;
 }
 
 export default function FilterSidebar({
@@ -111,13 +115,28 @@ export default function FilterSidebar({
   showActresses = true,
   showDirectors = true,
   lockedGenreLabels = [],
+  onMobileDrawerClosed,
 }: FilterSidebarProps) {
   const [isOpen, setIsOpen] = useState(false);
+
+  const closeDrawer = () => {
+    if (!isOpen) return;
+    setIsOpen(false);
+    onMobileDrawerClosed?.();
+  };
+
+  const bindMobileClose =
+    (setter: ((val: string[]) => void) | undefined) =>
+    (val: string[]) => {
+      setter?.(val);
+      if (isOpen) closeDrawer();
+    };
 
   return (
     <>
       {/* モバイル用トグルボタン */}
       <button
+        type="button"
         className="
           fixed top-22 right-2 z-50 md:hidden
           rounded-full bg-gradient-to-r from-rose-600 to-pink-500
@@ -135,25 +154,28 @@ export default function FilterSidebar({
         <div
           className="fixed inset-0 z-40 bg-black/60"
           data-testid="filter-backdrop"
-          onClick={() => setIsOpen(false)}
+          onClick={closeDrawer}
         />
       )}
 
+      {/*
+        Tailwind v4 は未使用ユーティリティを出さないことがあるため、
+        既存の NewListClient と同じ「生成済み」クラスのみ使う。
+        - モバイル: fixed ドロワー
+        - デスクトップ: md:relative でフロー内 + max-h + overflow-y-auto で内スクロール
+      */}
       <aside
-        className={`
-          fixed top-0 left-0 z-50 h-full w-72 overflow-y-auto
-          border-r border-white/10 bg-neutral-900 p-4 text-neutral-200
-          shadow-lg shadow-black/40
-          transform transition-transform duration-300 ease-in-out
-          ${isOpen ? "translate-x-0" : "-translate-x-full"}
-          md:static md:h-auto md:w-64 md:translate-x-0 md:rounded-xl md:border md:border-white/10 md:shadow-none
-        `}
+        data-testid="filter-sidebar"
+        className={`fixed top-0 left-0 z-50 h-full w-72 overflow-y-auto border-r border-white/10 bg-neutral-900 p-4 text-neutral-200 shadow-lg shadow-black/40 transform transition-transform duration-300 ease-in-out md:relative md:top-auto md:z-0 md:h-auto md:max-h-[calc(100vh-8rem)] md:w-64 md:translate-x-0 md:rounded-xl md:border md:border-white/10 md:shadow-none ${
+          isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+        }`}
       >
         {/* モバイル用閉じるボタン */}
         {isOpen && (
           <button
+            type="button"
             className="mb-4 rounded-md bg-neutral-800 px-3 py-1.5 text-sm font-medium text-neutral-200 transition hover:bg-neutral-700"
-            onClick={() => setIsOpen(false)}
+            onClick={closeDrawer}
           >
             閉じる
           </button>
@@ -184,7 +206,7 @@ export default function FilterSidebar({
             label="ジャンル"
             items={genres}
             selected={selectedGenres}
-            setSelected={setSelectedGenres}
+            setSelected={bindMobileClose(setSelectedGenres)}
           />
         )}
         {showMakers && makers.length > 0 && (
@@ -192,7 +214,7 @@ export default function FilterSidebar({
             label="メーカー"
             items={makers}
             selected={selectedMakers}
-            setSelected={setSelectedMakers}
+            setSelected={bindMobileClose(setSelectedMakers)}
           />
         )}
         {showSeries && series.length > 0 && (
@@ -200,7 +222,7 @@ export default function FilterSidebar({
             label="シリーズ"
             items={series}
             selected={selectedSeries}
-            setSelected={setSelectedSeries}
+            setSelected={bindMobileClose(setSelectedSeries)}
           />
         )}
         {showActresses && actresses.length > 0 && setSelectedActresses && (
@@ -208,7 +230,7 @@ export default function FilterSidebar({
             label="出演女優"
             items={actresses}
             selected={selectedActresses}
-            setSelected={setSelectedActresses}
+            setSelected={bindMobileClose(setSelectedActresses)}
           />
         )}
         {showDirectors && directors.length > 0 && setSelectedDirectors && (
@@ -216,7 +238,7 @@ export default function FilterSidebar({
             label="監督"
             items={directors}
             selected={selectedDirectors}
-            setSelected={setSelectedDirectors}
+            setSelected={bindMobileClose(setSelectedDirectors)}
           />
         )}
       </aside>

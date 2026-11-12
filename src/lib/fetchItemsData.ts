@@ -1,3 +1,4 @@
+import { parseActressNameList } from "@/lib/actress/formatActressNames";
 import { supabaseServer as supabase } from "@/lib/supabaseServer";
 import { sanitizeFilterName } from "@/lib/apiValidation";
 import { withAffiliateUrlsList } from "@/lib/dmmAffiliate";
@@ -34,14 +35,17 @@ function uniqueSortedStrings(
   return [...set].sort((a, b) => a.localeCompare(b, "ja"));
 }
 
-function flattenNameArrays(
-  rows: Array<{ actress?: string[] | null; director?: string[] | null }>,
+/** actress/director は text[] ではなく JSON 文字列のことがある。文字列を for-of すると1文字ずつ候補になる */
+function flattenPersonNameFacets(
+  rows: Array<{ actress?: unknown; director?: unknown }>,
   key: "actress" | "director",
 ): string[] {
   const set = new Set<string>();
   for (const row of rows) {
-    for (const name of row[key] ?? []) {
-      if (name) set.add(name);
+    for (const name of parseActressNameList(row[key] as never)) {
+      // 記号だけのゴミを除外（パース失敗時の断片対策）
+      if (name.length <= 1) continue;
+      set.add(name);
     }
   }
   return [...set].sort((a, b) => a.localeCompare(b, "ja"));
@@ -94,7 +98,7 @@ async function fetchNameFacetFromItems(
 
   const { data, error } = await query;
   if (error) throw error;
-  return flattenNameArrays(data ?? [], column);
+  return flattenPersonNameFacets(data ?? [], column);
 }
 
 export async function fetchItemsFromDb(

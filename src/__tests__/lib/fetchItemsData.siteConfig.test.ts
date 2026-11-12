@@ -81,14 +81,19 @@ const from = vi.fn((table: string) => {
         return Promise.resolve({
           data: [
             { actress: ["AIKA", "橋本ありな"] },
-            { actress: ["AIKA"] },
+            { actress: '[{"id":1,"name":"AIKA"},{"id":2,"name":"三上悠亜"}]' },
+            { actress: "," },
           ],
           error: null,
         }).then(resolve);
       }
       if (mode === "director") {
         return Promise.resolve({
-          data: [{ director: ["監督A"] }, { director: ["監督B", "監督A"] }],
+          data: [
+            { director: ["監督A"] },
+            { director: '[{"name":"監督B"},{"name":"監督A"}]' },
+            { director: "-" },
+          ],
           error: null,
         }).then(resolve);
       }
@@ -141,8 +146,10 @@ describe("fetchItemsFromDb site defaults", () => {
 
     expect(result.makers).toEqual(["SOD", "プレステージ"]);
     expect(result.series).toEqual(["シリーズA", "シリーズB"]);
-    expect(result.actresses).toEqual(["AIKA", "橋本ありな"]);
+    expect(result.actresses).toEqual(["AIKA", "橋本ありな", "三上悠亜"]);
     expect(result.directors).toEqual(["監督A", "監督B"]);
+    expect(result.actresses.every((name) => name.length > 1)).toBe(true);
+    expect(result.directors.every((name) => name.length > 1)).toBe(true);
     expect(from).not.toHaveBeenCalledWith("vw_posted_dmm_makers");
     expect(from).not.toHaveBeenCalledWith("vw_posted_dmm_series");
     expect(from).not.toHaveBeenCalledWith("mst_actress");

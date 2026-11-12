@@ -1,0 +1,78 @@
+"use client";
+
+import React from "react";
+
+export type ActiveFilterChipGroup = {
+  key: string;
+  label: string;
+  values: string[];
+  onRemove: (value: string) => void;
+  onClear: () => void;
+};
+
+type Props = {
+  lockedLabels?: string[];
+  groups: ActiveFilterChipGroup[];
+};
+
+export default function ActiveFilterChips({
+  lockedLabels = [],
+  groups,
+}: Props) {
+  const activeGroups = groups.filter((group) => group.values.length > 0);
+  if (lockedLabels.length === 0 && activeGroups.length === 0) return null;
+
+  const clearAll = () => {
+    for (const group of activeGroups) group.onClear();
+  };
+
+  return (
+    <div
+      className="mb-4 rounded-xl border border-white/10 bg-neutral-900/70 p-3"
+      data-testid="active-filter-chips"
+    >
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <p className="text-xs font-semibold tracking-wide text-neutral-400">
+          選択中の条件
+        </p>
+        {activeGroups.length > 0 && (
+          <button
+            type="button"
+            onClick={clearAll}
+            className="text-xs text-rose-400 hover:text-rose-300"
+          >
+            すべて解除
+          </button>
+        )}
+      </div>
+      <ul className="flex flex-wrap gap-2">
+        {lockedLabels.map((label) => (
+          <li
+            key={`locked-${label}`}
+            className="rounded-full bg-rose-500/15 px-2.5 py-1 text-xs text-rose-300 ring-1 ring-rose-500/30"
+          >
+            {label}
+          </li>
+        ))}
+        {activeGroups.flatMap((group) =>
+          group.values.map((value) => (
+            <li key={`${group.key}-${value}`}>
+              <button
+                type="button"
+                onClick={() => group.onRemove(value)}
+                className="inline-flex items-center gap-1 rounded-full bg-neutral-800 px-2.5 py-1 text-xs text-neutral-200 ring-1 ring-white/10 transition hover:bg-neutral-700 hover:text-white"
+                aria-label={`${group.label}「${value}」を解除`}
+              >
+                <span className="text-neutral-500">{group.label}</span>
+                <span>{value}</span>
+                <span aria-hidden className="text-rose-300">
+                  ×
+                </span>
+              </button>
+            </li>
+          )),
+        )}
+      </ul>
+    </div>
+  );
+}

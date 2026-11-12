@@ -1,8 +1,11 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
+import ActiveFilterChips from "@/components/common/ActiveFilterChips";
 import FilterSidebar from "@/components/common/FilterSidebar";
 import ItemGrid from "@/components/ItemGrid";
 import { fetchItems } from "@/lib/fetchItem";
+import { buildListingFilterChipGroups } from "@/lib/listingFilterChips";
+import { scrollListingResults } from "@/lib/scrollListingResults";
 import { DMMItem } from "@/types/dmm";
 import { typeMapping } from "@/lib/typeMapping";
 
@@ -35,6 +38,7 @@ export default function VideosClient({
   const [selectedDirectors, setSelectedDirectors] = useState<string[]>([]);
 
   const loadMoreRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   // フィルター変更時 → 1ページ目を取得
   useEffect(() => {
@@ -123,8 +127,7 @@ export default function VideosClient({
   const type :ItemType = typeMapping.digital_videoc.keyword as ItemType;
 
   return (
-    <div className="flex relative">
-      {/* サイドバー */}
+    <div className="relative flex items-start">
       <FilterSidebar
         genres={genres}
         makers={makers}
@@ -141,10 +144,24 @@ export default function VideosClient({
         setSelectedSeries={setSelectedSeries}
         setSelectedActresses={setSelectedActresses}
         setSelectedDirectors={setSelectedDirectors}
+        onMobileDrawerClosed={() => scrollListingResults(resultsRef.current)}
       />
 
-      {/* メインコンテンツ */}
-      <div className="flex-1 p-4 md:ml-10">
+      <div ref={resultsRef} className="flex-1 scroll-mt-24 p-4 md:ml-10">
+        <ActiveFilterChips
+          groups={buildListingFilterChipGroups({
+            selectedGenres,
+            selectedMakers,
+            selectedSeries,
+            selectedActresses,
+            selectedDirectors,
+            setSelectedGenres,
+            setSelectedMakers,
+            setSelectedSeries,
+            setSelectedActresses,
+            setSelectedDirectors,
+          })}
+        />
         <ItemGrid items={videoc} type={type} />
         <div ref={loadMoreRef} className="h-1"></div>
         {isLoading && <p className="text-center my-4">読み込み中...</p>}
