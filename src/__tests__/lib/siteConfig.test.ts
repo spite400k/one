@@ -59,6 +59,11 @@ describe("siteConfig", () => {
 
   it.each([
     {
+      id: "jukujo-av",
+      brandName: "熟女AVナビ",
+      genres: ["熟女"],
+    },
+    {
       id: "hitodzuma-av",
       brandName: "人妻AVナビ",
       genres: ["人妻・主婦"],
@@ -105,6 +110,7 @@ describe("siteConfig", () => {
     const ids = listRegisteredSiteIds();
     expect(ids).toEqual(
       expect.arrayContaining([
+        "jukujo-av",
         "hitodzuma-av",
         "nakadashi-av",
         "kyonyu-av",
