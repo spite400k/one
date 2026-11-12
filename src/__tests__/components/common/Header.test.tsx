@@ -21,7 +21,7 @@ describe("Header", () => {
     expect(screen.getByText("海外購入ガイド")).toBeInTheDocument();
   });
 
-  it("opens dropdowns and closes through menu click", () => {
+  it("opens ranking dropdown and closes through menu click", () => {
     render(<Header />);
 
     fireEvent.click(screen.getAllByRole("button", { name: /ランキング/i })[0]);
@@ -33,11 +33,11 @@ describe("Header", () => {
     expect(likesLink).toBeInTheDocument();
     fireEvent.click(likesLink);
     expect(screen.queryByText(/❤️ いいねランキング/)).not.toBeInTheDocument();
+  });
 
-    fireEvent.click(screen.getAllByRole("button", { name: /ジャンル/i })[0]);
-    expect(screen.getByText(/🧩 動画\(AV\)/)).toBeInTheDocument();
-    fireEvent.click(screen.getByText(/🧩 動画\(AV\)/));
-    expect(screen.queryByText(/🧩 動画\(AV\)/)).not.toBeInTheDocument();
+  it("hides genre nav because site genres are fixed", () => {
+    render(<Header />);
+    expect(screen.queryByRole("button", { name: /ジャンル/i })).not.toBeInTheDocument();
   });
 
   it("uses site brand logo alt and hides non-enabled floors", () => {

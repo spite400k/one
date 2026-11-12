@@ -19,7 +19,6 @@ const FLOOR_ICONS: Partial<Record<SiteFloorKey, string>> = {
 
 export default function Header() {
   const [rankingOpen, setRankingOpen] = useState(false);
-  const [genreOpen, setGenreOpen] = useState(false);
   const isChinese = useChineseLocale();
   const site = getSiteConfig();
   const enabledFloors = site.features.floors.filter(
@@ -86,37 +85,6 @@ export default function Header() {
             </div>
           )}
         </div>
-        {/* ジャンル一覧ドロップダウン */}
-        {site.features.showGenreIndex && enabledFloors.length > 0 && (
-          <div className="relative">
-            <button
-              onClick={() => setGenreOpen(!genreOpen)}
-              className="px-3 py-2 rounded-md transition-all
-                        hover:bg-sky-500/10 hover:text-sky-400
-                        flex flex-col items-center text-center gap-1"
-            >
-              <span className="text-base">🧩</span>
-              <span className="text-xs">ジャンル ▼</span>
-            </button>
-
-            {genreOpen && (
-              <div className="absolute top-full left-0 mt-1 bg-neutral-900 border border-white/10 rounded shadow-xl shadow-black/50 z-50 w-52">
-                {enabledFloors.map((key) => {
-                  const t = typeMapping[key];
-                  return (
-                    <MenuItem
-                      key={key}
-                      href={`${t.href}/genre`}
-                      close={setGenreOpen}
-                    >
-                      🧩 {t.label.ja}
-                    </MenuItem>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        )}
 
         <span className="w-px h-6 bg-white/15 mx-2"></span>
 
