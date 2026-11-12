@@ -65,11 +65,20 @@ export async function fetchGlobalAccessLikesRanking(
       ? { days, limit_count: limit }
       : { days, limit_count: limit };
 
-  const { data, error } = await supabase.rpc(rpc, args);
-  if (error) throw new Error(error.message);
-  return filterValidAccessLikesItems(
-    ((data ?? []) as Record<string, unknown>[]).map(normalizeItem),
-  );
+  try {
+    const { data, error } = await supabase.rpc(rpc, args);
+    if (error) {
+      console.error(`[fetchGlobalAccessLikesRanking] ${rpc}:`, error.message);
+      return [];
+    }
+    return filterValidAccessLikesItems(
+      ((data ?? []) as Record<string, unknown>[]).map(normalizeItem),
+    );
+  } catch (e) {
+    // SSG/ビルド中のネットワーク障害で next build を落とさない
+    console.error(`[fetchGlobalAccessLikesRanking] ${rpc}:`, e);
+    return [];
+  }
 }
 
 export async function fetchFloorAccessLikesRanking(
@@ -83,16 +92,24 @@ export async function fetchFloorAccessLikesRanking(
     kind === "access"
       ? "get_access_ranking_service_floor"
       : "get_like_ranking_service_floor";
-  const { data, error } = await supabase.rpc(rpc, {
-    p_service: service,
-    p_floor: floor,
-    p_days: days,
-    p_limit: limit,
-  });
-  if (error) throw new Error(error.message);
-  return filterValidAccessLikesItems(
-    ((data ?? []) as Record<string, unknown>[]).map(normalizeItem),
-  );
+  try {
+    const { data, error } = await supabase.rpc(rpc, {
+      p_service: service,
+      p_floor: floor,
+      p_days: days,
+      p_limit: limit,
+    });
+    if (error) {
+      console.error(`[fetchFloorAccessLikesRanking] ${rpc}:`, error.message);
+      return [];
+    }
+    return filterValidAccessLikesItems(
+      ((data ?? []) as Record<string, unknown>[]).map(normalizeItem),
+    );
+  } catch (e) {
+    console.error(`[fetchFloorAccessLikesRanking] ${rpc}:`, e);
+    return [];
+  }
 }
 
 export function accessLikesCountLabel(kind: AccessLikesKind): string {

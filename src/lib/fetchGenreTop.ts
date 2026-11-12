@@ -50,10 +50,15 @@ export function normalizeGenreTopResponse(data: unknown): GenreTopResponse {
 
 async function fetchGenreTopUncached(category: string): Promise<GenreTopResponse> {
   if (!(category in typeMapping)) {
-    throw new Error("Failed to fetch genre top");
+    return { week: null, source: "manual", genres: [] };
   }
-  const { service, floor } = typeMapping[category as keyof typeof typeMapping];
-  return resolveGenreTop(supabase, service, floor);
+  try {
+    const { service, floor } = typeMapping[category as keyof typeof typeMapping];
+    return await resolveGenreTop(supabase, service, floor);
+  } catch (e) {
+    console.error("[fetchGenreTop]", e);
+    return { week: null, source: "manual", genres: [] };
+  }
 }
 
 /** 旧 fetch revalidate: 3600 */
@@ -68,16 +73,21 @@ async function fetchSiteAttentionUncached(
 ): Promise<SiteAttentionResponse | null> {
   if (!(category in typeMapping)) return null;
 
-  const { service, floor } = typeMapping[category as keyof typeof typeMapping];
-  const result = await resolveSiteAttentionGenres(
-    supabase,
-    service,
-    floor,
-    SITE_ATTENTION_DAYS,
-  );
+  try {
+    const { service, floor } = typeMapping[category as keyof typeof typeMapping];
+    const result = await resolveSiteAttentionGenres(
+      supabase,
+      service,
+      floor,
+      SITE_ATTENTION_DAYS,
+    );
 
-  if (!result?.genres?.length) return null;
-  return result;
+    if (!result?.genres?.length) return null;
+    return result;
+  } catch (e) {
+    console.error("[fetchSiteAttention]", e);
+    return null;
+  }
 }
 
 /** 旧 fetch revalidate: 300 */
@@ -110,7 +120,7 @@ async function fetchGenreTopByDateUncached(
   week: string,
 ): Promise<GenreTopResponse | null> {
   if (!(category in typeMapping)) {
-    throw new Error("Failed to fetch genre top by date");
+    return null;
   }
 
   const yearNum = Number(year);
@@ -119,8 +129,19 @@ async function fetchGenreTopByDateUncached(
     return null;
   }
 
-  const { service, floor } = typeMapping[category as keyof typeof typeMapping];
-  return resolveWeeklyGenreTop(supabase, service, floor, yearNum, weekNum);
+  try {
+    const { service, floor } = typeMapping[category as keyof typeof typeMapping];
+    return await resolveWeeklyGenreTop(
+      supabase,
+      service,
+      floor,
+      yearNum,
+      weekNum,
+    );
+  } catch (e) {
+    console.error("[fetchGenreTopByDate]", e);
+    return null;
+  }
 }
 
 /** 旧 fetch revalidate: 86400 */
