@@ -1,24 +1,33 @@
-// src/app/api/ranking/access/route.ts
-
 import { withAffiliateUrlsList } from "@/lib/dmmAffiliate";
-import { supabaseServer as supabase } from "@/lib/supabaseServer";
+import {
+  ACCESS_LIKES_DEFAULT_DAYS,
+  ACCESS_LIKES_DEFAULT_LIMIT,
+  fetchSiteAccessLikesRanking,
+} from "@/lib/ranking/accessLikesRanking";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
-  // パラメータ取得（なければデフォルト値を使う）
-  const days = parseInt(searchParams.get("days") ?? "7", 10);
-  const limit_count = parseInt(searchParams.get("limit") ?? "20", 10);
+  const days = parseInt(
+    searchParams.get("days") ?? String(ACCESS_LIKES_DEFAULT_DAYS),
+    10,
+  );
+  const limit_count = parseInt(
+    searchParams.get("limit") ?? String(ACCESS_LIKES_DEFAULT_LIMIT),
+    10,
+  );
+  const floor = searchParams.get("floor") ?? undefined;
 
-  const { data: accessData, error } = await supabase.rpc("get_access_ranking", {
-    days,
-    limit_count,
-  });
-
-  if (error) {
-    console.log(error)
-    return Response.json({ error: error.message }, { status: 500 });
+  try {
+    const items = await fetchSiteAccessLikesRanking("access", {
+      days,
+      limit: limit_count,
+      floorSegment: floor || undefined,
+    });
+    return Response.json({ items: withAffiliateUrlsList(items) });
+  } catch (e) {
+    const message = e instanceof Error ? e.message : "unknown error";
+    console.error("[api/ranking/access]", message);
+    return Response.json({ error: message }, { status: 500 });
   }
-
-  return Response.json({ items: withAffiliateUrlsList(accessData ?? []) });
 }

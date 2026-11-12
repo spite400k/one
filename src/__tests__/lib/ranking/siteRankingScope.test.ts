@@ -1,0 +1,84 @@
+import { describe, expect, it } from "vitest";
+import type { SiteConfig } from "@/types/siteConfig";
+import {
+  filterItemsByGenreNames,
+  getRankingChartLabel,
+  getRankingGenreNames,
+  getSitePrimaryRankingFloor,
+  getSiteRankingDisplayFloors,
+  getSiteRankingWeeklyUiFloors,
+  isRankingFloorAllowed,
+  isSingleFloorRankingSite,
+  itemMatchesGenreNames,
+} from "@/lib/ranking/siteRankingScope";
+
+const baseSite: SiteConfig = {
+  id: "test-av",
+  brand: {
+    name: "Test",
+    shortName: "Test",
+    logoPath: "/img/x.webp",
+    ogImagePath: "/img/x.webp",
+    titleSuffix: "｜Test",
+    description: "desc",
+  },
+  dmm: {
+    gridType: "digital_videoa",
+    service: "digital",
+    floor: "videoa",
+    homeIsListing: true,
+  },
+  filters: {
+    defaultGenreNames: ["巨乳"],
+    lockGenreFilter: true,
+    sidebar: ["makers"],
+  },
+  features: {
+    floors: ["digital_videoa"],
+    showActressHub: true,
+    showMultiFloorHome: false,
+    showGenreIndex: true,
+  },
+};
+
+describe("siteRankingScope", () => {
+  it("resolves enabled ranking floors from features.floors", () => {
+    expect(getSiteRankingDisplayFloors(baseSite).map((f) => f.floor)).toEqual([
+      "videoa",
+    ]);
+    expect(getSiteRankingWeeklyUiFloors(baseSite).map((f) => f.floor)).toEqual([
+      "videoa",
+    ]);
+    expect(isRankingFloorAllowed("videoa", baseSite)).toBe(true);
+    expect(isRankingFloorAllowed("comic", baseSite)).toBe(false);
+    expect(isSingleFloorRankingSite(baseSite)).toBe(true);
+    expect(getSitePrimaryRankingFloor(baseSite)).toBe("videoa");
+  });
+
+  it("exposes genre names and chart label", () => {
+    expect(getRankingGenreNames(baseSite)).toEqual(["巨乳"]);
+    expect(getRankingChartLabel("動画(AV)", baseSite)).toBe("巨乳");
+    expect(
+      getRankingChartLabel("動画(AV)", {
+        ...baseSite,
+        filters: { ...baseSite.filters, defaultGenreNames: [] },
+      }),
+    ).toBe("動画(AV)");
+  });
+
+  it("matches and filters items by genre names", () => {
+    expect(itemMatchesGenreNames(["巨乳", "人妻"], ["巨乳"])).toBe(true);
+    expect(itemMatchesGenreNames(["人妻"], ["巨乳"])).toBe(false);
+    expect(itemMatchesGenreNames(null, ["巨乳"])).toBe(false);
+    expect(itemMatchesGenreNames(["巨乳"], [])).toBe(true);
+
+    const items = [
+      { id: "1", genres: ["巨乳"] },
+      { id: "2", genres: ["人妻"] },
+      { id: "3", genres: null },
+    ];
+    expect(filterItemsByGenreNames(items, ["巨乳"]).map((i) => i.id)).toEqual([
+      "1",
+    ]);
+  });
+});

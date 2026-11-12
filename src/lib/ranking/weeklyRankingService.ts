@@ -19,7 +19,8 @@ const RANKING_ITEM_SELECT = `
     affiliate_url,
     image_small_url,
     image_large_url,
-    sample_images
+    sample_images,
+    genres
   )
 `;
 

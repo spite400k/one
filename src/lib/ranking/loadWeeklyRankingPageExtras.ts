@@ -1,5 +1,6 @@
 import type { WeeklyRankingItem } from "@/lib/ranking";
 import { getWeeklyRankingByDate } from "@/lib/ranking";
+import { applySiteWeeklyGenreFilter } from "@/lib/ranking/applySiteWeeklyGenreFilter";
 import {
   fetchBatchRankingHistory,
   type RankingHistoryEntry,
@@ -32,7 +33,8 @@ export async function loadWeeklyRankingPageExtras(
       : Promise.resolve(null),
   ]);
 
-  const prevChampion = prevWeek?.items?.find((i) => i.rank === 1) ?? null;
+  const prevItems = applySiteWeeklyGenreFilter(prevWeek?.items ?? []);
+  const prevChampion = prevItems.find((i) => i.rank === 1) ?? null;
   const stats = computeWeeklyRankingStats(items, prevChampion?.content_id ?? null);
 
   if (prevChampion) {

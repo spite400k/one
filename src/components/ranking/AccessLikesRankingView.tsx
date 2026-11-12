@@ -133,7 +133,7 @@ export default function AccessLikesRankingView({
   kind,
   items,
   title,
-  genreHeading = "ジャンル別ランキング",
+  genreHeading,
   currentFloor,
   weeklyFloor,
   showGenreLinks = true,
@@ -153,13 +153,15 @@ export default function AccessLikesRankingView({
 
       {showGenreLinks && (
         <section className="mb-10">
-          <h2 className="mb-5 text-center text-lg font-bold text-neutral-100 sm:text-xl">
-            {genreHeading}
-          </h2>
+          {genreHeading ? (
+            <h2 className="mb-5 text-center text-lg font-bold text-neutral-100 sm:text-xl">
+              {genreHeading}
+            </h2>
+          ) : null}
           <RankingGenreLinks
             kind={kind}
             currentFloor={currentFloor}
-            weeklyFloor={weeklyFloor ?? currentFloor ?? "videoa"}
+            weeklyFloor={weeklyFloor ?? currentFloor}
           />
         </section>
       )}

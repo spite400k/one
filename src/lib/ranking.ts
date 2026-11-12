@@ -32,6 +32,8 @@ export type WeeklyRankingItem = {
   image_large_url?: string | null;
   /** サムネ複数（ビューにより JSON 文字列の場合あり） */
   sample_images?: string[] | string | null;
+  /** ジャンル名（サイト固定ジャンルのサブチャート用） */
+  genres?: string[] | null;
 };
 
 export type WeeklyRankingResponse = {

@@ -8,6 +8,7 @@ import {
   rankingLikesHref,
   rankingWeeklyHref,
 } from "@/lib/ranking/rankingHubLinks";
+import { getSiteRankingDisplayFloors } from "@/lib/ranking/siteRankingScope";
 
 describe("rankingHubLinks", () => {
   it("builds valid hub paths", () => {
@@ -42,5 +43,9 @@ describe("rankingHubLinks", () => {
       "comic",
       "digital_doujin",
     ]);
+  });
+
+  it("site display floors follow features.floors (default kyonyu-av)", () => {
+    expect(getSiteRankingDisplayFloors().map((f) => f.floor)).toEqual(["videoa"]);
   });
 });

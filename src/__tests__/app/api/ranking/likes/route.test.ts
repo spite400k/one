@@ -1,5 +1,5 @@
-import { beforeEach, describe, it, vi } from "vitest";
-import { createGetRequest, expectJson } from "@/__tests__/helpers/api";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { createGetRequest } from "@/__tests__/helpers/api";
 import { mockFrom, mockRpc, mockStorageFrom } from "@/__tests__/helpers/supabaseRouteMock";
 
 vi.mock("@/lib/supabaseServer", () => ({
@@ -13,13 +13,28 @@ vi.mock("@/lib/supabaseServer", () => ({
 import { GET } from "@/app/api/ranking/likes/route";
 
 describe("GET /api/ranking/likes", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockFrom.mockReturnValue({
+      select: () => ({
+        in: async () => ({
+          data: [{ content_id: "abc123", genres: ["巨乳"] }],
+          error: null,
+        }),
+      }),
+    });
+  });
 
   it("returns ranking items with replaced affiliate url", async () => {
     mockRpc.mockResolvedValueOnce({
       data: [
         {
           content_id: "abc123",
+          title: "t",
+          price: 100,
+          count: 3,
+          service: "digital",
+          floor: "videoa",
           affiliate_url: "https://al.fanza.co.jp/?lurl=x&af_id=old-id",
         },
       ],
@@ -34,9 +49,11 @@ describe("GET /api/ranking/likes", () => {
     );
   });
 
-  it("returns 500 on rpc error", async () => {
+  it("returns empty items when rpc soft-fails", async () => {
     mockRpc.mockResolvedValueOnce({ data: null, error: { message: "rpc fail" } });
     const res = await GET(createGetRequest("/api/ranking/likes"));
-    await expectJson(res, { status: 500, body: { error: "rpc fail" } });
+    const json = await res.json();
+    expect(res.status).toBe(200);
+    expect(json.items).toEqual([]);
   });
 });

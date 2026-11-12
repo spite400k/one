@@ -10,6 +10,11 @@ import {
 } from "@/lib/typeMapping";
 import { isWeeklyRankingUiFloor } from "@/lib/ranking/rankingHubLinks";
 import {
+  getRankingChartLabel,
+  isRankingFloorAllowed,
+} from "@/lib/ranking/siteRankingScope";
+import { applySiteWeeklyGenreFilter } from "@/lib/ranking/applySiteWeeklyGenreFilter";
+import {
   formatWeeklyRankingLabel,
   formatWeeklyRankingTitle,
 } from "@/lib/formatWeeklyRankingLabel";
@@ -45,6 +50,7 @@ type Props = {
 export async function generateMetadata({ params }: Props) {
   const { floor: floorSegment, date } = await params;
   if (!isProductRankingFloor(floorSegment)) return {};
+  if (!isRankingFloorAllowed(floorSegment)) return {};
   if (!isWeeklyRankingUiFloor(floorSegment)) {
     return { robots: { index: false, follow: false } };
   }
@@ -58,15 +64,15 @@ export async function generateMetadata({ params }: Props) {
   const gridType = getGridType(service, floor);
   if (!gridType) return {};
 
-  const label = typeMapping[gridType].label.ja;
+  const label = getRankingChartLabel(typeMapping[gridType].label.ja);
   const pathname = `/ranking/${floor}/weekly/${date}`;
   const indexable =
     isIndexablePublicPath(pathname) || isIndexableWeeklyArchive(date);
 
   return {
-    title: `【最新】${label}人気ランキングTOP20（${formatWeeklyRankingLabel(parsed.year, parsed.week)}）`,
+    title: `【最新】${label}人気ランキング（${formatWeeklyRankingLabel(parsed.year, parsed.week)}）`,
     description:
-      `${label}ジャンルの週間人気ランキングTOP20を掲載。` +
+      `${label}の週間人気ランキングを掲載。` +
       `先週比・初登場・順位推移をまとめて確認でき、今週注目の作品探しや比較チェックに役立ちます。`,
     alternates: {
       canonical: `${getSiteUrl()}/ranking/${floor}/weekly/${date}`,
@@ -78,6 +84,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function WeeklyDetailPage({ params }: Props) {
   const { floor: floorSegment, date } = await params;
   if (!isProductRankingFloor(floorSegment)) return notFound();
+  if (!isRankingFloorAllowed(floorSegment)) return notFound();
   if (!isWeeklyRankingUiFloor(floorSegment)) {
     permanentRedirect(`/ranking/${floorSegment}/access`);
   }
@@ -93,20 +100,21 @@ export default async function WeeklyDetailPage({ params }: Props) {
   const gridType = getGridType(service, floor);
   if (!gridType) return notFound();
 
-  const label = typeMapping[gridType].label.ja;
+  const label = getRankingChartLabel(typeMapping[gridType].label.ja);
   const siteUrl = getSiteUrl();
 
   const data = await getWeeklyRankingByDate(service, floor, date);
   if (!data) return notFound();
 
-  const { items, page } = data;
+  const items = applySiteWeeklyGenreFilter(data.items);
+  const { page } = data;
   const { summary, created_at } = page;
   const navWeeks = await getWeekList(service, floor, WEEKLY_NAV_WEEK_LIST_LIMIT);
   const navDates = resolveWeeklyNavDates(page, navWeeks);
   const { prevDate, nextDate } = navDates;
 
   const weekLabel = formatWeeklyRankingLabel(year, week);
-  const pageTitle = `${weekLabel} ${label} 人気ランキングTOP20`;
+  const pageTitle = `${weekLabel} ${label} 人気ランキングTOP${items.length || ""}`.trim();
   const jsonLd = buildItemListJsonLd(items, pageTitle, service, floor, year, week);
 
   const extras =

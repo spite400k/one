@@ -45,7 +45,7 @@ describe("RankingHubPage", () => {
     });
 
     render(await RankingHubPage());
-    expect(screen.getByText("今週のジャンル別1位")).toBeInTheDocument();
+    expect(screen.getByText("今週の巨乳1位")).toBeInTheDocument();
     expect(screen.getByText("Top AV")).toBeInTheDocument();
   });
 });

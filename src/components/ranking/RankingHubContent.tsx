@@ -2,11 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { Crown, Sparkles, TrendingUp } from "lucide-react";
 import {
-  RANKING_HUB_DISPLAY_FLOORS,
   rankingAccessHref,
   rankingLikesHref,
   rankingWeeklyHref,
 } from "@/lib/ranking/rankingHubLinks";
+import {
+  getRankingGenreLabel,
+  getSitePrimaryRankingFloor,
+  getSitePrimaryWeeklyHref,
+  getSiteRankingDisplayFloors,
+  isSingleFloorRankingSite,
+} from "@/lib/ranking/siteRankingScope";
+import { getSiteConfig } from "@/lib/siteConfig";
 import {
   championImage,
   type RankingHubChampion,
@@ -118,27 +125,6 @@ function HubHighlightCard({ item }: { item: RankingHubHighlight }) {
   );
 }
 
-const RANKING_TYPES = [
-  {
-    href: "/ranking/access",
-    title: "アクセス数",
-    desc: "直近7日間のサイト内アクセス数",
-    accent: "from-sky-600/20 to-neutral-900",
-  },
-  {
-    href: "/ranking/likes",
-    title: "いいね数",
-    desc: "直近7日間のユーザーいいね",
-    accent: "from-site-primary/20 to-neutral-900",
-  },
-  {
-    href: "/ranking/videoa/weekly",
-    title: "週間人気",
-    desc: "先週比・初登場付き週次チャート",
-    accent: "from-amber-600/20 to-neutral-900",
-  },
-] as const;
-
 type Props = {
   champions: RankingHubChampion[];
   floorStats?: RankingHubFloorStat[];
@@ -150,46 +136,89 @@ export default function RankingHubContent({
   floorStats = [],
   highlights = [],
 }: Props) {
+  const site = getSiteConfig();
+  const displayFloors = getSiteRankingDisplayFloors(site);
+  const singleFloor = isSingleFloorRankingSite(site);
+  const genreLabel = getRankingGenreLabel(site);
+  const primaryFloor = getSitePrimaryRankingFloor(site);
+  const weeklyHref = getSitePrimaryWeeklyHref(site);
+
+  const rankingTypes = [
+    {
+      href: "/ranking/access",
+      title: "アクセス数",
+      desc: "直近7日間のサイト内アクセス数",
+      accent: "from-sky-600/20 to-neutral-900",
+    },
+    {
+      href: "/ranking/likes",
+      title: "いいね数",
+      desc: "直近7日間のユーザーいいね",
+      accent: "from-site-primary/20 to-neutral-900",
+    },
+    {
+      href: weeklyHref,
+      title: "週間人気",
+      desc: genreLabel
+        ? `${genreLabel}の先週比・初登場付き週次チャート`
+        : "先週比・初登場付き週次チャート",
+      accent: "from-amber-600/20 to-neutral-900",
+    },
+  ] as const;
+
   const visibleStats = floorStats.filter(
     (stat) => stat.newEntryCount > 0 || stat.risingCount > 0 || stat.throneChanged,
   );
   const risingHighlights = highlights.filter((h) => h.kind === "rising");
   const newHighlights = highlights.filter((h) => h.kind === "new");
 
+  const championsHeading = singleFloor
+    ? genreLabel
+      ? `今週の${genreLabel}1位`
+      : "今週の週間1位"
+    : "今週のジャンル別1位";
+  const championsLead = singleFloor
+    ? "固定ジャンルの週間ランキング首位。タップでその週のチャートへ"
+    : "各カテゴリの週間ランキング首位。タップでその週のチャートへ";
+  const statsHeading = singleFloor
+    ? "今週の数字で見る"
+    : "今週の数字で見る（ジャンル別）";
+  const intro = genreLabel
+    ? `${genreLabel}の週間人気・アクセス数・いいね数から、今注目の作品をチェックできます。`
+    : "週間人気・アクセス数・いいね数から、今注目の作品をチェックできます。";
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <h1 className="mb-2 text-2xl font-bold text-neutral-100">ランキング</h1>
-      <p className="mb-8 text-sm text-neutral-400 sm:text-base">
-        週間人気・アクセス数・いいね数から、今注目の作品をジャンル別にチェックできます。
-      </p>
+      <p className="mb-8 text-sm text-neutral-400 sm:text-base">{intro}</p>
 
-      <section
-        aria-labelledby="hub-champions-heading"
-        className="mb-12 rounded-3xl border border-amber-500/20 bg-linear-to-b from-amber-950/25 to-neutral-950 p-4 sm:p-6"
-      >
-        <h2
-          id="hub-champions-heading"
-          className="mb-1 flex items-center gap-2 text-lg font-bold text-neutral-100"
+      {champions.length > 0 && (
+        <section
+          aria-labelledby="hub-champions-heading"
+          className="mb-12 rounded-3xl border border-amber-500/20 bg-linear-to-b from-amber-950/25 to-neutral-950 p-4 sm:p-6"
         >
-          <Crown size={20} className="text-amber-400" aria-hidden />
-          今週のジャンル別1位
-        </h2>
-        <p className="mb-4 text-sm text-neutral-400">
-          各カテゴリの週間ランキング首位。タップでその週のチャートへ
-        </p>
-        <div className="overflow-x-auto no-scrollbar overscroll-x-contain snap-x">
-          <div className="flex gap-3 pb-1">
-            {champions.map((entry) => (
-              <ChampionCard key={entry.floor} entry={entry} />
-            ))}
+          <h2
+            id="hub-champions-heading"
+            className="mb-1 flex items-center gap-2 text-lg font-bold text-neutral-100"
+          >
+            <Crown size={20} className="text-amber-400" aria-hidden />
+            {championsHeading}
+          </h2>
+          <p className="mb-4 text-sm text-neutral-400">{championsLead}</p>
+          <div className="overflow-x-auto no-scrollbar overscroll-x-contain snap-x">
+            <div className="flex gap-3 pb-1">
+              {champions.map((entry) => (
+                <ChampionCard key={entry.floor} entry={entry} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {visibleStats.length > 0 && (
         <section aria-labelledby="hub-stats-heading" className="mb-12">
           <h2 id="hub-stats-heading" className="mb-4 text-lg font-bold text-neutral-100">
-            今週の数字で見る（ジャンル別）
+            {statsHeading}
           </h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {visibleStats.map((stat) => (
@@ -242,7 +271,7 @@ export default function RankingHubContent({
           ランキングの種類
         </h2>
         <div className="grid gap-4 sm:grid-cols-3">
-          {RANKING_TYPES.map((t) => (
+          {rankingTypes.map((t) => (
             <Link
               key={t.href}
               href={t.href}
@@ -258,65 +287,106 @@ export default function RankingHubContent({
         </div>
       </section>
 
-      <section aria-labelledby="hub-weekly-heading" className="mb-12">
-        <h2 id="hub-weekly-heading" className="mb-4 text-lg font-bold text-neutral-100">
-          ジャンル別 週間ランキング
-        </h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {RANKING_HUB_DISPLAY_FLOORS.map((g) => (
-            <Link
-              key={g.floor}
-              href={rankingWeeklyHref(g.floor)}
-              className="rounded-xl border border-white/10 bg-neutral-900 px-3 py-4 text-center transition hover:border-sky-500/40 hover:bg-neutral-800"
-            >
-              <div className="text-2xl">{g.icon}</div>
-              <div className="mt-2 text-sm font-semibold text-neutral-100">{g.title}</div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {!singleFloor && displayFloors.length > 0 ? (
+        <section aria-labelledby="hub-weekly-heading" className="mb-12">
+          <h2 id="hub-weekly-heading" className="mb-4 text-lg font-bold text-neutral-100">
+            フロア別 週間ランキング
+          </h2>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {displayFloors.map((g) => (
+              <Link
+                key={g.floor}
+                href={rankingWeeklyHref(g.floor)}
+                className="rounded-xl border border-white/10 bg-neutral-900 px-3 py-4 text-center transition hover:border-sky-500/40 hover:bg-neutral-800"
+              >
+                <div className="text-2xl">{g.icon}</div>
+                <div className="mt-2 text-sm font-semibold text-neutral-100">{g.title}</div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section aria-labelledby="hub-access-likes-heading">
         <h2 id="hub-access-likes-heading" className="mb-4 text-lg font-bold text-neutral-100">
-          7日間ランキング（ジャンル別）
+          {singleFloor ? "7日間ランキング" : "7日間ランキング（フロア別）"}
         </h2>
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div>
-            <h3 className="mb-3 text-sm font-semibold text-sky-400">アクセス数</h3>
-            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {RANKING_HUB_DISPLAY_FLOORS.map((g) => (
-                <li key={`a-${g.floor}`}>
-                  <Link
-                    href={rankingAccessHref(g.floor)}
-                    className="block rounded-lg border border-white/10 px-2 py-2 text-center text-xs text-neutral-300 hover:bg-neutral-800"
-                  >
-                    {g.icon} {g.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        {singleFloor ? (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Link
+              href="/ranking/access"
+              className="rounded-xl border border-white/10 bg-neutral-900 px-4 py-4 transition hover:border-sky-500/40 hover:bg-neutral-800"
+            >
+              <p className="font-semibold text-sky-400">アクセス数</p>
+              <p className="mt-1 text-sm text-neutral-400">
+                {genreLabel
+                  ? `${genreLabel}作品の直近7日間アクセス`
+                  : "直近7日間のアクセス"}
+              </p>
+            </Link>
+            <Link
+              href="/ranking/likes"
+              className="rounded-xl border border-white/10 bg-neutral-900 px-4 py-4 transition hover:border-site-primary/40 hover:bg-neutral-800"
+            >
+              <p className="font-semibold text-site-accent">いいね数</p>
+              <p className="mt-1 text-sm text-neutral-400">
+                {genreLabel
+                  ? `${genreLabel}作品の直近7日間いいね`
+                  : "直近7日間のいいね"}
+              </p>
+            </Link>
           </div>
-          <div>
-            <h3 className="mb-3 text-sm font-semibold text-site-accent">いいね数</h3>
-            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {RANKING_HUB_DISPLAY_FLOORS.map((g) => (
-                <li key={`l-${g.floor}`}>
-                  <Link
-                    href={rankingLikesHref(g.floor)}
-                    className="block rounded-lg border border-white/10 px-2 py-2 text-center text-xs text-neutral-300 hover:bg-neutral-800"
-                  >
-                    {g.icon} {g.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        ) : (
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div>
+              <h3 className="mb-3 text-sm font-semibold text-sky-400">アクセス数</h3>
+              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {displayFloors.map((g) => (
+                  <li key={`a-${g.floor}`}>
+                    <Link
+                      href={rankingAccessHref(g.floor)}
+                      className="block rounded-lg border border-white/10 px-2 py-2 text-center text-xs text-neutral-300 hover:bg-neutral-800"
+                    >
+                      {g.icon} {g.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="mb-3 text-sm font-semibold text-site-accent">いいね数</h3>
+              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {displayFloors.map((g) => (
+                  <li key={`l-${g.floor}`}>
+                    <Link
+                      href={rankingLikesHref(g.floor)}
+                      className="block rounded-lg border border-white/10 px-2 py-2 text-center text-xs text-neutral-300 hover:bg-neutral-800"
+                    >
+                      {g.icon} {g.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </div>
-        <p className="mt-6">
-          <Link href="/ranking/actress/access" className="text-sky-400 hover:underline">
-            女優アクセスランキング →
-          </Link>
-        </p>
+        )}
+        {site.features.showActressHub ? (
+          <p className="mt-6">
+            <Link href="/ranking/actress/access" className="text-sky-400 hover:underline">
+              女優アクセスランキング →
+            </Link>
+          </p>
+        ) : null}
+        {singleFloor ? (
+          <p className="mt-4">
+            <Link
+              href={rankingWeeklyHref(primaryFloor)}
+              className="text-sky-400 hover:underline"
+            >
+              週間ランキングを見る →
+            </Link>
+          </p>
+        ) : null}
       </section>
     </main>
   );

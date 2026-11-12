@@ -43,7 +43,14 @@ describe("loadWeeklyRankingPageExtras", () => {
       c1: [{ content_id: "c1", year: 2026, week: 10, rank: 1 }],
     });
     getByDate.mockResolvedValue({
-      items: [mk({ rank: 1, content_id: "old", title: "Old King" })],
+      items: [
+        mk({
+          rank: 1,
+          content_id: "old",
+          title: "Old King",
+          genres: ["巨乳"],
+        }),
+      ],
       page: {
         year: "2026",
         week: "9",
@@ -55,7 +62,7 @@ describe("loadWeeklyRankingPageExtras", () => {
     });
 
     const result = await loadWeeklyRankingPageExtras(
-      items,
+      items.map((item) => ({ ...item, genres: ["巨乳"] })),
       "digital",
       "videoa",
       "2026-w9",

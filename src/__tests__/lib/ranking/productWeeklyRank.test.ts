@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { chainable, mockFrom } from "@/__tests__/helpers/supabaseRouteMock";
+import { isoYearWeek } from "@/lib/seo/isoWeek";
+import { toWeeklySlug } from "@/lib/ranking/weeklyNav";
 
 vi.mock("@/lib/supabaseServer", () => ({
   supabaseServer: {
@@ -18,30 +20,36 @@ describe("productWeeklyRank", () => {
   it("returns null when no ranking row exists", async () => {
     chainable({ data: null, error: null });
     expect(
-      await fetchRecentWeeklyRankForProduct("c1", "digital", "videoa"),
+      await fetchRecentWeeklyRankForProduct("missing-id", "digital", "videoa"),
     ).toBeNull();
   });
 
   it("returns weekly rank info for recent rows", async () => {
+    const current = isoYearWeek(new Date());
+    const weekSlug = toWeeklySlug(current.year, current.week);
     chainable({
       data: {
         rank: 3,
-        year: 2026,
-        week: 33,
+        year: current.year,
+        week: current.week,
         rank_diff: 2,
         is_new: false,
       },
       error: null,
     });
 
-    const rank = await fetchRecentWeeklyRankForProduct("c1", "digital", "videoa");
+    const rank = await fetchRecentWeeklyRankForProduct(
+      "ranked-id",
+      "digital",
+      "videoa",
+    );
     expect(rank).toMatchObject({
       rank: 3,
-      weekSlug: "2026-w33",
+      weekSlug,
       floorLabel: "動画(AV)",
       portalRankLabel: expect.stringContaining("動画(AV) 週間ランキング 3位"),
     });
-    expect(rank?.weeklyHref).toBe("/ranking/videoa/weekly/2026-w33");
+    expect(rank?.weeklyHref).toBe(`/ranking/videoa/weekly/${weekSlug}`);
   });
 
   it("appends rank suffix to meta description for top 10", () => {

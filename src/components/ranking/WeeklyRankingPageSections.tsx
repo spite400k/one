@@ -33,8 +33,8 @@ export function WeeklyRankingIntroSection({ label }: IntroProps) {
       </summary>
       <div className="border-t border-white/10 px-4 py-4 text-sm leading-relaxed text-neutral-300 sm:px-6">
         <p className="mb-3">
-          FANZA Portal 内の<strong className="font-semibold text-neutral-200">{label}カテゴリ週次データ</strong>
-          に基づく TOP20 です。急上昇・初登場・先週比を併記し、過去週との比較もできます。
+          <strong className="font-semibold text-neutral-200">{label}</strong>
+          の週次人気データに基づくチャートです。急上昇・初登場・先週比を併記し、過去週との比較もできます。
         </p>
         <p className="text-neutral-400">
           購入・視聴は FANZA 公式サイトで行ってください。

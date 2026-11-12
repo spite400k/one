@@ -28,13 +28,14 @@ describe("RankingHubContent", () => {
   it("renders hub sections and champion card", () => {
     render(<RankingHubContent champions={champions} />);
     expect(screen.getByText("ランキング")).toBeInTheDocument();
-    expect(screen.getByText("今週のジャンル別1位")).toBeInTheDocument();
+    expect(screen.getByText("今週の巨乳1位")).toBeInTheDocument();
     expect(screen.getByText("ランキングの種類")).toBeInTheDocument();
     expect(screen.getByText("Champion Work")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /アクセス数/ })).toHaveAttribute(
-      "href",
-      "/ranking/access",
-    );
+    expect(
+      screen.getAllByRole("link", { name: /アクセス数/ })[0],
+    ).toHaveAttribute("href", "/ranking/access");
+    expect(screen.queryByText("コミック")).not.toBeInTheDocument();
+    expect(screen.queryByText("同人誌")).not.toBeInTheDocument();
   });
 
   it("renders highlights section when highlights are provided", () => {

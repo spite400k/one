@@ -7,6 +7,11 @@ import Link from "next/link";
 import { getGridType, getServiceFloorFromSegment, isProductRankingFloor, typeMapping } from "@/lib/typeMapping";
 import { isWeeklyRankingUiFloor } from "@/lib/ranking/rankingHubLinks";
 import {
+  getRankingChartLabel,
+  isRankingFloorAllowed,
+} from "@/lib/ranking/siteRankingScope";
+import { applySiteWeeklyGenreFilter } from "@/lib/ranking/applySiteWeeklyGenreFilter";
+import {
   formatWeeklyRankingLabel,
   formatWeeklyRankingLabelFromSlug,
 } from "@/lib/formatWeeklyRankingLabel";
@@ -36,6 +41,7 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { floor: floorSegment } = await params;
   if (!isProductRankingFloor(floorSegment)) return {};
+  if (!isRankingFloorAllowed(floorSegment)) return {};
   if (!isWeeklyRankingUiFloor(floorSegment)) {
     return { robots: { index: false, follow: false } };
   }
@@ -43,18 +49,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!resolved) return {};
   const gridType = getGridType(resolved.service, resolved.floor);
   if (!gridType) return {};
-  const label = typeMapping[gridType].label.ja;
+  const label = getRankingChartLabel(typeMapping[gridType].label.ja);
   return generatePageMeta({
-    pageTitle: `${label}週間人気ランキング一覧・過去週からTOP20を確認`,
+    pageTitle: `${label}週間人気ランキング一覧・過去週からTOPを確認`,
     path: `/ranking/${floorSegment}/weekly`,
     description:
-      `${label}の週間人気ランキング一覧ページです。最新週のTOP20から過去週まで辿り、順位推移や初登場作品を比較しながら今週の注目タイトルをチェックできます。`,
+      `${label}の週間人気ランキング一覧ページです。最新週の人気作から過去週まで辿り、順位推移や初登場作品を比較しながら今週の注目タイトルをチェックできます。`,
   }).metadata;
 }
 
 export default async function WeeklyRankingPage({ params }: Props) {
   const { floor: floorSegment } = await params;
   if (!isProductRankingFloor(floorSegment)) notFound();
+  if (!isRankingFloorAllowed(floorSegment)) notFound();
   if (!isWeeklyRankingUiFloor(floorSegment)) {
     permanentRedirect(`/ranking/${floorSegment}/access`);
   }
@@ -65,7 +72,7 @@ export default async function WeeklyRankingPage({ params }: Props) {
   const gridType = getGridType(service, floor);
   if (!gridType) notFound();
 
-  const label = typeMapping[gridType].label.ja;
+  const label = getRankingChartLabel(typeMapping[gridType].label.ja);
   const siteUrl = getSiteUrl();
 
   const ranking = await getLatestWeekRanking(service, floor);
@@ -75,7 +82,7 @@ export default async function WeeklyRankingPage({ params }: Props) {
   ]);
 
   const page = ranking?.page;
-  const items = ranking?.items ?? [];
+  const items = applySiteWeeklyGenreFilter(ranking?.items ?? []);
   const weekLabel = page
     ? formatWeeklyRankingLabel(page.year, page.week)
     : null;

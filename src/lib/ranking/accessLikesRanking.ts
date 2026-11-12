@@ -1,4 +1,14 @@
+import { getSiteConfig } from "@/lib/siteConfig";
 import { supabaseServer as supabase } from "@/lib/supabaseServer";
+import { getServiceFloorFromSegment } from "@/lib/typeMapping";
+import {
+  filterItemsByGenreNames,
+  getRankingGenreNames,
+  getSitePrimaryRankingFloor,
+  isSingleFloorRankingSite,
+  shouldFilterRankingByGenre,
+} from "@/lib/ranking/siteRankingScope";
+import type { SiteConfig } from "@/types/siteConfig";
 
 export type AccessLikesKind = "access" | "likes";
 
@@ -17,10 +27,15 @@ export type AccessLikesRankingItem = {
   count: number;
   service: string;
   floor: string;
+  affiliate_url?: string;
+  /** ジャンル名（enrich 後に付与。サイト固定ジャンル絞り込み用） */
+  genres?: string[] | null;
 };
 
 export const ACCESS_LIKES_DEFAULT_DAYS = 7;
 export const ACCESS_LIKES_DEFAULT_LIMIT = 30;
+/** Over-fetch before genre filter so niche genres still fill the chart. */
+export const ACCESS_LIKES_GENRE_FETCH_LIMIT = 200;
 
 function normalizeCount(raw: Record<string, unknown>): number {
   const n = raw.count ?? raw.access_count ?? raw.like_count;
@@ -28,6 +43,10 @@ function normalizeCount(raw: Record<string, unknown>): number {
 }
 
 function normalizeItem(raw: Record<string, unknown>): AccessLikesRankingItem {
+  const genresRaw = raw.genres;
+  const genres = Array.isArray(genresRaw)
+    ? genresRaw.map(String).filter(Boolean)
+    : undefined;
   return {
     content_id: String(raw.content_id ?? ""),
     title: String(raw.title ?? ""),
@@ -45,6 +64,8 @@ function normalizeItem(raw: Record<string, unknown>): AccessLikesRankingItem {
     count: normalizeCount(raw),
     service: String(raw.service ?? ""),
     floor: String(raw.floor ?? ""),
+    affiliate_url: raw.affiliate_url ? String(raw.affiliate_url) : undefined,
+    genres,
   };
 }
 
@@ -52,6 +73,51 @@ export function filterValidAccessLikesItems(
   items: AccessLikesRankingItem[],
 ): AccessLikesRankingItem[] {
   return items.filter((it) => it.content_id && it.content_id !== "none");
+}
+
+/** Attach genres from vw_posted_dmm_items for post-RPC genre filtering. */
+export async function enrichAccessLikesWithGenres(
+  items: AccessLikesRankingItem[],
+): Promise<AccessLikesRankingItem[]> {
+  if (!items.length) return items;
+  const ids = [...new Set(items.map((i) => i.content_id).filter(Boolean))];
+  if (!ids.length) return items;
+
+  try {
+    const { data, error } = await supabase
+      .from("vw_posted_dmm_items")
+      .select("content_id, genres")
+      .in("content_id", ids);
+    if (error) {
+      console.error("[enrichAccessLikesWithGenres]", error.message);
+      return items.map((item) => ({ ...item, genres: item.genres ?? null }));
+    }
+    const byId = new Map<string, string[] | null>();
+    for (const row of data ?? []) {
+      const id = String(row.content_id ?? "");
+      if (!id) continue;
+      byId.set(
+        id,
+        Array.isArray(row.genres) ? row.genres.map(String) : null,
+      );
+    }
+    return items.map((item) => ({
+      ...item,
+      genres: byId.get(item.content_id) ?? item.genres ?? null,
+    }));
+  } catch (e) {
+    console.error("[enrichAccessLikesWithGenres]", e);
+    return items;
+  }
+}
+
+export function filterAccessLikesByGenreNames(
+  items: AccessLikesRankingItem[],
+  genreNames: string[],
+  limit = ACCESS_LIKES_DEFAULT_LIMIT,
+): AccessLikesRankingItem[] {
+  if (!genreNames.length) return items.slice(0, limit);
+  return filterItemsByGenreNames(items, genreNames).slice(0, limit);
 }
 
 export async function fetchGlobalAccessLikesRanking(
@@ -110,6 +176,60 @@ export async function fetchFloorAccessLikesRanking(
     console.error(`[fetchFloorAccessLikesRanking] ${rpc}:`, e);
     return [];
   }
+}
+
+/**
+ * Site-aware access/likes ranking:
+ * - single-floor sites use primary floor RPC
+ * - when defaultGenreNames are set, over-fetch → enrich genres → filter → slice
+ */
+export async function fetchSiteAccessLikesRanking(
+  kind: AccessLikesKind,
+  options: {
+    days?: number;
+    limit?: number;
+    floorSegment?: string;
+    config?: SiteConfig;
+  } = {},
+): Promise<AccessLikesRankingItem[]> {
+  const config = options.config ?? getSiteConfig();
+  const days = options.days ?? ACCESS_LIKES_DEFAULT_DAYS;
+  const limit = options.limit ?? ACCESS_LIKES_DEFAULT_LIMIT;
+  const genreFilter = shouldFilterRankingByGenre(config);
+  const fetchLimit = genreFilter
+    ? Math.max(limit, ACCESS_LIKES_GENRE_FETCH_LIMIT)
+    : limit;
+
+  const floorSegment =
+    options.floorSegment ??
+    (isSingleFloorRankingSite(config)
+      ? getSitePrimaryRankingFloor(config)
+      : undefined);
+
+  let items: AccessLikesRankingItem[];
+  if (floorSegment) {
+    const resolved = getServiceFloorFromSegment(floorSegment);
+    items = resolved
+      ? await fetchFloorAccessLikesRanking(
+          kind,
+          resolved.service,
+          resolved.floor,
+          days,
+          fetchLimit,
+        )
+      : await fetchGlobalAccessLikesRanking(kind, days, fetchLimit);
+  } else {
+    items = await fetchGlobalAccessLikesRanking(kind, days, fetchLimit);
+  }
+
+  if (!genreFilter) return items.slice(0, limit);
+
+  const enriched = await enrichAccessLikesWithGenres(items);
+  return filterAccessLikesByGenreNames(
+    enriched,
+    getRankingGenreNames(config),
+    limit,
+  );
 }
 
 export function accessLikesCountLabel(kind: AccessLikesKind): string {

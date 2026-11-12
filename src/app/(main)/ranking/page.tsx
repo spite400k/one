@@ -6,16 +6,23 @@ import {
 } from "@/lib/ranking/fetchRankingHubData";
 import RankingHubContent from "@/components/ranking/RankingHubContent";
 import { getSiteUrl } from "@/lib/siteUrl";
+import {
+  getRankingGenreLabel,
+  getSitePrimaryFloorLabel,
+} from "@/lib/ranking/siteRankingScope";
 
 export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
+  const genreLabel = getRankingGenreLabel();
+  const floorLabel = getSitePrimaryFloorLabel();
+  const focus = genreLabel || floorLabel;
   return generatePageMeta({
     pageTitle: "ランキング一覧｜週間人気・アクセス・いいね",
     path: "/ranking",
-    // ブランド名は document title 末尾のみ（description 先頭に置かない）
-    description:
-      "週間人気 TOP20・アクセス数・いいね数のランキングをジャンル別に掲載。動画・コミック・同人の今週の注目作を比較できます。",
+    description: genreLabel
+      ? `${genreLabel}の週間人気・アクセス数・いいね数ランキングを掲載。今週の注目作を比較できます。`
+      : `${focus}を中心に、週間人気・アクセス数・いいね数のランキングを掲載。今週の注目作を比較できます。`,
   }).metadata;
 }
 

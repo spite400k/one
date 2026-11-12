@@ -2,32 +2,43 @@ import AccessLikesRankingView from "@/components/ranking/AccessLikesRankingView"
 import {
   ACCESS_LIKES_DEFAULT_DAYS,
   ACCESS_LIKES_DEFAULT_LIMIT,
-  fetchGlobalAccessLikesRanking,
+  fetchSiteAccessLikesRanking,
 } from "@/lib/ranking/accessLikesRanking";
+import {
+  getRankingChartLabel,
+  getSitePrimaryFloorLabel,
+  getSitePrimaryRankingFloor,
+  isSingleFloorRankingSite,
+} from "@/lib/ranking/siteRankingScope";
 
 export async function generateMetadata() {
   const days = ACCESS_LIKES_DEFAULT_DAYS;
-  const title = `DMM アクセス数 人気ランキング｜${days}日間`;
+  const chartLabel = getRankingChartLabel(getSitePrimaryFloorLabel());
+  const title = `${chartLabel} アクセス数 人気ランキング｜${days}日間`;
   const description =
-    `DMM作品のアクセス数ランキング（${days}日間）を掲載。` +
-    "動画(AV/素人)・コミック・同人誌をジャンル横断で比較でき、急上昇作品や今注目の人気タイトルをまとめて確認できます。";
+    `${chartLabel}作品のアクセス数ランキング（${days}日間）を掲載。` +
+    "直近で注目されているタイトルを順位で比較でき、今週チェックしたい人気作を効率よく探せます。";
 
   return { title, description, openGraph: { title, description } };
 }
 
 export default async function GlobalAccessRankingPage() {
-  const items = await fetchGlobalAccessLikesRanking(
-    "access",
-    ACCESS_LIKES_DEFAULT_DAYS,
-    ACCESS_LIKES_DEFAULT_LIMIT,
-  );
+  const singleFloor = isSingleFloorRankingSite();
+  const primaryFloor = getSitePrimaryRankingFloor();
+  const chartLabel = getRankingChartLabel(getSitePrimaryFloorLabel());
+  const items = await fetchSiteAccessLikesRanking("access", {
+    days: ACCESS_LIKES_DEFAULT_DAYS,
+    limit: ACCESS_LIKES_DEFAULT_LIMIT,
+  });
 
   return (
     <AccessLikesRankingView
       kind="access"
       items={items}
-      title={`アクセス数 人気ランキング（${ACCESS_LIKES_DEFAULT_DAYS}日間）`}
-      genreHeading="ジャンル別アクセス ランキング"
+      title={`${chartLabel} アクセス数 人気ランキング（${ACCESS_LIKES_DEFAULT_DAYS}日間）`}
+      genreHeading={singleFloor ? undefined : "フロア別アクセス ランキング"}
+      currentFloor={singleFloor ? primaryFloor : undefined}
+      weeklyFloor={primaryFloor}
     />
   );
 }

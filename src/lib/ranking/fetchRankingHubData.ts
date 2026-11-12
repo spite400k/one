@@ -2,10 +2,16 @@ import { getLatestWeekRanking, getWeekList, getWeeklyRankingByDate } from "@/lib
 import { formatWeeklyRankingLabel } from "@/lib/formatWeeklyRankingLabel";
 import { getServiceFloorFromSegment, getItemDetailHref } from "@/lib/typeMapping";
 import {
-  RANKING_HUB_WEEKLY_UI_FLOORS,
   rankingWeeklyHref,
   type RankingHubFloor,
 } from "@/lib/ranking/rankingHubLinks";
+import {
+  getRankingGenreLabel,
+  getSiteRankingWeeklyUiFloors,
+  type RankingHubFloorEntry,
+} from "@/lib/ranking/siteRankingScope";
+import { applySiteWeeklyGenreFilter } from "@/lib/ranking/applySiteWeeklyGenreFilter";
+import { getSiteConfig } from "@/lib/siteConfig";
 import {
   fromWeeklyItem,
   type ShowcaseItem,
@@ -62,17 +68,32 @@ export type RankingHubPageData = {
   highlights: RankingHubHighlight[];
 };
 
+function hubTitleForEntry(
+  hub: RankingHubFloorEntry,
+  genreLabel: string,
+  singleFloor: boolean,
+): string {
+  if (singleFloor && genreLabel) return genreLabel;
+  return hub.title;
+}
+
 export async function fetchRankingHubPageData(): Promise<RankingHubPageData> {
+  const site = getSiteConfig();
+  const weeklyFloors = getSiteRankingWeeklyUiFloors(site);
+  const genreLabel = getRankingGenreLabel(site);
+  const singleFloor = weeklyFloors.length <= 1;
+
   const champions: RankingHubChampion[] = [];
   const floorStats: RankingHubFloorStat[] = [];
   const risingPool: RankingHubHighlight[] = [];
   const newPool: RankingHubHighlight[] = [];
 
   await Promise.all(
-    RANKING_HUB_WEEKLY_UI_FLOORS.map(async (hub) => {
+    weeklyFloors.map(async (hub) => {
+      const displayTitle = hubTitleForEntry(hub, genreLabel, singleFloor);
       const resolved = getServiceFloorFromSegment(hub.floor);
       if (!resolved) {
-        champions.push(emptyChampion(hub));
+        champions.push(emptyChampion(hub, displayTitle));
         return;
       }
 
@@ -82,7 +103,7 @@ export async function fetchRankingHubPageData(): Promise<RankingHubPageData> {
       ).catch(() => null);
 
       const page = ranking?.page;
-      const items = ranking?.items ?? [];
+      const items = applySiteWeeklyGenreFilter(ranking?.items ?? [], site);
       const weekSlug = page ? toWeeklySlug(page.year, page.week) : null;
       const datedWeeklyHref = weekSlug
         ? `/ranking/${hub.floor}/weekly/${weekSlug}`
@@ -95,8 +116,8 @@ export async function fetchRankingHubPageData(): Promise<RankingHubPageData> {
         items.find((i) => i.rank === 1) ?? items[0] ?? null;
 
       champions.push({
-        floor: hub.floor,
-        title: hub.title,
+        floor: hub.floor as RankingHubFloor,
+        title: displayTitle,
         icon: hub.icon,
         weeklyHref: rankingWeeklyHref(hub.floor),
         datedWeeklyHref,
@@ -124,14 +145,18 @@ export async function fetchRankingHubPageData(): Promise<RankingHubPageData> {
           resolved.floor,
           navDates.prevDate,
         ).catch(() => null);
+        const prevItems = applySiteWeeklyGenreFilter(
+          prevWeek?.items ?? [],
+          site,
+        );
         prevChampionId =
-          prevWeek?.items?.find((i) => i.rank === 1)?.content_id ?? null;
+          prevItems.find((i) => i.rank === 1)?.content_id ?? null;
       }
 
       const stats = computeWeeklyRankingStats(items, prevChampionId);
       floorStats.push({
-        floor: hub.floor,
-        title: hub.title,
+        floor: hub.floor as RankingHubFloor,
+        title: displayTitle,
         icon: hub.icon,
         weekLabel,
         weeklyHref: datedWeeklyHref,
@@ -145,8 +170,8 @@ export async function fetchRankingHubPageData(): Promise<RankingHubPageData> {
         excludeTop3: false,
       }).slice(0, 2)) {
         risingPool.push({
-          floor: hub.floor,
-          floorTitle: hub.title,
+          floor: hub.floor as RankingHubFloor,
+          floorTitle: displayTitle,
           icon: hub.icon,
           kind: "rising",
           rank: item.rank,
@@ -162,8 +187,8 @@ export async function fetchRankingHubPageData(): Promise<RankingHubPageData> {
         excludeTop3: false,
       }).slice(0, 2)) {
         newPool.push({
-          floor: hub.floor,
-          floorTitle: hub.title,
+          floor: hub.floor as RankingHubFloor,
+          floorTitle: displayTitle,
           icon: hub.icon,
           kind: "new",
           rank: item.rank,
@@ -180,13 +205,13 @@ export async function fetchRankingHubPageData(): Promise<RankingHubPageData> {
 
   champions.sort(
     (a, b) =>
-      RANKING_HUB_WEEKLY_UI_FLOORS.findIndex((f) => f.floor === a.floor) -
-      RANKING_HUB_WEEKLY_UI_FLOORS.findIndex((f) => f.floor === b.floor),
+      weeklyFloors.findIndex((f) => f.floor === a.floor) -
+      weeklyFloors.findIndex((f) => f.floor === b.floor),
   );
   floorStats.sort(
     (a, b) =>
-      RANKING_HUB_WEEKLY_UI_FLOORS.findIndex((f) => f.floor === a.floor) -
-      RANKING_HUB_WEEKLY_UI_FLOORS.findIndex((f) => f.floor === b.floor),
+      weeklyFloors.findIndex((f) => f.floor === a.floor) -
+      weeklyFloors.findIndex((f) => f.floor === b.floor),
   );
 
   const highlights = [
@@ -205,11 +230,12 @@ export async function fetchRankingHubChampions(): Promise<RankingHubChampion[]> 
 }
 
 function emptyChampion(
-  hub: (typeof RANKING_HUB_WEEKLY_UI_FLOORS)[number],
+  hub: RankingHubFloorEntry,
+  title: string,
 ): RankingHubChampion {
   return {
-    floor: hub.floor,
-    title: hub.title,
+    floor: hub.floor as RankingHubFloor,
+    title,
     icon: hub.icon,
     weeklyHref: rankingWeeklyHref(hub.floor),
     datedWeeklyHref: rankingWeeklyHref(hub.floor),
@@ -230,10 +256,14 @@ export function buildRankingHubChampionsJsonLd(
   siteUrl: string,
 ) {
   const listed = champions.filter((entry) => entry.champion);
+  const genreLabel = getRankingGenreLabel();
+  const name = genreLabel
+    ? `今週の${genreLabel}週間ランキング1位`
+    : "今週のジャンル別週間ランキング1位";
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "今週のジャンル別週間ランキング1位",
+    name,
     numberOfItems: listed.length,
     itemListElement: listed.map((entry, index) => ({
       "@type": "ListItem",

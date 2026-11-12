@@ -57,6 +57,7 @@ const sampleItem = {
   review_count: 1,
   affiliate_url: "https://example.com",
   image_large_url: "/x.jpg",
+  genres: ["巨乳"],
 };
 
 describe("WeeklyDetailPage", () => {
@@ -101,7 +102,7 @@ describe("WeeklyDetailPage", () => {
     const meta = await generateMetadata({
       params: Promise.resolve({ floor: "videoa", date: "2026-w10" }),
     });
-    expect(meta.title).toContain("動画(AV)");
+    expect(meta.title).toContain("巨乳");
     expect(meta.alternates?.canonical).toContain("/ranking/videoa/weekly/2026-w10");
   });
 
@@ -115,11 +116,11 @@ describe("WeeklyDetailPage", () => {
     expect(meta.robots).toEqual({ index: true, follow: true });
   });
 
-  it("noindexes photo weekly archive metadata", async () => {
+  it("returns empty metadata for floors disabled on this site", async () => {
     const meta = await generateMetadata({
       params: Promise.resolve({ floor: "photo", date: "2026-w10" }),
     });
-    expect(meta.robots).toEqual({ index: false, follow: false });
+    expect(meta).toEqual({});
   });
 
   it("calls notFound for invalid floor and grid type", async () => {
