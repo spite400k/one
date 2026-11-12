@@ -2,62 +2,32 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <sitemap>
-    <loc>https://www.fanzaportal.com/sitemap-videoa.xml</loc>
-    <lastmod>2026-08-30T07:32:58.037Z</lastmod>
-  </sitemap>
-
-  <sitemap>
-    <loc>https://www.fanzaportal.com/sitemap-videoc.xml</loc>
-    <lastmod>2026-08-30T07:32:58.037Z</lastmod>
-  </sitemap>
-
-  <sitemap>
-    <loc>https://www.fanzaportal.com/sitemap-comic.xml</loc>
-    <lastmod>2026-08-30T07:32:58.037Z</lastmod>
-  </sitemap>
-
-  <sitemap>
-    <loc>https://www.fanzaportal.com/sitemap-digital_doujin.xml</loc>
-    <lastmod>2026-08-30T07:32:58.037Z</lastmod>
-  </sitemap>
-
-  <sitemap>
-    <loc>https://www.fanzaportal.com/sitemap-actress.xml</loc>
-    <lastmod>2026-08-30T07:32:58.037Z</lastmod>
-  </sitemap>
-
-  <sitemap>
-    <loc>https://www.fanzaportal.com/sitemap-genre-videoa.xml</loc>
-    <lastmod>2026-08-30T07:32:58.037Z</lastmod>
-  </sitemap>
-
-  <sitemap>
-    <loc>https://www.fanzaportal.com/sitemap-genre-videoc.xml</loc>
-    <lastmod>2026-08-30T07:32:58.037Z</lastmod>
-  </sitemap>
-
-  <sitemap>
-    <loc>https://www.fanzaportal.com/sitemap-genre-comic.xml</loc>
-    <lastmod>2026-08-30T07:32:58.037Z</lastmod>
-  </sitemap>
-
-  <sitemap>
-    <loc>https://www.fanzaportal.com/sitemap-genre-digital_doujin.xml</loc>
-    <lastmod>2026-08-30T07:32:58.037Z</lastmod>
-  </sitemap>
-
-  <sitemap>
-    <loc>https://www.fanzaportal.com/sitemap-weekly-ranking.xml</loc>
-    <lastmod>2026-08-30T07:32:58.037Z</lastmod>
+    <loc>https://www.fanzaportal.com/sitemap-static.xml</loc>
+    <lastmod>2026-11-12T12:30:07.426Z</lastmod>
   </sitemap>
 
   <sitemap>
     <loc>https://www.fanzaportal.com/sitemap-new.xml</loc>
-    <lastmod>2026-08-30T07:32:58.037Z</lastmod>
+    <lastmod>2026-11-12T12:30:07.426Z</lastmod>
   </sitemap>
 
   <sitemap>
-    <loc>https://www.fanzaportal.com/sitemap-static.xml</loc>
-    <lastmod>2026-08-30T07:32:58.037Z</lastmod>
+    <loc>https://www.fanzaportal.com/sitemap-weekly-ranking.xml</loc>
+    <lastmod>2026-11-12T12:30:07.426Z</lastmod>
+  </sitemap>
+
+  <sitemap>
+    <loc>https://www.fanzaportal.com/sitemap-videoa.xml</loc>
+    <lastmod>2026-11-12T12:30:07.426Z</lastmod>
+  </sitemap>
+
+  <sitemap>
+    <loc>https://www.fanzaportal.com/sitemap-genre-kyonyu-av.xml</loc>
+    <lastmod>2026-11-12T12:30:07.426Z</lastmod>
+  </sitemap>
+
+  <sitemap>
+    <loc>https://www.fanzaportal.com/sitemap-actress.xml</loc>
+    <lastmod>2026-11-12T12:30:07.426Z</lastmod>
   </sitemap>
 </sitemapindex>

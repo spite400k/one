@@ -24,6 +24,14 @@ import {
   sitemapMetaForProduct,
   SITEMAP_TIERS,
 } from "./sitemapPriority.js";
+import {
+  buildSiteGenreScope,
+  genreSitemapFilename,
+  hasRestrictedGenreScope,
+  isWeeklyRankingFloorEnabled,
+  listStaleSitemapFiles,
+  shouldIncludeGenreInSitemap,
+} from "./sitemapSiteScope.js";
 
 dotenv.config();
 
@@ -64,19 +72,14 @@ if (siteConfig.features?.showActressHub) {
   enabledFiletypes.add("actress");
 }
 const defaultGenreNames = siteConfig.filters?.defaultGenreNames ?? [];
+const defaultGenreId = siteConfig.filters?.defaultGenreId ?? null;
+const showGenreIndex = siteConfig.features?.showGenreIndex !== false;
 
-// =======================
-// Supabase 設定
-// =======================
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-if (!supabaseUrl || !supabaseKey) {
-  console.warn(
-    "[generate:content] NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY が無いためスキップします",
-  );
-  process.exit(0);
-}
-const supabase = createClient(supabaseUrl, supabaseKey);
+/** @type {import("./sitemapSiteScope.js").SiteGenreScope} */
+let siteGenreScope = buildSiteGenreScope({
+  defaultGenreNames,
+  defaultGenreId,
+});
 
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -91,6 +94,14 @@ const keptIndexedPaths = new Set(
     ).paths ?? []
   ).map(normalizePathname),
 );
+
+// =======================
+// Supabase 設定（未設定時は DB 不要分だけ SITE_ID スコープで出力）
+// =======================
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+const supabase =
+  supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
 
 // =======================
 // カテゴリ定義
@@ -308,6 +319,54 @@ async function collectCategoryEntries(
   return entries;
 }
 
+/** mst_genre_sort から固定ジャンル名 → genre_id を解決してスコープを更新 */
+async function resolveSiteGenreScopeFromDb() {
+  if (!hasRestrictedGenreScope(siteGenreScope)) {
+    return siteGenreScope;
+  }
+  if (defaultGenreNames.length === 0) {
+    return siteGenreScope;
+  }
+
+  const resolved = new Set(siteGenreScope.allowedIds);
+  const floors = [...enabledFiletypes].filter((f) => f !== "actress");
+
+  for (const filetype of floors) {
+    const cfg = typeMapping[filetype];
+    if (!cfg) continue;
+    try {
+      const rows = await fetchAllRows(
+        () =>
+          supabase
+            .from("mst_genre_sort")
+            .select("genre_id, genres_name")
+            .eq("service_code", cfg.service)
+            .eq("floor_code", cfg.floor)
+            .in("genres_name", defaultGenreNames),
+        { label: `resolve site genres ${filetype}` },
+      );
+      for (const row of rows) {
+        const id = Number(row.genre_id);
+        if (Number.isFinite(id)) resolved.add(id);
+      }
+    } catch (error) {
+      console.error(`resolveSiteGenreScopeFromDb error (${filetype}):`, error);
+    }
+  }
+
+  siteGenreScope = buildSiteGenreScope({
+    defaultGenreNames,
+    defaultGenreId,
+    resolvedGenreIds: resolved,
+  });
+  console.log(
+    `Site genre scope: names=[${siteGenreScope.allowedNames.join(",")}] ids=[${[
+      ...siteGenreScope.allowedIds,
+    ].join(",")}]`,
+  );
+  return siteGenreScope;
+}
+
 async function collectGenreEntries(weeklyGenreIds) {
   const entries = [];
 
@@ -336,76 +395,116 @@ async function collectGenreEntries(weeklyGenreIds) {
       continue;
     }
 
-    const latestGenreDate = data
+    // 名前照合用に genres_name を付与（特化サイトの絞り込み）
+    let nameById = new Map();
+    try {
+      const meta = await fetchAllRows(
+        () =>
+          supabase
+            .from("mst_genre_sort")
+            .select("genre_id, genres_name")
+            .eq("service_code", cfg.service)
+            .eq("floor_code", cfg.floor),
+        { label: `genre names ${filetype}` },
+      );
+      nameById = new Map(
+        meta.map((row) => [Number(row.genre_id), row.genres_name]),
+      );
+    } catch (error) {
+      console.error(`Genre name fetch error: ${filetype}`, error);
+    }
+
+    const scopedData = data
+      .map((g) => ({
+        ...g,
+        genres_name: nameById.get(Number(g.genre_id)) ?? null,
+      }))
+      .filter((g) => shouldIncludeGenreInSitemap(g, siteGenreScope));
+
+    const latestGenreDate = (scopedData.length ? scopedData : data)
       .map((g) => g.last_updated)
       .filter(Boolean)
       .sort()
       .reverse()[0];
     const hubLastmod = toJstIso(latestGenreDate || new Date().toISOString());
-    const file = `sitemap-genre-${filetype}.xml`;
+    const file = genreSitemapFilename({
+      siteId,
+      filetype,
+      scope: siteGenreScope,
+    });
 
-    entries.push(
-      toEntry({
-        file,
-        urlPath: `/${filetype}/genre`,
-        lastmod: hubLastmod,
-        meta: sitemapMetaForPath(`/${filetype}/genre`),
-        score: 0,
-      }),
-      toEntry({
-        file,
-        urlPath: `/${filetype}/genre/weekly`,
-        lastmod: hubLastmod,
-        meta: sitemapMetaForPath(`/${filetype}/genre/weekly`),
-        score: 0,
-      }),
-    );
-
-    let weeklyPages = [];
-    try {
-      weeklyPages = await fetchAllRows(
-        () =>
-          supabase
-            .from("dmm_weekly_ranking_pages")
-            .select("year, week, created_at")
-            .eq("service", cfg.service)
-            .eq("floor", cfg.floor)
-            .order("year", { ascending: false })
-            .order("week", { ascending: false }),
-        { label: `genre weekly pages ${filetype}` },
-      );
-    } catch (error) {
-      console.error(`Genre weekly pages error: ${filetype}`, error);
-    }
-
-    for (const page of weeklyPages) {
-      const date = `${page.year}-w${String(page.week).padStart(2, "0")}`;
-      const urlPath = `/${filetype}/genre/weekly/${date}`;
-      const keep = keptIndexedPaths.has(normalizePathname(urlPath));
-      const recent = isWithinLookbackWeeks(
-        page.year,
-        page.week,
-        INDEXING_POLICY.ARCHIVE_INDEX_WEEKS,
-      );
-      if (!keep && !recent) continue;
+    if (showGenreIndex) {
       entries.push(
         toEntry({
           file,
-          urlPath,
-          lastmod: toJstIso(page.created_at || new Date().toISOString()),
-          meta: sitemapMetaForPath(urlPath),
-          score: 100,
+          urlPath: `/${filetype}/genre`,
+          lastmod: hubLastmod,
+          meta: sitemapMetaForPath(`/${filetype}/genre`),
+          score: 0,
+          forceKeep: true,
+        }),
+        toEntry({
+          file,
+          urlPath: `/${filetype}/genre/weekly`,
+          lastmod: hubLastmod,
+          meta: sitemapMetaForPath(`/${filetype}/genre/weekly`),
+          score: 0,
+          forceKeep: true,
         }),
       );
     }
 
+    let weeklyPages = [];
+    if (showGenreIndex) {
+      try {
+        weeklyPages = await fetchAllRows(
+          () =>
+            supabase
+              .from("dmm_weekly_ranking_pages")
+              .select("year, week, created_at")
+              .eq("service", cfg.service)
+              .eq("floor", cfg.floor)
+              .order("year", { ascending: false })
+              .order("week", { ascending: false }),
+          { label: `genre weekly pages ${filetype}` },
+        );
+      } catch (error) {
+        console.error(`Genre weekly pages error: ${filetype}`, error);
+      }
+
+      for (const page of weeklyPages) {
+        const date = `${page.year}-w${String(page.week).padStart(2, "0")}`;
+        const urlPath = `/${filetype}/genre/weekly/${date}`;
+        const keep = keptIndexedPaths.has(normalizePathname(urlPath));
+        const recent = isWithinLookbackWeeks(
+          page.year,
+          page.week,
+          INDEXING_POLICY.ARCHIVE_INDEX_WEEKS,
+        );
+        if (!keep && !recent) continue;
+        entries.push(
+          toEntry({
+            file,
+            urlPath,
+            lastmod: toJstIso(page.created_at || new Date().toISOString()),
+            meta: sitemapMetaForPath(urlPath),
+            score: 100,
+          }),
+        );
+      }
+    }
+
     let eligible = 0;
-    for (const genre of data) {
+    for (const genre of scopedData) {
       const urlPath = `/${filetype}/genre/${genre.genre_id}`;
       const keep = keptIndexedPaths.has(normalizePathname(urlPath));
       const indexable = isIndexableGenreRecord(genre, weeklyGenreIds);
       if (indexable) eligible += 1;
-      if (!keep && !indexable) continue;
+      // 特化サイトの固定ジャンルはサイトの主ページなので常に掲載
+      const forceSiteGenre =
+        hasRestrictedGenreScope(siteGenreScope) &&
+        shouldIncludeGenreInSitemap(genre, siteGenreScope);
+      if (!keep && !indexable && !forceSiteGenre) continue;
       entries.push(
         toEntry({
           file,
@@ -413,16 +512,21 @@ async function collectGenreEntries(weeklyGenreIds) {
           lastmod: toJstIso(genre.last_updated || new Date().toISOString()),
           meta: sitemapMetaForPath(urlPath),
           score: 5000,
+          forceKeep: forceSiteGenre,
         }),
       );
     }
 
     console.log(
-      `Index filter genre-${filetype}: ${eligible}/${data.length} eligible detail URLs (` +
+      `Index filter genre-${filetype}: ${eligible}/${scopedData.length}` +
+        (hasRestrictedGenreScope(siteGenreScope)
+          ? ` (scoped from ${data.length})`
+          : "") +
+        ` eligible detail URLs (` +
         (INDEXING_POLICY.GENRE_ACTIVE_DAYS > 0
           ? `weekly genre + active ${INDEXING_POLICY.GENRE_ACTIVE_DAYS}d`
           : "weekly genre only") +
-        `)`,
+        `) → ${file}`,
     );
   }
 
@@ -448,7 +552,15 @@ async function collectWeeklyRankingEntries() {
 
   const entries = [];
   for (const row of data ?? []) {
-    if (WEEKLY_RANKING_EXCLUDED_FLOORS.has(row.floor)) continue;
+    if (
+      !isWeeklyRankingFloorEnabled(
+        row.floor,
+        enabledFiletypes,
+        WEEKLY_RANKING_EXCLUDED_FLOORS,
+      )
+    ) {
+      continue;
+    }
     const date = `${row.year}-w${String(row.week).padStart(2, "0")}`;
     const urlPath = `/ranking/${row.floor}/weekly/${date}`;
     const keep = keptIndexedPaths.has(normalizePathname(urlPath));
@@ -470,6 +582,132 @@ async function collectWeeklyRankingEntries() {
     );
   }
   return entries;
+}
+
+/**
+ * DB 未接続時: 既存の週間ランキング sitemap から無効フロア URL を落とす。
+ */
+function filterExistingWeeklyRankingSitemap() {
+  const filename = "sitemap-weekly-ranking.xml";
+  const filepath = path.join(outputDir, filename);
+  if (!fs.existsSync(filepath)) return null;
+
+  const xml = fs.readFileSync(filepath, "utf8");
+  const blocks = xml.match(/<url>[\s\S]*?<\/url>/g) ?? [];
+  const kept = blocks.filter((block) => {
+    const loc = block.match(/<loc>\s*([^<\s]+)\s*<\/loc>/i)?.[1] ?? "";
+    let pathname = "";
+    try {
+      pathname = new URL(loc).pathname;
+    } catch {
+      return false;
+    }
+    const m = pathname.match(/^\/ranking\/([^/]+)\/weekly(?:\/|$)/);
+    if (!m) return false;
+    return isWeeklyRankingFloorEnabled(
+      m[1],
+      enabledFiletypes,
+      WEEKLY_RANKING_EXCLUDED_FLOORS,
+    );
+  });
+
+  if (!kept.length) {
+    fs.unlinkSync(filepath);
+    console.log(`Removed empty ${filename} after floor filter`);
+    return null;
+  }
+  writeUrlset(filename, kept.map((b) => `\n  ${b.trim()}`));
+  return filename;
+}
+
+/**
+ * DB 未接続時: static / new / 特化ジャンルハブを SITE_ID スコープで書く。
+ * 作品・女優・ジャンル詳細は本番ビルド（DB あり）で埋める。
+ */
+function writeOfflineScopedSitemaps() {
+  const offlineEntries = [
+    ...collectStaticEntries(),
+    ...collectNewEntry(),
+  ];
+
+  if (showGenreIndex && hasRestrictedGenreScope(siteGenreScope)) {
+    const lastmod = new Date().toISOString().split("T")[0];
+    const file = genreSitemapFilename({
+      siteId,
+      filetype: "videoa",
+      scope: siteGenreScope,
+    });
+    for (const ft of enabledFiletypes) {
+      if (ft === "actress") continue;
+      for (const suffix of ["", "/weekly"]) {
+        const urlPath = `/${ft}/genre${suffix}`;
+        offlineEntries.push(
+          toEntry({
+            file,
+            urlPath,
+            lastmod,
+            meta: sitemapMetaForPath(urlPath),
+            score: 0,
+            forceKeep: true,
+          }),
+        );
+      }
+    }
+  }
+
+  const written = writeSelectedSitemaps(offlineEntries);
+  const weekly = filterExistingWeeklyRankingSitemap();
+  if (weekly) written.push(weekly);
+  return written;
+}
+
+/**
+ * DB 未接続時に残してよい sitemap ファイル名。
+ * 無効フロア／旧ジャンル分割（sitemap-genre-videoa.xml 等）は含めない。
+ */
+function expectedSitemapFilesWithoutDb() {
+  const keep = [
+    "sitemap.xml",
+    "sitemap-static.xml",
+    "sitemap-new.xml",
+    "sitemap-weekly-ranking.xml",
+  ];
+  for (const ft of enabledFiletypes) {
+    if (ft === "actress") {
+      keep.push("sitemap-actress.xml");
+      continue;
+    }
+    keep.push(`sitemap-${ft}.xml`);
+    keep.push(
+      genreSitemapFilename({
+        siteId,
+        filetype: ft,
+        scope: siteGenreScope,
+      }),
+    );
+  }
+  return keep;
+}
+
+/** 今回書かなかった sitemap*.xml（他フロア／旧ジャンル分割）を削除 */
+function removeStaleSitemapFiles(writtenFiles) {
+  const keep = new Set(writtenFiles);
+  keep.add("sitemap.xml");
+  let existing = [];
+  try {
+    existing = fs.readdirSync(outputDir);
+  } catch {
+    return;
+  }
+  const stale = listStaleSitemapFiles(existing, keep);
+  for (const name of stale) {
+    try {
+      fs.unlinkSync(path.join(outputDir, name));
+      console.log(`Removed stale ${name}`);
+    } catch (error) {
+      console.warn(`Failed to remove ${name}:`, error.message);
+    }
+  }
 }
 
 function collectStaticEntries() {
@@ -541,8 +779,34 @@ ${files
 // main
 // =======================
 async function main() {
+  console.log(
+    `Generating sitemaps for site=${siteId} floors=[${[...enabledFiletypes].join(",")}] genres=[${defaultGenreNames.join(",")}]`,
+  );
+
+  if (!supabase) {
+    console.warn(
+      "[generate:content] NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY が無いため、DB 不要分のみ出力します",
+    );
+    const written = writeOfflineScopedSitemaps();
+    const keep = [
+      ...expectedSitemapFilesWithoutDb(),
+      ...written,
+    ];
+    removeStaleSitemapFiles(keep);
+    const remaining = [...new Set(keep)].filter(
+      (name) =>
+        name !== "sitemap.xml" && fs.existsSync(path.join(outputDir, name)),
+    );
+    generateSitemapIndex(remaining);
+    return;
+  }
+
+  await resolveSiteGenreScopeFromDb();
+
   const weeklyRankingIds = await fetchWeeklyRankingContentIds(supabase);
-  const actressWorkCounts = await fetchActressWorkCounts(supabase);
+  const actressWorkCounts = await fetchActressWorkCounts(supabase, {
+    genreNames: defaultGenreNames,
+  });
   const weeklyGenreIds = await fetchWeeklyGenreIds(supabase);
   console.log(`Weekly ranking content IDs: ${weeklyRankingIds.size}`);
   console.log(`Actress IDs with works: ${actressWorkCounts.size}`);
@@ -579,18 +843,13 @@ async function main() {
   writeIndexablePaths(selected);
   const allFiles = writeSelectedSitemaps(selected);
   generateSitemapIndex(allFiles);
+  removeStaleSitemapFiles(allFiles);
 
   const totalUrls = allFiles.reduce((sum, file) => {
     const xml = fs.readFileSync(path.join(outputDir, file), "utf8");
     return sum + (xml.match(/<url>/g) || []).length;
   }, 0);
   console.log(`Sitemap URL total: ${totalUrls}`);
-
-  const legacyRanking = path.join(outputDir, "sitemap-ranking.xml");
-  if (fs.existsSync(legacyRanking)) {
-    fs.unlinkSync(legacyRanking);
-    console.log("Removed legacy sitemap-ranking.xml (merged into sitemap-static.xml)");
-  }
 }
 
 main().catch(console.error);
