@@ -202,14 +202,17 @@ h1, h2, h3 {
 
 /*
  * 一覧フィルター左帯（デスクトップ）
- * Tailwind の fixed + md:relative 同一要素だと上書きが効かず一覧の裏に回るため、
- * デスクトップ用 aside を分離し、ここでも max-height / overflow を保証する。
+ * Tailwind の md:sticky は CSS に出ないことがあるため、ここで sticky 追従を保証する。
+ * top は header 分（main の md:pt-24 = 6rem）に合わせる。
+ * main は overflow-x-clip（hidden だと sticky が効かない）。
  */
 .filter-sidebar-desktop {
+  position: sticky !important;
+  top: 6rem !important;
   max-height: calc(100vh - 8rem);
   overflow-y: auto;
   overscroll-behavior: contain;
-  position: relative;
+  align-self: flex-start;
   z-index: 0;
 }
 

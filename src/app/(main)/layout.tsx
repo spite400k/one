@@ -11,8 +11,11 @@ export default function LocaleLayout({
   return (
     <>
       <Header />
-      {/* pb-20: ボトムナビ分。overflow-x-hidden で横スクロール溢れを防止 */}
-      <main className="flex-1 overflow-x-hidden p-4 pb-20 md:pt-24 md:pb-4">
+      {/*
+        pb-20: ボトムナビ分。
+        overflow-x-clip: 横溢れ防止。hidden だと sticky（フィルター左帯）が効かなくなる。
+      */}
+      <main className="flex-1 overflow-x-clip p-4 pb-20 md:pt-24 md:pb-4">
         <InternationalUserBanner />
         {children}
       </main>

@@ -95,6 +95,10 @@ describe("FilterSidebar", () => {
     expect(desktop.className).toContain("md:block");
     expect(desktop.className).toContain("hidden");
     expect(desktop.style.maxHeight).toBe("calc(100vh - 8rem)");
+    expect(desktop.style.top).toBe("6rem");
+    // sticky 追従（md:sticky は CSS に出ないため unprefixed + globals.css）
+    expect(desktop.className).toContain("sticky");
+    expect(desktop.className).toContain("top-24");
     expect(desktop.className).not.toContain("fixed");
 
     const mobile = screen.getByTestId("filter-sidebar-mobile");

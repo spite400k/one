@@ -331,14 +331,13 @@ export default function FilterSidebar({
       </aside>
 
       {/*
-        デスクトップ専用: 通常フローの左帯。
-        fixed と md:relative を同一要素に載せない（Tailwind v4 で上書きが落ち、一覧の裏に回るため）。
-        max-height は inline + globals.css で二重に保証する。
+        デスクトップ専用: 通常フローの左帯（モバイル fixed とは別要素）。
+        追従は globals.css の position:sticky + 保険の sticky / style.top。
       */}
       <aside
         data-testid="filter-sidebar"
-        className="filter-sidebar-desktop hidden w-64 shrink-0 self-start overflow-y-auto rounded-xl border border-white/10 bg-neutral-900 p-4 text-neutral-200 md:block"
-        style={{ maxHeight: "calc(100vh - 8rem)" }}
+        className="filter-sidebar-desktop sticky top-24 hidden w-64 shrink-0 self-start overflow-y-auto rounded-xl border border-white/10 bg-neutral-900 p-4 text-neutral-200 md:block"
+        style={{ maxHeight: "calc(100vh - 8rem)", top: "6rem" }}
       >
         <FilterBody {...bodyProps} showTitle />
       </aside>
