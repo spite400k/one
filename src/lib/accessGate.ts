@@ -17,6 +17,8 @@ import { resolveCountryCodeFromHeaders } from "@/lib/geoCountry";
 export const ALLOWED_SEARCH_CRAWLER_UA_TOKENS = [
   "Googlebot",
   "Google-InspectionTool",
+  /** GSC 所有権確認（HTML タグ / HTML ファイル）。国外から来るため必須 */
+  "Google-Site-Verification",
   "GoogleOther",
   "Storebot-Google",
   "AdsBot-Google",

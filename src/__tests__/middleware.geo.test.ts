@@ -93,6 +93,16 @@ describe("middleware access gate", () => {
     expect(res.status).toBe(200);
   });
 
+  it("returns 200 for Google-Site-Verification outside Japan (GSC ownership)", () => {
+    const res = middleware(
+      requestWith({
+        "user-agent": "Mozilla/5.0 (compatible; Google-Site-Verification/1.0)",
+        "x-vercel-ip-country": "US",
+      }),
+    );
+    expect(res.status).toBe(200);
+  });
+
   it("returns 200 for GoogleOther and Storebot-Google outside Japan", () => {
     for (const userAgent of [
       "Mozilla/5.0 (compatible; GoogleOther)",

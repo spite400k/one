@@ -5,7 +5,7 @@
 
 ## 結論（いま分かっていること）
 
-1. **アプリ middleware / `vercel.json` は Googlebot・Google-InspectionTool を国外からも通す実装になっている**（テストあり）。
+1. **アプリ middleware / `vercel.json` は Googlebot・Google-InspectionTool・Google-Site-Verification を国外からも通す実装になっている**（テストあり。GSC 所有権 HTML 確認は Site-Verification UA）。
 2. 本番 HTML へのリクエストは、非 JP からのアクセスで **Cloudflare が `cf-mitigated: challenge`（Just a moment...）を返す**。
 3. GSC の「アクセス禁止（403）が原因でブロック」**35件**のサンプルは取得済み（www 25 / apex 10、2026-10-17〜23）。Events 上 AS15169 の Challenge/Block は 0。残要因は Vercel 国外ゲート（PR #34 前の GoogleOther 等）と、apex/legacy を deny より先に 301 していなかった順序バグ。
 4. 偽装 Googlebot UA の curl が 403 なだけでは誤爆確定にはならない（Google IP 以外は検証 Bot 扱いにならない）。**GSC ライブテスト or Security Events で実 Google の結果を見る。**

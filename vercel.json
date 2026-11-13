@@ -17,7 +17,7 @@
           "type": "header",
           "key": "user-agent",
           "value": {
-            "re": "(?i)(?:Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
+            "re": "(?i)(?:Googlebot|Google-InspectionTool|Google-Site-Verification|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
           }
         }
       ],
@@ -41,7 +41,7 @@
           "type": "header",
           "key": "user-agent",
           "value": {
-            "re": "(?i)(?:Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
+            "re": "(?i)(?:Googlebot|Google-InspectionTool|Google-Site-Verification|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
           }
         }
       ],
@@ -64,7 +64,7 @@
           "type": "header",
           "key": "user-agent",
           "value": {
-            "re": "(?i)(?:Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
+            "re": "(?i)(?:Googlebot|Google-InspectionTool|Google-Site-Verification|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
           }
         }
       ],
@@ -92,7 +92,7 @@
           "type": "header",
           "key": "user-agent",
           "value": {
-            "re": "(?i)(?:Googlebot|Google-InspectionTool|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
+            "re": "(?i)(?:Googlebot|Google-InspectionTool|Google-Site-Verification|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
           }
         }
       ],
