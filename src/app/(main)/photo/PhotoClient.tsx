@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import ActiveFilterChips from "@/components/common/ActiveFilterChips";
 import FilterSidebar from "@/components/common/FilterSidebar";
 import ItemGrid from "@/components/ItemGrid";
+import { useListingFacets } from "@/hooks/useListingFacets";
 import { fetchItems } from "@/lib/fetchItem";
 import { buildListingFilterChipGroups } from "@/lib/listingFilterChips";
 import { scrollListingResults } from "@/lib/scrollListingResults";
@@ -26,6 +27,13 @@ export default function PhotoClient({
   actresses = [],
   directors = [],
 }: Props) {
+  const { facets, mergeFacetsFromResult } = useListingFacets({
+    genres,
+    makers,
+    series,
+    actresses,
+    directors,
+  });
   const [photos, setPhotos] = useState(initialPhotos);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
@@ -58,6 +66,7 @@ export default function PhotoClient({
 
         setPhotos(result.items);
         setHasMore(result.hasMore ?? false);
+        mergeFacetsFromResult(result);
       } catch (err) {
         console.error(err);
       } finally {
@@ -114,6 +123,7 @@ export default function PhotoClient({
       setPhotos((prev) => [...prev, ...result.items]);
       setPage(nextPage);
       setHasMore(result.hasMore ?? false);
+      mergeFacetsFromResult(result);
     } catch (err) {
       console.error(err);
     } finally {
@@ -127,11 +137,11 @@ export default function PhotoClient({
   return (
     <div className="relative flex items-start">
       <FilterSidebar
-        genres={genres}
-        makers={makers}
-        series={series}
-        actresses={actresses}
-        directors={directors}
+        genres={facets.genres}
+        makers={facets.makers}
+        series={facets.series}
+        actresses={facets.actresses}
+        directors={facets.directors}
         selectedGenres={selectedGenres}
         selectedMakers={selectedMakers}
         selectedSeries={selectedSeries}

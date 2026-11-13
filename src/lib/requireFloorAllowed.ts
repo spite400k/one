@@ -10,3 +10,10 @@ export function requireFloorAllowed(floorKey: string): void {
     notFound();
   }
 }
+
+/** 女優ハブ無効サイトでは /actress 系を 404 にする */
+export function requireActressHub(): void {
+  if (!getSiteConfig().features.showActressHub) {
+    notFound();
+  }
+}

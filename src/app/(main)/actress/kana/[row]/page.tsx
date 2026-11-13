@@ -17,14 +17,20 @@ import {
   getKanaRowFromSlug,
   getKanaRowLabel,
 } from "@/lib/actress/kana";
+import { requireActressHub } from "@/lib/requireFloorAllowed";
+import { getSiteConfig } from "@/lib/siteConfig";
+import { actressHubRouteConfig } from "@/lib/siteRouteConfig";
 
-export const revalidate = 3600;
+const route = actressHubRouteConfig();
+export const dynamic = route.dynamic;
+export const revalidate = route.revalidate;
 
 type Props = {
   params: Promise<{ row: string }>;
 };
 
 export function generateStaticParams() {
+  if (!getSiteConfig().features.showActressHub) return [];
   return KANA_ROWS.map((row) => ({ row: row.slug }));
 }
 
@@ -52,6 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ActressKanaPage({ params }: Props) {
+  requireActressHub();
   const { row } = await params;
   const kanaRow = getKanaRowFromSlug(row);
   if (!kanaRow) notFound();

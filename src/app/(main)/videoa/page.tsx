@@ -9,12 +9,15 @@ import {
 } from "@/lib/metadata";
 import { requireFloorAllowed } from "@/lib/requireFloorAllowed";
 import { buildFloorListingPageMeta } from "@/lib/seo/floorListingMeta";
+import { floorRouteConfig } from "@/lib/siteRouteConfig";
 import Breadcrumb from "@/components/common/Breadcrumb";
 import ListingPageHero from "@/components/common/ListingPageHero";
 import VideoaClient from "./VideoaClient";
 import { typeMapping } from "@/lib/typeMapping";
 
-export const revalidate = 3600;
+const route = floorRouteConfig("digital_videoa");
+export const dynamic = route.dynamic;
+export const revalidate = route.revalidate;
 
 const pageMeta = buildFloorListingPageMeta("videoa");
 
