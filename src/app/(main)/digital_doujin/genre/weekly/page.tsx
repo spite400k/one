@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import GenreWeeklyIndexPage from "@/components/genre/GenreWeeklyPages";
 import { buildGenreWeeklyIndexMetadata } from "@/lib/seo/genreWeeklyMetadata";
-import { floorRouteConfig } from "@/lib/siteRouteConfig";
 
-const route = floorRouteConfig("doujin_digital_doujin");
-export const dynamic = route.dynamic;
-export const revalidate = route.revalidate;
+export const dynamic = "force-static";
+export const revalidate = 3600;
 
 export const metadata: Metadata = buildGenreWeeklyIndexMetadata("doujin_digital_doujin");
 

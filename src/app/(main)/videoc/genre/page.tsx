@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 
 import GenreIndexContent from "@/components/genre/GenreIndexContent";
 import { buildGenreIndexMetadata } from "@/lib/seo/genreListingMetadata";
-import { floorRouteConfig } from "@/lib/siteRouteConfig";
 
-const route = floorRouteConfig("digital_videoc");
-export const dynamic = route.dynamic;
-export const revalidate = route.revalidate;
+export const dynamic = "force-static";
+export const revalidate = 3600;
 
 export const metadata: Metadata = buildGenreIndexMetadata("digital_videoc");
 

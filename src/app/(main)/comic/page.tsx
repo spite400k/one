@@ -7,15 +7,13 @@ import {
 } from "@/lib/metadata";
 import { requireFloorAllowed } from "@/lib/requireFloorAllowed";
 import { buildFloorListingPageMeta } from "@/lib/seo/floorListingMeta";
-import { floorRouteConfig } from "@/lib/siteRouteConfig";
 import Breadcrumb from "@/components/common/Breadcrumb";
 import ListingPageHero from "@/components/common/ListingPageHero";
 import ComicClient from "./ComicClient";
 import { typeMapping } from "@/lib/typeMapping";
 
-const route = floorRouteConfig("ebook_comic");
-export const dynamic = route.dynamic;
-export const revalidate = route.revalidate;
+export const dynamic = "force-static";
+export const revalidate = 3600;
 
 const pageMeta = buildFloorListingPageMeta("comic");
 

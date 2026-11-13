@@ -19,11 +19,9 @@ import {
 } from "@/lib/actress/kana";
 import { requireActressHub } from "@/lib/requireFloorAllowed";
 import { getSiteConfig } from "@/lib/siteConfig";
-import { actressHubRouteConfig } from "@/lib/siteRouteConfig";
 
-const route = actressHubRouteConfig();
-export const dynamic = route.dynamic;
-export const revalidate = route.revalidate;
+export const dynamic = "force-static";
+export const revalidate = 3600;
 
 type Props = {
   params: Promise<{ row: string }>;

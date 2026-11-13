@@ -6,12 +6,10 @@ import { generateBreadcrumbJsonLd, generatePageMeta } from "@/lib/metadata";
 import { fetchActressAccessRanking } from "@/lib/actress/fetchActressRanking";
 import { filterLinkableActressIds } from "@/lib/actress/filterLinkableActressIds";
 import { requireActressHub } from "@/lib/requireFloorAllowed";
-import { actressHubRouteConfig } from "@/lib/siteRouteConfig";
 import { getSiteUrl } from "@/lib/siteUrl";
 
-const route = actressHubRouteConfig();
-export const dynamic = route.dynamic;
-export const revalidate = route.revalidate;
+export const dynamic = "force-static";
+export const revalidate = 3600;
 
 const DAYS = 7;
 const LIMIT = 30;
