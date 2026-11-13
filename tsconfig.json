@@ -23,6 +23,6 @@
     },
     "types": ["@vercel/speed-insights/next"]
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/types/global.d.ts", "src/app/(main)/campaigns"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/types/global.d.ts", "src/types/css.d.ts", "src/app/(main)/campaigns"],
   "exclude": ["node_modules", "vitest.setup.ts", "vitest.config.ts", "src/__tests__/**"]
 }

@@ -45,6 +45,12 @@ export interface SiteFeaturesConfig {
   showGenreIndex: boolean;
 }
 
+/** Search Console / Webmaster 検証（サイト＝ドメインごとに別トークン） */
+export interface SiteSeoConfig {
+  googleSiteVerification?: string;
+  bingSiteVerification?: string;
+}
+
 export interface SiteConfig {
   id: string;
   brand: SiteBrandConfig;
@@ -52,4 +58,5 @@ export interface SiteConfig {
   dmm: SiteDmmConfig;
   filters: SiteFiltersConfig;
   features: SiteFeaturesConfig;
+  seo?: SiteSeoConfig;
 }

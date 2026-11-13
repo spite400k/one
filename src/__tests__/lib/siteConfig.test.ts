@@ -19,7 +19,9 @@ describe("siteConfig", () => {
   it("defaults SITE_ID to kyonyu-av", () => {
     vi.stubEnv("SITE_ID", "");
     vi.stubEnv("NEXT_PUBLIC_SITE_ID", "");
-    expect(resolveSiteId({} as NodeJS.ProcessEnv)).toBe(DEFAULT_SITE_ID);
+    expect(resolveSiteId({} as unknown as NodeJS.ProcessEnv)).toBe(
+      DEFAULT_SITE_ID,
+    );
   });
 
   it("prefers NEXT_PUBLIC_SITE_ID over SITE_ID", () => {
@@ -27,7 +29,7 @@ describe("siteConfig", () => {
       resolveSiteId({
         NEXT_PUBLIC_SITE_ID: "kyonyu-av",
         SITE_ID: "other",
-      } as NodeJS.ProcessEnv),
+      } as unknown as NodeJS.ProcessEnv),
     ).toBe("kyonyu-av");
   });
 
@@ -55,6 +57,13 @@ describe("siteConfig", () => {
     expect(config.filters.defaultGenreNames).toEqual(["巨乳"]);
     expect(config.filters.lockGenreFilter).toBe(true);
     expect(config.features.floors).toEqual(["digital_videoa"]);
+  });
+
+  it("keeps google-site-verification per registered GSC site", () => {
+    const token = "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk";
+    expect(getSiteConfig("kyonyu-av").seo?.googleSiteVerification).toBe(token);
+    expect(getSiteConfig("hitodzuma-av").seo?.googleSiteVerification).toBe(token);
+    expect(getSiteConfig("jukujo-av").seo?.googleSiteVerification).toBeUndefined();
   });
 
   it.each([

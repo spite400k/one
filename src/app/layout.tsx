@@ -13,6 +13,15 @@ import { DEFAULT_SITE_URL } from "@/lib/siteUrl";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
 const site = getSiteConfig();
 const defaultTitle = `${site.brand.name}｜${site.filters.defaultGenreNames.join("・")}特化`;
+/** デプロイ env があれば優先（プレビュー用など）。なければ sites/<id>.json の seo */
+const googleSiteVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+  site.seo?.googleSiteVerification?.trim() ||
+  undefined;
+const bingSiteVerification =
+  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() ||
+  site.seo?.bingSiteVerification?.trim() ||
+  undefined;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -82,8 +91,15 @@ gtag('config',${JSON.stringify(gaId)},{send_page_view:false,page_path:typeof loc
           />
         )}
 
-        <meta name="google-site-verification" content="ux3ImeSUleLU8ne5wnCmNbkxNywByJzC7g0xygpkGEg" />
-        <meta name="msvalidate.01" content="C366FD43EB67A726D5EFE6A7C5A37D1F" />
+        {googleSiteVerification ? (
+          <meta
+            name="google-site-verification"
+            content={googleSiteVerification}
+          />
+        ) : null}
+        {bingSiteVerification ? (
+          <meta name="msvalidate.01" content={bingSiteVerification} />
+        ) : null}
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="describedby" href={`${siteUrl}/llms.txt`} type="text/plain" />
         <meta name="apple-mobile-web-app-title" content={site.brand.shortName} />
