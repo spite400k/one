@@ -20,8 +20,10 @@ import {
 import { requireActressHub } from "@/lib/requireFloorAllowed";
 import { getSiteConfig } from "@/lib/siteConfig";
 
+/* SITE_ROUTE_SEGMENT_BEGIN */
 export const dynamic = "force-static";
 export const revalidate = 3600;
+/* SITE_ROUTE_SEGMENT_END */
 
 type Props = {
   params: Promise<{ row: string }>;

@@ -12,8 +12,10 @@ import ListingPageHero from "@/components/common/ListingPageHero";
 import ComicClient from "./ComicClient";
 import { typeMapping } from "@/lib/typeMapping";
 
+/* SITE_ROUTE_SEGMENT_BEGIN */
 export const dynamic = "force-static";
 export const revalidate = 3600;
+/* SITE_ROUTE_SEGMENT_END */
 
 const pageMeta = buildFloorListingPageMeta("comic");
 

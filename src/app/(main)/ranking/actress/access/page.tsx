@@ -8,8 +8,10 @@ import { filterLinkableActressIds } from "@/lib/actress/filterLinkableActressIds
 import { requireActressHub } from "@/lib/requireFloorAllowed";
 import { getSiteUrl } from "@/lib/siteUrl";
 
+/* SITE_ROUTE_SEGMENT_BEGIN */
 export const dynamic = "force-static";
 export const revalidate = 3600;
+/* SITE_ROUTE_SEGMENT_END */
 
 const DAYS = 7;
 const LIMIT = 30;

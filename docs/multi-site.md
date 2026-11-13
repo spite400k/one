@@ -48,6 +48,7 @@ DMM_AFFILIATE_ID=...
   - 作品 URL は `defaultGenreNames` で overlaps 絞り込み
   - ジャンル詳細はサイトの固定ジャンルのみ掲載し、ファイル名も `sitemap-genre-<SITE_ID>.xml` に分ける
   - 無効フロアの旧 `sitemap-*.xml` は生成時に削除する
+- `npm run build` は直前に `generate:site-routes` を実行し、無効フロア／女優ハブ OFF の `page.tsx` に `force-dynamic` リテラルを書き込んで SSG をスキップする（Next.js の静的解析制約回避）。ビルド後に `--reset` でコミット用の `force-static` に戻す
 - `theme` は `<html>` の CSS 変数（`--site-primary` 等）に載り、Tailwind の `bg-site-primary` / `text-site-accent` などで参照する
 
 ## ローカル起動

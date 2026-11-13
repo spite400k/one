@@ -12,8 +12,10 @@ import ListingPageHero from "@/components/common/ListingPageHero";
 import PhotoClient from "./PhotoClient";
 import { typeMapping } from "@/lib/typeMapping";
 
+/* SITE_ROUTE_SEGMENT_BEGIN */
 export const dynamic = "force-static";
 export const revalidate = 3600;
+/* SITE_ROUTE_SEGMENT_END */
 
 const pageMeta = generatePageMeta({
   pageTitle: "写真集作品一覧｜人気・新着・ジャンル別",

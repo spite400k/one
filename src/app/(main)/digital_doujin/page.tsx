@@ -13,8 +13,10 @@ import ListingPageHero from "@/components/common/ListingPageHero";
 import DigitalDoujinClient from "./DigitalDoujinClient";
 import { typeMapping } from "@/lib/typeMapping";
 
+/* SITE_ROUTE_SEGMENT_BEGIN */
 export const dynamic = "force-static";
 export const revalidate = 3600;
+/* SITE_ROUTE_SEGMENT_END */
 
 const pageMeta = buildFloorListingPageMeta("digital_doujin");
 
