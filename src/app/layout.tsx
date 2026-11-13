@@ -8,9 +8,9 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { getSiteConfig } from "@/lib/siteConfig";
 import { getSiteThemeStyle } from "@/lib/siteTheme";
-import { DEFAULT_SITE_URL } from "@/lib/siteUrl";
+import { getSiteUrl } from "@/lib/siteUrl";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
+const siteUrl = getSiteUrl();
 const site = getSiteConfig();
 const defaultTitle = `${site.brand.name}｜${site.filters.defaultGenreNames.join("・")}特化`;
 /** デプロイ env があれば優先（プレビュー用など）。なければ sites/<id>.json の seo */

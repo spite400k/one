@@ -81,10 +81,38 @@ let siteGenreScope = buildSiteGenreScope({
   defaultGenreId,
 });
 
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://www.fanzaportal.com"
-).replace(/\/+$/, "");
+const LEGACY_PORTAL_ORIGINS = new Set([
+  "https://www.fanzaportal.com",
+  "https://fanzaportal.com",
+  "http://www.fanzaportal.com",
+  "http://fanzaportal.com",
+]);
+
+function resolveSitemapSiteUrl() {
+  const fromConfig = siteConfig.seo?.siteUrl?.trim()?.replace(/\/+$/, "");
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim()?.replace(/\/+$/, "");
+  if (fromEnv) {
+    if (fromConfig && LEGACY_PORTAL_ORIGINS.has(fromEnv)) {
+      console.warn(
+        `NEXT_PUBLIC_SITE_URL is legacy portal (${fromEnv}); using sites/${siteId}.json seo.siteUrl instead`,
+      );
+      return fromConfig;
+    }
+    console.log(`sitemap siteUrl from NEXT_PUBLIC_SITE_URL: ${fromEnv}`);
+    return fromEnv;
+  }
+  if (fromConfig) {
+    console.log(`sitemap siteUrl from sites/${siteId}.json: ${fromConfig}`);
+    return fromConfig;
+  }
+  const fallback = "https://www.fanzaportal.com";
+  console.warn(
+    `sitemap siteUrl fallback (set NEXT_PUBLIC_SITE_URL or seo.siteUrl): ${fallback}`,
+  );
+  return fallback;
+}
+
+const siteUrl = resolveSitemapSiteUrl();
 const outputDir = path.resolve("./public");
 const indexablePathsFile = path.resolve("./src/data/indexable-paths.json");
 const keptIndexedPaths = new Set(

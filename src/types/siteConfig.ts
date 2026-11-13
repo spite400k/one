@@ -47,6 +47,8 @@ export interface SiteFeaturesConfig {
 
 /** Search Console / Webmaster 検証（サイト＝ドメインごとに別トークン） */
 export interface SiteSeoConfig {
+  /** 正規オリジン（末尾スラッシュなし）。sitemap / canonical のフォールバック */
+  siteUrl?: string;
   googleSiteVerification?: string;
   bingSiteVerification?: string;
 }

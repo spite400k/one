@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const headersMock = vi.fn();
 
@@ -14,18 +14,24 @@ vi.mock("@/lib/isBlockedCrawlHost", () => ({
 describe("robots()", () => {
   beforeEach(() => {
     headersMock.mockReset();
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://kyonyu.vercel.app");
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "kyonyu-av");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
 
   it("does not emit Host (unsupported by Google)", async () => {
     headersMock.mockResolvedValue({
-      get: (name: string) => (name === "host" ? "www.fanzaportal.com" : null),
+      get: (name: string) => (name === "host" ? "kyonyu.vercel.app" : null),
     });
 
     const { default: robots } = await import("@/app/robots");
     const result = await robots();
 
     expect(result).not.toHaveProperty("host");
-    expect(result.sitemap).toBe("https://www.fanzaportal.com/sitemap.xml");
+    expect(result.sitemap).toBe("https://kyonyu.vercel.app/sitemap.xml");
     const starRule = Array.isArray(result.rules)
       ? result.rules.find((rule) => rule.userAgent === "*")
       : result.rules;

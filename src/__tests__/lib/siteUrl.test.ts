@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { getSiteUrl, normalizeSiteOrigin } from "@/lib/siteUrl";
 
 describe("normalizeSiteOrigin", () => {
@@ -28,19 +28,37 @@ describe("normalizeSiteOrigin", () => {
 });
 
 describe("getSiteUrl", () => {
-  const env = process.env;
-
   afterEach(() => {
-    process.env = { ...env };
+    vi.unstubAllEnvs();
   });
 
-  it("normalizes naked NEXT_PUBLIC_SITE_URL to www", () => {
-    process.env.NEXT_PUBLIC_SITE_URL = "https://fanzaportal.com";
+  it("normalizes naked NEXT_PUBLIC_SITE_URL to www when site has no seo.siteUrl", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://fanzaportal.com");
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "jukujo-av");
     expect(getSiteUrl()).toBe("https://www.fanzaportal.com");
   });
 
-  it("uses default when unset", () => {
-    delete process.env.NEXT_PUBLIC_SITE_URL;
+  it("prefers NEXT_PUBLIC_SITE_URL over sites seo.siteUrl", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://custom.example.com/");
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "kyonyu-av");
+    expect(getSiteUrl()).toBe("https://custom.example.com");
+  });
+
+  it("ignores legacy fanzaportal env when seo.siteUrl is set", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://www.fanzaportal.com");
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "kyonyu-av");
+    expect(getSiteUrl()).toBe("https://kyonyu.vercel.app");
+  });
+
+  it("falls back to sites/<id>.json seo.siteUrl when env unset", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "kyonyu-av");
+    expect(getSiteUrl()).toBe("https://kyonyu.vercel.app");
+  });
+
+  it("falls back to DEFAULT when site has no seo.siteUrl", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "jukujo-av");
     expect(getSiteUrl()).toBe("https://www.fanzaportal.com");
   });
 });

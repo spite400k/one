@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
-import { DEFAULT_SITE_URL } from "@/lib/siteUrl";
+import { getSiteUrl } from "@/lib/siteUrl";
 import { isBlockedCrawlHost } from "@/lib/isBlockedCrawlHost";
 import { buildAiCrawlerRobotsRules, buildSpamCrawlerRobotsRules } from "@/lib/botControl";
 
@@ -34,6 +34,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       },
       ...buildSpamCrawlerRobotsRules(),
     ],
-    sitemap: `${DEFAULT_SITE_URL}/sitemap.xml`,
+    sitemap: `${getSiteUrl()}/sitemap.xml`,
   };
 }

@@ -40,6 +40,7 @@
     "showGenreIndex": true
   },
   "seo": {
+    "siteUrl": "https://kyonyu.vercel.app",
     "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
   }
 }

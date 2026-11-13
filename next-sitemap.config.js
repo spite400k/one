@@ -18,9 +18,26 @@ try {
   // fall back to videoa-only
 }
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') ||
-  'https://www.fanzaportal.com';
+const LEGACY_PORTAL_ORIGINS = new Set([
+  'https://www.fanzaportal.com',
+  'https://fanzaportal.com',
+  'http://www.fanzaportal.com',
+  'http://fanzaportal.com',
+]);
+
+function resolveSitemapSiteUrl() {
+  const fromConfig = siteConfig.seo?.siteUrl?.trim()?.replace(/\/+$/, '');
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim()?.replace(/\/+$/, '');
+  if (fromEnv) {
+    if (fromConfig && LEGACY_PORTAL_ORIGINS.has(fromEnv)) {
+      return fromConfig;
+    }
+    return fromEnv;
+  }
+  return fromConfig || 'https://www.fanzaportal.com';
+}
+
+const siteUrl = resolveSitemapSiteUrl();
 
 const contentData = JSON.parse(fs.readFileSync('./contentIds.json', 'utf-8'));
 

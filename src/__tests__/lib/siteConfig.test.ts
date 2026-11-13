@@ -66,6 +66,16 @@ describe("siteConfig", () => {
     expect(getSiteConfig("jukujo-av").seo?.googleSiteVerification).toBeUndefined();
   });
 
+  it("keeps seo.siteUrl per deployed genre site", () => {
+    expect(getSiteConfig("kyonyu-av").seo?.siteUrl).toBe(
+      "https://kyonyu.vercel.app",
+    );
+    expect(getSiteConfig("hitodzuma-av").seo?.siteUrl).toBe(
+      "https://hitoduma.vercel.app",
+    );
+    expect(getSiteConfig("jukujo-av").seo?.siteUrl).toBeUndefined();
+  });
+
   it.each([
     {
       id: "jukujo-av",

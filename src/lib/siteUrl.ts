@@ -1,3 +1,6 @@
+import { getSiteConfig } from "@/lib/siteConfig";
+
+/** 旧ポータル向け最終フォールバック（sites に siteUrl が無いときのみ） */
 export const DEFAULT_SITE_URL = "https://www.fanzaportal.com";
 
 const FANZA_APEX_HOST = "fanzaportal.com";
@@ -23,7 +26,40 @@ export function normalizeSiteOrigin(raw: string): string {
   }
 }
 
-/** 正規ドメイン（www・末尾スラッシュなし） */
+function readConfiguredSiteUrl(): string | undefined {
+  try {
+    return getSiteConfig().seo?.siteUrl?.trim() || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** 旧ポータル URL が env に残っているか（量産サイトでは seo.siteUrl を優先する） */
+function isLegacyPortalOrigin(origin: string): boolean {
+  return (
+    origin === DEFAULT_SITE_URL ||
+    origin === "https://fanzaportal.com" ||
+    origin === "http://www.fanzaportal.com" ||
+    origin === "http://fanzaportal.com"
+  );
+}
+
+/**
+ * 正規ドメイン（www・末尾スラッシュなし）。
+ * 優先順: NEXT_PUBLIC_SITE_URL（旧 fanzaportal を除く）→ sites/<id>.json seo.siteUrl → DEFAULT
+ */
 export function getSiteUrl(): string {
-  return normalizeSiteOrigin(process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL);
+  const fromConfig = readConfiguredSiteUrl();
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
+  if (fromEnv) {
+    const normalized = normalizeSiteOrigin(fromEnv);
+    if (fromConfig && isLegacyPortalOrigin(normalized)) {
+      return normalizeSiteOrigin(fromConfig);
+    }
+    return normalized;
+  }
+
+  if (fromConfig) return normalizeSiteOrigin(fromConfig);
+  return DEFAULT_SITE_URL;
 }

@@ -37,6 +37,9 @@ SUPABASE_SERVICE_ROLE_KEY=...
 DMM_AFFILIATE_ID=...
 ```
 
+`NEXT_PUBLIC_SITE_URL` 未設定時は `sites/<id>.json` の `seo.siteUrl` を使う（sitemap / robots / canonical）。  
+Vercel に旧 `https://www.fanzaportal.com` が残っているとそちらが優先されるので、デプロイごとに正しいオリジンへ更新する。
+
 5. ロゴを差し替える場合は `public/img/` に画像を置き、`brand.logoPath` / `ogImagePath` を更新する
 
 ## 動作の要点
