@@ -18,10 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const floorLabel = getSitePrimaryFloorLabel();
   const focus = genreLabel || floorLabel;
   return generatePageMeta({
-    pageTitle: "ランキング一覧｜週間人気・アクセス・いいね",
+    pageTitle: genreLabel
+      ? `${genreLabel}ランキング｜週間・アクセス・いいね`
+      : "ランキング一覧｜週間人気・アクセス・いいね",
     path: "/ranking",
     description: genreLabel
-      ? `${genreLabel}の週間人気・アクセス数・いいね数ランキングを掲載。今週の注目作を比較できます。`
+      ? `${genreLabel}ジャンルの作品ランキング（週間・アクセス・いいね）を掲載。ジャンル内順位で今週の注目作を比較できます。`
       : `${focus}を中心に、週間人気・アクセス数・いいね数のランキングを掲載。今週の注目作を比較できます。`,
   }).metadata;
 }

@@ -181,7 +181,9 @@ export async function fetchFloorAccessLikesRanking(
 /**
  * Site-aware access/likes ranking:
  * - single-floor sites use primary floor RPC
- * - when defaultGenreNames are set, over-fetch → enrich genres → filter → slice
+ * - when defaultGenreNames are set (genre axis), over-fetch → enrich genres → filter → slice
+ * - if fewer than `limit` match after filter, returns the thinner list as-is
+ *   (RPC genre predicate is a follow-up; v1 uses ACCESS_LIKES_GENRE_FETCH_LIMIT)
  */
 export async function fetchSiteAccessLikesRanking(
   kind: AccessLikesKind,

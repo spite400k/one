@@ -9,7 +9,7 @@ type Props = {
 export default function ProductWeeklyRankBadge({ rank }: Props) {
   return (
     <section className="border-t elev-divider elev-2 m-0 rounded-none border-x-0 p-5">
-      <p className="text-elev-label mb-2">週間ランキング</p>
+      <p className="text-elev-label mb-2">{rank.floorLabel}週間ランキング</p>
       <Link
         href={`${rank.weeklyHref}#rank-${rank.rank}`}
         className="group block rounded-xl border border-amber-500/25 bg-amber-950/20 px-4 py-3 transition hover:border-amber-400/40 hover:bg-amber-950/35"

@@ -146,19 +146,23 @@ export default function RankingHubContent({
   const rankingTypes = [
     {
       href: "/ranking/access",
-      title: "アクセス数",
-      desc: "直近7日間のサイト内アクセス数",
+      title: genreLabel ? `${genreLabel}アクセス` : "アクセス数",
+      desc: genreLabel
+        ? `${genreLabel}作品の直近7日間アクセス`
+        : "直近7日間のサイト内アクセス数",
       accent: "from-sky-600/20 to-neutral-900",
     },
     {
       href: "/ranking/likes",
-      title: "いいね数",
-      desc: "直近7日間のユーザーいいね",
+      title: genreLabel ? `${genreLabel}いいね` : "いいね数",
+      desc: genreLabel
+        ? `${genreLabel}作品の直近7日間いいね`
+        : "直近7日間のユーザーいいね",
       accent: "from-site-primary/20 to-neutral-900",
     },
     {
       href: weeklyHref,
-      title: "週間人気",
+      title: genreLabel ? `${genreLabel}週間` : "週間人気",
       desc: genreLabel
         ? `${genreLabel}の先週比・初登場付き週次チャート`
         : "先週比・初登場付き週次チャート",
@@ -178,13 +182,17 @@ export default function RankingHubContent({
       : "今週の週間1位"
     : "今週のジャンル別1位";
   const championsLead = singleFloor
-    ? "固定ジャンルの週間ランキング首位。タップでその週のチャートへ"
+    ? genreLabel
+      ? `${genreLabel}ジャンル内の週間ランキング首位。タップでその週のチャートへ`
+      : "週間ランキング首位。タップでその週のチャートへ"
     : "各カテゴリの週間ランキング首位。タップでその週のチャートへ";
   const statsHeading = singleFloor
-    ? "今週の数字で見る"
-    : "今週の数字で見る（ジャンル別）";
+    ? genreLabel
+      ? `今週の${genreLabel}数字`
+      : "今週の数字で見る"
+    : "今週の数字で見る（フロア別）";
   const intro = genreLabel
-    ? `${genreLabel}の週間人気・アクセス数・いいね数から、今注目の作品をチェックできます。`
+    ? `${genreLabel}ジャンルの作品ランキング（週間・アクセス・いいね）から、今注目の作品をチェックできます。`
     : "週間人気・アクセス数・いいね数から、今注目の作品をチェックできます。";
 
   return (
@@ -383,7 +391,9 @@ export default function RankingHubContent({
               href={rankingWeeklyHref(primaryFloor)}
               className="text-sky-400 hover:underline"
             >
-              週間ランキングを見る →
+              {genreLabel
+                ? `${genreLabel}週間ランキングを見る →`
+                : "週間ランキングを見る →"}
             </Link>
           </p>
         ) : null}

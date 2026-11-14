@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { chainable, mockFrom } from "@/__tests__/helpers/supabaseRouteMock";
 import { isoYearWeek } from "@/lib/seo/isoWeek";
 import { toWeeklySlug } from "@/lib/ranking/weeklyNav";
+import type { WeeklyRankingItem } from "@/lib/ranking";
 
 vi.mock("@/lib/supabaseServer", () => ({
   supabaseServer: {
@@ -9,13 +10,44 @@ vi.mock("@/lib/supabaseServer", () => ({
   },
 }));
 
+const getRankingGenreNames = vi.fn(() => [] as string[]);
+
+vi.mock("@/lib/ranking/siteRankingScope", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@/lib/ranking/siteRankingScope")>();
+  return {
+    ...actual,
+    getRankingGenreNames: (...args: unknown[]) =>
+      getRankingGenreNames(...(args as [])),
+  };
+});
+
 import {
   appendWeeklyRankToMetaDescription,
   fetchRecentWeeklyRankForProduct,
+  resolveSiteProductWeeklyRank,
 } from "@/lib/ranking/productWeeklyRank";
 
+function weekItem(
+  partial: Partial<WeeklyRankingItem> & Pick<WeeklyRankingItem, "content_id" | "rank">,
+): WeeklyRankingItem {
+  return {
+    title: partial.title ?? partial.content_id,
+    is_new: partial.is_new ?? false,
+    rank_diff: partial.rank_diff ?? null,
+    final_score: 0,
+    avg_rating: 0,
+    review_count: 0,
+    genres: partial.genres ?? null,
+    ...partial,
+  };
+}
+
 describe("productWeeklyRank", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    getRankingGenreNames.mockReturnValue([]);
+  });
 
   it("returns null when no ranking row exists", async () => {
     chainable({ data: null, error: null });
@@ -24,7 +56,7 @@ describe("productWeeklyRank", () => {
     ).toBeNull();
   });
 
-  it("returns weekly rank info for recent rows", async () => {
+  it("returns weekly floor rank when site has no genre axis", async () => {
     const current = isoYearWeek(new Date());
     const weekSlug = toWeeklySlug(current.year, current.week);
     chainable({
@@ -48,8 +80,123 @@ describe("productWeeklyRank", () => {
       weekSlug,
       floorLabel: "動画(AV)",
       portalRankLabel: expect.stringContaining("動画(AV) 週間ランキング 3位"),
+      rankDiff: 2,
     });
     expect(rank?.weeklyHref).toBe(`/ranking/videoa/weekly/${weekSlug}`);
+  });
+
+  it("resolveSiteProductWeeklyRank renumbers to genre-internal rank", () => {
+    const current = isoYearWeek(new Date());
+    const resolved = resolveSiteProductWeeklyRank({
+      contentId: "keep",
+      service: "digital",
+      floor: "videoa",
+      row: {
+        rank: 8,
+        year: current.year,
+        week: current.week,
+        rank_diff: 5,
+        is_new: false,
+      },
+      weekItems: [
+        weekItem({
+          content_id: "other",
+          rank: 1,
+          genres: ["人妻"],
+        }),
+        weekItem({
+          content_id: "keep",
+          rank: 8,
+          genres: ["巨乳"],
+          is_new: true,
+        }),
+      ],
+      genreNames: ["巨乳"],
+    });
+
+    expect(resolved).toMatchObject({
+      rank: 1,
+      floorLabel: "巨乳",
+      rankDiff: null,
+      isNew: true,
+      portalRankLabel: expect.stringContaining("巨乳 週間ランキング 1位"),
+    });
+  });
+
+  it("resolveSiteProductWeeklyRank returns null when content misses genre chart", () => {
+    const current = isoYearWeek(new Date());
+    expect(
+      resolveSiteProductWeeklyRank({
+        contentId: "off-genre",
+        service: "digital",
+        floor: "videoa",
+        row: {
+          rank: 2,
+          year: current.year,
+          week: current.week,
+        },
+        weekItems: [
+          weekItem({ content_id: "keep", rank: 1, genres: ["巨乳"] }),
+        ],
+        genreNames: ["巨乳"],
+      }),
+    ).toBeNull();
+  });
+
+  it("fetchRecentWeeklyRankForProduct uses genre chart when genreKey set", async () => {
+    getRankingGenreNames.mockReturnValue(["巨乳"]);
+    const current = isoYearWeek(new Date());
+    mockFrom
+      .mockReturnValueOnce(
+        chainable({
+          data: {
+            rank: 8,
+            year: current.year,
+            week: current.week,
+            rank_diff: 1,
+            is_new: false,
+          },
+          error: null,
+        }),
+      )
+      .mockReturnValueOnce(
+        chainable({
+          data: { year: current.year, week: current.week },
+          error: null,
+        }),
+      )
+      .mockReturnValueOnce(
+        chainable({
+          data: [
+            {
+              content_id: "keep",
+              rank: 8,
+              is_new: true,
+              rank_diff: 1,
+              item: { title: "巨乳作", genres: ["巨乳"] },
+            },
+            {
+              content_id: "drop",
+              rank: 1,
+              is_new: false,
+              item: { title: "別", genres: ["人妻"] },
+            },
+          ],
+          error: null,
+        }),
+      );
+
+    const rank = await fetchRecentWeeklyRankForProduct(
+      "keep",
+      "digital",
+      "videoa",
+    );
+    expect(rank).toMatchObject({
+      rank: 1,
+      floorLabel: "巨乳",
+      rankDiff: null,
+      isNew: true,
+    });
   });
 
   it("appends rank suffix to meta description for top 10", () => {

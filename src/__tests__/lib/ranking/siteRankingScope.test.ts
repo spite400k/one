@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { SiteConfig } from "@/types/siteConfig";
 import {
   filterItemsByGenreNames,
+  getRankingAxis,
   getRankingChartLabel,
   getRankingGenreNames,
   getSitePrimaryRankingFloor,
@@ -10,6 +11,7 @@ import {
   isRankingFloorAllowed,
   isSingleFloorRankingSite,
   itemMatchesGenreNames,
+  shouldFilterRankingByGenre,
 } from "@/lib/ranking/siteRankingScope";
 
 const baseSite: SiteConfig = {
@@ -66,15 +68,19 @@ describe("siteRankingScope", () => {
     expect(getSitePrimaryRankingFloor(baseSite)).toBe("videoa");
   });
 
-  it("exposes genre names and chart label", () => {
+  it("exposes genre names, axis contract, and chart label", () => {
     expect(getRankingGenreNames(baseSite)).toEqual(["巨乳"]);
+    expect(shouldFilterRankingByGenre(baseSite)).toBe(true);
+    expect(getRankingAxis(baseSite)).toBe("genre");
     expect(getRankingChartLabel("動画(AV)", baseSite)).toBe("巨乳");
-    expect(
-      getRankingChartLabel("動画(AV)", {
-        ...baseSite,
-        filters: { ...baseSite.filters, defaultGenreNames: [] },
-      }),
-    ).toBe("動画(AV)");
+
+    const floorSite = {
+      ...baseSite,
+      filters: { ...baseSite.filters, defaultGenreNames: [] },
+    };
+    expect(getRankingAxis(floorSite)).toBe("floor");
+    expect(shouldFilterRankingByGenre(floorSite)).toBe(false);
+    expect(getRankingChartLabel("動画(AV)", floorSite)).toBe("動画(AV)");
   });
 
   it("matches and filters items by genre names", () => {

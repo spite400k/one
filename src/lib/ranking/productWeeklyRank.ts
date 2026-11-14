@@ -1,10 +1,17 @@
 import { formatWeeklyRankingLabel } from "@/lib/formatWeeklyRankingLabel";
-import { createCachedServerFn } from "@/lib/serverCache";
-import { supabaseServer } from "@/lib/supabaseServer";
-import { isRecentWeeklyRankingRow } from "@/lib/seo/indexingPolicy";
+import type { WeeklyRankingItem } from "@/lib/ranking";
+import { filterWeeklyRankingByGenreNames } from "@/lib/ranking/filterWeeklyByGenre";
+import { getRankingGenreNames } from "@/lib/ranking/siteRankingScope";
 import { isWeeklyRankingUiFloor } from "@/lib/ranking/rankingHubLinks";
-import { getGridType, typeMapping } from "@/lib/typeMapping";
 import { toWeeklySlug } from "@/lib/ranking/weeklyNav";
+import {
+  resolveWeeklyRankingByYearWeek,
+  WeeklyRankingNotFoundError,
+} from "@/lib/ranking/weeklyRankingService";
+import { createCachedServerFn } from "@/lib/serverCache";
+import { isRecentWeeklyRankingRow } from "@/lib/seo/indexingPolicy";
+import { supabaseServer } from "@/lib/supabaseServer";
+import { getGridType, typeMapping } from "@/lib/typeMapping";
 
 export type ProductWeeklyRank = {
   rank: number;
@@ -12,6 +19,7 @@ export type ProductWeeklyRank = {
   week: number;
   weekSlug: string;
   weekLabel: string;
+  /** Chart display label (genre name when site is genre-axis, else floor label). */
   floorLabel: string;
   floorSegment: string;
   rankDiff: number | null;
@@ -28,10 +36,80 @@ type RankRow = {
   is_new?: boolean | null;
 };
 
+function parseRankDiff(raw: RankRow["rank_diff"]): number | null {
+  if (raw == null || raw === "") return null;
+  return Number(raw);
+}
+
+/**
+ * Build product badge payload from a floor ranking row and optional week chart.
+ * When `genreNames` is non-empty, genre-internal renumbered rank is canonical;
+ * floor `rank_diff` is dropped (misleading on a genre chart).
+ */
+export function resolveSiteProductWeeklyRank(input: {
+  contentId: string;
+  service: string;
+  floor: string;
+  row: RankRow;
+  weekItems: WeeklyRankingItem[] | null;
+  genreNames: string[];
+}): ProductWeeklyRank | null {
+  const { contentId, service, floor, row, weekItems, genreNames } = input;
+  if (!isWeeklyRankingUiFloor(floor)) return null;
+
+  const gridType = getGridType(service, floor);
+  if (!gridType) return null;
+
+  const year = Number(row.year);
+  const week = Number(row.week);
+  if (!isRecentWeeklyRankingRow({ year, week })) return null;
+
+  const weekSlug = toWeeklySlug(year, week);
+  const weekLabel = formatWeeklyRankingLabel(year, week);
+  const floorLabelJa = typeMapping[gridType].label.ja;
+  const floorSegment = typeMapping[gridType].floor;
+  const chartLabel = genreNames.length ? genreNames.join("・") : floorLabelJa;
+
+  let rank: number;
+  let rankDiff: number | null;
+  let isNew: boolean;
+
+  if (genreNames.length) {
+    const filtered = filterWeeklyRankingByGenreNames(
+      weekItems ?? [],
+      genreNames,
+    );
+    const match = filtered.find((item) => item.content_id === contentId);
+    if (!match) return null;
+    rank = match.rank;
+    rankDiff = null;
+    isNew = Boolean(match.is_new);
+  } else {
+    rank = Number(row.rank);
+    rankDiff = parseRankDiff(row.rank_diff);
+    isNew = Boolean(row.is_new);
+  }
+
+  return {
+    rank,
+    year,
+    week,
+    weekSlug,
+    weekLabel,
+    floorLabel: chartLabel,
+    floorSegment,
+    rankDiff,
+    isNew,
+    weeklyHref: `/ranking/${floorSegment}/weekly/${weekSlug}`,
+    portalRankLabel: `${chartLabel} 週間ランキング ${rank}位（${weekLabel}）`,
+  };
+}
+
 async function fetchRecentWeeklyRankUncached(
   contentId: string,
   service: string,
   floor: string,
+  genreKey: string,
 ): Promise<ProductWeeklyRank | null> {
   if (!isWeeklyRankingUiFloor(floor)) return null;
 
@@ -49,44 +127,54 @@ async function fetchRecentWeeklyRankUncached(
   if (error || !data) return null;
 
   const row = data as RankRow;
-  if (!isRecentWeeklyRankingRow({ year: row.year, week: row.week })) {
-    return null;
+  const genreNames = genreKey
+    ? genreKey.split("|").map((s) => s.trim()).filter(Boolean)
+    : [];
+
+  let weekItems: WeeklyRankingItem[] | null = null;
+  if (genreNames.length) {
+    try {
+      const weekRanking = await resolveWeeklyRankingByYearWeek(
+        supabaseServer,
+        service,
+        floor,
+        Number(row.year),
+        Number(row.week),
+      );
+      weekItems = weekRanking.items;
+    } catch (e) {
+      if (!(e instanceof WeeklyRankingNotFoundError)) {
+        console.error("[fetchRecentWeeklyRankForProduct] week chart:", e);
+      }
+      weekItems = [];
+    }
   }
 
-  const gridType = getGridType(service, floor);
-  if (!gridType) return null;
-
-  const year = Number(row.year);
-  const week = Number(row.week);
-  const rank = Number(row.rank);
-  const weekSlug = toWeeklySlug(year, week);
-  const weekLabel = formatWeeklyRankingLabel(year, week);
-  const floorLabel = typeMapping[gridType].label.ja;
-  const floorSegment = typeMapping[gridType].floor;
-
-  return {
-    rank,
-    year,
-    week,
-    weekSlug,
-    weekLabel,
-    floorLabel,
-    floorSegment,
-    rankDiff:
-      row.rank_diff == null || row.rank_diff === ""
-        ? null
-        : Number(row.rank_diff),
-    isNew: Boolean(row.is_new),
-    weeklyHref: `/ranking/${floorSegment}/weekly/${weekSlug}`,
-    portalRankLabel: `${floorLabel} 週間ランキング ${rank}位（${weekLabel}）`,
-  };
+  return resolveSiteProductWeeklyRank({
+    contentId,
+    service,
+    floor,
+    row,
+    weekItems,
+    genreNames,
+  });
 }
 
-export const fetchRecentWeeklyRankForProduct = createCachedServerFn(
+const fetchRecentWeeklyRankCached = createCachedServerFn(
   fetchRecentWeeklyRankUncached,
   "fetchRecentWeeklyRankForProduct",
   { revalidate: 3600, tags: ["weekly-ranking-product-rank"] },
 );
+
+/** Site-aware: genre-axis sites use genre-internal rank (cache key includes genres). */
+export async function fetchRecentWeeklyRankForProduct(
+  contentId: string,
+  service: string,
+  floor: string,
+): Promise<ProductWeeklyRank | null> {
+  const genreKey = getRankingGenreNames().join("|");
+  return fetchRecentWeeklyRankCached(contentId, service, floor, genreKey);
+}
 
 /** TOP10 のみ meta description に週間順位を追記 */
 export function appendWeeklyRankToMetaDescription(

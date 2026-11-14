@@ -13,6 +13,7 @@ import { fetchManualCampaigns } from "@/lib/fetchCampaigns";
 import { fetchHomeData } from "@/lib/fetchHomeData";
 import { fetchItemsFromDb } from "@/lib/fetchItemsData";
 import { getLatestWeekRanking } from "@/lib/ranking";
+import { applySiteWeeklyGenreFilter } from "@/lib/ranking/applySiteWeeklyGenreFilter";
 import { getSiteConfig } from "@/lib/siteConfig";
 import type { ManualCampaignRow } from "@/lib/manualCampaigns";
 import DeferredViewport from "@/components/util/DeferredViewport";
@@ -126,7 +127,7 @@ async function GenreListingHome() {
                 href={`/ranking/${site.dmm.floor}/weekly`}
                 className="text-site-accent underline hover:text-site-accent"
               >
-                週間ランキング
+                {genreLabel}週間ランキング
               </Link>
               から探せます。
             </p>
@@ -193,8 +194,9 @@ export default async function HomePage() {
 
   const shelves: ShowcaseShelf[] = FLOORS.map((f, i) => {
     const ranking = rankings[i];
-    const items = ranking?.items?.length
-      ? ranking.items
+    const chartItems = applySiteWeeklyGenreFilter(ranking?.items ?? []);
+    const items = chartItems.length
+      ? chartItems
           .slice(0, 10)
           .map((item, idx) => fromWeeklyItem(item, f.href, idx + 1))
       : homeByKey[f.key]

@@ -1,6 +1,13 @@
-import { withAffiliateUrls } from "@/lib/dmmAffiliate";
-import { supabaseServer as supabase } from "@/lib/supabaseServer";
 import { NextRequest, NextResponse } from "next/server";
+import { applySiteWeeklyGenreFilter } from "@/lib/ranking/applySiteWeeklyGenreFilter";
+import {
+  resolveLatestWeeklyRanking,
+  resolveWeeklyRankingByYearWeek,
+  WeeklyRankingItemsFetchError,
+  WeeklyRankingNotFoundError,
+  WeeklyRankingPageFetchError,
+} from "@/lib/ranking/weeklyRankingService";
+import { supabaseServer as supabase } from "@/lib/supabaseServer";
 
 /* =========================
    GET /api/weekly-ranking
@@ -8,6 +15,7 @@ import { NextRequest, NextResponse } from "next/server";
    &floor=comic
    &year=2026
    &week=08
+   Site genre-axis (defaultGenreNames) applies filter + renumber.
 ========================= */
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -17,101 +25,56 @@ export async function GET(req: NextRequest) {
   const year = searchParams.get("year");
   const week = searchParams.get("week");
   const latest = searchParams.get("latest");
-  // // console.log("API Request Params:", { service, floor, year, week, latest }); // 🔍 デバッグ用ログ
-  if (!service || !floor || (!year && latest !== "true") || (!week && latest !== "true")) {
+
+  if (
+    !service ||
+    !floor ||
+    (!year && latest !== "true") ||
+    (!week && latest !== "true")
+  ) {
     return NextResponse.json(
       { error: "service, floor, year, week are required" },
-      { status: 400 }
+      { status: 400 },
     );
-  }
-
-  let targetYear = year;
-  let targetWeek = week ? week.padStart(2, "0") : "";
-
-  // 🔥 latest=true の場合はDBから最新週を取得
-  if (latest === "true") {
-    const { data: page, error: pageError } = await supabase
-      .from("dmm_weekly_ranking_pages")
-      .select("*")
-      .eq("service", service)
-      .eq("floor", floor)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .single();
-
-    // console.log("Latest page fetch:", { page, pageError }); // 🔍 デバッグ用ログ
-    if (!page) {
-      return NextResponse.json(null);
-    }
-    
-    targetYear = String(page.year);
-    targetWeek = String(page.week).padStart(2, "0");
   }
 
   try {
-    /* =========================
-       1️⃣ 週ページ情報取得
-    ========================== */
-    const { data: page, error: pageError } = await supabase
-      .from("dmm_weekly_ranking_pages")
-      .select("*")
-      .eq("service", service)
-      .eq("floor", floor)
-      .eq("year", Number(targetYear))
-      .eq("week", Number(targetWeek))
-      .single();
+    const ranking =
+      latest === "true"
+        ? await resolveLatestWeeklyRanking(supabase, service, floor)
+        : await resolveWeeklyRankingByYearWeek(
+            supabase,
+            service,
+            floor,
+            Number(year),
+            Number(week),
+          );
 
-    if (pageError || !page) {
+    return NextResponse.json({
+      page: ranking.page,
+      items: applySiteWeeklyGenreFilter(ranking.items),
+    });
+  } catch (err) {
+    if (err instanceof WeeklyRankingNotFoundError) {
+      if (latest === "true") {
+        return NextResponse.json(null);
+      }
       return NextResponse.json({ error: "not found" }, { status: 200 });
     }
-
-    /* =========================
-       2️⃣ ランキング本体取得
-    ========================== */
-    const { data: items, error: itemsError } = await supabase
-      .from("dmm_weekly_rankings")
-      .select(`
-        *,
-        item:vw_posted_dmm_items (
-          title,
-          maker,
-          price,
-          campaign,
-          review_average,
-          review_count,
-          release_date,
-          item_url,
-          affiliate_url,
-          image_small_url,
-          image_large_url
-        )
-      `)
-      .eq("service", service)
-      .eq("floor", floor)
-      .eq("year", Number(targetYear))
-      .eq("week", Number(targetWeek))
-      .order("rank", { ascending: true });
-
-    if (itemsError) {
+    if (err instanceof WeeklyRankingItemsFetchError) {
       return NextResponse.json(
         { error: "ranking fetch failed" },
-        { status: 500 }
+        { status: 500 },
       );
     }
-
-    const enrichedItems = items?.map((row) =>
-      withAffiliateUrls({ ...row, ...row.item }),
-    );
-    return NextResponse.json({
-      page,
-      items: enrichedItems,
-    });
-
-  } catch (err) {
+    if (err instanceof WeeklyRankingPageFetchError) {
+      console.error("weekly-ranking API page error:", err.detail);
+      return NextResponse.json(
+        { error: "internal error" },
+        { status: 500 },
+      );
+    }
     console.error("weekly-ranking API error:", err);
-    return NextResponse.json(
-      { error: "internal error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "internal error" }, { status: 500 });
   }
 }

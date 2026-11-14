@@ -15,17 +15,34 @@ import {
 
 export type RankingHubFloorEntry = (typeof RANKING_HUB_FLOORS)[number];
 
-/** Site fixed genres used for ranking sub-charts (empty = no genre filter). */
+/**
+ * Ranking axis for this site.
+ * - `genre`: defaultGenreNames あり → ジャンル内再採番を正とする（フロア生順位は出さない）
+ * - `floor`: 空 → 従来どおりフロア週間／アクセス順位
+ */
+export type RankingAxis = "genre" | "floor";
+
+/** Site fixed genres used for genre-axis charts (empty = floor axis). */
 export function getRankingGenreNames(
   config: SiteConfig = getSiteConfig(),
 ): string[] {
   return (config.filters.defaultGenreNames ?? []).filter(Boolean);
 }
 
+/**
+ * True when ranking surfaces must apply genre filter + renumber.
+ * Contract: specialty sites (`defaultGenreNames`) treat genre-internal ranks as canonical.
+ */
 export function shouldFilterRankingByGenre(
   config: SiteConfig = getSiteConfig(),
 ): boolean {
   return getRankingGenreNames(config).length > 0;
+}
+
+export function getRankingAxis(
+  config: SiteConfig = getSiteConfig(),
+): RankingAxis {
+  return shouldFilterRankingByGenre(config) ? "genre" : "floor";
 }
 
 /** Human-readable genre label for titles/meta (e.g. "巨乳" / "寝取り・寝取られ・NTR"). */

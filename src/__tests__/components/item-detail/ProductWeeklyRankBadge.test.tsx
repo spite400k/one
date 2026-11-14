@@ -23,6 +23,7 @@ describe("ProductWeeklyRankBadge", () => {
       />,
     );
 
+    expect(screen.getByText("動画(AV)週間ランキング")).toBeInTheDocument();
     expect(screen.getByText("第3位")).toBeInTheDocument();
     expect(screen.getByText(/先週比 \+4/)).toBeInTheDocument();
     expect(screen.getByRole("link")).toHaveAttribute(

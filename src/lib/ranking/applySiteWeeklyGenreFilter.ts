@@ -7,6 +7,7 @@ import {
 import type { SiteConfig } from "@/types/siteConfig";
 import { getSiteConfig } from "@/lib/siteConfig";
 
+/** Genre-axis sites: filter + renumber. Floor-axis sites: passthrough. */
 export function applySiteWeeklyGenreFilter(
   items: WeeklyRankingItem[],
   config: SiteConfig = getSiteConfig(),
