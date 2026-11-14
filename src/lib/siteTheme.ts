@@ -5,11 +5,11 @@ import { getSiteConfig } from "@/lib/siteConfig";
 const HEX = /^#([0-9a-fA-F]{6})$/;
 
 export const DEFAULT_SITE_THEME: SiteThemeConfig = {
-  primary: "#e11d48",
-  primaryHover: "#be123c",
-  accent: "#fb7185",
-  background: "#12080a",
-  surface: "#1a0f12",
+  primary: "#fb7185",
+  primaryHover: "#e11d48",
+  accent: "#fecdd3",
+  background: "#3f1a28",
+  surface: "#552436",
 };
 
 export function assertSiteTheme(theme: SiteThemeConfig): SiteThemeConfig {

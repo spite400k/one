@@ -26,11 +26,11 @@ const site: SiteConfig = {
     description: "desc",
   },
   theme: {
-    primary: "#db2777",
-    primaryHover: "#be185d",
-    accent: "#f472b6",
-    background: "#12080e",
-    surface: "#1a0f16",
+    primary: "#ec4899",
+    primaryHover: "#db2777",
+    accent: "#f9a8d4",
+    background: "#3b1530",
+    surface: "#521f42",
   },
   dmm: {
     gridType: "digital_videoa",

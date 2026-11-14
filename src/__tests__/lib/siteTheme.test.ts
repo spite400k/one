@@ -10,12 +10,12 @@ describe("siteTheme", () => {
   it("builds CSS variables from site theme", () => {
     const style = getSiteThemeStyle(getSiteConfig("jukujo-av"));
     expect(style).toEqual({
-      "--site-primary": "#c45c26",
-      "--site-primary-hover": "#a34a1e",
-      "--site-accent": "#e8a87c",
-      "--site-bg": "#100c08",
-      "--site-surface": "#18140e",
-      "--background": "#100c08",
+      "--site-primary": "#f59e0b",
+      "--site-primary-hover": "#d97706",
+      "--site-accent": "#fde68a",
+      "--site-bg": "#3d2a12",
+      "--site-surface": "#543a1a",
+      "--background": "#3d2a12",
     });
   });
 

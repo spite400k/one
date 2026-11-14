@@ -30,13 +30,13 @@ npm run dev
 - 環境変数: `SITE_ID` / `NEXT_PUBLIC_SITE_ID`
 - レジストリ: `src/lib/siteConfig.ts`
 
-| SITE_ID | 固定ジャンル | primary | background |
-|---------|--------------|---------|------------|
-| `jukujo-av` | 熟女 | `#c45c26` | `#100c08` |
-| `hitodzuma-av` | 人妻・主婦 | `#e11d48` | `#12080a` |
-| `nakadashi-av` | 中出し | `#dc2626` | `#120808` |
-| `kyonyu-av` | 巨乳 | `#db2777` | `#12080e` |
-| `ntr-av` | 寝取り・寝取られ・NTR | `#7c3aed` | `#0c0814` |
-| `chikubi-av` | 乳首 | `#f97316` | `#120a06` |
+| SITE_ID | コンセプト | primary | background |
+|---------|------------|---------|------------|
+| `jukujo-av` | 夜のラウンジ（琥珀） | `#f59e0b` | `#3d2a12` |
+| `hitodzuma-av` | 秘密のリップ（ローズ） | `#fb7185` | `#3f1a28` |
+| `nakadashi-av` | ヒート（赤） | `#ef4444` | `#3a1218` |
+| `kyonyu-av` | グラムポップ（ピンク） | `#ec4899` | `#3b1530` |
+| `ntr-av` | 禁断ネオン（紫） | `#a855f7` | `#1e1435` |
+| `chikubi-av` | ピーチサン（黄み橙） | `#fb923c` | `#3a2410` |
 
 `theme`（primary / background / surface 等）は `<html>` の CSS 変数経由で `bg-site-primary` / `bg-site-bg` などに反映されます。

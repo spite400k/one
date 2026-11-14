@@ -13,11 +13,11 @@
     "description": "中出しジャンルのAV作品を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
   },
   "theme": {
-    "primary": "#dc2626",
-    "primaryHover": "#b91c1c",
-    "accent": "#f87171",
-    "background": "#120808",
-    "surface": "#1a0f0f"
+    "primary": "#ef4444",
+    "primaryHover": "#dc2626",
+    "accent": "#fca5a5",
+    "background": "#3a1218",
+    "surface": "#521c24"
   },
   "dmm": {
     "gridType": "digital_videoa",

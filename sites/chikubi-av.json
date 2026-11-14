@@ -13,11 +13,11 @@
     "description": "乳首ジャンルのAV作品を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
   },
   "theme": {
-    "primary": "#f97316",
-    "primaryHover": "#ea580c",
-    "accent": "#fb923c",
-    "background": "#120a06",
-    "surface": "#1a120c"
+    "primary": "#fb923c",
+    "primaryHover": "#f97316",
+    "accent": "#fde047",
+    "background": "#3a2410",
+    "surface": "#4f3218"
   },
   "dmm": {
     "gridType": "digital_videoa",
