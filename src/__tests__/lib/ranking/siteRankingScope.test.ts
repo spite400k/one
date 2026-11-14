@@ -12,6 +12,7 @@ import {
   isSingleFloorRankingSite,
   itemMatchesGenreNames,
   shouldFilterRankingByGenre,
+  shouldShowWeeklyRankingSummary,
 } from "@/lib/ranking/siteRankingScope";
 
 const baseSite: SiteConfig = {
@@ -81,6 +82,8 @@ describe("siteRankingScope", () => {
     expect(getRankingAxis(floorSite)).toBe("floor");
     expect(shouldFilterRankingByGenre(floorSite)).toBe(false);
     expect(getRankingChartLabel("動画(AV)", floorSite)).toBe("動画(AV)");
+    expect(shouldShowWeeklyRankingSummary(baseSite)).toBe(false);
+    expect(shouldShowWeeklyRankingSummary(floorSite)).toBe(true);
   });
 
   it("matches and filters items by genre names", () => {

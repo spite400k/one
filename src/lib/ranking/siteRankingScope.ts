@@ -45,6 +45,16 @@ export function getRankingAxis(
   return shouldFilterRankingByGenre(config) ? "genre" : "floor";
 }
 
+/**
+ * Floor weekly `summary` is written for the full-floor chart.
+ * Hide on genre-axis sites to avoid mismatched commentary.
+ */
+export function shouldShowWeeklyRankingSummary(
+  config: SiteConfig = getSiteConfig(),
+): boolean {
+  return getRankingAxis(config) === "floor";
+}
+
 /** Human-readable genre label for titles/meta (e.g. "巨乳" / "寝取り・寝取られ・NTR"). */
 export function getRankingGenreLabel(
   config: SiteConfig = getSiteConfig(),

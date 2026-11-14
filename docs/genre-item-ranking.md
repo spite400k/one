@@ -19,6 +19,8 @@
 
 バッジ・ホーム棚・ハブ・`/api/weekly-ranking` も同じ契約に揃える。
 
+フロア共通の「ランキング総評」（`dmm_weekly_ranking_pages.summary`）はジャンル軸サイトでは非表示（`shouldShowWeeklyRankingSummary`）。
+
 ## URL
 
 - 当面は `/ranking/{floor}/weekly` 等を維持（SEO 資産）

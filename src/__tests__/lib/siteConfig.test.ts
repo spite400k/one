@@ -157,10 +157,12 @@ describe("siteConfig", () => {
     expect(config.brand.name).toBe("ギャル素人ナビ");
     expect(config.filters.defaultGenreNames).toEqual(["ギャル"]);
     expect(config.filters.lockGenreFilter).toBe(true);
+    expect(config.filters.sidebar).toEqual(["makers", "series"]);
     expect(config.dmm.gridType).toBe("digital_videoc");
     expect(config.dmm.floor).toBe("videoc");
     expect(config.dmm.homeIsListing).toBe(true);
     expect(config.features.floors).toEqual(["digital_videoc"]);
+    expect(config.features.showActressHub).toBe(false);
     expect(isFloorAllowed("digital_videoc", config)).toBe(true);
     expect(isFloorAllowed("digital_videoa", config)).toBe(false);
   });

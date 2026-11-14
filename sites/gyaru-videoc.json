@@ -32,15 +32,14 @@
     "lockGenreFilter": true,
     "sidebar": [
       "makers",
-      "series",
-      "actresses"
+      "series"
     ]
   },
   "features": {
     "floors": [
       "digital_videoc"
     ],
-    "showActressHub": true,
+    "showActressHub": false,
     "showMultiFloorHome": false,
     "showGenreIndex": true
   },

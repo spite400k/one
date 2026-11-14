@@ -12,6 +12,7 @@ import { isWeeklyRankingUiFloor } from "@/lib/ranking/rankingHubLinks";
 import {
   getRankingChartLabel,
   isRankingFloorAllowed,
+  shouldShowWeeklyRankingSummary,
 } from "@/lib/ranking/siteRankingScope";
 import { applySiteWeeklyGenreFilter } from "@/lib/ranking/applySiteWeeklyGenreFilter";
 import {
@@ -157,7 +158,9 @@ export default async function WeeklyDetailPage({ params }: Props) {
         </p>
       )}
 
-      {summary && <WeeklyRankingSummarySection summary={summary} />}
+      {summary && shouldShowWeeklyRankingSummary() ? (
+        <WeeklyRankingSummarySection summary={summary} />
+      ) : null}
 
       {extras && <WeeklyRankingStatsDashboard stats={extras.stats} />}
 

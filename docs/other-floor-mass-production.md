@@ -53,10 +53,12 @@
 ### videoc 試作: `gyaru-videoc`
 
 - 設定: [`sites/gyaru-videoc.json`](../sites/gyaru-videoc.json)
-- 固定ジャンル: `ギャル`（DB overlaps の実在名を要確認）
+- 固定ジャンル: `ギャル`（DB 検証済み）
+- `showActressHub: false`（videoc では女優ハブ／ナビ不要）
+- サイドバー: makers / series のみ（actresses なし）
 - ローカル切替: `.env` の `SITE_ID` / `NEXT_PUBLIC_SITE_ID` を両方 `gyaru-videoc` にしてから `npm run dev` を再起動
-- ブランド画像は暫定で kyonyu からコピー。本番前に `public/img/gyaru-videoc/` を差し替え
-- 次: ジャンル名の DB 検証 → Vercel 別プロジェクトデプロイ
+- ヘッダーロゴ未作成時は汎用ロゴ。専用は `public/img/gyaru-videoc/logo-240.webp` + `npm run sync:brand-logos`
+- 次: ブランド差し替え（任意）→ Vercel 別プロジェクトデプロイ
 
 ## 注意点（分岐になるポイント）
 

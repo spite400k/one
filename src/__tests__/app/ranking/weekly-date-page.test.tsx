@@ -165,7 +165,7 @@ describe("WeeklyDetailPage", () => {
     ).rejects.toThrow("NOT_FOUND");
   });
 
-  it("renders summary, nav, and visual section", async () => {
+  it("hides floor-common summary on genre-axis sites, still renders nav and chart", async () => {
     getData.mockResolvedValueOnce({
       items: [sampleItem],
       page: {
@@ -185,8 +185,8 @@ describe("WeeklyDetailPage", () => {
     );
 
     expect(screen.getByText(/人気ランキングTOP1/)).toBeInTheDocument();
-    expect(screen.getByText("ランキング総評")).toBeInTheDocument();
-    expect(screen.getByText(/今週は新作が好調。/)).toBeInTheDocument();
+    expect(screen.queryByText("ランキング総評")).not.toBeInTheDocument();
+    expect(screen.queryByText(/今週は新作が好調。/)).not.toBeInTheDocument();
     expect(screen.getByText(/最終更新日/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "← 前週" })).toHaveAttribute(
       "href",
