@@ -1,5 +1,6 @@
 import { DMMItem } from "@/types/dmm";
 import { MstActress } from "@/types/mstActress";
+import { getBrandOgImagePath } from "@/lib/brandImages";
 import { getSiteConfig } from "@/lib/siteConfig";
 import { DEFAULT_SITE_URL } from "@/lib/siteUrl";
 import type { Metadata } from "next";
@@ -36,7 +37,7 @@ export function generatePageMeta({ pageTitle, description, path }: PageMetaOptio
   const fullUrl = `${siteUrl}${normalizedPath}`;
 
   const documentTitle = formatPortalListDocumentTitle(pageTitle);
-  const ogImage = `${siteUrl}${site.brand.ogImagePath}`;
+  const ogImage = `${siteUrl}${getBrandOgImagePath(site)}`;
 
   const metadata: Metadata = {
     title: documentTitle,

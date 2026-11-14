@@ -50,7 +50,10 @@ Vercel に旧 `https://www.fanzaportal.com` が残っているとそちらが優
 5. ブランド画像は `public/img/<SITE_ID>/` に置き、`sites/<id>.json` の `brand` を更新する  
    - `logoPath` / `ogImagePath` / `faviconPath` / `iconPath` / `placeholderPath` / `placeholderSmallPath`  
    - 例: `kyonyu-av` → `public/img/kyonyu-av/logo-240.webp` など  
-   - **ヘッダーロゴ**: `public/img/<SITE_ID>/logo-240.webp` が無いサイトは汎用ロゴ `/img/shared/logo-240.webp` を使う。専用ロゴを追加したら `npm run sync:brand-logos` を実行する
+   - **ヘッダーロゴ / OGP**: 専用ファイルが無いサイトは汎用画像を使う  
+     - ロゴ: `/img/shared/logo-240.webp`（専用: `public/img/<SITE_ID>/logo-240.webp`）  
+     - OG: `/img/shared/og-1200x630.webp`（専用: `public/img/<SITE_ID>/og-1200x630.webp`）  
+     - 専用を追加・削除したら `npm run sync:brand-logos` を実行する
 
 ## 動作の要点
 

@@ -6,12 +6,14 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
+import { getBrandOgImagePath } from "@/lib/brandImages";
 import { getSiteConfig } from "@/lib/siteConfig";
 import { getSiteThemeStyle } from "@/lib/siteTheme";
 import { getSiteUrl } from "@/lib/siteUrl";
 
 const siteUrl = getSiteUrl();
 const site = getSiteConfig();
+const ogImagePath = getBrandOgImagePath(site);
 const defaultTitle = `${site.brand.name}｜${site.filters.defaultGenreNames.join("・")}特化`;
 /** デプロイ env があれば優先（プレビュー用など）。なければ sites/<id>.json の seo */
 const googleSiteVerification =
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     images: [
       {
-        url: site.brand.ogImagePath,
+        url: ogImagePath,
         width: 1200,
         height: 630,
         alt: site.brand.name,
@@ -55,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: defaultTitle,
     description: site.brand.description,
-    images: [site.brand.ogImagePath],
+    images: [ogImagePath],
   },
   alternates: {
     languages: {
