@@ -34,7 +34,7 @@
     "floors": ["digital_videoc"],
     "showActressHub": false,
     "showMultiFloorHome": false,
-    "showGenreIndex": true
+    "showGenreIndex": false
   },
   "seo": {
     "siteUrl": "https://hametori-videoc.vercel.app",

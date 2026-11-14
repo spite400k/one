@@ -1,9 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@/test/render";
 import { makeDMMItem } from "@/__tests__/helpers/lib";
 import ItemInfo from "@/components/item-detail/ItemInfo";
 
 describe("ItemInfo", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it("renders all metadata sections", () => {
     const item = makeDMMItem({
       actress: JSON.stringify([{ id: 1, name: "女優A" }, "女優B"]),
@@ -147,5 +151,18 @@ describe("ItemInfo", () => {
       <ItemInfo item={item} initialLiked={false} initialCount={0} />,
     );
     expect(screen.queryByText("出演")).not.toBeInTheDocument();
+  });
+
+  it("renders actress names without profile links when actress hub is disabled", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "gyaru-videoc");
+    const item = makeDMMItem({
+      actress: JSON.stringify([{ id: 1, name: "女優A" }]),
+      actress_ids: "1",
+    });
+    render(
+      <ItemInfo item={item} initialLiked={false} initialCount={0} />,
+    );
+    expect(screen.getByText("女優A")).toBeInTheDocument();
+    expect(screen.getByText("女優A").closest("a")).toBeNull();
   });
 });

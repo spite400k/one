@@ -11,6 +11,7 @@ import {
   buildActressLinksFromItem,
   pickActressLinkByName,
 } from "@/lib/actress/buildActressLinksFromItem";
+import { getSiteConfig } from "@/lib/siteConfig";
 
 const RelatedCarousel = dynamic(
   () => import("@/components/util/RelatedCarousel"),
@@ -43,6 +44,7 @@ export default function ItemDetailRelatedCarousels({ item }: Props) {
     [item.actress]
   );
   const actressProfileId = useMemo(() => {
+    if (!getSiteConfig().features.showActressHub) return undefined;
     return pickActressLinkByName(actressLinks, actressNameForRelated)?.id;
   }, [actressLinks, actressNameForRelated]);
 

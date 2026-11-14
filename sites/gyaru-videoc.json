@@ -41,7 +41,7 @@
     ],
     "showActressHub": false,
     "showMultiFloorHome": false,
-    "showGenreIndex": true
+    "showGenreIndex": false
   },
   "seo": {
     "siteUrl": "https://gyaru-videoc.vercel.app",

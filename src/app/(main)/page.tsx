@@ -26,6 +26,10 @@ import DarkShelf from "@/components/home/DarkShelf";
 import Breadcrumb from "@/components/common/Breadcrumb";
 import ListingPageHero from "@/components/common/ListingPageHero";
 import FloorListingClient from "@/components/listing/FloorListingClient";
+import {
+  buildHomeListingDetailHint,
+  buildHomeListingFacetLabel,
+} from "@/lib/seo/homeListingCopy";
 import { typeMapping } from "@/lib/typeMapping";
 import {
   fromDMMItem,
@@ -89,6 +93,8 @@ async function GenreListingHome() {
   const site = getSiteConfig();
   const gridType = site.dmm.gridType;
   const genreLabel = site.filters.defaultGenreNames.join("・");
+  const facetLabel = buildHomeListingFacetLabel(site);
+  const detailHint = buildHomeListingDetailHint(site);
   const data = await fetchItemsFromDb(gridType, { limit: 30 });
   const { h1Text } = buildHomePageMeta();
 
@@ -112,7 +118,8 @@ async function GenreListingHome() {
           <>
             <p className="mb-3 sm:text-base">
               <strong className="font-semibold">{genreLabel}</strong>
-              ジャンルの作品を新着順に一覧しています。メーカー・女優・シリーズで絞り込み、詳細ページの無料サンプルを確認したうえで購入・視聴へ進めます。
+              ジャンルの作品を新着順に一覧しています。{facetLabel}
+              で絞り込み、{detailHint}
             </p>
             <p className="mb-3 sm:text-base">
               同じ一覧は

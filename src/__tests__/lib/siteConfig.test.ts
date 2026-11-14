@@ -57,6 +57,13 @@ describe("siteConfig", () => {
     expect(config.filters.defaultGenreNames).toEqual(["巨乳"]);
     expect(config.filters.lockGenreFilter).toBe(true);
     expect(config.features.floors).toEqual(["digital_videoa"]);
+    expect(config.features.showGenreIndex).toBe(false);
+  });
+
+  it("hides floor-common genre index on all registered specialty sites", () => {
+    for (const id of listRegisteredSiteIds()) {
+      expect(getSiteConfig(id).features.showGenreIndex).toBe(false);
+    }
   });
 
   it("shares google-site-verification across all mass-produced sites", () => {
@@ -152,6 +159,13 @@ describe("siteConfig", () => {
         "nanpa-videoc",
         "massage-videoc",
         "pocchari-videoc",
+        "futanari-comic",
+        "ntr-comic",
+        "gyaru-comic",
+        "nyotaika-comic",
+        "saimin-comic",
+        "choukyou-comic",
+        "shokushu-comic",
       ]),
     );
   });
@@ -209,6 +223,69 @@ describe("siteConfig", () => {
       expect(config.features.showActressHub).toBe(false);
       expect(config.theme.primary).toBe(primary);
       expect(isFloorAllowed("digital_videoc", config)).toBe(true);
+      expect(isFloorAllowed("digital_videoa", config)).toBe(false);
+    },
+  );
+
+  it.each([
+    {
+      id: "futanari-comic",
+      brandName: "ふたなりコミックナビ",
+      genres: ["ふたなり"],
+      primary: "#f43f5e",
+    },
+    {
+      id: "ntr-comic",
+      brandName: "NTRコミックナビ",
+      genres: ["NTR", "寝取られ"],
+      primary: "#7c3aed",
+    },
+    {
+      id: "gyaru-comic",
+      brandName: "ギャルコミックナビ",
+      genres: ["ギャル"],
+      primary: "#db2777",
+    },
+    {
+      id: "nyotaika-comic",
+      brandName: "女体化コミックナビ",
+      genres: ["女体化"],
+      primary: "#6366f1",
+    },
+    {
+      id: "saimin-comic",
+      brandName: "催眠コミックナビ",
+      genres: ["催眠", "洗脳"],
+      primary: "#14b8a6",
+    },
+    {
+      id: "choukyou-comic",
+      brandName: "調教コミックナビ",
+      genres: ["調教"],
+      primary: "#b45309",
+    },
+    {
+      id: "shokushu-comic",
+      brandName: "触手コミックナビ",
+      genres: ["触手"],
+      primary: "#22c55e",
+    },
+  ] as const)(
+    "registers comic specialty site $id with locked genre and no actress hub",
+    ({ id, brandName, genres, primary }) => {
+      const config = getSiteConfig(id);
+      expect(config.id).toBe(id);
+      expect(config.brand.name).toBe(brandName);
+      expect(config.filters.defaultGenreNames).toEqual([...genres]);
+      expect(config.filters.lockGenreFilter).toBe(true);
+      expect(config.filters.sidebar).toEqual(["makers", "series"]);
+      expect(config.dmm.gridType).toBe("ebook_comic");
+      expect(config.dmm.floor).toBe("comic");
+      expect(config.dmm.homeIsListing).toBe(true);
+      expect(config.features.floors).toEqual(["ebook_comic"]);
+      expect(config.features.showActressHub).toBe(false);
+      expect(config.theme.primary).toBe(primary);
+      expect(isFloorAllowed("ebook_comic", config)).toBe(true);
       expect(isFloorAllowed("digital_videoa", config)).toBe(false);
     },
   );

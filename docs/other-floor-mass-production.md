@@ -2,7 +2,7 @@
 
 記録日: 2026-11-14  
 更新日: 2026-11-14  
-ステータス: videoc 特化 6 サイト追加済み（ギャル / メンズエステ / ハメ撮り / ナンパ / マッサージ / ぽっちゃり）
+ステータス: videoc 6 + comic 7 サイト定義済み
 
 ## 背景
 
@@ -77,11 +77,27 @@
 | 共有コードのリスク | 1 修正が全サイトに波及する。回帰テスト（特に `siteConfig` / フロア許可）が重要 |
 | UX が大きく違う場合 | 雑誌風・まとめ記事中心など別プロダクトなら別リポの方が運用しやすい |
 
-## comic でさらに増える差分（未対応）
+## comic 向け最小コード対応（済）
 
-- `showActressHub: false` でも詳細の女優リンクが残る可能性
-- 出演/監督 facet は実質不要なのに UI が残りやすい
-- ホーム intro の「女優・無料サンプル」表現
+| 項目 | 内容 |
+|------|------|
+| 一覧 CSR | `ComicClient` → `FloorListingClient`（`lockGenreFilter` / sidebar 対応） |
+| 女優リンク | `showActressHub: false` 時は詳細・関連・ジャンル人気女優を非リンク／非表示 |
+| ホーム文言 | `homeListingCopy` が sidebar / floor に応じて切替 |
+
+### comic サイト（定義済み）
+
+| SITE_ID | defaultGenreNames |
+|---------|-------------------|
+| `futanari-comic` | ふたなり |
+| `ntr-comic` | NTR, 寝取られ |
+| `gyaru-comic` | ギャル |
+| `nyotaika-comic` | 女体化 |
+| `saimin-comic` | 催眠, 洗脳 |
+| `choukyou-comic` | 調教 |
+| `shokushu-comic` | 触手 |
+
+次: 各ジャンルの DB overlaps 検証 → ローカル確認 → Vercel 別プロジェクトデプロイ。
 
 ## 関連パス
 
@@ -93,5 +109,6 @@
 | `src/lib/typeMapping.ts` | フロア ↔ gridType 対応 |
 | `src/lib/requireFloorAllowed.ts` | 無効フロアは 404 |
 | `src/components/listing/FloorListingClient.tsx` | フロア共通のジャンル固定一覧 |
+| `src/lib/seo/homeListingCopy.ts` | ホーム一覧 intro のフロア／sidebar 文言 |
 | `src/lib/fetchItemsData.ts` | `shouldIncludePeopleFacets` |
 | `docs/multi-site.md` | videoa ジャンル特化の量産手順 |

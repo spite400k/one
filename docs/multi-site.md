@@ -26,6 +26,20 @@
 | マッサージ | `massage-videoc` | `videoc` | [`sites/massage-videoc.json`](../sites/massage-videoc.json) |
 | ぽっちゃり | `pocchari-videoc` | `videoc` | [`sites/pocchari-videoc.json`](../sites/pocchari-videoc.json) |
 
+## comic 特化サイト
+
+`ebook_comic` + `showActressHub: false` + sidebar は `makers` / `series`。
+
+| キーワード | SITE_ID | 設定 |
+|------------|---------|------|
+| ふたなり | `futanari-comic` | [`sites/futanari-comic.json`](../sites/futanari-comic.json) |
+| NTR / 寝取られ | `ntr-comic` | [`sites/ntr-comic.json`](../sites/ntr-comic.json) |
+| ギャル | `gyaru-comic` | [`sites/gyaru-comic.json`](../sites/gyaru-comic.json) |
+| 女体化 | `nyotaika-comic` | [`sites/nyotaika-comic.json`](../sites/nyotaika-comic.json) |
+| 催眠 / 洗脳 | `saimin-comic` | [`sites/saimin-comic.json`](../sites/saimin-comic.json) |
+| 調教 | `choukyou-comic` | [`sites/choukyou-comic.json`](../sites/choukyou-comic.json) |
+| 触手 | `shokushu-comic` | [`sites/shokushu-comic.json`](../sites/shokushu-comic.json) |
+
 ## 新しいサイトを追加する
 
 1. `sites/kyonyu-av.json` をコピーして `sites/<id>.json` を作る
@@ -37,7 +51,7 @@
    - `filters.defaultGenreNames`（例: `["人妻・主婦"]`）
    - 必要なら `dmm.gridType` / `service` / `floor`
 3. `src/lib/siteConfig.ts` の `SITE_REGISTRY` に JSON を import して登録する
-4. Vercel（など）で同リポジトリを新規プロジェクトとしてデプロイし、環境変数を設定する
+4. Vercel（など）で同リポジトリを新規プロジェクトとしてデプロイし、環境変数を設定する（進捗は [genre-launch-checklist.md](./genre-launch-checklist.md)）
 
 ```
 SITE_ID=<id>

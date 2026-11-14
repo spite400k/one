@@ -1,0 +1,43 @@
+{
+  "id": "saimin-comic",
+  "brand": {
+    "name": "催眠コミックナビ",
+    "shortName": "催眠コミック",
+    "logoPath": "/img/saimin-comic/logo-240.webp",
+    "ogImagePath": "/img/saimin-comic/og-1200x630.webp",
+    "faviconPath": "/img/saimin-comic/favicon-32.png",
+    "iconPath": "/img/saimin-comic/icon.png",
+    "placeholderPath": "/img/saimin-comic/placeholder-240.webp",
+    "placeholderSmallPath": "/img/saimin-comic/placeholder-120.webp",
+    "titleSuffix": "｜催眠コミックナビ",
+    "description": "催眠・洗脳ジャンルの電子コミックを新着・人気から比較。試し読みやあらすじを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#14b8a6",
+    "primaryHover": "#0d9488",
+    "accent": "#5eead4",
+    "background": "#0f2422",
+    "surface": "#1a3532"
+  },
+  "dmm": {
+    "gridType": "ebook_comic",
+    "service": "ebook",
+    "floor": "comic",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["催眠", "洗脳"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series"]
+  },
+  "features": {
+    "floors": ["ebook_comic"],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": false
+  },
+  "seo": {
+    "siteUrl": "https://saimin-comic.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

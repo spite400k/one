@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import LikeIconButton from "@/components/button/LikeIconButton";
 import { buildActressLinksFromItem } from "@/lib/actress/buildActressLinksFromItem";
+import { getSiteConfig } from "@/lib/siteConfig";
 import { sendAccessLog } from "@/lib/sendAccessLog";
 import { trackAffiliateClick } from "@/lib/gtag";
 
@@ -46,6 +47,7 @@ export default function ItemInfo({
   const actressLinks = buildActressLinksFromItem(item);
   const linkableGenreSet = new Set(linkableGenreIds);
   const floor = item.floor ?? "videoa";
+  const showActressHub = getSiteConfig().features.showActressHub;
 
   return (
     <section className="w-full border-t border-white/10 pt-12">
@@ -68,12 +70,16 @@ export default function ItemInfo({
               <MetaGroup label="出演">
                 {actressLinks.map((actress) => (
                   <Badge key={actress.id} variant="actress">
-                    <Link
-                      href={`/actress/${actress.id}`}
-                      className="hover:underline"
-                    >
-                      {actress.name}
-                    </Link>
+                    {showActressHub ? (
+                      <Link
+                        href={`/actress/${actress.id}`}
+                        className="hover:underline"
+                      >
+                        {actress.name}
+                      </Link>
+                    ) : (
+                      <span>{actress.name}</span>
+                    )}
                   </Badge>
                 ))}
               </MetaGroup>

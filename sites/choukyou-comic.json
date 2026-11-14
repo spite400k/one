@@ -1,0 +1,43 @@
+{
+  "id": "choukyou-comic",
+  "brand": {
+    "name": "調教コミックナビ",
+    "shortName": "調教コミック",
+    "logoPath": "/img/choukyou-comic/logo-240.webp",
+    "ogImagePath": "/img/choukyou-comic/og-1200x630.webp",
+    "faviconPath": "/img/choukyou-comic/favicon-32.png",
+    "iconPath": "/img/choukyou-comic/icon.png",
+    "placeholderPath": "/img/choukyou-comic/placeholder-240.webp",
+    "placeholderSmallPath": "/img/choukyou-comic/placeholder-120.webp",
+    "titleSuffix": "｜調教コミックナビ",
+    "description": "調教ジャンルの電子コミックを新着・人気から比較。試し読みやあらすじを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#b45309",
+    "primaryHover": "#92400e",
+    "accent": "#fbbf24",
+    "background": "#24180c",
+    "surface": "#3a2814"
+  },
+  "dmm": {
+    "gridType": "ebook_comic",
+    "service": "ebook",
+    "floor": "comic",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["調教"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series"]
+  },
+  "features": {
+    "floors": ["ebook_comic"],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": false
+  },
+  "seo": {
+    "siteUrl": "https://choukyou-comic.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-詳細な量産手順は [docs/multi-site.md](docs/multi-site.md) を参照。
+詳細な量産手順は [docs/multi-site.md](docs/multi-site.md)、公開チェック星取表は [docs/genre-launch-checklist.md](docs/genre-launch-checklist.md) を参照。
 
 ## 主なコマンド
 
@@ -44,5 +44,12 @@ npm run dev
 | `nanpa-videoc` | ナンパ素人（ブルー）/ videoc | `#3b82f6` | `#0f1c2e` |
 | `massage-videoc` | マッサージ素人（スカイ）/ videoc | `#0ea5e9` | `#0c2430` |
 | `pocchari-videoc` | ぽっちゃり素人（ライム）/ videoc | `#84cc16` | `#1a2410` |
+| `futanari-comic` | ふたなりコミック（ローズ） | `#f43f5e` | `#2a1218` |
+| `ntr-comic` | NTRコミック（バイオレット） | `#7c3aed` | `#1a1030` |
+| `gyaru-comic` | ギャルコミック（マゼンタ） | `#db2777` | `#2a1520` |
+| `nyotaika-comic` | 女体化コミック（インディゴ） | `#6366f1` | `#15152e` |
+| `saimin-comic` | 催眠コミック（ティール） | `#14b8a6` | `#0f2422` |
+| `choukyou-comic` | 調教コミック（アンバー） | `#b45309` | `#24180c` |
+| `shokushu-comic` | 触手コミック（グリーン） | `#22c55e` | `#102418` |
 
 `theme`（primary / background / surface 等）は `<html>` の CSS 変数経由で `bg-site-primary` / `bg-site-bg` などに反映されます。

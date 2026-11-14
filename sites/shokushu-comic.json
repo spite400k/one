@@ -1,0 +1,43 @@
+{
+  "id": "shokushu-comic",
+  "brand": {
+    "name": "触手コミックナビ",
+    "shortName": "触手コミック",
+    "logoPath": "/img/shokushu-comic/logo-240.webp",
+    "ogImagePath": "/img/shokushu-comic/og-1200x630.webp",
+    "faviconPath": "/img/shokushu-comic/favicon-32.png",
+    "iconPath": "/img/shokushu-comic/icon.png",
+    "placeholderPath": "/img/shokushu-comic/placeholder-240.webp",
+    "placeholderSmallPath": "/img/shokushu-comic/placeholder-120.webp",
+    "titleSuffix": "｜触手コミックナビ",
+    "description": "触手ジャンルの電子コミックを新着・人気から比較。試し読みやあらすじを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#22c55e",
+    "primaryHover": "#16a34a",
+    "accent": "#86efac",
+    "background": "#102418",
+    "surface": "#1a3524"
+  },
+  "dmm": {
+    "gridType": "ebook_comic",
+    "service": "ebook",
+    "floor": "comic",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["触手"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series"]
+  },
+  "features": {
+    "floors": ["ebook_comic"],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": false
+  },
+  "seo": {
+    "siteUrl": "https://shokushu-comic.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

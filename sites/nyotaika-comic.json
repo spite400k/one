@@ -1,0 +1,43 @@
+{
+  "id": "nyotaika-comic",
+  "brand": {
+    "name": "女体化コミックナビ",
+    "shortName": "女体化コミック",
+    "logoPath": "/img/nyotaika-comic/logo-240.webp",
+    "ogImagePath": "/img/nyotaika-comic/og-1200x630.webp",
+    "faviconPath": "/img/nyotaika-comic/favicon-32.png",
+    "iconPath": "/img/nyotaika-comic/icon.png",
+    "placeholderPath": "/img/nyotaika-comic/placeholder-240.webp",
+    "placeholderSmallPath": "/img/nyotaika-comic/placeholder-120.webp",
+    "titleSuffix": "｜女体化コミックナビ",
+    "description": "女体化ジャンルの電子コミックを新着・人気から比較。試し読みやあらすじを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#6366f1",
+    "primaryHover": "#4f46e5",
+    "accent": "#a5b4fc",
+    "background": "#15152e",
+    "surface": "#22224a"
+  },
+  "dmm": {
+    "gridType": "ebook_comic",
+    "service": "ebook",
+    "floor": "comic",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["女体化"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series"]
+  },
+  "features": {
+    "floors": ["ebook_comic"],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": false
+  },
+  "seo": {
+    "siteUrl": "https://nyotaika-comic.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

@@ -1,5 +1,8 @@
 import type { SiteConfig, SiteFloorKey } from "@/types/siteConfig";
 import chikubiAv from "../../sites/chikubi-av.json";
+import choukyouComic from "../../sites/choukyou-comic.json";
+import futanariComic from "../../sites/futanari-comic.json";
+import gyaruComic from "../../sites/gyaru-comic.json";
 import gyaruVideoc from "../../sites/gyaru-videoc.json";
 import hametoriVideoc from "../../sites/hametori-videoc.json";
 import hitodzumaAv from "../../sites/hitodzuma-av.json";
@@ -10,10 +13,17 @@ import mensesteVideoc from "../../sites/menseste-videoc.json";
 import nakadashiAv from "../../sites/nakadashi-av.json";
 import nanpaVideoc from "../../sites/nanpa-videoc.json";
 import ntrAv from "../../sites/ntr-av.json";
+import ntrComic from "../../sites/ntr-comic.json";
+import nyotaikaComic from "../../sites/nyotaika-comic.json";
 import pocchariVideoc from "../../sites/pocchari-videoc.json";
+import saiminComic from "../../sites/saimin-comic.json";
+import shokushuComic from "../../sites/shokushu-comic.json";
 
 const SITE_REGISTRY: Record<string, SiteConfig> = {
   "chikubi-av": chikubiAv as SiteConfig,
+  "choukyou-comic": choukyouComic as SiteConfig,
+  "futanari-comic": futanariComic as SiteConfig,
+  "gyaru-comic": gyaruComic as SiteConfig,
   "gyaru-videoc": gyaruVideoc as SiteConfig,
   "hametori-videoc": hametoriVideoc as SiteConfig,
   "hitodzuma-av": hitodzumaAv as SiteConfig,
@@ -24,7 +34,11 @@ const SITE_REGISTRY: Record<string, SiteConfig> = {
   "nakadashi-av": nakadashiAv as SiteConfig,
   "nanpa-videoc": nanpaVideoc as SiteConfig,
   "ntr-av": ntrAv as SiteConfig,
+  "ntr-comic": ntrComic as SiteConfig,
+  "nyotaika-comic": nyotaikaComic as SiteConfig,
   "pocchari-videoc": pocchariVideoc as SiteConfig,
+  "saimin-comic": saiminComic as SiteConfig,
+  "shokushu-comic": shokushuComic as SiteConfig,
 };
 
 export const DEFAULT_SITE_ID = "kyonyu-av";

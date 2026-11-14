@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { GenreActressLink } from "@/lib/genre/fetchGenreTopActresses";
+import { getSiteConfig } from "@/lib/siteConfig";
 
 type Props = {
   genreName: string;
@@ -7,6 +8,7 @@ type Props = {
 };
 
 export default function GenreActressLinks({ genreName, actresses }: Props) {
+  if (!getSiteConfig().features.showActressHub) return null;
   if (actresses.length === 0) return null;
 
   return (

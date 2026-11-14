@@ -1,0 +1,43 @@
+{
+  "id": "gyaru-comic",
+  "brand": {
+    "name": "ギャルコミックナビ",
+    "shortName": "ギャルコミック",
+    "logoPath": "/img/gyaru-comic/logo-240.webp",
+    "ogImagePath": "/img/gyaru-comic/og-1200x630.webp",
+    "faviconPath": "/img/gyaru-comic/favicon-32.png",
+    "iconPath": "/img/gyaru-comic/icon.png",
+    "placeholderPath": "/img/gyaru-comic/placeholder-240.webp",
+    "placeholderSmallPath": "/img/gyaru-comic/placeholder-120.webp",
+    "titleSuffix": "｜ギャルコミックナビ",
+    "description": "ギャルジャンルの電子コミックを新着・人気から比較。試し読みやあらすじを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#db2777",
+    "primaryHover": "#be185d",
+    "accent": "#f9a8d4",
+    "background": "#2a1520",
+    "surface": "#3d1f2e"
+  },
+  "dmm": {
+    "gridType": "ebook_comic",
+    "service": "ebook",
+    "floor": "comic",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["ギャル"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series"]
+  },
+  "features": {
+    "floors": ["ebook_comic"],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": false
+  },
+  "seo": {
+    "siteUrl": "https://gyaru-comic.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

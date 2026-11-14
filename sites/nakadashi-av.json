@@ -43,7 +43,7 @@
     ],
     "showActressHub": true,
     "showMultiFloorHome": false,
-    "showGenreIndex": true
+    "showGenreIndex": false
   },
   "seo": {
     "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"

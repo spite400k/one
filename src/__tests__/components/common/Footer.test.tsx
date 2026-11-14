@@ -24,16 +24,9 @@ describe("Footer", () => {
     fireEvent.click(screen.getByText(/いいねランキング/));
   });
 
-  it("shows only enabled floor genre links", () => {
+  it("hides genre nav because specialty sites lock genres", () => {
     render(<Footer />);
-    openMenu(/ジャンル/);
-    expect(screen.getByRole("link", { name: /動画\(AV\)/ })).toHaveAttribute(
-      "href",
-      "/videoa/genre",
-    );
-    expect(screen.queryByRole("link", { name: /動画\(素人\)/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /コミック/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /同人誌/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /ジャンル/ })).not.toBeInTheDocument();
   });
 
   it("shows only enabled floor category links plus actress when enabled", () => {

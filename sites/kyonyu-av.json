@@ -43,7 +43,7 @@
     ],
     "showActressHub": true,
     "showMultiFloorHome": false,
-    "showGenreIndex": true
+    "showGenreIndex": false
   },
   "seo": {
     "siteUrl": "https://kyonyu.vercel.app",

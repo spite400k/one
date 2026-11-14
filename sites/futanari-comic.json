@@ -1,0 +1,43 @@
+{
+  "id": "futanari-comic",
+  "brand": {
+    "name": "ふたなりコミックナビ",
+    "shortName": "ふたなりコミック",
+    "logoPath": "/img/futanari-comic/logo-240.webp",
+    "ogImagePath": "/img/futanari-comic/og-1200x630.webp",
+    "faviconPath": "/img/futanari-comic/favicon-32.png",
+    "iconPath": "/img/futanari-comic/icon.png",
+    "placeholderPath": "/img/futanari-comic/placeholder-240.webp",
+    "placeholderSmallPath": "/img/futanari-comic/placeholder-120.webp",
+    "titleSuffix": "｜ふたなりコミックナビ",
+    "description": "ふたなりジャンルの電子コミックを新着・人気から比較。試し読みやあらすじを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#f43f5e",
+    "primaryHover": "#e11d48",
+    "accent": "#fda4af",
+    "background": "#2a1218",
+    "surface": "#3d1a24"
+  },
+  "dmm": {
+    "gridType": "ebook_comic",
+    "service": "ebook",
+    "floor": "comic",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["ふたなり"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series"]
+  },
+  "features": {
+    "floors": ["ebook_comic"],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": false
+  },
+  "seo": {
+    "siteUrl": "https://futanari-comic.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}
