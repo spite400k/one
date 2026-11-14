@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useChineseLocale } from "@/hooks/useChineseLocale";
+import { getBrandLogoPath } from "@/lib/brandImages";
 import { getSiteConfig } from "@/lib/siteConfig";
 import { typeMapping } from "@/lib/typeMapping";
 import type { SiteFloorKey } from "@/types/siteConfig";
@@ -33,7 +34,7 @@ export default function Header() {
       {/* ロゴ */}
       <Link href="/" className="flex items-center flex-shrink-0">
         <Image
-          src={site.brand.logoPath}
+          src={getBrandLogoPath(site)}
           alt={site.brand.name}
           width={100}
           height={32}

@@ -42,10 +42,13 @@ describe("Header", () => {
 
   it("uses site brand logo alt and hides non-enabled floors", () => {
     render(<Header />);
-    expect(screen.getByAltText("巨乳AVナビ")).toBeInTheDocument();
+    const logo = screen.getByAltText("巨乳AVナビ");
+    expect(logo).toBeInTheDocument();
+    expect(logo).toHaveAttribute("src", expect.stringContaining("/img/kyonyu-av/logo-240"));
     expect(screen.queryByText("コミック")).not.toBeInTheDocument();
     expect(screen.queryByText("同人誌")).not.toBeInTheDocument();
     expect(screen.getByText("動画(AV)")).toBeInTheDocument();
     expect(screen.getByText("女優")).toBeInTheDocument();
   });
 });
+

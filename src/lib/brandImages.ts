@@ -1,5 +1,25 @@
+import customLogoSiteIds from "@/lib/brandLogoCustomSites.json";
 import { getSiteConfig } from "@/lib/siteConfig";
 import type { SiteConfig } from "@/types/siteConfig";
+
+/** サイト専用ロゴ未作成時に使う汎用ヘッダーロゴ */
+export const GENERIC_BRAND_LOGO_PATH = "/img/shared/logo-240.webp";
+
+const CUSTOM_LOGO_SITE_IDS = new Set(customLogoSiteIds as string[]);
+
+/** ヘッダーロゴ。専用 `public/img/<id>/logo-240.webp` が無いサイトは汎用ロゴ */
+export function getBrandLogoPath(
+  config: SiteConfig = getSiteConfig(),
+): string {
+  if (CUSTOM_LOGO_SITE_IDS.has(config.id)) {
+    return config.brand.logoPath;
+  }
+  return GENERIC_BRAND_LOGO_PATH;
+}
+
+export function hasCustomBrandLogo(siteId: string): boolean {
+  return CUSTOM_LOGO_SITE_IDS.has(siteId);
+}
 
 /** 作品・女優サムネ欠落時のプレースホルダ（サイト別） */
 export function getBrandPlaceholderPath(
