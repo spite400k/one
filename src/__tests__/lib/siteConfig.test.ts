@@ -59,11 +59,11 @@ describe("siteConfig", () => {
     expect(config.features.floors).toEqual(["digital_videoa"]);
   });
 
-  it("keeps google-site-verification per registered GSC site", () => {
+  it("shares google-site-verification across all mass-produced sites", () => {
     const token = "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk";
-    expect(getSiteConfig("kyonyu-av").seo?.googleSiteVerification).toBe(token);
-    expect(getSiteConfig("hitodzuma-av").seo?.googleSiteVerification).toBe(token);
-    expect(getSiteConfig("jukujo-av").seo?.googleSiteVerification).toBeUndefined();
+    for (const id of listRegisteredSiteIds()) {
+      expect(getSiteConfig(id).seo?.googleSiteVerification).toBe(token);
+    }
   });
 
   it("keeps seo.siteUrl per deployed genre site", () => {
@@ -104,7 +104,7 @@ describe("siteConfig", () => {
     {
       id: "ntr-av",
       brandName: "NTR・寝取りAVナビ",
-      genres: ["寝取り・寝取られ"],
+      genres: ["寝取り・寝取られ・NTR"],
       primary: "#7c3aed",
     },
     {

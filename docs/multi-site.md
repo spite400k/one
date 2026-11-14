@@ -12,7 +12,7 @@
 | 2 | 人妻・主婦 | `hitodzuma-av` | [`sites/hitodzuma-av.json`](../sites/hitodzuma-av.json) |
 | 3 | 中出し | `nakadashi-av` | [`sites/nakadashi-av.json`](../sites/nakadashi-av.json) |
 | 4 | 巨乳 | `kyonyu-av` | [`sites/kyonyu-av.json`](../sites/kyonyu-av.json) |
-| 5 | 寝取り・寝取られ | `ntr-av` | [`sites/ntr-av.json`](../sites/ntr-av.json) |
+| 5 | 寝取り・寝取られ・NTR | `ntr-av` | [`sites/ntr-av.json`](../sites/ntr-av.json) |
 | 6 | 乳首 | `chikubi-av` | [`sites/chikubi-av.json`](../sites/chikubi-av.json) |
 
 ## 新しいサイトを追加する

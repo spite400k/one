@@ -45,7 +45,7 @@ export interface SiteFeaturesConfig {
   showGenreIndex: boolean;
 }
 
-/** Search Console / Webmaster 検証（サイト＝ドメインごとに別トークン） */
+/** Search Console / Webmaster 検証（量産サイトは GSC トークン共通） */
 export interface SiteSeoConfig {
   /** 正規オリジン（末尾スラッシュなし）。sitemap / canonical のフォールバック */
   siteUrl?: string;

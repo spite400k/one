@@ -28,7 +28,7 @@ export function shouldFilterRankingByGenre(
   return getRankingGenreNames(config).length > 0;
 }
 
-/** Human-readable genre label for titles/meta (e.g. "巨乳" / "寝取り・寝取られ"). */
+/** Human-readable genre label for titles/meta (e.g. "巨乳" / "寝取り・寝取られ・NTR"). */
 export function getRankingGenreLabel(
   config: SiteConfig = getSiteConfig(),
 ): string {

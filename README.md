@@ -36,7 +36,7 @@ npm run dev
 | `hitodzuma-av` | 人妻・主婦 | `#e11d48` |
 | `nakadashi-av` | 中出し | `#dc2626` |
 | `kyonyu-av` | 巨乳 | `#db2777` |
-| `ntr-av` | 寝取り・寝取られ | `#7c3aed` |
+| `ntr-av` | 寝取り・寝取られ・NTR | `#7c3aed` |
 | `chikubi-av` | 乳首 | `#f97316` |
 
 アクセント色は各 `sites/*.json` の `theme` で定義し、`<html>` の CSS 変数経由で `bg-site-primary` / `text-site-accent` などに反映されます。
