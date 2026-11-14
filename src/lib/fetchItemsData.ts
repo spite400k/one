@@ -25,6 +25,15 @@ export type FetchItemsType = keyof typeof typeMapping;
 /** PostgREST 既定上限を超えない範囲で、固定ジャンル内の候補を拾う */
 const FACET_ROW_LIMIT = 10000;
 
+/** 女優・監督 facet を取るフロア（videoa / videoc / photo） */
+export function shouldIncludePeopleFacets(floor: string): boolean {
+  return (
+    floor === typeMapping.digital_videoa.floor ||
+    floor === typeMapping.digital_videoc.floor ||
+    floor === typeMapping.ebook_photo.floor
+  );
+}
+
 function uniqueSortedStrings(
   values: Iterable<string | null | undefined>,
 ): string[] {
@@ -195,9 +204,7 @@ export async function fetchItemsFromDb(
       };
     }
 
-    const includePeopleFacets =
-      floor === typeMapping.digital_videoa.floor ||
-      floor === typeMapping.ebook_photo.floor;
+    const includePeopleFacets = shouldIncludePeopleFacets(floor);
 
     const [genreRes, makerList, seriesList, actressList, directorList] =
       await Promise.all([

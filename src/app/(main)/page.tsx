@@ -25,7 +25,7 @@ import CampaignStrip from "@/components/home/CampaignStrip";
 import DarkShelf from "@/components/home/DarkShelf";
 import Breadcrumb from "@/components/common/Breadcrumb";
 import ListingPageHero from "@/components/common/ListingPageHero";
-import VideoaClient from "./videoa/VideoaClient";
+import FloorListingClient from "@/components/listing/FloorListingClient";
 import { typeMapping } from "@/lib/typeMapping";
 import {
   fromDMMItem,
@@ -146,7 +146,8 @@ async function GenreListingHome() {
           __html: JSON.stringify(breadcrumbJsonLd),
         }}
       />
-      <VideoaClient
+      <FloorListingClient
+        gridType={gridType}
         initialVideos={data.items || []}
         genres={data.genres || []}
         makers={data.makers || []}

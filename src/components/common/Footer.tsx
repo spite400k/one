@@ -3,13 +3,42 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useChineseLocale } from "@/hooks/useChineseLocale";
+import { getSiteConfig } from "@/lib/siteConfig";
 import { typeMapping } from "@/lib/typeMapping";
+import type { SiteFloorKey } from "@/types/siteConfig";
 import { Home, Sparkles, Film, BookOpen, ChevronRight, ChevronDown, Medal } from "lucide-react";
+
+const VIDEO_FLOOR_KEYS: SiteFloorKey[] = ["digital_videoa", "digital_videoc"];
+const COMIC_FLOOR_KEYS: SiteFloorKey[] = [
+  "ebook_comic",
+  "ebook_photo",
+  "doujin_digital_doujin",
+];
+
+const FLOOR_SHORT_LABEL: Partial<Record<SiteFloorKey, string>> = {
+  digital_videoa: "AV",
+  digital_videoc: "素人",
+  ebook_comic: "コミック",
+  ebook_photo: "写真集",
+  doujin_digital_doujin: "同人誌",
+};
 
 export default function Footer() {
   const [menuOpen, setMenuOpen] = useState<"none" | "video" | "comic" | "ranking" | "genre" | "other">("none");
   const isChinese = useChineseLocale();
   const pathname = usePathname();
+  const site = getSiteConfig();
+  const enabledFloorSet = new Set(site.features.floors);
+  const enabledFloors = site.features.floors.filter(
+    (key) => key !== "actress" && typeMapping[key],
+  );
+  const showActress = site.features.showActressHub;
+  const enabledVideoFloors = VIDEO_FLOOR_KEYS.filter((key) =>
+    enabledFloorSet.has(key),
+  );
+  const enabledComicFloors = COMIC_FLOOR_KEYS.filter((key) =>
+    enabledFloorSet.has(key),
+  );
 
   const toggleMenu = (menu: "video" | "comic" | "ranking" | "genre" | "other") => {
     setMenuOpen(menuOpen === menu ? "none" : menu);
@@ -54,34 +83,38 @@ export default function Footer() {
         </button>
 
         {/* ジャンルボタン */}
-        <button
-          onClick={() => toggleMenu("genre")}
-          className={`${navItemClass(menuOpen === "genre")} relative`}
-        >
-          <BookOpen size={22} />
-          <span className="flex items-center gap-1">
-            ジャンル
-            <ChevronDown
-              size={12}
-              className={`transition-transform duration-200 ${menuOpen === "genre" ? "rotate-180" : ""}`}
-            />
-          </span>
-        </button>
+        {site.features.showGenreIndex && enabledFloors.length > 0 && (
+          <button
+            onClick={() => toggleMenu("genre")}
+            className={`${navItemClass(menuOpen === "genre")} relative`}
+          >
+            <BookOpen size={22} />
+            <span className="flex items-center gap-1">
+              ジャンル
+              <ChevronDown
+                size={12}
+                className={`transition-transform duration-200 ${menuOpen === "genre" ? "rotate-180" : ""}`}
+              />
+            </span>
+          </button>
+        )}
 
         {/* 作品ボタン */}
-        <button
-          onClick={() => toggleMenu("video")}
-          className={`${navItemClass(menuOpen === "video")} relative`}
-        >
-          <Film size={22} />
-          <span className="flex items-center gap-1">
-            作品
-            <ChevronDown
-              size={12}
-              className={`transition-transform duration-200 ${menuOpen === "video" ? "rotate-180" : ""}`}
-            />
-          </span>
-        </button>
+        {(enabledFloors.length > 0 || showActress) && (
+          <button
+            onClick={() => toggleMenu("video")}
+            className={`${navItemClass(menuOpen === "video")} relative`}
+          >
+            <Film size={22} />
+            <span className="flex items-center gap-1">
+              作品
+              <ChevronDown
+                size={12}
+                className={`transition-transform duration-200 ${menuOpen === "video" ? "rotate-180" : ""}`}
+              />
+            </span>
+          </button>
+        )}
 
         {/* その他ボタン */}
         <button
@@ -133,102 +166,67 @@ export default function Footer() {
           <div className="flex flex-col gap-2 p-4">
             <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">ジャンル別
             </h4>
-            <Link
-              href="/videoa/genre"
-              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
-              onClick={() => setMenuOpen("none")}
-            >
-              <ChevronRight size={14} className="text-neutral-500" />
-               動画（AV）
-            </Link>
-            <Link
-              href="/videoc/genre"
-              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
-              onClick={() => setMenuOpen("none")}
-            >
-              <ChevronRight size={14} className="text-neutral-500" />
-              動画（素人）
-            </Link>
-            <Link
-              href="/comic/genre"
-              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
-              onClick={() => setMenuOpen("none")}
-            >
-              <ChevronRight size={14} className="text-neutral-500" />
-              コミック
-            </Link>
-            <Link
-              href="/photo/genre"
-              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
-              onClick={() => setMenuOpen("none")}
-            >
-              <ChevronRight size={14} className="text-neutral-500" />
-              写真集
-            </Link>
-            <Link
-              href="/digital_doujin/genre"
-              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
-              onClick={() => setMenuOpen("none")}
-            >
-              <ChevronRight size={14} className="text-neutral-500" />
-              同人誌
-            </Link>
+            {enabledFloors.map((key) => (
+              <Link
+                key={key}
+                href={`${typeMapping[key].href}/genre`}
+                className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+                onClick={() => setMenuOpen("none")}
+              >
+                <ChevronRight size={14} className="text-neutral-500" />
+                {typeMapping[key].label.ja}
+              </Link>
+            ))}
           </div>
         )}
 
         {menuOpen === "video" && (
           <div className="flex flex-col gap-2 p-4">
-            <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">動画カテゴリ</h4>
-            <Link
-              href={typeMapping.digital_videoa.href}
-              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
-              onClick={() => setMenuOpen("none")}
-            >
-              <ChevronRight size={14} className="text-neutral-500" />
-              AV
-            </Link>
-            <Link
-              href={typeMapping.digital_videoc.href}
-              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
-              onClick={() => setMenuOpen("none")}
-            >
-              <ChevronRight size={14} className="text-neutral-500" />
-              素人
-            </Link>
-            <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">コミックカテゴリ</h4>
-            <Link
-              href={typeMapping.ebook_comic.href}
-              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
-              onClick={() => setMenuOpen("none")}
-            >
-              <ChevronRight size={14} className="text-neutral-500" />
-              コミック
-            </Link>
-            <Link
-              href={typeMapping.ebook_photo.href}
-              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
-              onClick={() => setMenuOpen("none")}
-            >
-              <ChevronRight size={14} className="text-neutral-500" />
-              写真集
-            </Link>
-            <Link
-              href={typeMapping.doujin_digital_doujin.href}
-              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
-              onClick={() => setMenuOpen("none")}
-            >
-              <ChevronRight size={14} className="text-neutral-500" />
-              同人誌
-            </Link>
-            <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">女優カテゴリ</h4>
-            <Link
-              href="/actress"
-              className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
-              onClick={() => setMenuOpen("none")}
-            >
-              <ChevronRight size={14} className="text-neutral-500" />
-              女優
-            </Link>
+            {enabledVideoFloors.length > 0 && (
+              <>
+                <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">動画カテゴリ</h4>
+                {enabledVideoFloors.map((key) => (
+                  <Link
+                    key={key}
+                    href={typeMapping[key].href}
+                    className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+                    onClick={() => setMenuOpen("none")}
+                  >
+                    <ChevronRight size={14} className="text-neutral-500" />
+                    {FLOOR_SHORT_LABEL[key] ?? typeMapping[key].label.ja}
+                  </Link>
+                ))}
+              </>
+            )}
+            {enabledComicFloors.length > 0 && (
+              <>
+                <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">コミックカテゴリ</h4>
+                {enabledComicFloors.map((key) => (
+                  <Link
+                    key={key}
+                    href={typeMapping[key].href}
+                    className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+                    onClick={() => setMenuOpen("none")}
+                  >
+                    <ChevronRight size={14} className="text-neutral-500" />
+                    {FLOOR_SHORT_LABEL[key] ?? typeMapping[key].label.ja}
+                  </Link>
+                ))}
+              </>
+            )}
+            {showActress && (
+              <>
+                <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">女優カテゴリ</h4>
+                <Link
+                  href="/actress"
+                  className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
+                  onClick={() => setMenuOpen("none")}
+                >
+                  <ChevronRight size={14} className="text-neutral-500" />
+                  女優
+                </Link>
+              </>
+            )}
           </div>
         )}
         {menuOpen === "other" && (

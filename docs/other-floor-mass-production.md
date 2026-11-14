@@ -1,7 +1,8 @@
 # 検討事項: 他フロアの量産サイトとこのリポジトリ
 
 記録日: 2026-11-14  
-ステータス: 方針メモ（未実装）
+更新日: 2026-11-14  
+ステータス: videoc 先行のコード対応済み（試作サイト JSON は未追加）
 
 ## 背景
 
@@ -17,46 +18,80 @@
 
 「フロアが違うから別リポジトリ必須」ではない。別リポにするのは、プロダクトの形（UX・データモデル）が明らかに違うときで十分。
 
+## 設定だけでは足りなかった点（確認結果）
+
+**`sites/*.json` + `SITE_REGISTRY` だけでは videoc/comic 特化は成立しなかった。**  
+サーバー側のジャンルマージ・フロア拒否・ランキング絞り込みは設定連動済みだが、ホーム CSR などが videoa 前提だった。
+
+| ブロッカー | 内容 | 対応 |
+|------------|------|------|
+| ホーム CSR | `GenreListingHome` が常に `VideoaClient`、`fetchItems("digital_videoa")` 固定 | `FloorListingClient` + `gridType` |
+| `/videoc` | `lockGenreFilter` / `filters.sidebar` 未対応 | 同クライアントに寄せる |
+| 女優・監督 facet | `includePeopleFacets` が videoa / photo のみ | videoc を追加（`shouldIncludePeopleFacets`） |
+| ホームメタ | `` `${genre}AV作品一覧` `` 固定 | `typeMapping` のフロアラベルを使用 |
+| Footer | 全フロア・女優をハードコード | `features.floors` / `showActressHub` / `showGenreIndex` |
+
+### 設定だけで足りていた部分
+
+- フロア許可（`requireFloorAllowed` / `isFloorAllowed`）
+- サーバー側ジャンル固定（`mergeDefaultGenres`）
+- 女優ハブ OFF（`showActressHub: false` → `/actress` 404）
+- Header ナビのフロア絞り込み
+- ランキング / sitemap / `generate:content` のサイトスコープ
+
+## 方針: 最初の他フロアは videoc
+
+- **videoc** を先行（動画・女優 facet・一覧 UX が videoa に近い）
+- **comic** は後回し（女優なし、サイドバー/コピー/詳細リンクの差分が増える）
+
 ## このリポジトリ向きなケース
 
 - 対象が既存フロア（`videoa` / `videoc` / `comic` / `photo` / `digital_doujin`）
-- やることが videoa 量産と同型
-  - 固定ジャンル
-  - ブランド・テーマ
-  - 1 サイト = 1 デプロイ
+- やることが videoa 量産と同型（固定ジャンル・ブランド・1 サイト 1 デプロイ）
 - バグ修正・SEO・ランキング改善を全サイトで共有したい
 
-### 想定される追加作業
+### videoc 試作サイトを追加するとき
 
-1. `sites/<id>.json` を追加
-   - `dmm.floor` / `dmm.gridType` / `dmm.service`
-   - `features.floors`
-   - `filters.defaultGenreNames`（必要なら `lockGenreFilter`）
+1. `sites/<id>.json` を追加（例）
+
+```json
+"dmm": {
+  "gridType": "digital_videoc",
+  "service": "digital",
+  "floor": "videoc",
+  "homeIsListing": true
+},
+"filters": {
+  "defaultGenreNames": ["…"],
+  "lockGenreFilter": true,
+  "sidebar": ["makers", "series", "actresses"]
+},
+"features": {
+  "floors": ["digital_videoc"],
+  "showActressHub": true,
+  "showMultiFloorHome": false,
+  "showGenreIndex": true
+}
+```
+
 2. `src/lib/siteConfig.ts` の `SITE_REGISTRY` に登録
-3. Vercel 等で別プロジェクトを作り、環境変数を設定
-4. フロア特性に合わせて機能フラグを調整
-   - 例: comic / 同人では `showActressHub: false`
-   - sidebar（`actresses` / `directors` など）の見直し
-
-コード側は `typeMapping`・フロア一覧ルート・`requireFloorAllowed` がフロア切替を想定済み。
+3. Vercel 等で別プロジェクト + 環境変数
+4. `defaultGenreNames` は DB の overlaps 実在名で検証する
 
 ## 注意点（分岐になるポイント）
 
 | 観点 | 内容 |
 |------|------|
-| videoa 前提の機能 | 女優ハブ・女優/監督サイドバーは AV 向き。他フロアでは無効化や文言調整が必要 |
+| videoa 前提の機能 | 女優ハブ・女優/監督サイドバーは AV 向き。comic 等では無効化や文言調整が必要 |
 | ジャンル名・ facet | フロアごとに名前体系が違う。`lockGenreFilter` と overlaps 絞り込みの検証が必須 |
 | 共有コードのリスク | 1 修正が全サイトに波及する。回帰テスト（特に `siteConfig` / フロア許可）が重要 |
 | UX が大きく違う場合 | 雑誌風・まとめ記事中心など別プロダクトなら別リポの方が運用しやすい |
 
-## おすすめの進め方
+## comic でさらに増える差分（未対応）
 
-1. **同型の量産**（ジャンル特化・一覧中心・アフィリエイト）→ このリポジトリで続行
-2. **最初の他フロア試作**は次のどちらか 1 サイトから
-   - `videoc`（動画系で近い）
-   - `comic`（女優ハブなしで差分が見えやすい）
-3. `sites/*.json` の設定変更だけで足りるか確認する
-4. UI / データモデルが別物になってきた時点でリポ分割を検討する（最初から分けない）
+- `showActressHub: false` でも詳細の女優リンクが残る可能性
+- 出演/監督 facet は実質不要なのに UI が残りやすい
+- ホーム intro の「女優・無料サンプル」表現
 
 ## 関連パス
 
@@ -67,4 +102,6 @@
 | `src/types/siteConfig.ts` | 設定の型 |
 | `src/lib/typeMapping.ts` | フロア ↔ gridType 対応 |
 | `src/lib/requireFloorAllowed.ts` | 無効フロアは 404 |
+| `src/components/listing/FloorListingClient.tsx` | フロア共通のジャンル固定一覧 |
+| `src/lib/fetchItemsData.ts` | `shouldIncludePeopleFacets` |
 | `docs/multi-site.md` | videoa ジャンル特化の量産手順 |

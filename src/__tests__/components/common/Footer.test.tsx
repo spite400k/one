@@ -24,22 +24,32 @@ describe("Footer", () => {
     fireEvent.click(screen.getByText(/いいねランキング/));
   });
 
-  it("opens genre menu and navigates all genre links", () => {
+  it("shows only enabled floor genre links", () => {
     render(<Footer />);
     openMenu(/ジャンル/);
-    for (const text of [/動画（AV）/, /動画（素人）/, /コミック/, /同人誌/]) {
-      fireEvent.click(screen.getByText(text));
-      openMenu(/ジャンル/);
-    }
+    expect(screen.getByRole("link", { name: /動画\(AV\)/ })).toHaveAttribute(
+      "href",
+      "/videoa/genre",
+    );
+    expect(screen.queryByRole("link", { name: /動画\(素人\)/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /コミック/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /同人誌/ })).not.toBeInTheDocument();
   });
 
-  it("opens video menu and navigates category links", () => {
+  it("shows only enabled floor category links plus actress when enabled", () => {
     render(<Footer />);
     openMenu(/作品/);
-    for (const text of ["AV", "素人", "コミック", "同人誌", "女優"]) {
-      fireEvent.click(screen.getByText(text, { selector: "a" }));
-      openMenu(/作品/);
-    }
+    expect(screen.getByRole("link", { name: "AV" })).toHaveAttribute(
+      "href",
+      "/videoa",
+    );
+    expect(screen.getByRole("link", { name: "女優" })).toHaveAttribute(
+      "href",
+      "/actress",
+    );
+    expect(screen.queryByRole("link", { name: "素人" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "コミック" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "同人誌" })).not.toBeInTheDocument();
   });
 
   it("opens other menu and navigates links when locale is chinese", () => {

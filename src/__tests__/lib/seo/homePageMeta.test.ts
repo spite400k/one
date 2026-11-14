@@ -10,8 +10,8 @@ describe("buildHomePageMeta", () => {
     const { metadata, h1Text } = buildHomePageMeta();
     const title = String(metadata.title);
 
-    expect(h1Text).toBe("巨乳AV作品一覧");
-    expect(title.startsWith("巨乳AV作品一覧")).toBe(true);
+    expect(h1Text).toBe("巨乳動画(AV)作品一覧");
+    expect(title.startsWith("巨乳動画(AV)作品一覧")).toBe(true);
     expect(title.endsWith("｜巨乳AVナビ")).toBe(true);
     expect(h1Text.startsWith("FANZA")).toBe(false);
   });
