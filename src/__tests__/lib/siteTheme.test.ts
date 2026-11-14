@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getSiteConfig } from "@/lib/siteConfig";
+import { getSiteConfig, listRegisteredSiteIds } from "@/lib/siteConfig";
 import {
   assertSiteTheme,
   DEFAULT_SITE_THEME,
@@ -29,14 +29,7 @@ describe("siteTheme", () => {
   });
 
   it("gives each registered site a distinct primary and background", () => {
-    const ids = [
-      "jukujo-av",
-      "hitodzuma-av",
-      "nakadashi-av",
-      "kyonyu-av",
-      "ntr-av",
-      "chikubi-av",
-    ];
+    const ids = listRegisteredSiteIds();
     const primaries = ids.map((id) => getSiteConfig(id).theme.primary);
     const backgrounds = ids.map((id) => getSiteConfig(id).theme.background);
     expect(new Set(primaries).size).toBe(primaries.length);

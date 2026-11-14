@@ -2,7 +2,7 @@
 
 記録日: 2026-11-14  
 更新日: 2026-11-14  
-ステータス: videoc 先行のコード対応済み（試作サイト JSON は未追加）
+ステータス: videoc 試作サイト `gyaru-videoc`（ギャル）を追加済み
 
 ## 背景
 
@@ -50,33 +50,13 @@
 - やることが videoa 量産と同型（固定ジャンル・ブランド・1 サイト 1 デプロイ）
 - バグ修正・SEO・ランキング改善を全サイトで共有したい
 
-### videoc 試作サイトを追加するとき
+### videoc 試作: `gyaru-videoc`
 
-1. `sites/<id>.json` を追加（例）
-
-```json
-"dmm": {
-  "gridType": "digital_videoc",
-  "service": "digital",
-  "floor": "videoc",
-  "homeIsListing": true
-},
-"filters": {
-  "defaultGenreNames": ["…"],
-  "lockGenreFilter": true,
-  "sidebar": ["makers", "series", "actresses"]
-},
-"features": {
-  "floors": ["digital_videoc"],
-  "showActressHub": true,
-  "showMultiFloorHome": false,
-  "showGenreIndex": true
-}
-```
-
-2. `src/lib/siteConfig.ts` の `SITE_REGISTRY` に登録
-3. Vercel 等で別プロジェクト + 環境変数
-4. `defaultGenreNames` は DB の overlaps 実在名で検証する
+- 設定: [`sites/gyaru-videoc.json`](../sites/gyaru-videoc.json)
+- 固定ジャンル: `ギャル`（DB overlaps の実在名を要確認）
+- ローカル切替: `.env` の `SITE_ID` / `NEXT_PUBLIC_SITE_ID` を両方 `gyaru-videoc` にしてから `npm run dev` を再起動
+- ブランド画像は暫定で kyonyu からコピー。本番前に `public/img/gyaru-videoc/` を差し替え
+- 次: ジャンル名の DB 検証 → Vercel 別プロジェクトデプロイ
 
 ## 注意点（分岐になるポイント）
 

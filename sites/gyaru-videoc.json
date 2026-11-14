@@ -1,0 +1,51 @@
+{
+  "id": "gyaru-videoc",
+  "brand": {
+    "name": "ギャル素人ナビ",
+    "shortName": "ギャル素人",
+    "logoPath": "/img/gyaru-videoc/logo-240.webp",
+    "ogImagePath": "/img/gyaru-videoc/og-1200x630.webp",
+    "faviconPath": "/img/gyaru-videoc/favicon-32.png",
+    "iconPath": "/img/gyaru-videoc/icon.png",
+    "placeholderPath": "/img/gyaru-videoc/placeholder-240.webp",
+    "placeholderSmallPath": "/img/gyaru-videoc/placeholder-120.webp",
+    "titleSuffix": "｜ギャル素人ナビ",
+    "description": "ギャルジャンルの素人動画を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#06b6d4",
+    "primaryHover": "#0891b2",
+    "accent": "#67e8f9",
+    "background": "#0c2a32",
+    "surface": "#143d48"
+  },
+  "dmm": {
+    "gridType": "digital_videoc",
+    "service": "digital",
+    "floor": "videoc",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": [
+      "ギャル"
+    ],
+    "lockGenreFilter": true,
+    "sidebar": [
+      "makers",
+      "series",
+      "actresses"
+    ]
+  },
+  "features": {
+    "floors": [
+      "digital_videoc"
+    ],
+    "showActressHub": true,
+    "showMultiFloorHome": false,
+    "showGenreIndex": true
+  },
+  "seo": {
+    "siteUrl": "https://gyaru-videoc.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

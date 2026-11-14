@@ -15,6 +15,12 @@
 | 5 | 寝取り・寝取られ・NTR | `ntr-av` | [`sites/ntr-av.json`](../sites/ntr-av.json) |
 | 6 | 乳首 | `chikubi-av` | [`sites/chikubi-av.json`](../sites/chikubi-av.json) |
 
+## videoc 試作サイト
+
+| キーワード | SITE_ID | フロア | 設定 |
+|------------|---------|--------|------|
+| ギャル | `gyaru-videoc` | `videoc` | [`sites/gyaru-videoc.json`](../sites/gyaru-videoc.json) |
+
 ## 新しいサイトを追加する
 
 1. `sites/kyonyu-av.json` をコピーして `sites/<id>.json` を作る

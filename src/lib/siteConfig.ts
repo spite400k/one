@@ -1,5 +1,6 @@
 import type { SiteConfig, SiteFloorKey } from "@/types/siteConfig";
 import chikubiAv from "../../sites/chikubi-av.json";
+import gyaruVideoc from "../../sites/gyaru-videoc.json";
 import hitodzumaAv from "../../sites/hitodzuma-av.json";
 import jukujoAv from "../../sites/jukujo-av.json";
 import kyonyuAv from "../../sites/kyonyu-av.json";
@@ -8,6 +9,7 @@ import ntrAv from "../../sites/ntr-av.json";
 
 const SITE_REGISTRY: Record<string, SiteConfig> = {
   "chikubi-av": chikubiAv as SiteConfig,
+  "gyaru-videoc": gyaruVideoc as SiteConfig,
   "hitodzuma-av": hitodzumaAv as SiteConfig,
   "jukujo-av": jukujoAv as SiteConfig,
   "kyonyu-av": kyonyuAv as SiteConfig,
