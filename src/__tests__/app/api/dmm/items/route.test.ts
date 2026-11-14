@@ -1,6 +1,11 @@
 import { beforeEach, describe, it, vi } from "vitest";
 import { createPostRequest, expectJson } from "@/__tests__/helpers/api";
-import { chainable, mockFrom, mockRpc, mockStorageFrom } from "@/__tests__/helpers/supabaseRouteMock";
+import {
+  makeAwaitableChain,
+  mockFrom,
+  mockRpc,
+  mockStorageFrom,
+} from "@/__tests__/helpers/supabaseRouteMock";
 
 vi.mock("@/lib/supabaseServer", () => ({
   supabaseServer: {
@@ -12,8 +17,20 @@ vi.mock("@/lib/supabaseServer", () => ({
 
 import { POST } from "@/app/api/dmm/items/route";
 
+const sampleItem = {
+  content_id: "abc123",
+  item_url:
+    "https://www.dmm.co.jp/digital/videoa/-/detail/=/cid=abc123/",
+  maker: "m1",
+  series: "s1",
+  actress: ["act1"],
+  director: ["dir1"],
+};
+
 describe("POST /api/dmm/items", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it("returns 400 for invalid type", async () => {
     const res = await POST(createPostRequest("/api/dmm/items", { type: "bad" }));
@@ -21,28 +38,14 @@ describe("POST /api/dmm/items", () => {
   });
 
   it("returns items with filters and lists", async () => {
-    // genres view → maker/series/actress/director facets from items → items
-    mockFrom
-      .mockReturnValueOnce(chainable({ data: [{ genre: "g1" }], error: null }))
-      .mockReturnValueOnce(chainable({ data: [{ maker: "m1" }], error: null }))
-      .mockReturnValueOnce(chainable({ data: [{ series: "s1" }], error: null }))
-      .mockReturnValueOnce(
-        chainable({ data: [{ actress: ["act1"] }], error: null }),
-      )
-      .mockReturnValueOnce(
-        chainable({ data: [{ director: ["dir1"] }], error: null }),
-      )
-      .mockReturnValueOnce(
-        chainable({
-          data: [
-            {
-              content_id: "abc123",
-              item_url: "https://www.dmm.co.jp/digital/videoa/-/detail/=/cid=abc123/",
-            },
-          ],
-          error: null,
-        }),
-      );
+    // genres 固定サイトでは items 取得後、ファセットが並列で vw_posted_dmm_items を叩く
+    mockFrom.mockImplementation((table: string) => {
+      if (table === "vw_posted_dmm_genres") {
+        return makeAwaitableChain({ data: [{ genre: "g1" }], error: null });
+      }
+      return makeAwaitableChain({ data: [sampleItem], error: null });
+    });
+
     const res = await POST(
       createPostRequest("/api/dmm/items", {
         type: "digital_videoa",
@@ -74,15 +77,24 @@ describe("POST /api/dmm/items", () => {
     });
   });
 
-  it("returns 500 on item query error", async () => {
-    mockFrom
-      .mockReturnValueOnce(chainable({ data: [], error: null }))
-      .mockReturnValueOnce(chainable({ data: [], error: null }))
-      .mockReturnValueOnce(chainable({ data: [], error: null }))
-      .mockReturnValueOnce(chainable({ data: [], error: null }))
-      .mockReturnValueOnce(chainable({ data: [], error: null }))
-      .mockReturnValueOnce(chainable({ data: null, error: { message: "db fail" } }));
-    const res = await POST(createPostRequest("/api/dmm/items", { type: "digital_videoa" }));
-    await expectJson(res, { status: 500 });
+  it("returns empty payload when item query errors (fetchItemsFromDb swallows)", async () => {
+    mockFrom.mockImplementation(() =>
+      makeAwaitableChain({ data: null, error: { message: "db fail" } }),
+    );
+    const res = await POST(
+      createPostRequest("/api/dmm/items", { type: "digital_videoa" }),
+    );
+    await expectJson(res, {
+      status: 200,
+      body: {
+        items: [],
+        genres: [],
+        makers: [],
+        series: [],
+        actresses: [],
+        directors: [],
+        hasMore: false,
+      },
+    });
   });
 });

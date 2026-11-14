@@ -10,6 +10,7 @@ import {
   shouldEnforceCloudflareOnly,
   shouldRejectDirectOriginAccess,
 } from "@/lib/cloudflareRequest";
+import { stubFanzaPortalSiteEnv } from "@/__tests__/helpers/siteEnv";
 
 describe("cloudflareRequest", () => {
   afterEach(() => {
@@ -37,7 +38,7 @@ describe("cloudflareRequest", () => {
   it("shouldEnforceCloudflareOnly matches canonical and apex hosts", () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("BEHIND_CLOUDFLARE", "1");
-    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://www.fanzaportal.com");
+    stubFanzaPortalSiteEnv();
 
     expect(shouldEnforceCloudflareOnly("www.fanzaportal.com")).toBe(true);
     expect(shouldEnforceCloudflareOnly("fanzaportal.com")).toBe(true);
@@ -47,7 +48,7 @@ describe("cloudflareRequest", () => {
   it("shouldRejectDirectOriginAccess blocks non-CF on production canonical host", () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("BEHIND_CLOUDFLARE", "1");
-    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://www.fanzaportal.com");
+    stubFanzaPortalSiteEnv();
 
     expect(
       shouldRejectDirectOriginAccess(
@@ -69,7 +70,7 @@ describe("cloudflareRequest", () => {
   it("shouldRejectDirectOriginAccess allows policy assets without cf-ray", () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("BEHIND_CLOUDFLARE", "1");
-    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://www.fanzaportal.com");
+    stubFanzaPortalSiteEnv();
 
     expect(
       shouldRejectDirectOriginAccess(

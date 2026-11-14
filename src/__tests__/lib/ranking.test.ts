@@ -16,6 +16,7 @@ import {
   getWeeklyRankingByDate,
   parseDate,
 } from "@/lib/ranking";
+import { getSiteUrl } from "@/lib/siteUrl";
 
 describe("ranking", () => {
   beforeEach(() => vi.clearAllMocks());
@@ -105,7 +106,7 @@ describe("ranking", () => {
     expect(jsonLd.numberOfItems).toBe(1);
     expect(jsonLd.itemListElement[0].position).toBe(1);
     expect(jsonLd.itemListElement[0].url).toBe(
-      "https://www.fanzaportal.com/ranking/videoa/weekly/2024-w01#rank-1",
+      `${getSiteUrl()}/ranking/videoa/weekly/2024-w01#rank-1`,
     );
   });
 });

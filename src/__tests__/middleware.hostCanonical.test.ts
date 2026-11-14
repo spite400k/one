@@ -12,6 +12,7 @@ vi.mock("@/lib/botControl", () => ({
 }));
 
 import { middleware } from "../../middleware";
+import { stubFanzaPortalSiteEnv } from "@/__tests__/helpers/siteEnv";
 
 function requestFor(host: string, path = "/", search = "") {
   const url = `https://${host}${path}${search}`;
@@ -25,7 +26,7 @@ function requestFor(host: string, path = "/", search = "") {
 
 describe("middleware host canonicalization", () => {
   beforeEach(() => {
-    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://www.fanzaportal.com");
+    stubFanzaPortalSiteEnv();
   });
 
   afterEach(() => {

@@ -12,6 +12,7 @@ vi.mock("@/lib/botControl", () => ({
 }));
 
 import { middleware } from "../../middleware";
+import { stubFanzaPortalSiteEnv } from "@/__tests__/helpers/siteEnv";
 
 function requestWith(headers: Record<string, string>, path = "/videoa") {
   return new NextRequest(`https://www.fanzaportal.com${path}`, {
@@ -26,7 +27,7 @@ function requestWith(headers: Record<string, string>, path = "/videoa") {
 describe("middleware access gate", () => {
   beforeEach(() => {
     vi.stubEnv("VERCEL", "1");
-    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://www.fanzaportal.com");
+    stubFanzaPortalSiteEnv();
   });
 
   afterEach(() => {

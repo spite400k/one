@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildCanonicalSiteUrl,
   getApexHost,
@@ -8,8 +8,17 @@ import {
   shouldRedirectLegacyPortalHost,
   shouldRedirectToCanonicalHost,
 } from "@/lib/isBlockedCrawlHost";
+import { stubFanzaPortalSiteEnv } from "@/__tests__/helpers/siteEnv";
 
 describe("isBlockedCrawlHost", () => {
+  beforeEach(() => {
+    stubFanzaPortalSiteEnv();
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it("blocks bltl and av hosts derived from apex", () => {
     expect(isBlockedCrawlHost("bltl.fanzaportal.com")).toBe(true);
     expect(isBlockedCrawlHost("www.bltl.fanzaportal.com")).toBe(true);
