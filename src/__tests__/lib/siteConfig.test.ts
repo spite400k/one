@@ -170,15 +170,17 @@ describe("siteConfig", () => {
     expect(getBrandTitle("巨乳AV作品一覧")).toBe("巨乳AV作品一覧｜巨乳AVナビ");
   });
 
-  it("exposes per-site brand image paths for kyonyu-av", () => {
-    const brand = getSiteConfig("kyonyu-av").brand;
-    expect(brand.logoPath).toBe("/img/kyonyu-av/logo-240.webp");
-    expect(brand.ogImagePath).toBe("/img/kyonyu-av/og-1200x630.webp");
-    expect(brand.faviconPath).toBe("/img/kyonyu-av/favicon-32.png");
-    expect(brand.iconPath).toBe("/img/kyonyu-av/icon.png");
-    expect(brand.placeholderPath).toBe("/img/kyonyu-av/placeholder-240.webp");
-    expect(brand.placeholderSmallPath).toBe(
-      "/img/kyonyu-av/placeholder-120.webp",
-    );
+  it("exposes per-site brand image paths under public/img/<id>/", () => {
+    for (const id of listRegisteredSiteIds()) {
+      const brand = getSiteConfig(id).brand;
+      expect(brand.logoPath).toBe(`/img/${id}/logo-240.webp`);
+      expect(brand.ogImagePath).toBe(`/img/${id}/og-1200x630.webp`);
+      expect(brand.faviconPath).toBe(`/img/${id}/favicon-32.png`);
+      expect(brand.iconPath).toBe(`/img/${id}/icon.png`);
+      expect(brand.placeholderPath).toBe(`/img/${id}/placeholder-240.webp`);
+      expect(brand.placeholderSmallPath).toBe(
+        `/img/${id}/placeholder-120.webp`,
+      );
+    }
   });
 });

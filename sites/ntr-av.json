@@ -3,12 +3,12 @@
   "brand": {
     "name": "NTR・寝取りAVナビ",
     "shortName": "NTR AV",
-    "logoPath": "/img/FANZAPORTAL_240.webp",
-    "ogImagePath": "/img/FANZAPortal_840_1280.webp",
-    "faviconPath": "/favicon.ico",
-    "iconPath": "/icon.png",
-    "placeholderPath": "/img/FANZAPORTAL_240.webp",
-    "placeholderSmallPath": "/img/FANZAPortal_120.webp",
+    "logoPath": "/img/ntr-av/logo-240.webp",
+    "ogImagePath": "/img/ntr-av/og-1200x630.webp",
+    "faviconPath": "/img/ntr-av/favicon-32.png",
+    "iconPath": "/img/ntr-av/icon.png",
+    "placeholderPath": "/img/ntr-av/placeholder-240.webp",
+    "placeholderSmallPath": "/img/ntr-av/placeholder-120.webp",
     "titleSuffix": "｜NTR・寝取りAVナビ",
     "description": "寝取り・寝取られジャンルのAV作品を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
   },

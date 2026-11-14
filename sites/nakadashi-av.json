@@ -3,12 +3,12 @@
   "brand": {
     "name": "中出しAVナビ",
     "shortName": "中出しAV",
-    "logoPath": "/img/FANZAPORTAL_240.webp",
-    "ogImagePath": "/img/FANZAPortal_840_1280.webp",
-    "faviconPath": "/favicon.ico",
-    "iconPath": "/icon.png",
-    "placeholderPath": "/img/FANZAPORTAL_240.webp",
-    "placeholderSmallPath": "/img/FANZAPortal_120.webp",
+    "logoPath": "/img/nakadashi-av/logo-240.webp",
+    "ogImagePath": "/img/nakadashi-av/og-1200x630.webp",
+    "faviconPath": "/img/nakadashi-av/favicon-32.png",
+    "iconPath": "/img/nakadashi-av/icon.png",
+    "placeholderPath": "/img/nakadashi-av/placeholder-240.webp",
+    "placeholderSmallPath": "/img/nakadashi-av/placeholder-120.webp",
     "titleSuffix": "｜中出しAVナビ",
     "description": "中出しジャンルのAV作品を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
   },
