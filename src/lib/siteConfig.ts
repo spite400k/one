@@ -1,20 +1,30 @@
 import type { SiteConfig, SiteFloorKey } from "@/types/siteConfig";
 import chikubiAv from "../../sites/chikubi-av.json";
 import gyaruVideoc from "../../sites/gyaru-videoc.json";
+import hametoriVideoc from "../../sites/hametori-videoc.json";
 import hitodzumaAv from "../../sites/hitodzuma-av.json";
 import jukujoAv from "../../sites/jukujo-av.json";
 import kyonyuAv from "../../sites/kyonyu-av.json";
+import massageVideoc from "../../sites/massage-videoc.json";
+import mensesteVideoc from "../../sites/menseste-videoc.json";
 import nakadashiAv from "../../sites/nakadashi-av.json";
+import nanpaVideoc from "../../sites/nanpa-videoc.json";
 import ntrAv from "../../sites/ntr-av.json";
+import pocchariVideoc from "../../sites/pocchari-videoc.json";
 
 const SITE_REGISTRY: Record<string, SiteConfig> = {
   "chikubi-av": chikubiAv as SiteConfig,
   "gyaru-videoc": gyaruVideoc as SiteConfig,
+  "hametori-videoc": hametoriVideoc as SiteConfig,
   "hitodzuma-av": hitodzumaAv as SiteConfig,
   "jukujo-av": jukujoAv as SiteConfig,
   "kyonyu-av": kyonyuAv as SiteConfig,
+  "massage-videoc": massageVideoc as SiteConfig,
+  "menseste-videoc": mensesteVideoc as SiteConfig,
   "nakadashi-av": nakadashiAv as SiteConfig,
+  "nanpa-videoc": nanpaVideoc as SiteConfig,
   "ntr-av": ntrAv as SiteConfig,
+  "pocchari-videoc": pocchariVideoc as SiteConfig,
 };
 
 export const DEFAULT_SITE_ID = "kyonyu-av";

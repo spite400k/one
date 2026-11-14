@@ -1,0 +1,43 @@
+{
+  "id": "hametori-videoc",
+  "brand": {
+    "name": "ハメ撮り素人ナビ",
+    "shortName": "ハメ撮り素人",
+    "logoPath": "/img/hametori-videoc/logo-240.webp",
+    "ogImagePath": "/img/hametori-videoc/og-1200x630.webp",
+    "faviconPath": "/img/hametori-videoc/favicon-32.png",
+    "iconPath": "/img/hametori-videoc/icon.png",
+    "placeholderPath": "/img/hametori-videoc/placeholder-240.webp",
+    "placeholderSmallPath": "/img/hametori-videoc/placeholder-120.webp",
+    "titleSuffix": "｜ハメ撮り素人ナビ",
+    "description": "ハメ撮りジャンルの素人動画を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#ea580c",
+    "primaryHover": "#c2410c",
+    "accent": "#fdba74",
+    "background": "#2a1810",
+    "surface": "#3d2418"
+  },
+  "dmm": {
+    "gridType": "digital_videoc",
+    "service": "digital",
+    "floor": "videoc",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["ハメ撮り"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series"]
+  },
+  "features": {
+    "floors": ["digital_videoc"],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": true
+  },
+  "seo": {
+    "siteUrl": "https://hametori-videoc.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "massage-videoc",
+  "brand": {
+    "name": "マッサージ素人ナビ",
+    "shortName": "マッサージ素人",
+    "logoPath": "/img/massage-videoc/logo-240.webp",
+    "ogImagePath": "/img/massage-videoc/og-1200x630.webp",
+    "faviconPath": "/img/massage-videoc/favicon-32.png",
+    "iconPath": "/img/massage-videoc/icon.png",
+    "placeholderPath": "/img/massage-videoc/placeholder-240.webp",
+    "placeholderSmallPath": "/img/massage-videoc/placeholder-120.webp",
+    "titleSuffix": "｜マッサージ素人ナビ",
+    "description": "マッサージジャンルの素人動画を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#0ea5e9",
+    "primaryHover": "#0284c7",
+    "accent": "#7dd3fc",
+    "background": "#0c2430",
+    "surface": "#143344"
+  },
+  "dmm": {
+    "gridType": "digital_videoc",
+    "service": "digital",
+    "floor": "videoc",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["マッサージ"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series"]
+  },
+  "features": {
+    "floors": ["digital_videoc"],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": true
+  },
+  "seo": {
+    "siteUrl": "https://massage-videoc.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

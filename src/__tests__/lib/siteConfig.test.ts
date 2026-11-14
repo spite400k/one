@@ -147,25 +147,71 @@ describe("siteConfig", () => {
         "ntr-av",
         "chikubi-av",
         "gyaru-videoc",
+        "menseste-videoc",
+        "hametori-videoc",
+        "nanpa-videoc",
+        "massage-videoc",
+        "pocchari-videoc",
       ]),
     );
   });
 
-  it("registers gyaru-videoc as videoc genre-locked specialty site", () => {
-    const config = getSiteConfig("gyaru-videoc");
-    expect(config.id).toBe("gyaru-videoc");
-    expect(config.brand.name).toBe("ギャル素人ナビ");
-    expect(config.filters.defaultGenreNames).toEqual(["ギャル"]);
-    expect(config.filters.lockGenreFilter).toBe(true);
-    expect(config.filters.sidebar).toEqual(["makers", "series"]);
-    expect(config.dmm.gridType).toBe("digital_videoc");
-    expect(config.dmm.floor).toBe("videoc");
-    expect(config.dmm.homeIsListing).toBe(true);
-    expect(config.features.floors).toEqual(["digital_videoc"]);
-    expect(config.features.showActressHub).toBe(false);
-    expect(isFloorAllowed("digital_videoc", config)).toBe(true);
-    expect(isFloorAllowed("digital_videoa", config)).toBe(false);
-  });
+  it.each([
+    {
+      id: "gyaru-videoc",
+      brandName: "ギャル素人ナビ",
+      genres: ["ギャル"],
+      primary: "#06b6d4",
+    },
+    {
+      id: "menseste-videoc",
+      brandName: "メンズエステ素人ナビ",
+      genres: ["メンズエステ"],
+      primary: "#34d399",
+    },
+    {
+      id: "hametori-videoc",
+      brandName: "ハメ撮り素人ナビ",
+      genres: ["ハメ撮り"],
+      primary: "#ea580c",
+    },
+    {
+      id: "nanpa-videoc",
+      brandName: "ナンパ素人ナビ",
+      genres: ["ナンパ"],
+      primary: "#3b82f6",
+    },
+    {
+      id: "massage-videoc",
+      brandName: "マッサージ素人ナビ",
+      genres: ["マッサージ"],
+      primary: "#0ea5e9",
+    },
+    {
+      id: "pocchari-videoc",
+      brandName: "ぽっちゃり素人ナビ",
+      genres: ["ぽっちゃり"],
+      primary: "#84cc16",
+    },
+  ] as const)(
+    "registers videoc specialty site $id with locked genre and no actress hub",
+    ({ id, brandName, genres, primary }) => {
+      const config = getSiteConfig(id);
+      expect(config.id).toBe(id);
+      expect(config.brand.name).toBe(brandName);
+      expect(config.filters.defaultGenreNames).toEqual([...genres]);
+      expect(config.filters.lockGenreFilter).toBe(true);
+      expect(config.filters.sidebar).toEqual(["makers", "series"]);
+      expect(config.dmm.gridType).toBe("digital_videoc");
+      expect(config.dmm.floor).toBe("videoc");
+      expect(config.dmm.homeIsListing).toBe(true);
+      expect(config.features.floors).toEqual(["digital_videoc"]);
+      expect(config.features.showActressHub).toBe(false);
+      expect(config.theme.primary).toBe(primary);
+      expect(isFloorAllowed("digital_videoc", config)).toBe(true);
+      expect(isFloorAllowed("digital_videoa", config)).toBe(false);
+    },
+  );
 
   it("merges default genres ahead of request genres without duplicates", () => {
     const config = getSiteConfig("kyonyu-av");

@@ -1,0 +1,43 @@
+{
+  "id": "nanpa-videoc",
+  "brand": {
+    "name": "ナンパ素人ナビ",
+    "shortName": "ナンパ素人",
+    "logoPath": "/img/nanpa-videoc/logo-240.webp",
+    "ogImagePath": "/img/nanpa-videoc/og-1200x630.webp",
+    "faviconPath": "/img/nanpa-videoc/favicon-32.png",
+    "iconPath": "/img/nanpa-videoc/icon.png",
+    "placeholderPath": "/img/nanpa-videoc/placeholder-240.webp",
+    "placeholderSmallPath": "/img/nanpa-videoc/placeholder-120.webp",
+    "titleSuffix": "｜ナンパ素人ナビ",
+    "description": "ナンパジャンルの素人動画を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#3b82f6",
+    "primaryHover": "#2563eb",
+    "accent": "#93c5fd",
+    "background": "#0f1c2e",
+    "surface": "#1a2d45"
+  },
+  "dmm": {
+    "gridType": "digital_videoc",
+    "service": "digital",
+    "floor": "videoc",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["ナンパ"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series"]
+  },
+  "features": {
+    "floors": ["digital_videoc"],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": true
+  },
+  "seo": {
+    "siteUrl": "https://nanpa-videoc.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

@@ -39,5 +39,10 @@ npm run dev
 | `ntr-av` | 禁断ネオン（紫） | `#a855f7` | `#1e1435` |
 | `chikubi-av` | ピーチサン（黄み橙） | `#fb923c` | `#3a2410` |
 | `gyaru-videoc` | ギャル素人（シアン）/ videoc | `#06b6d4` | `#0c2a32` |
+| `menseste-videoc` | メンズエステ素人（エメラルド）/ videoc | `#34d399` | `#0f2922` |
+| `hametori-videoc` | ハメ撮り素人（オレンジ）/ videoc | `#ea580c` | `#2a1810` |
+| `nanpa-videoc` | ナンパ素人（ブルー）/ videoc | `#3b82f6` | `#0f1c2e` |
+| `massage-videoc` | マッサージ素人（スカイ）/ videoc | `#0ea5e9` | `#0c2430` |
+| `pocchari-videoc` | ぽっちゃり素人（ライム）/ videoc | `#84cc16` | `#1a2410` |
 
 `theme`（primary / background / surface 等）は `<html>` の CSS 変数経由で `bg-site-primary` / `bg-site-bg` などに反映されます。

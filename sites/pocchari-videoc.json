@@ -1,0 +1,43 @@
+{
+  "id": "pocchari-videoc",
+  "brand": {
+    "name": "ぽっちゃり素人ナビ",
+    "shortName": "ぽっちゃり素人",
+    "logoPath": "/img/pocchari-videoc/logo-240.webp",
+    "ogImagePath": "/img/pocchari-videoc/og-1200x630.webp",
+    "faviconPath": "/img/pocchari-videoc/favicon-32.png",
+    "iconPath": "/img/pocchari-videoc/icon.png",
+    "placeholderPath": "/img/pocchari-videoc/placeholder-240.webp",
+    "placeholderSmallPath": "/img/pocchari-videoc/placeholder-120.webp",
+    "titleSuffix": "｜ぽっちゃり素人ナビ",
+    "description": "ぽっちゃりジャンルの素人動画を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#84cc16",
+    "primaryHover": "#65a30d",
+    "accent": "#bef264",
+    "background": "#1a2410",
+    "surface": "#2a3518"
+  },
+  "dmm": {
+    "gridType": "digital_videoc",
+    "service": "digital",
+    "floor": "videoc",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["ぽっちゃり"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series"]
+  },
+  "features": {
+    "floors": ["digital_videoc"],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": true
+  },
+  "seo": {
+    "siteUrl": "https://pocchari-videoc.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

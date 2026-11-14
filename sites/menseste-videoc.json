@@ -1,0 +1,50 @@
+{
+  "id": "menseste-videoc",
+  "brand": {
+    "name": "メンズエステ素人ナビ",
+    "shortName": "メンズエステ素人",
+    "logoPath": "/img/menseste-videoc/logo-240.webp",
+    "ogImagePath": "/img/menseste-videoc/og-1200x630.webp",
+    "faviconPath": "/img/menseste-videoc/favicon-32.png",
+    "iconPath": "/img/menseste-videoc/icon.png",
+    "placeholderPath": "/img/menseste-videoc/placeholder-240.webp",
+    "placeholderSmallPath": "/img/menseste-videoc/placeholder-120.webp",
+    "titleSuffix": "｜メンズエステ素人ナビ",
+    "description": "メンズエステジャンルの素人動画を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#34d399",
+    "primaryHover": "#10b981",
+    "accent": "#6ee7b7",
+    "background": "#0f2922",
+    "surface": "#1a3d33"
+  },
+  "dmm": {
+    "gridType": "digital_videoc",
+    "service": "digital",
+    "floor": "videoc",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": [
+      "メンズエステ"
+    ],
+    "lockGenreFilter": true,
+    "sidebar": [
+      "makers",
+      "series"
+    ]
+  },
+  "features": {
+    "floors": [
+      "digital_videoc"
+    ],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": true
+  },
+  "seo": {
+    "siteUrl": "https://menseste-videoc.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

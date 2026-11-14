@@ -2,7 +2,7 @@
 
 記録日: 2026-11-14  
 更新日: 2026-11-14  
-ステータス: videoc 試作サイト `gyaru-videoc`（ギャル）を追加済み
+ステータス: videoc 特化 6 サイト追加済み（ギャル / メンズエステ / ハメ撮り / ナンパ / マッサージ / ぽっちゃり）
 
 ## 背景
 
@@ -50,15 +50,23 @@
 - やることが videoa 量産と同型（固定ジャンル・ブランド・1 サイト 1 デプロイ）
 - バグ修正・SEO・ランキング改善を全サイトで共有したい
 
-### videoc 試作: `gyaru-videoc`
+### videoc サイト
 
-- 設定: [`sites/gyaru-videoc.json`](../sites/gyaru-videoc.json)
-- 固定ジャンル: `ギャル`（DB 検証済み）
+| SITE_ID | ジャンル | 設定 |
+|---------|----------|------|
+| `gyaru-videoc` | ギャル | [`sites/gyaru-videoc.json`](../sites/gyaru-videoc.json) |
+| `menseste-videoc` | メンズエステ | [`sites/menseste-videoc.json`](../sites/menseste-videoc.json) |
+| `hametori-videoc` | ハメ撮り | [`sites/hametori-videoc.json`](../sites/hametori-videoc.json) |
+| `nanpa-videoc` | ナンパ | [`sites/nanpa-videoc.json`](../sites/nanpa-videoc.json) |
+| `massage-videoc` | マッサージ | [`sites/massage-videoc.json`](../sites/massage-videoc.json) |
+| `pocchari-videoc` | ぽっちゃり | [`sites/pocchari-videoc.json`](../sites/pocchari-videoc.json) |
+
+共通:
 - `showActressHub: false`（videoc では女優ハブ／ナビ不要）
-- サイドバー: makers / series のみ（actresses なし）
-- ローカル切替: `.env` の `SITE_ID` / `NEXT_PUBLIC_SITE_ID` を両方 `gyaru-videoc` にしてから `npm run dev` を再起動
-- ヘッダーロゴ未作成時は汎用ロゴ。専用は `public/img/gyaru-videoc/logo-240.webp` + `npm run sync:brand-logos`
-- 次: ブランド差し替え（任意）→ Vercel 別プロジェクトデプロイ
+- サイドバー: makers / series のみ
+- ロゴ / OG / プレースホルダ未作成時は `/img/shared/` の汎用画像（`npm run sync:brand-logos`）
+- ローカル: `.env` の `SITE_ID` / `NEXT_PUBLIC_SITE_ID` を両方同じ ID にしてから `npm run dev` を再起動
+- 次: 各ジャンルの DB overlaps 検証 → Vercel 別プロジェクトデプロイ
 
 ## 注意点（分岐になるポイント）
 

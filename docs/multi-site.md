@@ -20,6 +20,11 @@
 | キーワード | SITE_ID | フロア | 設定 |
 |------------|---------|--------|------|
 | ギャル | `gyaru-videoc` | `videoc` | [`sites/gyaru-videoc.json`](../sites/gyaru-videoc.json) |
+| メンズエステ | `menseste-videoc` | `videoc` | [`sites/menseste-videoc.json`](../sites/menseste-videoc.json) |
+| ハメ撮り | `hametori-videoc` | `videoc` | [`sites/hametori-videoc.json`](../sites/hametori-videoc.json) |
+| ナンパ | `nanpa-videoc` | `videoc` | [`sites/nanpa-videoc.json`](../sites/nanpa-videoc.json) |
+| マッサージ | `massage-videoc` | `videoc` | [`sites/massage-videoc.json`](../sites/massage-videoc.json) |
+| ぽっちゃり | `pocchari-videoc` | `videoc` | [`sites/pocchari-videoc.json`](../sites/pocchari-videoc.json) |
 
 ## 新しいサイトを追加する
 
@@ -50,9 +55,10 @@ Vercel に旧 `https://www.fanzaportal.com` が残っているとそちらが優
 5. ブランド画像は `public/img/<SITE_ID>/` に置き、`sites/<id>.json` の `brand` を更新する  
    - `logoPath` / `ogImagePath` / `faviconPath` / `iconPath` / `placeholderPath` / `placeholderSmallPath`  
    - 例: `kyonyu-av` → `public/img/kyonyu-av/logo-240.webp` など  
-   - **ヘッダーロゴ / OGP**: 専用ファイルが無いサイトは汎用画像を使う  
+   - **ヘッダーロゴ / OGP / プレースホルダ**: 専用ファイルが無いサイトは汎用画像を使う  
      - ロゴ: `/img/shared/logo-240.webp`（専用: `public/img/<SITE_ID>/logo-240.webp`）  
      - OG: `/img/shared/og-1200x630.webp`（専用: `public/img/<SITE_ID>/og-1200x630.webp`）  
+     - プレースホルダ: `/img/shared/placeholder-240.webp` / `placeholder-120.webp`（専用も同名）  
      - 専用を追加・削除したら `npm run sync:brand-logos` を実行する
 
 ## 動作の要点
