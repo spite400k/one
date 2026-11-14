@@ -28,7 +28,7 @@ export default function Footer() {
   return (
     <>
       {/* モバイル固定ボトムバー（セーフエリア対応） */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-neutral-950/95 backdrop-blur border-t border-white/10 md:hidden flex justify-around pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] z-50">
+      <nav className="fixed bottom-0 left-0 right-0 bg-site-bg/95 backdrop-blur border-t border-white/10 md:hidden flex justify-around pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] z-50">
         <Link href="/" className={navItemClass(isActive("/"))}>
           <Home size={22} />
           <span>ホーム</span>
@@ -95,7 +95,7 @@ export default function Footer() {
 
       {/* サブメニュー モーダル */}
       <div
-        className={`fixed left-2 right-2 bottom-14 bg-neutral-900 text-neutral-200 z-50 shadow-2xl shadow-black/60 rounded-xl max-h-1/2 overflow-y-auto transform transition-transform duration-300 border border-white/10
+        className={`fixed left-2 right-2 bottom-14 bg-site-surface text-neutral-200 z-50 shadow-2xl shadow-black/60 rounded-xl max-h-1/2 overflow-y-auto transform transition-transform duration-300 border border-white/10
           ${menuOpen === "none" ? "translate-y-full opacity-0" : "translate-y-0 opacity-100"}
         `}
       >

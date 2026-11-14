@@ -298,7 +298,7 @@ export default function FilterSidebar({
       {/* モバイル専用: fixed ドロワー（デスクトップでは非表示） */}
       <aside
         data-testid="filter-sidebar-mobile"
-        className={`fixed top-0 left-0 z-50 h-full w-72 overflow-y-auto border-r border-white/10 bg-neutral-900 p-4 text-neutral-200 shadow-lg shadow-black/40 transition-transform duration-300 ease-in-out md:hidden ${
+        className={`fixed top-0 left-0 z-50 h-full w-72 overflow-y-auto border-r border-white/10 bg-site-surface p-4 text-neutral-200 shadow-lg shadow-black/40 transition-transform duration-300 ease-in-out md:hidden ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -336,7 +336,7 @@ export default function FilterSidebar({
       */}
       <aside
         data-testid="filter-sidebar"
-        className="filter-sidebar-desktop sticky top-24 hidden w-64 shrink-0 self-start overflow-y-auto rounded-xl border border-white/10 bg-neutral-900 p-4 text-neutral-200 md:block"
+        className="filter-sidebar-desktop sticky top-24 hidden w-64 shrink-0 self-start overflow-y-auto rounded-xl border border-white/10 bg-site-surface p-4 text-neutral-200 md:block"
         style={{ maxHeight: "calc(100vh - 8rem)", top: "6rem" }}
       >
         <FilterBody {...bodyProps} showTitle />

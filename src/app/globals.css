@@ -9,6 +9,8 @@
   --color-site-primary: var(--site-primary);
   --color-site-primary-hover: var(--site-primary-hover);
   --color-site-accent: var(--site-accent);
+  --color-site-bg: var(--site-bg);
+  --color-site-surface: var(--site-surface);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -47,10 +49,12 @@
 }
 
 :root {
-  /* Site accent defaults (overridden per SITE_ID on <html style>) */
+  /* Site palette defaults (overridden per SITE_ID on <html style>) */
   --site-primary: #e11d48;
   --site-primary-hover: #be123c;
   --site-accent: #fb7185;
+  --site-bg: #12080a;
+  --site-surface: #1a0f12;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -86,7 +90,8 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  /* Prefer site theme background when injected on <html> */
+  --background: var(--site-bg, oklch(0.145 0 0));
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
@@ -133,8 +138,8 @@
 body {
   font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI",
     "Yu Gothic", "Noto Sans JP", Meiryo, system-ui, -apple-system, sans-serif;
-  /* ダークシアターテーマ（neutral-950 ベース） */
-  background: #0a0a0a;
+  /* サイト別ダーク背景（--site-bg は <html style> で注入） */
+  background: var(--site-bg, #0a0a0a);
   color: #f5f5f5;
   -webkit-font-smoothing: antialiased;
 }
@@ -184,14 +189,14 @@ h1, h2, h3 {
 
 /*
  * ダークシアター・エレベーション階層（案C）
- * L0: body (#0a0a0a) — ページ背景
+ * L0: body (var(--site-bg)) — ページ背景
  * L1: elev-1 — カード面（購入ボックス、作品詳細パネル）
  * L2: elev-2 — カード内セクション（AIスコア、メタ情報グループ）
  * L3: elev-3 — チップ・ボタン・ラベル
  */
 @layer utilities {
   .elev-1 {
-    @apply rounded-2xl border border-white/20 bg-neutral-900 shadow-xl shadow-black/60 ring-1 ring-white/20;
+    @apply rounded-2xl border border-white/20 bg-site-surface shadow-xl shadow-black/60 ring-1 ring-white/20;
   }
   .elev-2 {
     @apply rounded-xl border border-white/15 bg-neutral-800;

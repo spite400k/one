@@ -64,7 +64,7 @@ export default function CTASection({ item, variant, onFreeSample }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={onPurchase}
-              className="rounded-xl bg-red-600 px-6 py-4 text-center text-2xl font-bold text-white shadow-md transition hover:bg-red-700 sm:min-w-[200px]"
+              className="rounded-xl bg-site-primary px-6 py-4 text-center text-2xl font-bold text-white shadow-md shadow-site-primary/25 transition hover:bg-site-primary-hover sm:min-w-[200px]"
             >
               今すぐ購入する
             </a>

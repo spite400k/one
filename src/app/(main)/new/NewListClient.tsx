@@ -334,7 +334,7 @@ export default function NewListClient({ initialArticles }: Props) {
       </div>
 
       <aside
-        className={`fixed top-10 left-0 z-40 w-64 h-screen overflow-y-auto border-r border-white/10 bg-neutral-900 text-neutral-200 shadow-lg shadow-black/40 transform transition-transform duration-300 md:relative md:top-auto md:h-auto md:max-h-[calc(100vh-8rem)] md:rounded-xl md:border md:border-white/10 md:shadow-none ${
+        className={`fixed top-10 left-0 z-40 w-64 h-screen overflow-y-auto border-r border-white/10 bg-site-surface text-neutral-200 shadow-lg shadow-black/40 transform transition-transform duration-300 md:relative md:top-auto md:h-auto md:max-h-[calc(100vh-8rem)] md:rounded-xl md:border md:border-white/10 md:shadow-none ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

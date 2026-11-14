@@ -8,6 +8,8 @@ export const DEFAULT_SITE_THEME: SiteThemeConfig = {
   primary: "#e11d48",
   primaryHover: "#be123c",
   accent: "#fb7185",
+  background: "#12080a",
+  surface: "#1a0f12",
 };
 
 export function assertSiteTheme(theme: SiteThemeConfig): SiteThemeConfig {
@@ -33,5 +35,8 @@ export function getSiteThemeStyle(
     ["--site-primary" as string]: theme.primary,
     ["--site-primary-hover" as string]: theme.primaryHover,
     ["--site-accent" as string]: theme.accent,
+    ["--site-bg" as string]: theme.background,
+    ["--site-surface" as string]: theme.surface,
+    ["--background" as string]: theme.background,
   };
 }

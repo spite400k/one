@@ -22,6 +22,7 @@
    - `id`
    - `brand.name` / `shortName` / `titleSuffix` / `description`
    - `theme.primary` / `primaryHover` / `accent`（`#RRGGBB`。CTA・選択色・リンク）
+   - `theme.background` / `surface`（`#RRGGBB`。ページ背景・ヘッダー等の面）
    - `filters.defaultGenreNames`（例: `["人妻・主婦"]`）
    - 必要なら `dmm.gridType` / `service` / `floor`
 3. `src/lib/siteConfig.ts` の `SITE_REGISTRY` に JSON を import して登録する
@@ -53,7 +54,7 @@ Vercel に旧 `https://www.fanzaportal.com` が残っているとそちらが優
   - 作品 URL は `defaultGenreNames` で overlaps 絞り込み
   - ジャンル詳細はサイトの固定ジャンルのみ掲載し、ファイル名も `sitemap-genre-<SITE_ID>.xml` に分ける
   - 無効フロアの旧 `sitemap-*.xml` は生成時に削除する
-- `theme` は `<html>` の CSS 変数（`--site-primary` 等）に載り、Tailwind の `bg-site-primary` / `text-site-accent` などで参照する
+- `theme` は `<html>` の CSS 変数（`--site-primary` / `--site-bg` 等）に載り、Tailwind の `bg-site-primary` / `bg-site-bg` / `text-site-accent` などで参照する
 
 ## ローカル起動
 

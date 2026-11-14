@@ -29,6 +29,8 @@ const site: SiteConfig = {
     primary: "#db2777",
     primaryHover: "#be185d",
     accent: "#f472b6",
+    background: "#12080e",
+    surface: "#1a0f16",
   },
   dmm: {
     gridType: "digital_videoa",

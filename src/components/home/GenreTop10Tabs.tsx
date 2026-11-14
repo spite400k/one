@@ -23,7 +23,7 @@ export default function GenreTop10Tabs({ shelves }: Props) {
   return (
     <section aria-label="今週のTOP10" className="min-w-0">
       {/* スティッキータブ */}
-      <div className="sticky top-0 z-30 -mx-4 border-b border-white/5 bg-neutral-950/90 px-4 py-2 backdrop-blur md:top-24 md:mx-0 md:rounded-full md:border md:border-white/10">
+      <div className="sticky top-0 z-30 -mx-4 border-b border-white/5 bg-site-bg/90 px-4 py-2 backdrop-blur md:top-24 md:mx-0 md:rounded-full md:border md:border-white/10">
         <div className="flex min-w-0 items-center gap-2 overflow-x-auto no-scrollbar">
           <span className="mr-1 shrink-0 text-sm font-extrabold tracking-wide text-neutral-400">
             今週の<span className="text-site-accent">TOP10</span>

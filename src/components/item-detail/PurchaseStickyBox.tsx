@@ -145,7 +145,7 @@ export default function PurchaseStickyBox({
             target="_blank"
             rel="noopener noreferrer"
             onClick={onPurchase}
-            className="block w-full rounded-xl bg-red-600 px-4 py-4 text-center text-xl font-bold text-white shadow-md shadow-red-600/25 transition hover:bg-red-700 hover:shadow-lg active:scale-[0.99] sm:text-2xl"
+            className="block w-full rounded-xl bg-site-primary px-4 py-4 text-center text-xl font-bold text-white shadow-md shadow-site-primary/25 transition hover:bg-site-primary-hover hover:shadow-lg active:scale-[0.99] sm:text-2xl"
           >
             今すぐ購入する
           </a>

@@ -13,6 +13,9 @@ describe("siteTheme", () => {
       "--site-primary": "#c45c26",
       "--site-primary-hover": "#a34a1e",
       "--site-accent": "#e8a87c",
+      "--site-bg": "#100c08",
+      "--site-surface": "#18140e",
+      "--background": "#100c08",
     });
   });
 
@@ -25,15 +28,18 @@ describe("siteTheme", () => {
     ).toThrow(/Invalid theme.primary/);
   });
 
-  it("gives each registered site a distinct primary", () => {
-    const primaries = [
+  it("gives each registered site a distinct primary and background", () => {
+    const ids = [
       "jukujo-av",
       "hitodzuma-av",
       "nakadashi-av",
       "kyonyu-av",
       "ntr-av",
       "chikubi-av",
-    ].map((id) => getSiteConfig(id).theme.primary);
+    ];
+    const primaries = ids.map((id) => getSiteConfig(id).theme.primary);
+    const backgrounds = ids.map((id) => getSiteConfig(id).theme.background);
     expect(new Set(primaries).size).toBe(primaries.length);
+    expect(new Set(backgrounds).size).toBe(backgrounds.length);
   });
 });

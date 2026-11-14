@@ -127,6 +127,8 @@ describe("siteConfig", () => {
       expect(config.theme.primary).toBe(primary);
       expect(config.theme.primaryHover).toMatch(/^#[0-9a-fA-F]{6}$/);
       expect(config.theme.accent).toMatch(/^#[0-9a-fA-F]{6}$/);
+      expect(config.theme.background).toMatch(/^#[0-9a-fA-F]{6}$/);
+      expect(config.theme.surface).toMatch(/^#[0-9a-fA-F]{6}$/);
     },
   );
 

@@ -15,7 +15,9 @@
   "theme": {
     "primary": "#dc2626",
     "primaryHover": "#b91c1c",
-    "accent": "#f87171"
+    "accent": "#f87171",
+    "background": "#120808",
+    "surface": "#1a0f0f"
   },
   "dmm": {
     "gridType": "digital_videoa",

@@ -36,7 +36,9 @@ describe("PurchaseStickyBox", () => {
     expect(screen.getAllByText("88").length).toBeGreaterThan(0);
     expect(screen.getByText(/テスト作品【IPZZ-00893】/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "無料サンプルを見る" }));
-    fireEvent.click(screen.getByRole("link", { name: "今すぐ購入する" }));
+    const purchase = screen.getByRole("link", { name: "今すぐ購入する" });
+    expect(purchase.className).toContain("bg-site-primary");
+    fireEvent.click(purchase);
     expect(onFreeSample).toHaveBeenCalled();
     expect(logSpy).toHaveBeenCalledWith(
       expect.objectContaining({ screenId: "PurchaseStickyPrimary" }),

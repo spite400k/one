@@ -21,7 +21,7 @@ export interface SiteBrandConfig {
   description: string;
 }
 
-/** Per-site accent palette (CTA / selection / links). Dark base stays shared. */
+/** Per-site palette (CTA / selection / page chrome). */
 export interface SiteThemeConfig {
   /** Main CTA and selected surfaces (hex) */
   primary: string;
@@ -29,6 +29,10 @@ export interface SiteThemeConfig {
   primaryHover: string;
   /** Soft text / link accents (hex) */
   accent: string;
+  /** Page / shell background near-black with brand hue (hex) */
+  background: string;
+  /** Elevated panels (header cards, elev-1) (hex) */
+  surface: string;
 }
 
 export interface SiteDmmConfig {
