@@ -100,7 +100,7 @@ describe("WeeklyRankingHighlightsSection", () => {
     );
     expect(screen.getByAltText("title-5")).toHaveAttribute(
       "src",
-      "/img/FANZAPORTAL_240.webp",
+      "/img/kyonyu-av/placeholder-240.webp",
     );
   });
 

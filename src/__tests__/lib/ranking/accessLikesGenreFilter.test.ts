@@ -18,8 +18,17 @@ const site: SiteConfig = {
     shortName: "巨乳AV",
     logoPath: "/img/x.webp",
     ogImagePath: "/img/x.webp",
+    faviconPath: "/favicon.ico",
+    iconPath: "/icon.png",
+    placeholderPath: "/img/x.webp",
+    placeholderSmallPath: "/img/x-sm.webp",
     titleSuffix: "｜巨乳AVナビ",
     description: "desc",
+  },
+  theme: {
+    primary: "#db2777",
+    primaryHover: "#be185d",
+    accent: "#f472b6",
   },
   dmm: {
     gridType: "digital_videoa",

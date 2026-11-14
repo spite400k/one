@@ -1,4 +1,5 @@
 "use client";
+import { getBrandPlaceholderPath, getBrandPlaceholderSmallPath } from "@/lib/brandImages";
 
 import Image from "next/image";
 import AccessLoggerDeferred from "@/components/AccessLoggerDeferred";
@@ -55,7 +56,7 @@ export default function ItemDetailHero({ initialWeeklyRank = null }: Props) {
             <div className="overflow-hidden rounded-2xl shadow-xl ring-1 ring-white/10">
               <div className="relative mx-auto w-fit max-w-full">
                 <Image
-                  src={item.image_large_url || "/img/FANZAPORTAL_240.webp"}
+                  src={item.image_large_url || getBrandPlaceholderPath()}
                   alt={item.title}
                   width={720}
                   height={480}
@@ -63,7 +64,7 @@ export default function ItemDetailHero({ initialWeeklyRank = null }: Props) {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="h-auto max-h-[min(70vh,520px)] w-full object-contain bg-neutral-800"
                   placeholder="blur"
-                  blurDataURL="/img/FANZAPortal_120.webp"
+                  blurDataURL={getBrandPlaceholderSmallPath()}
                 />
                 <a
                   href={item.tachiyomi_affiliate_url}
@@ -91,7 +92,7 @@ export default function ItemDetailHero({ initialWeeklyRank = null }: Props) {
           ) : (
             <div className="overflow-hidden rounded-2xl bg-neutral-900 shadow-xl ring-1 ring-white/10">
               <Image
-                src={item.image_large_url || "/img/FANZAPORTAL_240.webp"}
+                src={item.image_large_url || getBrandPlaceholderPath()}
                 alt={item.title}
                 width={960}
                 height={720}
@@ -99,7 +100,7 @@ export default function ItemDetailHero({ initialWeeklyRank = null }: Props) {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="w-full object-contain"
                 placeholder="blur"
-                blurDataURL="/img/FANZAPortal_120.webp"
+                blurDataURL={getBrandPlaceholderSmallPath()}
               />
             </div>
           )}

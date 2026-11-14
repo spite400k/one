@@ -1,9 +1,10 @@
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 import Image from "next/image";
 import Link from "next/link";
 import type { ActressPickupItem } from "@/lib/actress/enrichActressesWithLatestWorks";
 import { resolveActressImageUrl } from "@/lib/actress/resolveActressImageUrl";
 
-const FALLBACK = "/img/FANZAPORTAL_240.webp";
+const FALLBACK = getBrandPlaceholderPath();
 
 type Props = {
   actress: ActressPickupItem;

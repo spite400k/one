@@ -1,4 +1,7 @@
-export const ACTRESS_IMAGE_PLACEHOLDER = "/img/FANZAPORTAL_240.webp";
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
+
+/** @deprecated Prefer getBrandPlaceholderPath(); テスト互換のエイリアス */
+export const ACTRESS_IMAGE_PLACEHOLDER = getBrandPlaceholderPath();
 
 /** 公開URLでは403になるS3女優画像 */
 const BROKEN_S3_PATTERN =
@@ -27,7 +30,7 @@ export function resolveActressPortraitUrl(
   if (actressId != null && String(actressId).trim() !== "") {
     return `/api/dmm/actress/${actressId}/image`;
   }
-  return normalizeActressImageUrl(fallback) || ACTRESS_IMAGE_PLACEHOLDER;
+  return normalizeActressImageUrl(fallback) || getBrandPlaceholderPath();
 }
 
 export function resolveActressImageUrl(
@@ -44,5 +47,5 @@ export function resolveActressImageUrl(
     return `/api/dmm/actress/${actressId}/image`;
   }
 
-  return ACTRESS_IMAGE_PLACEHOLDER;
+  return getBrandPlaceholderPath();
 }

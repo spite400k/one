@@ -1,3 +1,4 @@
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 import Image from "next/image";
 import Link from "next/link";
 import { Crown, Star } from "lucide-react";
@@ -9,7 +10,7 @@ import {
 } from "@/lib/ranking/accessLikesRanking";
 import { RankingGenreLinks } from "@/components/ranking/RankingGenreLinks";
 
-const PLACEHOLDER = "/img/FANZAPORTAL_240.webp";
+const PLACEHOLDER = getBrandPlaceholderPath();
 
 const PODIUM_RING = [
   "ring-2 ring-amber-400/90 ring-offset-2 ring-offset-neutral-950",

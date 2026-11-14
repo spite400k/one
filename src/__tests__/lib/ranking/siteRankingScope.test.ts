@@ -19,8 +19,17 @@ const baseSite: SiteConfig = {
     shortName: "Test",
     logoPath: "/img/x.webp",
     ogImagePath: "/img/x.webp",
+    faviconPath: "/favicon.ico",
+    iconPath: "/icon.png",
+    placeholderPath: "/img/x.webp",
+    placeholderSmallPath: "/img/x-sm.webp",
     titleSuffix: "｜Test",
     description: "desc",
+  },
+  theme: {
+    primary: "#db2777",
+    primaryHover: "#be185d",
+    accent: "#f472b6",
   },
   dmm: {
     gridType: "digital_videoa",

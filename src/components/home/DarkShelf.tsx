@@ -1,3 +1,4 @@
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 import Image from "next/image";
 import Link from "next/link";
 import type { ShowcaseItem } from "./showcase";
@@ -38,7 +39,7 @@ export default function DarkShelf({ title, emoji, moreHref, items }: Props) {
             >
               <div className="relative overflow-hidden rounded-lg ring-1 ring-white/10">
                 <Image
-                  src={item.image ?? "/img/FANZAPORTAL_240.webp"}
+                  src={item.image ?? getBrandPlaceholderPath()}
                   alt={item.title}
                   width={200}
                   height={280}

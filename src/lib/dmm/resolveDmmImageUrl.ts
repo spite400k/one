@@ -1,4 +1,7 @@
-export const DMM_IMAGE_PLACEHOLDER = "/img/FANZAPORTAL_240.webp";
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
+
+/** @deprecated Prefer getBrandPlaceholderPath(); テスト互換のエイリアス */
+export const DMM_IMAGE_PLACEHOLDER = getBrandPlaceholderPath();
 
 /** DB 上の image_small_url / image_large_url を1本の URL に解決 */
 export function parseDmmImageField(raw: unknown): string | null {
@@ -33,5 +36,5 @@ export function resolveDmmImageUrl(
     const parsed = parseDmmImageField(candidate);
     if (parsed) return parsed;
   }
-  return DMM_IMAGE_PLACEHOLDER;
+  return getBrandPlaceholderPath();
 }

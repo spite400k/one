@@ -105,7 +105,7 @@ export function generateCollectionJsonLd(
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/icon.png`,
+        url: `${siteUrl}${getSiteConfig().brand.iconPath}`,
       },
     },
   };
@@ -146,7 +146,7 @@ export function generateCollectionActressJsonLd(
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/icon.png`,
+        url: `${siteUrl}${getSiteConfig().brand.iconPath}`,
       },
     },
   };

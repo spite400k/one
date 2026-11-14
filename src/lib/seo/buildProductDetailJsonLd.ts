@@ -1,5 +1,5 @@
 import type { DMMItem } from "@/types/dmm";
-import { getBrandName } from "@/lib/siteConfig";
+import { getBrandName, getSiteConfig } from "@/lib/siteConfig";
 
 export type ProductDetailFloorPath = "videoc" | "videoa" | "comic" | "photo" | "digital_doujin";
 
@@ -202,7 +202,10 @@ export function buildProductDetailJsonLd(
       "@type": "Organization",
       name: getBrandName(),
       url: siteUrl,
-      logo: { "@type": "ImageObject", url: `${siteUrl}/icon.png` },
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${getSiteConfig().brand.iconPath}`,
+      },
     },
   };
 

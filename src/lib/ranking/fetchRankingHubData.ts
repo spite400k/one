@@ -1,3 +1,4 @@
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 import { getLatestWeekRanking, getWeekList, getWeeklyRankingByDate } from "@/lib/ranking";
 import { formatWeeklyRankingLabel } from "@/lib/formatWeeklyRankingLabel";
 import { getServiceFloorFromSegment, getItemDetailHref } from "@/lib/typeMapping";
@@ -247,8 +248,8 @@ function emptyChampion(
 }
 
 export function championImage(item: ShowcaseItem | null): string {
-  if (!item) return "/img/FANZAPORTAL_240.webp";
-  return item.imageLarge ?? item.image ?? "/img/FANZAPORTAL_240.webp";
+  if (!item) return getBrandPlaceholderPath();
+  return item.imageLarge ?? item.image ?? getBrandPlaceholderPath();
 }
 
 export function buildRankingHubChampionsJsonLd(

@@ -128,7 +128,10 @@ describe("WeeklyRankingVisualSection", () => {
         ]}
       />,
     );
-    expect(screen.getByAltText("t4")).toHaveAttribute("src", "/img/FANZAPORTAL_240.webp");
+    expect(screen.getByAltText("t4")).toHaveAttribute(
+      "src",
+      "/img/kyonyu-av/placeholder-240.webp",
+    );
   });
 
   it("parses sample_images as array and json string", () => {

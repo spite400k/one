@@ -5,10 +5,8 @@ import {
   HeadObjectCommand,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import {
-  ACTRESS_IMAGE_PLACEHOLDER,
-  normalizeActressImageUrl,
-} from "@/lib/actress/resolveActressImageUrl";
+import { normalizeActressImageUrl } from "@/lib/actress/resolveActressImageUrl";
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 
 const DMM_API_BASE = "https://api.dmm.com/affiliate/v3/ActressSearch";
 
@@ -120,5 +118,5 @@ export async function GET(req: Request, context: RouteContext) {
   const dmmUrl = await resolveFromDmm(id);
   if (dmmUrl) return redirectTo(dmmUrl, req);
 
-  return redirectTo(ACTRESS_IMAGE_PLACEHOLDER, req);
+  return redirectTo(getBrandPlaceholderPath(), req);
 }

@@ -1,4 +1,5 @@
 "use client";
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 import React from "react";
 import Link from "next/link";
 import { DMMItem } from "@/types/dmm";
@@ -74,7 +75,7 @@ export default function ItemCard({ item, type, highPriority = false }: ItemCardP
         <div className="relative w-full rounded cursor-pointer overflow-hidden group">
           {/* 画像 */}
           <Image
-            src={small || item.image_large_url || "/img/FANZAPORTAL_240.webp"}
+            src={small || item.image_large_url || getBrandPlaceholderPath()}
             alt={item.title}
             className="w-full h-44 object-cover rounded"
             width={280}

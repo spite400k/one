@@ -1,4 +1,5 @@
 "use client";
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -63,7 +64,7 @@ export default function ActressRelatedWorksClient({ actorId }: Props) {
                 src={
                   work.image_small_url ||
                   work.image_large_url ||
-                  "/img/FANZAPORTAL_240.webp"
+                  getBrandPlaceholderPath()
                 }
                 alt={work.title}
                 fill

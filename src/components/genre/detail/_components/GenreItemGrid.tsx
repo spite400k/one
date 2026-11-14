@@ -1,3 +1,4 @@
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 import Link from "next/link";
 import Image from "next/image";
 import type { GenreItem } from "@/types/mstGenreSort";
@@ -15,7 +16,7 @@ export default function GenreItemGrid({ items, type }: ItemGridProps) {
         <li key={item.content_id}>
           <Link href={`/${type}/${item.content_id}`}>
             <Image
-              src={item.image_large_url || item.image_small_url || "/img/FANZAPORTAL_240.webp"}
+              src={item.image_large_url || item.image_small_url || getBrandPlaceholderPath()}
               alt={item.title}
               width={300}
               height={420}

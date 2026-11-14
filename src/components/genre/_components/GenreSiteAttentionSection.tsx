@@ -1,3 +1,4 @@
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 import Link from "next/link";
 import type { SiteAttentionGenre } from "@/types/mstGenreSort";
 import AutoAspectImage from "@/components/ui/AutoAspectImage";
@@ -75,7 +76,7 @@ export default function GenreSiteAttentionSection({
                         src={
                           item.image_large_url ||
                           item.image_small_url ||
-                          "/img/mesugaki-portal_240.webp"
+                          getBrandPlaceholderPath()
                         }
                         alt={item.title}
                         fit={imageFit}

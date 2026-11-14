@@ -1,4 +1,5 @@
 "use client";
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 
 import { useState } from "react";
 import Image from "next/image";
@@ -125,7 +126,7 @@ function RankCard({ item }: { item: ShowcaseItem }) {
       <div className="relative z-10 ml-5">
         <div className="relative overflow-hidden rounded-xl shadow-lg shadow-black/50 ring-1 ring-white/10">
           <Image
-            src={item.image ?? "/img/FANZAPORTAL_240.webp"}
+            src={item.image ?? getBrandPlaceholderPath()}
             alt={item.title}
             width={200}
             height={280}

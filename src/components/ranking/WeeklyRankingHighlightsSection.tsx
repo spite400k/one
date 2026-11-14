@@ -1,3 +1,4 @@
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +11,7 @@ import {
   pickRisingItems,
 } from "@/lib/ranking/weeklyRankingHighlights";
 
-const PLACEHOLDER = "/img/FANZAPORTAL_240.webp";
+const PLACEHOLDER = getBrandPlaceholderPath();
 const MAX_ITEMS = 8;
 
 function HighlightCard({

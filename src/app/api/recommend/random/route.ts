@@ -1,9 +1,10 @@
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 import { NextResponse } from "next/server";
 import { supabaseServer as supabase } from "@/lib/supabaseServer";
 
 const POOL_SIZE = 100;
 const RETURN_COUNT = 6;
-const FALLBACK_THUMBNAIL = "/img/FANZAPORTAL_240.webp";
+const FALLBACK_THUMBNAIL = getBrandPlaceholderPath();
 
 export async function GET() {
   const { data, error } = await supabase

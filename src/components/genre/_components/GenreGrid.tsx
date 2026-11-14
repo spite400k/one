@@ -1,3 +1,4 @@
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 // _components/GenreGrid.tsx
 import Link from "next/link";
 import type { GenreBlock } from "@/types/mstGenreSort";
@@ -128,7 +129,7 @@ export default function GenreGrid({
                         src={
                           item.image_large_url ||
                           item.image_small_url ||
-                          "/img/mesugaki-portal_240.webp"
+                          getBrandPlaceholderPath()
                         }
                         alt={item.title}
                         fit={imageFit}

@@ -1,3 +1,4 @@
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 import Image from "next/image";
 import Link from "next/link";
 import { Crown, Star, TrendingDown, TrendingUp } from "lucide-react";
@@ -13,7 +14,7 @@ import {
   consecutiveWeeksAtRank,
 } from "@/lib/ranking/rankingHistory";
 
-const PLACEHOLDER = "/img/FANZAPORTAL_240.webp";
+const PLACEHOLDER = getBrandPlaceholderPath();
 
 type PodiumTier = "gold" | "silver" | "bronze";
 

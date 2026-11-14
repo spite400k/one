@@ -9,6 +9,14 @@ export interface SiteBrandConfig {
   shortName: string;
   logoPath: string;
   ogImagePath: string;
+  /** favicon（png / ico）。layout の icons / link rel=icon で使用 */
+  faviconPath: string;
+  /** JSON-LD Organization.logo 等で使うアプリアイコン */
+  iconPath: string;
+  /** 作品・女優サムネ欠落時のプレースホルダ（約 240px） */
+  placeholderPath: string;
+  /** blurDataURL 用の小さいプレースホルダ（約 120px） */
+  placeholderSmallPath: string;
   titleSuffix: string;
   description: string;
 }

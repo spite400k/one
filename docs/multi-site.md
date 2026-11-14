@@ -40,7 +40,9 @@ DMM_AFFILIATE_ID=...
 `NEXT_PUBLIC_SITE_URL` 未設定時は `sites/<id>.json` の `seo.siteUrl` を使う（sitemap / robots / canonical）。  
 Vercel に旧 `https://www.fanzaportal.com` が残っているとそちらが優先されるので、デプロイごとに正しいオリジンへ更新する。
 
-5. ロゴを差し替える場合は `public/img/` に画像を置き、`brand.logoPath` / `ogImagePath` を更新する
+5. ブランド画像は `public/img/<SITE_ID>/` に置き、`sites/<id>.json` の `brand` を更新する  
+   - `logoPath` / `ogImagePath` / `faviconPath` / `iconPath` / `placeholderPath` / `placeholderSmallPath`  
+   - 例: `kyonyu-av` → `public/img/kyonyu-av/logo-240.webp` など
 
 ## 動作の要点
 

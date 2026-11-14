@@ -32,7 +32,8 @@ export const metadata: Metadata = {
   description: site.brand.description,
   applicationName: site.brand.name,
   icons: {
-    icon: "/favicon.ico",
+    icon: site.brand.faviconPath,
+    apple: site.brand.iconPath,
   },
   openGraph: {
     type: "website",
@@ -41,11 +42,20 @@ export const metadata: Metadata = {
     title: defaultTitle,
     description: site.brand.description,
     url: siteUrl,
+    images: [
+      {
+        url: site.brand.ogImagePath,
+        width: 1200,
+        height: 630,
+        alt: site.brand.name,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description: site.brand.description,
+    images: [site.brand.ogImagePath],
   },
   alternates: {
     languages: {
@@ -100,7 +110,8 @@ gtag('config',${JSON.stringify(gaId)},{send_page_view:false,page_path:typeof loc
         {bingSiteVerification ? (
           <meta name="msvalidate.01" content={bingSiteVerification} />
         ) : null}
-        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+        <link rel="icon" href={site.brand.faviconPath} type="image/png" />
+        <link rel="apple-touch-icon" href={site.brand.iconPath} />
         <link rel="describedby" href={`${siteUrl}/llms.txt`} type="text/plain" />
         <meta name="apple-mobile-web-app-title" content={site.brand.shortName} />
       </head>

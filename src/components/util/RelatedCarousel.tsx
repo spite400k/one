@@ -1,4 +1,5 @@
 "use client";
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
@@ -165,7 +166,7 @@ export default function RelatedCarousel({
           >
             <div className="relative w-[140px] h-[200px] rounded-lg overflow-hidden bg-neutral-800">
               <Image
-                src={item.image_large_url || "/img/FANZAPORTAL_240.webp"}
+                src={item.image_large_url || getBrandPlaceholderPath()}
                 alt={item.title}
                 fill
                 className="object-cover"

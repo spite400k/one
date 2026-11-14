@@ -1,4 +1,5 @@
 "use client";
+import { getBrandPlaceholderPath } from "@/lib/brandImages";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -281,7 +282,7 @@ export default function NewListClient({ initialArticles }: Props) {
             {article.sample_images?.map((src, idx) => (
               <Image
                 key={`sample-${idx}`}
-                src={src ?? "/img/dmm-portal240.webp"}
+                src={src ?? getBrandPlaceholderPath()}
                 alt={article.title}
                 width={384}
                 height={192}
@@ -294,7 +295,7 @@ export default function NewListClient({ initialArticles }: Props) {
               (comicImages[article.content_id] ?? []).map((src, idx) => (
                 <Image
                   key={`comic-sample-${idx}`}
-                  src={src ?? "/img/dmm-portal240.webp"}
+                  src={src ?? getBrandPlaceholderPath()}
                   alt={article.title}
                   width={384}
                   height={192}
