@@ -1,0 +1,40 @@
+{
+  "note": "SEO Rank Watch Daily targets. Add GSC URL-prefix property + service account access before enabling.",
+  "sites": [
+    {
+      "id": "kyonyu-av",
+      "origin": "https://kyonyu.vercel.app",
+      "gscSiteUrl": "https://kyonyu.vercel.app/",
+      "enabled": true,
+      "inspectionPaths": ["/", "/new", "/actress"]
+    },
+    {
+      "id": "hitodzuma-av",
+      "origin": "https://hitoduma.vercel.app",
+      "gscSiteUrl": "https://hitoduma.vercel.app/",
+      "enabled": true,
+      "inspectionPaths": ["/", "/new", "/actress"]
+    },
+    {
+      "id": "jukujo-av",
+      "origin": "https://jukujo.vercel.app",
+      "gscSiteUrl": "https://jukujo.vercel.app/",
+      "enabled": true,
+      "inspectionPaths": ["/", "/new", "/actress"]
+    },
+    {
+      "id": "ntr-av",
+      "origin": "https://netori.vercel.app",
+      "gscSiteUrl": "https://netori.vercel.app/",
+      "enabled": true,
+      "inspectionPaths": ["/", "/new", "/actress"]
+    },
+    {
+      "id": "menseste-videoc",
+      "origin": "https://nanpa.vercel.app",
+      "gscSiteUrl": "https://nanpa.vercel.app/",
+      "enabled": true,
+      "inspectionPaths": ["/", "/new"]
+    }
+  ]
+}

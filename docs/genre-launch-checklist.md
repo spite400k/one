@@ -23,11 +23,11 @@
 
 | SITE_ID | 本番 URL（観測） | Vercel | SITE_URL env | seo.siteUrl | GSC追加 | GSC sitemap | Bing | 専用ロゴ/OG | 備考 |
 |---------|------------------|:------:|:------------:|:-----------:|:------:|:-----------:|:----:|:-----------:|------|
-| `kyonyu-av` | https://kyonyu.vercel.app | ● | ● | ● | ？ | ？ | ？ | ● | JSON / robots 一致 |
-| `hitodzuma-av` | https://hitoduma.vercel.app | ● | ● | ● | ？ | ？ | ？ | ● | サブドメインは `hitoduma`（z なし） |
-| `jukujo-av` | https://jukujo.vercel.app | ● | ● | ○ | ？ | ？ | ？ | ● | **JSON に `seo.siteUrl` 未設定** → 追加推奨 |
+| `kyonyu-av` | https://kyonyu.vercel.app | ● | ● | ● | ？ | ？ | ？ | ● | JSON / robots 一致。**Rank Watch 対象** |
+| `hitodzuma-av` | https://hitoduma.vercel.app | ● | ● | ● | ？ | ？ | ？ | ● | サブドメインは `hitoduma`（z なし）。**Rank Watch 対象** |
+| `jukujo-av` | https://jukujo.vercel.app | ● | ● | ● | ？ | ？ | ？ | ● | `seo.siteUrl` 追加済。**Rank Watch 対象** |
 | `nakadashi-av` | （不明）`nakadashi.vercel.app` は 402 | △ | ○ | ○ | ？ | ？ | ？ | ● | プロジェクト／課金／ドメイン要確認 |
-| `ntr-av` | https://netori.vercel.app | ● | ● | ○ | ？ | ？ | ？ | ● | **JSON に `seo.siteUrl` 未設定**。`ntr.vercel.app` は別物 |
+| `ntr-av` | https://netori.vercel.app | ● | ● | ● | ？ | ？ | ？ | ● | `seo.siteUrl` 追加済。`ntr.vercel.app` は別物。**Rank Watch 対象** |
 | `bishojo-av` | （未特定） | ○ | ○ | ○ | ？ | ？ | ？ | ○ | `chikubi-av` から置換。本番ホスト未確認 |
 
 ## videoc（素人）
@@ -35,7 +35,7 @@
 | SITE_ID | 本番 URL（観測） | Vercel | SITE_URL env | seo.siteUrl | GSC追加 | GSC sitemap | Bing | 専用ロゴ/OG | 備考 |
 |---------|------------------|:------:|:------------:|:-----------:|:------:|:-----------:|:----:|:-----------:|------|
 | `gyaru-videoc` | （未特定）`gyaru.vercel.app` は別アプリ | ○ | ○ | △ | ？ | ？ | ？ | ● | JSON は `gyaru-videoc.vercel.app`。本番デプロイ URL 要確認 |
-| `menseste-videoc` | https://nanpa.vercel.app （中身はメンズエステ） | ● | ● | △ | ？ | ？ | ？ | ○ | **ホスト名と SITE_ID が不一致**。JSON `siteUrl` を実 URL に直すか、専用ホストへ移す |
+| `menseste-videoc` | https://nanpa.vercel.app （中身はメンズエステ） | ● | ● | ● | ？ | ？ | ？ | ○ | ホスト名と SITE_ID 不一致（`nanpa`）。JSON `siteUrl` は実 URL に修正済。**Rank Watch 対象** |
 | `hametori-videoc` | （未特定） | ○ | ○ | △ | ？ | ？ | ？ | ○ | JSON のみ `*-videoc.vercel.app` |
 | `nanpa-videoc` | （未特定）`nanpa.vercel.app` は menseste | ○ | ○ | △ | ？ | ？ | ？ | ○ | 別ホストでデプロイが必要 |
 | `massage-videoc` | （未特定）`massage.vercel.app` は別アプリ | ○ | ○ | △ | ？ | ？ | ？ | ○ | |
@@ -73,6 +73,19 @@
 - `https://<origin>/sitemap.xml` を送信
 - インデックス状況を数日後に確認
 
+### 5b. SEO Rank Watch Daily（測定）
+
+対象は [`data/seo/rank-watch-sites.json`](../data/seo/rank-watch-sites.json) の `enabled` サイト（現状: kyonyu / hitodzuma / jukujo / ntr / menseste）。
+
+各サイトで Workflow 前に:
+
+1. GSC に **URL プレフィックス**（例: `https://kyonyu.vercel.app/`）を追加
+2. 共通 meta 検証トークンで所有権確認
+3. GitHub Secret `GSC_SERVICE_ACCOUNT_JSON` のサービスアカウント（`client_email`）をプロパティユーザーに追加
+4. sitemap 送信（上記 5）
+
+データは `data/seo/sites/<SITE_ID>/` に保存。1サイト失敗しても他は続行する。
+
 ### 6. Bing Webmaster（任意）
 
 - サイト追加 + sitemap
@@ -92,10 +105,9 @@
 
 ## 優先アクション（この表から）
 
-1. **`jukujo-av` / `ntr-av`**: JSON に本番 `seo.siteUrl` を追記（`jukujo.vercel.app` / `netori.vercel.app`）
+1. **Rank Watch 5サイト**: GSC URL プレフィックス追加 → SA ユーザー追加 → sitemap（`？` を `●` に）
 2. **`nakadashi-av` / `bishojo-av`**: 本番ホストの特定 or 再デプロイ
-3. **`menseste-videoc`**: 実ホスト `nanpa.vercel.app` と JSON `siteUrl` の食い違いを解消
-4. **videoc 残り**: ジャンル専用 Vercel プロジェクトを立て、`NEXT_PUBLIC_SITE_URL` + JSON を揃える
-5. **全サイト**: GSC プロパティ追加 → sitemap 送信（状態は表の `？` を `●` に更新）
+3. **videoc 残り**: ジャンル専用 Vercel プロジェクトを立て、`NEXT_PUBLIC_SITE_URL` + JSON を揃える
+4. **その他サイト**: GSC プロパティ追加 → sitemap 送信後、必要なら `rank-watch-sites.json` に追加
 
 状態が分かったら、このファイルの記号を更新する。

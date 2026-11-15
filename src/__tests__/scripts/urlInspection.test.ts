@@ -27,13 +27,22 @@ describe("toInspectionUrl / resolveInspectionUrls", () => {
 
   it("falls back to the hub pages when the list is empty", () => {
     expect(resolveInspectionUrls([])).toEqual([
-      "https://www.fanzaportal.com/comic",
+      "https://www.fanzaportal.com/",
       "https://www.fanzaportal.com/new",
       "https://www.fanzaportal.com/actress",
-      "https://www.fanzaportal.com/ranking/videoa/weekly",
+    ]);
+  });
+
+  it("joins paths onto a genre-site origin", () => {
+    expect(
+      resolveInspectionUrls(["/", "/new"], "https://kyonyu.vercel.app"),
+    ).toEqual([
+      "https://kyonyu.vercel.app/",
+      "https://kyonyu.vercel.app/new",
     ]);
   });
 });
+
 
 describe("mapInspectionResult", () => {
   it("keeps verdict, coverage, and indexing state", () => {

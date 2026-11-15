@@ -7,6 +7,7 @@
  *   - optional N-day aggregate (--window-days N, default 7; use 0 to skip)
  *
  * Usage:
+ *   node scripts/seo/fetch_gsc_ranks.mjs --repo <REPO> --append --site-id <SITE_ID>
  *   node scripts/seo/fetch_gsc_ranks.mjs --repo <REPO> --append [--site-url URL] [--date YYYY-MM-DD]
  *   node scripts/seo/fetch_gsc_ranks.mjs --repo <REPO> --append --window-days 7
  *   node scripts/seo/fetch_gsc_ranks.mjs --repo <REPO> --append --fixture path/to/gsc-rows.json
@@ -33,20 +34,23 @@ import {
   upsertHistorySnapshot,
   windowStartDate,
 } from "./lib/rankHistory.mjs";
+import {
+  findRankWatchSite,
+  resolveSeoDataPaths,
+} from "./lib/siteDataPaths.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "../..");
 dotenv.config({ path: path.join(repoRoot, ".env.local"), quiet: true });
 dotenv.config({ path: path.join(repoRoot, ".env"), quiet: true });
-const DEFAULT_SITE = "sc-domain:fanzaportal.com";
 const ROW_LIMIT = 25000;
 /** Low-traffic sites need a longer aggregation window than 7 days. */
 const DEFAULT_WINDOW_DAYS = 28;
 
 function usage() {
   console.error(`Usage:
-  node scripts/seo/fetch_gsc_ranks.mjs --repo <REPO> --append [--site-url URL] [--date YYYY-MM-DD]
-       [--window-days N] [--no-daily]
+  node scripts/seo/fetch_gsc_ranks.mjs --repo <REPO> --append --site-id <SITE_ID>
+       [--site-url URL] [--date YYYY-MM-DD] [--window-days N] [--no-daily]
   node scripts/seo/fetch_gsc_ranks.mjs --repo <REPO> --append --fixture <JSON>`);
   process.exit(1);
 }
@@ -152,10 +156,17 @@ async function main() {
 
   const repo =
     parseArg("--repo", argv) || path.resolve(__dirname, "../..");
-  const siteUrl =
-    parseArg("--site-url", argv) ||
-    process.env.GSC_SITE_URL ||
-    DEFAULT_SITE;
+  const siteId = parseArg("--site-id", argv);
+  const cliSiteUrl = parseArg("--site-url", argv);
+  let siteUrl = cliSiteUrl || process.env.GSC_SITE_URL || "";
+  if (siteId) {
+    const entry = findRankWatchSite(repo, siteId);
+    siteUrl = cliSiteUrl || entry.gscSiteUrl;
+  }
+  if (!siteUrl) {
+    console.error("Missing --site-id or --site-url / GSC_SITE_URL.");
+    usage();
+  }
   const endDate = parseArg("--date", argv) || defaultSnapshotDate();
   const fixture = parseArg("--fixture", argv);
   const append = hasFlag("--append", argv);
@@ -178,9 +189,10 @@ async function main() {
     usage();
   }
 
-  const watchwordsPath = path.join(repo, "data/seo/watchwords.json");
-  const historyPath = path.join(repo, "data/seo/rank-history.json");
-  const candidatesPath = path.join(repo, "data/seo/discovered-candidates.json");
+  const paths = resolveSeoDataPaths(repo, { siteId });
+  const watchwordsPath = paths.watchwordsPath;
+  const historyPath = paths.historyPath;
+  const candidatesPath = paths.candidatesPath;
 
   const watchwords = readJson(watchwordsPath, []);
   if (!Array.isArray(watchwords)) {
@@ -188,6 +200,7 @@ async function main() {
   }
 
   console.log(`[fetch_gsc_ranks] repo=${repo}`);
+  if (siteId) console.log(`[fetch_gsc_ranks] siteId=${siteId}`);
   console.log(`[fetch_gsc_ranks] site=${siteUrl} endDate=${endDate}`);
   console.log(
     `[fetch_gsc_ranks] watchwords=${watchwords.length} daily=${writeDaily} windowDays=${writeWindow ? windowDays : 0}`,

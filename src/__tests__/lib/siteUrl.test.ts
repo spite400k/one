@@ -34,7 +34,7 @@ describe("getSiteUrl", () => {
 
   it("normalizes naked NEXT_PUBLIC_SITE_URL to www when site has no seo.siteUrl", () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://fanzaportal.com");
-    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "jukujo-av");
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "bishojo-av");
     expect(getSiteUrl()).toBe("https://www.fanzaportal.com");
   });
 
@@ -58,7 +58,8 @@ describe("getSiteUrl", () => {
 
   it("falls back to DEFAULT when site has no seo.siteUrl", () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
-    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "jukujo-av");
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "bishojo-av");
     expect(getSiteUrl()).toBe("https://www.fanzaportal.com");
   });
 });
+

@@ -80,7 +80,15 @@ describe("siteConfig", () => {
     expect(getSiteConfig("hitodzuma-av").seo?.siteUrl).toBe(
       "https://hitoduma.vercel.app",
     );
-    expect(getSiteConfig("jukujo-av").seo?.siteUrl).toBeUndefined();
+    expect(getSiteConfig("jukujo-av").seo?.siteUrl).toBe(
+      "https://jukujo.vercel.app",
+    );
+    expect(getSiteConfig("ntr-av").seo?.siteUrl).toBe(
+      "https://netori.vercel.app",
+    );
+    expect(getSiteConfig("menseste-videoc").seo?.siteUrl).toBe(
+      "https://nanpa.vercel.app",
+    );
   });
 
   it.each([

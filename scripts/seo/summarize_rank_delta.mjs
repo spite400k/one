@@ -4,6 +4,7 @@
  * Prefers windowDays=28 (or --window-days) for Layer2-ready deltas.
  *
  * Usage:
+ *   node scripts/seo/summarize_rank_delta.mjs --repo <REPO> --site-id <SITE_ID> [--out path.md]
  *   node scripts/seo/summarize_rank_delta.mjs --repo <REPO> [--out path.md] [--window-days 28]
  *   node scripts/seo/summarize_rank_delta.mjs --repo <REPO> --history data/seo/bing-rank-history.json \
  *        --candidates data/seo/bing-discovered-candidates.json --skip-inspection
@@ -18,6 +19,7 @@ import {
   hasFlag,
   parseArg,
 } from "./lib/rankHistory.mjs";
+import { resolveSeoDataPaths } from "./lib/siteDataPaths.mjs";
 import { buildSummaryMarkdown } from "./lib/summaryMarkdown.mjs";
 import { buildInspectionSummaryMarkdown } from "./lib/urlInspection.mjs";
 
@@ -32,22 +34,22 @@ async function main() {
   const argv = process.argv.slice(2);
   const repo =
     parseArg("--repo", argv) || path.resolve(__dirname, "../..");
+  const siteId = parseArg("--site-id", argv);
   const out = parseArg("--out", argv);
   const preferRaw = parseArg("--window-days", argv);
   const preferWindowDays =
     preferRaw == null ? 28 : Math.max(1, Math.floor(Number(preferRaw) || 28));
   const skipInspection = hasFlag("--skip-inspection", argv);
 
-  const historyPath = path.resolve(
-    repo,
-    parseArg("--history", argv) || "data/seo/rank-history.json",
-  );
-  const watchwordsPath = path.join(repo, "data/seo/watchwords.json");
-  const candidatesPath = path.resolve(
-    repo,
-    parseArg("--candidates", argv) || "data/seo/discovered-candidates.json",
-  );
-  const inspectionPath = path.join(repo, "data/seo/index-inspection.json");
+  const paths = resolveSeoDataPaths(repo, {
+    siteId,
+    historyRel: parseArg("--history", argv),
+    candidatesRel: parseArg("--candidates", argv),
+  });
+  const historyPath = paths.historyPath;
+  const watchwordsPath = paths.watchwordsPath;
+  const candidatesPath = paths.candidatesPath;
+  const inspectionPath = paths.inspectionPath;
 
   const history = readJson(historyPath, []);
   const watchwords = readJson(watchwordsPath, []);
@@ -59,7 +61,11 @@ async function main() {
   const deltas = computeLargeDeltas(current, previous);
   const today = new Date().toISOString().slice(0, 10);
 
-  const parts = [
+  const parts = [];
+  if (siteId) {
+    parts.push(`### site: \`${siteId}\`\n`);
+  }
+  parts.push(
     buildSummaryMarkdown({
       current,
       previous,
@@ -69,7 +75,7 @@ async function main() {
       today,
       usedWindowDays,
     }),
-  ];
+  );
 
   if (!skipInspection) {
     const inspectionHistory = readJson(inspectionPath, []);

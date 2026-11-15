@@ -3,13 +3,13 @@
  * カバレッジ理由の件数一覧は API にないため、指定 URL の状態だけを残す。
  */
 
+/** @deprecated Legacy fanzaportal default; prefer registry origin via --site-id. */
 export const CANONICAL_ORIGIN = "https://www.fanzaportal.com";
 
 export const DEFAULT_INSPECTION_PATHS = [
-  "/comic",
+  "/",
   "/new",
   "/actress",
-  "/ranking/videoa/weekly",
 ];
 
 /**

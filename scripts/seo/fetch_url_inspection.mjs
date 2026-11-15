@@ -5,7 +5,8 @@
  * Writes data/seo/index-inspection.json (one snapshot per UTC day).
  *
  * Usage:
- *   node scripts/seo/fetch_url_inspection.mjs --repo <REPO> --append
+ *   node scripts/seo/fetch_url_inspection.mjs --repo <REPO> --append --site-id <SITE_ID>
+ *   node scripts/seo/fetch_url_inspection.mjs --repo <REPO> --append [--site-url URL]
  *   node scripts/seo/fetch_url_inspection.mjs --repo <REPO> --append --fixture <JSON>
  *
  * Fixture: { "results": [ { "inspectionUrl", "inspectionResult" } ] }
@@ -22,6 +23,10 @@ import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import { hasFlag, parseArg } from "./lib/rankHistory.mjs";
 import {
+  findRankWatchSite,
+  resolveSeoDataPaths,
+} from "./lib/siteDataPaths.mjs";
+import {
   CANONICAL_ORIGIN,
   inspectionSnapshotDate,
   mapInspectionResult,
@@ -33,11 +38,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "../..");
 dotenv.config({ path: path.join(repoRoot, ".env.local"), quiet: true });
 dotenv.config({ path: path.join(repoRoot, ".env"), quiet: true });
-const DEFAULT_SITE = "sc-domain:fanzaportal.com";
 
 function usage() {
   console.error(`Usage:
-  node scripts/seo/fetch_url_inspection.mjs --repo <REPO> --append [--site-url URL] [--date YYYY-MM-DD]
+  node scripts/seo/fetch_url_inspection.mjs --repo <REPO> --append --site-id <SITE_ID>
+       [--site-url URL] [--date YYYY-MM-DD]
   node scripts/seo/fetch_url_inspection.mjs --repo <REPO> --append --fixture <JSON>`);
   process.exit(1);
 }
@@ -119,8 +124,19 @@ async function main() {
   if (hasFlag("--help", argv) || hasFlag("-h", argv)) usage();
 
   const repo = parseArg("--repo", argv) || path.resolve(__dirname, "../..");
-  const siteUrl =
-    parseArg("--site-url", argv) || process.env.GSC_SITE_URL || DEFAULT_SITE;
+  const siteId = parseArg("--site-id", argv);
+  const cliSiteUrl = parseArg("--site-url", argv);
+  let siteUrl = cliSiteUrl || process.env.GSC_SITE_URL || "";
+  let origin = CANONICAL_ORIGIN;
+  if (siteId) {
+    const entry = findRankWatchSite(repo, siteId);
+    siteUrl = cliSiteUrl || entry.gscSiteUrl;
+    origin = entry.origin;
+  }
+  if (!siteUrl) {
+    console.error("Missing --site-id or --site-url / GSC_SITE_URL.");
+    usage();
+  }
   const date = parseArg("--date", argv) || inspectionSnapshotDate();
   const fixture = parseArg("--fixture", argv);
   const append = hasFlag("--append", argv);
@@ -129,13 +145,15 @@ async function main() {
     usage();
   }
 
-  const urlsPath = path.join(repo, "data/seo/inspection-urls.json");
-  const historyPath = path.join(repo, "data/seo/index-inspection.json");
+  const paths = resolveSeoDataPaths(repo, { siteId });
+  const urlsPath = paths.inspectionUrlsPath;
+  const historyPath = paths.inspectionPath;
   const configured = readJson(urlsPath, []);
-  const urls = resolveInspectionUrls(configured, CANONICAL_ORIGIN);
+  const urls = resolveInspectionUrls(configured, origin);
   if (urls.length === 0) throw new Error("No inspection URLs.");
 
   console.log(`[fetch_url_inspection] repo=${repo}`);
+  if (siteId) console.log(`[fetch_url_inspection] siteId=${siteId}`);
   console.log(`[fetch_url_inspection] site=${siteUrl} date=${date} urls=${urls.length}`);
 
   /** @type {object[]} */
