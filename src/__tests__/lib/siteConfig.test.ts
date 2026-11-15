@@ -115,9 +115,9 @@ describe("siteConfig", () => {
       primary: "#a855f7",
     },
     {
-      id: "chikubi-av",
-      brandName: "乳首AVナビ",
-      genres: ["乳首"],
+      id: "bishojo-av",
+      brandName: "美少女AVナビ",
+      genres: ["美少女"],
       primary: "#fb923c",
     },
   ] as const)(
@@ -152,7 +152,7 @@ describe("siteConfig", () => {
         "nakadashi-av",
         "kyonyu-av",
         "ntr-av",
-        "chikubi-av",
+        "bishojo-av",
         "gyaru-videoc",
         "menseste-videoc",
         "hametori-videoc",
@@ -163,8 +163,8 @@ describe("siteConfig", () => {
         "ntr-comic",
         "gyaru-comic",
         "nyotaika-comic",
-        "saimin-comic",
-        "choukyou-comic",
+        "shyuchi-comic",
+        "kosoku-comic",
         "shokushu-comic",
       ]),
     );
@@ -180,7 +180,7 @@ describe("siteConfig", () => {
     {
       id: "menseste-videoc",
       brandName: "メンズエステ素人ナビ",
-      genres: ["メンズエステ"],
+      genres: ["エステ"],
       primary: "#34d399",
     },
     {
@@ -198,7 +198,7 @@ describe("siteConfig", () => {
     {
       id: "massage-videoc",
       brandName: "マッサージ素人ナビ",
-      genres: ["マッサージ"],
+      genres: ["マッサージ・リフレ"],
       primary: "#0ea5e9",
     },
     {
@@ -237,7 +237,7 @@ describe("siteConfig", () => {
     {
       id: "ntr-comic",
       brandName: "NTRコミックナビ",
-      genres: ["NTR", "寝取られ"],
+      genres: ["寝取り・寝取られ・NTR"],
       primary: "#7c3aed",
     },
     {
@@ -253,15 +253,15 @@ describe("siteConfig", () => {
       primary: "#6366f1",
     },
     {
-      id: "saimin-comic",
-      brandName: "催眠コミックナビ",
-      genres: ["催眠", "洗脳"],
+      id: "shyuchi-comic",
+      brandName: "羞恥コミックナビ",
+      genres: ["羞恥"],
       primary: "#14b8a6",
     },
     {
-      id: "choukyou-comic",
-      brandName: "調教コミックナビ",
-      genres: ["調教"],
+      id: "kosoku-comic",
+      brandName: "拘束コミックナビ",
+      genres: ["拘束"],
       primary: "#b45309",
     },
     {

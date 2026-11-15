@@ -1,0 +1,43 @@
+{
+  "id": "kosoku-comic",
+  "brand": {
+    "name": "拘束コミックナビ",
+    "shortName": "拘束コミック",
+    "logoPath": "/img/kosoku-comic/logo-240.webp",
+    "ogImagePath": "/img/kosoku-comic/og-1200x630.webp",
+    "faviconPath": "/img/kosoku-comic/favicon-32.png",
+    "iconPath": "/img/kosoku-comic/icon.png",
+    "placeholderPath": "/img/kosoku-comic/placeholder-240.webp",
+    "placeholderSmallPath": "/img/kosoku-comic/placeholder-120.webp",
+    "titleSuffix": "｜拘束コミックナビ",
+    "description": "拘束ジャンルの電子コミックを新着・人気から比較。試し読みやあらすじを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#b45309",
+    "primaryHover": "#92400e",
+    "accent": "#fbbf24",
+    "background": "#24180c",
+    "surface": "#3a2814"
+  },
+  "dmm": {
+    "gridType": "ebook_comic",
+    "service": "ebook",
+    "floor": "comic",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["拘束"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series"]
+  },
+  "features": {
+    "floors": ["ebook_comic"],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": false
+  },
+  "seo": {
+    "siteUrl": "https://kosoku-comic.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

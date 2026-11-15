@@ -8,7 +8,7 @@
 
 - 本リポジトリは `my-dmm-portal` 由来の **サイト設定駆動** 基盤
 - 現状の同梱サイトはすべて **フロア `videoa`（`digital_videoa`）のジャンル特化**
-  - 例: `jukujo-av` / `hitodzuma-av` / `nakadashi-av` / `kyonyu-av` / `ntr-av` / `chikubi-av`
+  - 例: `jukujo-av` / `hitodzuma-av` / `nakadashi-av` / `kyonyu-av` / `ntr-av` / `bishojo-av`
 - 切替は `sites/<id>.json` + デプロイごとの `SITE_ID` / `NEXT_PUBLIC_SITE_ID`
 - 詳細手順: [multi-site.md](./multi-site.md)
 
@@ -55,10 +55,10 @@
 | SITE_ID | ジャンル | 設定 |
 |---------|----------|------|
 | `gyaru-videoc` | ギャル | [`sites/gyaru-videoc.json`](../sites/gyaru-videoc.json) |
-| `menseste-videoc` | メンズエステ | [`sites/menseste-videoc.json`](../sites/menseste-videoc.json) |
+| `menseste-videoc` | エステ | [`sites/menseste-videoc.json`](../sites/menseste-videoc.json) |
 | `hametori-videoc` | ハメ撮り | [`sites/hametori-videoc.json`](../sites/hametori-videoc.json) |
 | `nanpa-videoc` | ナンパ | [`sites/nanpa-videoc.json`](../sites/nanpa-videoc.json) |
-| `massage-videoc` | マッサージ | [`sites/massage-videoc.json`](../sites/massage-videoc.json) |
+| `massage-videoc` | マッサージ・リフレ | [`sites/massage-videoc.json`](../sites/massage-videoc.json) |
 | `pocchari-videoc` | ぽっちゃり | [`sites/pocchari-videoc.json`](../sites/pocchari-videoc.json) |
 
 共通:
@@ -90,11 +90,11 @@
 | SITE_ID | defaultGenreNames |
 |---------|-------------------|
 | `futanari-comic` | ふたなり |
-| `ntr-comic` | NTR, 寝取られ |
+| `ntr-comic` | 寝取り・寝取られ・NTR |
 | `gyaru-comic` | ギャル |
 | `nyotaika-comic` | 女体化 |
-| `saimin-comic` | 催眠, 洗脳 |
-| `choukyou-comic` | 調教 |
+| `shyuchi-comic` | 羞恥 |
+| `kosoku-comic` | 拘束 |
 | `shokushu-comic` | 触手 |
 
 次: 各ジャンルの DB overlaps 検証 → ローカル確認 → Vercel 別プロジェクトデプロイ。

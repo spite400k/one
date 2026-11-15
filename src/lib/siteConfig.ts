@@ -1,12 +1,12 @@
 import type { SiteConfig, SiteFloorKey } from "@/types/siteConfig";
-import chikubiAv from "../../sites/chikubi-av.json";
-import choukyouComic from "../../sites/choukyou-comic.json";
+import bishojoAv from "../../sites/bishojo-av.json";
 import futanariComic from "../../sites/futanari-comic.json";
 import gyaruComic from "../../sites/gyaru-comic.json";
 import gyaruVideoc from "../../sites/gyaru-videoc.json";
 import hametoriVideoc from "../../sites/hametori-videoc.json";
 import hitodzumaAv from "../../sites/hitodzuma-av.json";
 import jukujoAv from "../../sites/jukujo-av.json";
+import kosokuComic from "../../sites/kosoku-comic.json";
 import kyonyuAv from "../../sites/kyonyu-av.json";
 import massageVideoc from "../../sites/massage-videoc.json";
 import mensesteVideoc from "../../sites/menseste-videoc.json";
@@ -16,18 +16,18 @@ import ntrAv from "../../sites/ntr-av.json";
 import ntrComic from "../../sites/ntr-comic.json";
 import nyotaikaComic from "../../sites/nyotaika-comic.json";
 import pocchariVideoc from "../../sites/pocchari-videoc.json";
-import saiminComic from "../../sites/saimin-comic.json";
 import shokushuComic from "../../sites/shokushu-comic.json";
+import shyuchiComic from "../../sites/shyuchi-comic.json";
 
 const SITE_REGISTRY: Record<string, SiteConfig> = {
-  "chikubi-av": chikubiAv as SiteConfig,
-  "choukyou-comic": choukyouComic as SiteConfig,
+  "bishojo-av": bishojoAv as SiteConfig,
   "futanari-comic": futanariComic as SiteConfig,
   "gyaru-comic": gyaruComic as SiteConfig,
   "gyaru-videoc": gyaruVideoc as SiteConfig,
   "hametori-videoc": hametoriVideoc as SiteConfig,
   "hitodzuma-av": hitodzumaAv as SiteConfig,
   "jukujo-av": jukujoAv as SiteConfig,
+  "kosoku-comic": kosokuComic as SiteConfig,
   "kyonyu-av": kyonyuAv as SiteConfig,
   "massage-videoc": massageVideoc as SiteConfig,
   "menseste-videoc": mensesteVideoc as SiteConfig,
@@ -37,8 +37,8 @@ const SITE_REGISTRY: Record<string, SiteConfig> = {
   "ntr-comic": ntrComic as SiteConfig,
   "nyotaika-comic": nyotaikaComic as SiteConfig,
   "pocchari-videoc": pocchariVideoc as SiteConfig,
-  "saimin-comic": saiminComic as SiteConfig,
   "shokushu-comic": shokushuComic as SiteConfig,
+  "shyuchi-comic": shyuchiComic as SiteConfig,
 };
 
 export const DEFAULT_SITE_ID = "kyonyu-av";

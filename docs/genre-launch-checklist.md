@@ -28,7 +28,7 @@
 | `jukujo-av` | https://jukujo.vercel.app | ● | ● | ○ | ？ | ？ | ？ | ● | **JSON に `seo.siteUrl` 未設定** → 追加推奨 |
 | `nakadashi-av` | （不明）`nakadashi.vercel.app` は 402 | △ | ○ | ○ | ？ | ？ | ？ | ● | プロジェクト／課金／ドメイン要確認 |
 | `ntr-av` | https://netori.vercel.app | ● | ● | ○ | ？ | ？ | ？ | ● | **JSON に `seo.siteUrl` 未設定**。`ntr.vercel.app` は別物 |
-| `chikubi-av` | （未特定） | ○ | ○ | ○ | ？ | ？ | ？ | ● | 本番ホスト未確認 |
+| `bishojo-av` | （未特定） | ○ | ○ | ○ | ？ | ？ | ？ | ○ | `chikubi-av` から置換。本番ホスト未確認 |
 
 ## videoc（素人）
 
@@ -93,7 +93,7 @@
 ## 優先アクション（この表から）
 
 1. **`jukujo-av` / `ntr-av`**: JSON に本番 `seo.siteUrl` を追記（`jukujo.vercel.app` / `netori.vercel.app`）
-2. **`nakadashi-av` / `chikubi-av`**: 本番ホストの特定 or 再デプロイ
+2. **`nakadashi-av` / `bishojo-av`**: 本番ホストの特定 or 再デプロイ
 3. **`menseste-videoc`**: 実ホスト `nanpa.vercel.app` と JSON `siteUrl` の食い違いを解消
 4. **videoc 残り**: ジャンル専用 Vercel プロジェクトを立て、`NEXT_PUBLIC_SITE_URL` + JSON を揃える
 5. **全サイト**: GSC プロパティ追加 → sitemap 送信（状態は表の `？` を `●` に更新）

@@ -37,7 +37,7 @@ npm run dev
 | `nakadashi-av` | ヒート（赤） | `#ef4444` | `#3a1218` |
 | `kyonyu-av` | グラムポップ（ピンク） | `#ec4899` | `#3b1530` |
 | `ntr-av` | 禁断ネオン（紫） | `#a855f7` | `#1e1435` |
-| `chikubi-av` | ピーチサン（黄み橙） | `#fb923c` | `#3a2410` |
+| `bishojo-av` | 美少女（黄み橙） | `#fb923c` | `#3a2410` |
 | `gyaru-videoc` | ギャル素人（シアン）/ videoc | `#06b6d4` | `#0c2a32` |
 | `menseste-videoc` | メンズエステ素人（エメラルド）/ videoc | `#34d399` | `#0f2922` |
 | `hametori-videoc` | ハメ撮り素人（オレンジ）/ videoc | `#ea580c` | `#2a1810` |
@@ -48,8 +48,8 @@ npm run dev
 | `ntr-comic` | NTRコミック（バイオレット） | `#7c3aed` | `#1a1030` |
 | `gyaru-comic` | ギャルコミック（マゼンタ） | `#db2777` | `#2a1520` |
 | `nyotaika-comic` | 女体化コミック（インディゴ） | `#6366f1` | `#15152e` |
-| `saimin-comic` | 催眠コミック（ティール） | `#14b8a6` | `#0f2422` |
-| `choukyou-comic` | 調教コミック（アンバー） | `#b45309` | `#24180c` |
+| `shyuchi-comic` | 羞恥コミック（ティール） | `#14b8a6` | `#0f2422` |
+| `kosoku-comic` | 拘束コミック（アンバー） | `#b45309` | `#24180c` |
 | `shokushu-comic` | 触手コミック（グリーン） | `#22c55e` | `#102418` |
 
 `theme`（primary / background / surface 等）は `<html>` の CSS 変数経由で `bg-site-primary` / `bg-site-bg` などに反映されます。

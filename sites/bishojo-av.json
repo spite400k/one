@@ -1,0 +1,42 @@
+{
+  "id": "bishojo-av",
+  "brand": {
+    "name": "美少女AVナビ",
+    "shortName": "美少女AV",
+    "logoPath": "/img/bishojo-av/logo-240.webp",
+    "ogImagePath": "/img/bishojo-av/og-1200x630.webp",
+    "faviconPath": "/img/bishojo-av/favicon-32.png",
+    "iconPath": "/img/bishojo-av/icon.png",
+    "placeholderPath": "/img/bishojo-av/placeholder-240.webp",
+    "placeholderSmallPath": "/img/bishojo-av/placeholder-120.webp",
+    "titleSuffix": "｜美少女AVナビ",
+    "description": "美少女ジャンルのAV作品を新着・人気から比較。無料サンプルを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#fb923c",
+    "primaryHover": "#f97316",
+    "accent": "#fde047",
+    "background": "#3a2410",
+    "surface": "#4f3218"
+  },
+  "dmm": {
+    "gridType": "digital_videoa",
+    "service": "digital",
+    "floor": "videoa",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": ["美少女"],
+    "lockGenreFilter": true,
+    "sidebar": ["makers", "series", "actresses", "directors"]
+  },
+  "features": {
+    "floors": ["digital_videoa"],
+    "showActressHub": true,
+    "showMultiFloorHome": false,
+    "showGenreIndex": false
+  },
+  "seo": {
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

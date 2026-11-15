@@ -13,17 +13,17 @@
 | 3 | 中出し | `nakadashi-av` | [`sites/nakadashi-av.json`](../sites/nakadashi-av.json) |
 | 4 | 巨乳 | `kyonyu-av` | [`sites/kyonyu-av.json`](../sites/kyonyu-av.json) |
 | 5 | 寝取り・寝取られ・NTR | `ntr-av` | [`sites/ntr-av.json`](../sites/ntr-av.json) |
-| 6 | 乳首 | `chikubi-av` | [`sites/chikubi-av.json`](../sites/chikubi-av.json) |
+| 6 | 美少女 | `bishojo-av` | [`sites/bishojo-av.json`](../sites/bishojo-av.json) |
 
 ## videoc 試作サイト
 
 | キーワード | SITE_ID | フロア | 設定 |
 |------------|---------|--------|------|
 | ギャル | `gyaru-videoc` | `videoc` | [`sites/gyaru-videoc.json`](../sites/gyaru-videoc.json) |
-| メンズエステ | `menseste-videoc` | `videoc` | [`sites/menseste-videoc.json`](../sites/menseste-videoc.json) |
+| エステ | `menseste-videoc` | `videoc` | [`sites/menseste-videoc.json`](../sites/menseste-videoc.json) |
 | ハメ撮り | `hametori-videoc` | `videoc` | [`sites/hametori-videoc.json`](../sites/hametori-videoc.json) |
 | ナンパ | `nanpa-videoc` | `videoc` | [`sites/nanpa-videoc.json`](../sites/nanpa-videoc.json) |
-| マッサージ | `massage-videoc` | `videoc` | [`sites/massage-videoc.json`](../sites/massage-videoc.json) |
+| マッサージ・リフレ | `massage-videoc` | `videoc` | [`sites/massage-videoc.json`](../sites/massage-videoc.json) |
 | ぽっちゃり | `pocchari-videoc` | `videoc` | [`sites/pocchari-videoc.json`](../sites/pocchari-videoc.json) |
 
 ## comic 特化サイト
@@ -33,11 +33,11 @@
 | キーワード | SITE_ID | 設定 |
 |------------|---------|------|
 | ふたなり | `futanari-comic` | [`sites/futanari-comic.json`](../sites/futanari-comic.json) |
-| NTR / 寝取られ | `ntr-comic` | [`sites/ntr-comic.json`](../sites/ntr-comic.json) |
+| 寝取り・寝取られ・NTR | `ntr-comic` | [`sites/ntr-comic.json`](../sites/ntr-comic.json) |
 | ギャル | `gyaru-comic` | [`sites/gyaru-comic.json`](../sites/gyaru-comic.json) |
 | 女体化 | `nyotaika-comic` | [`sites/nyotaika-comic.json`](../sites/nyotaika-comic.json) |
-| 催眠 / 洗脳 | `saimin-comic` | [`sites/saimin-comic.json`](../sites/saimin-comic.json) |
-| 調教 | `choukyou-comic` | [`sites/choukyou-comic.json`](../sites/choukyou-comic.json) |
+| 羞恥 | `shyuchi-comic` | [`sites/shyuchi-comic.json`](../sites/shyuchi-comic.json) |
+| 拘束 | `kosoku-comic` | [`sites/kosoku-comic.json`](../sites/kosoku-comic.json) |
 | 触手 | `shokushu-comic` | [`sites/shokushu-comic.json`](../sites/shokushu-comic.json) |
 
 ## 新しいサイトを追加する

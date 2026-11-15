@@ -26,7 +26,7 @@
     "homeIsListing": true
   },
   "filters": {
-    "defaultGenreNames": ["マッサージ"],
+    "defaultGenreNames": ["マッサージ・リフレ"],
     "lockGenreFilter": true,
     "sidebar": ["makers", "series"]
   },
