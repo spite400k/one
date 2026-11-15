@@ -63,6 +63,22 @@ SUPABASE_SERVICE_ROLE_KEY=...
 DMM_AFFILIATE_ID=...
 ```
 
+#### Push 時の自動デプロイ（代表のみ）
+
+同リポジトリに複数プロジェクトがあるため、**push ではフロア代表だけ**ビルドし、他は手動にする。
+
+| フロア | 代表プロジェクト | env |
+|--------|------------------|-----|
+| videoa | `one-kyonyu` | `AUTO_DEPLOY_ON_PUSH=1` |
+| videoc | `one-videoc-gyaru` | `AUTO_DEPLOY_ON_PUSH=1` |
+| comic | デプロイ済み comic を1つ | `AUTO_DEPLOY_ON_PUSH=1` |
+
+1. **全プロジェクト** Settings → Git → Ignored Build Step → **Custom**  
+   `bash scripts/vercel-ignore-build.sh`
+2. **代表だけ** 上記 env を Production に追加（他プロジェクトには付けない）
+3. 非代表の手動デプロイ: Deployments → Redeploy → **Use project's Ignore Build Step を外す**  
+   （Create Deployment だと Ignore が効いてスキップされる）
+
 `NEXT_PUBLIC_SITE_URL` 未設定時は `sites/<id>.json` の `seo.siteUrl` を使う（sitemap / robots / canonical）。  
 Vercel に旧 `https://www.fanzaportal.com` が残っているとそちらが優先されるので、デプロイごとに正しいオリジンへ更新する。
 
