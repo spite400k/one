@@ -71,7 +71,7 @@ DMM_AFFILIATE_ID=...
 |--------|------------------|-----|
 | videoa | `one-kyonyu` | `AUTO_DEPLOY_ON_PUSH=1` |
 | videoc | `one-videoc-gyaru` | `AUTO_DEPLOY_ON_PUSH=1` |
-| comic | デプロイ済み comic を1つ | `AUTO_DEPLOY_ON_PUSH=1` |
+| comic | `one-futanari`（`futanari-comic`） | `AUTO_DEPLOY_ON_PUSH=1` |
 
 1. **全プロジェクト** Settings → Git → Ignored Build Step → **Custom**  
    `bash scripts/vercel-ignore-build.sh`

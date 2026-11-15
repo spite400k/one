@@ -6,7 +6,7 @@
 # 代表（各フロア1つ）:
 #   videoa → one-kyonyu
 #   videoc → one-videoc-gyaru
-#   comic  → デプロイ済み comic プロジェクトを1つ選び同 env を付与
+#   comic  → one-futanari（futanari-comic）
 # 他はスキップ。手動は Redeploy 時に
 # 「Use project's Ignore Build Step」を外す。
 #
