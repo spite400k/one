@@ -23,9 +23,9 @@ export default function GenreTop10Tabs({ shelves }: Props) {
   return (
     <section aria-label="今週のTOP10" className="min-w-0">
       {/* スティッキータブ */}
-      <div className="sticky top-0 z-30 -mx-4 border-b border-white/5 bg-site-bg/90 px-4 py-2 backdrop-blur md:top-24 md:mx-0 md:rounded-full md:border md:border-white/10">
+      <div className="sticky top-0 z-30 -mx-4 border-b border-site-border bg-site-bg/90 px-4 py-2 backdrop-blur md:top-24 md:mx-0 md:rounded-full md:border md:border-site-border">
         <div className="flex min-w-0 items-center gap-2 overflow-x-auto no-scrollbar">
-          <span className="mr-1 shrink-0 text-sm font-extrabold tracking-wide text-neutral-400">
+          <span className="mr-1 shrink-0 text-sm font-extrabold tracking-wide text-site-muted">
             今週の<span className="text-site-accent">TOP10</span>
           </span>
           {shelves.map((s) => {
@@ -37,7 +37,7 @@ export default function GenreTop10Tabs({ shelves }: Props) {
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
                   active
                     ? "bg-gradient-to-r from-site-primary to-site-primary-hover text-white shadow-lg shadow-site-primary/40"
-                    : "bg-neutral-800/80 text-neutral-300 active:scale-95"
+                    : "bg-site-hover/80 text-site-muted active:scale-95"
                 }`}
               >
                 {s.label}
@@ -73,7 +73,7 @@ export default function GenreTop10Tabs({ shelves }: Props) {
         </span>
         <Link
           href={current.floorHref}
-          className="text-neutral-400 underline underline-offset-4 hover:text-neutral-200"
+          className="text-site-muted underline underline-offset-4 hover:text-site-fg"
         >
           {current.label}一覧
         </Link>
@@ -82,7 +82,7 @@ export default function GenreTop10Tabs({ shelves }: Props) {
         </span>
         <Link
           href={current.genreWeeklyHref}
-          className="text-neutral-400 underline underline-offset-4 hover:text-neutral-200"
+          className="text-site-muted underline underline-offset-4 hover:text-site-fg"
         >
           ジャンル週間
         </Link>
@@ -93,7 +93,7 @@ export default function GenreTop10Tabs({ shelves }: Props) {
             </span>
             <Link
               href="/actress"
-              className="text-neutral-400 underline underline-offset-4 hover:text-neutral-200"
+              className="text-site-muted underline underline-offset-4 hover:text-site-fg"
             >
               女優から探す
             </Link>
@@ -124,7 +124,7 @@ function RankCard({ item }: { item: ShowcaseItem }) {
       </span>
 
       <div className="relative z-10 ml-5">
-        <div className="relative overflow-hidden rounded-xl shadow-lg shadow-black/50 ring-1 ring-white/10">
+        <div className="relative overflow-hidden rounded-xl shadow-lg shadow-black/50 ring-1 ring-site-border">
           <Image
             src={item.image ?? getBrandPlaceholderPath()}
             alt={item.title}
@@ -145,7 +145,7 @@ function RankCard({ item }: { item: ShowcaseItem }) {
           ) : null}
         </div>
 
-        <p className="mt-2 line-clamp-2 text-xs leading-snug text-neutral-200">
+        <p className="mt-2 line-clamp-2 text-xs leading-snug text-site-fg">
           {item.title}
         </p>
         <div className="mt-1 flex items-center gap-2 text-[11px]">

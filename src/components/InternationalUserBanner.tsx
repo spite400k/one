@@ -21,13 +21,13 @@ export default function InternationalUserBanner() {
 
   return (
     <aside
-      className="mb-4 rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-3 text-sm text-neutral-200"
+      className="mb-4 rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-3 text-sm text-site-fg"
       role="note"
     >
       <p className="font-semibold text-sky-300">
         🌏 海外用户提示 · 日本作品购买指南
       </p>
-      <p className="mt-1 text-xs text-neutral-300 leading-relaxed">
+      <p className="mt-1 text-xs text-site-muted leading-relaxed">
         本站商品页仅提供 FANZA / DMM 官方购买链接。若需了解日本代购或日区点卡的一般流程，可参考下列公开站点（非本站联盟广告）。
       </p>
       <div className="mt-2 flex flex-wrap gap-2 text-xs font-medium">
@@ -43,13 +43,13 @@ export default function InternationalUserBanner() {
           href={playAsiaUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-lg border border-amber-500/40 bg-neutral-900 px-3 py-1.5 text-amber-300 hover:bg-amber-500/10"
+          className="rounded-lg border border-amber-500/40 bg-site-surface px-3 py-1.5 text-amber-300 hover:bg-amber-500/10"
         >
           Play-Asia 日区点卡
         </Link>
         <Link
           href="/guide/international-purchase"
-          className="rounded-lg border border-sky-500/40 bg-neutral-900 px-3 py-1.5 text-sky-300 hover:bg-sky-500/10"
+          className="rounded-lg border border-sky-500/40 bg-site-surface px-3 py-1.5 text-sky-300 hover:bg-sky-500/10"
         >
           新手指南
         </Link>

@@ -27,7 +27,7 @@ function scoreAccent(score: number) {
   if (score >= 85) return "text-site-accent";
   if (score >= 70) return "text-orange-400";
   if (score >= 50) return "text-amber-400";
-  return "text-neutral-300";
+  return "text-site-muted";
 }
 
 export default function PurchaseStickyBox({
@@ -71,7 +71,7 @@ export default function PurchaseStickyBox({
       <section className="elev-2 m-0 rounded-none border-x-0 border-t-0 p-5">
         <p className="text-elev-label mb-2">作品情報</p>
         <p
-          className="line-clamp-3 text-lg font-bold leading-snug text-neutral-100"
+          className="line-clamp-3 text-lg font-bold leading-snug text-site-fg"
           aria-labelledby={DETAIL_TITLE_ID}
         >
           {buildItemDetailH1(item)}
@@ -88,7 +88,7 @@ export default function PurchaseStickyBox({
               }
             />
           ))}
-          <span className="text-sm text-neutral-300">{starLabel}</span>
+          <span className="text-sm text-site-muted">{starLabel}</span>
         </div>
       </section>
 
@@ -101,7 +101,7 @@ export default function PurchaseStickyBox({
             aria-hidden="true"
           >
             <span className="text-4xl font-extrabold tabular-nums">88</span>
-            <span className="text-sm text-neutral-400">/ 100</span>
+            <span className="text-sm text-site-muted">/ 100</span>
           </div>
           <div
             className={`absolute inset-0 flex gap-2 ${hasAi ? "items-baseline" : "items-center"}`}
@@ -113,10 +113,10 @@ export default function PurchaseStickyBox({
                 >
                   {aiScore}
                 </span>
-                <span className="text-sm text-neutral-400">/ 100</span>
+                <span className="text-sm text-site-muted">/ 100</span>
               </>
             ) : (
-              <span className="text-sm font-semibold text-neutral-400">集計中</span>
+              <span className="text-sm font-semibold text-site-muted">集計中</span>
             )}
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function PurchaseStickyBox({
 
       {/* L2: 価格（アクセント面） */}
       <section className="border-t elev-divider bg-site-primary/10 px-5 py-4">
-        <p className="text-xs font-medium text-neutral-400">価格（税込・目安）</p>
+        <p className="text-xs font-medium text-site-muted">価格（税込・目安）</p>
         <p className="mt-1 text-3xl font-extrabold text-site-accent">{priceText}</p>
       </section>
 
@@ -150,9 +150,9 @@ export default function PurchaseStickyBox({
             今すぐ購入する
           </a>
         ) : (
-          <p className="text-center text-xs text-neutral-400">購入リンクを準備中です</p>
+          <p className="text-center text-xs text-site-muted">購入リンクを準備中です</p>
         )}
-        <p className="text-center text-[11px] leading-relaxed text-neutral-400">
+        <p className="text-center text-[11px] leading-relaxed text-site-muted">
           ※購入・視聴は公式サイトへ移動します
         </p>
       </section>

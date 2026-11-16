@@ -9,10 +9,10 @@ export default function Error({
 }) {
   return (
     <div className="mx-auto max-w-lg px-4 py-16 text-center">
-      <h2 className="mb-4 text-xl font-bold text-neutral-100">
+      <h2 className="mb-4 text-xl font-bold text-site-fg">
         エラーが発生しました
       </h2>
-      <p className="mb-6 text-sm text-neutral-300">
+      <p className="mb-6 text-sm text-site-muted">
         {error.message || "ページの読み込みに失敗しました。"}
       </p>
       <button

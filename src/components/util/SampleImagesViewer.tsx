@@ -379,9 +379,9 @@ export default function SampleImagesViewer({
                             <Link
                               href={`/${item.floor}/${item.content_id}`}
                               key={item.content_id}
-                              className="flex items-center w-full space-x-4 p-2 rounded-lg border border-white/10 hover:bg-neutral-800 hover:text-neutral-100 transition"
+                              className="flex items-center w-full space-x-4 p-2 rounded-lg border border-site-border hover:bg-site-hover hover:text-site-fg transition"
                             >
-                              <div className="relative w-24 h-[160px] rounded overflow-hidden bg-neutral-800">
+                              <div className="relative w-24 h-[160px] rounded overflow-hidden bg-site-hover">
                                 <Image
                                   src={item.image_large_url}
                                   alt={item.title}
@@ -396,7 +396,7 @@ export default function SampleImagesViewer({
                         </div>
                       </div>
                     ) : (
-                      <p className="text-neutral-400 text-sm">おすすめ作品を取得できませんでした。</p>
+                      <p className="text-site-muted text-sm">おすすめ作品を取得できませんでした。</p>
                     )}
                   </div>
 

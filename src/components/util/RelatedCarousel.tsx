@@ -164,7 +164,7 @@ export default function RelatedCarousel({
             rel={productDiscoveryRel(item)}
             className="min-w-[140px] flex-shrink-0 hover:opacity-80 transition"
           >
-            <div className="relative w-[140px] h-[200px] rounded-lg overflow-hidden bg-neutral-800">
+            <div className="relative w-[140px] h-[200px] rounded-lg overflow-hidden bg-site-hover">
               <Image
                 src={item.image_large_url || getBrandPlaceholderPath()}
                 alt={item.title}
@@ -174,7 +174,7 @@ export default function RelatedCarousel({
               />
             </div>
             {/* ▼ 2行固定で折り返し・省略 */}
-            <p className="mt-1 w-[140px] text-sm text-neutral-100 leading-snug break-words line-clamp-2">
+            <p className="mt-1 w-[140px] text-sm text-site-fg leading-snug break-words line-clamp-2">
               {item.title}
             </p>
           </Link>

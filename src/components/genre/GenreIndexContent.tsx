@@ -58,9 +58,9 @@ export default async function GenreIndexContent({ gridType }: Props) {
         />
       )}
 
-      <details className="max-w-5xl px-4 py-4 text-sm text-neutral-300">
-        <summary className="cursor-pointer text-neutral-400">このページについて</summary>
-        <section className="max-w-5xl px-4 py-6 text-sm leading-relaxed text-neutral-300">
+      <details className="max-w-5xl px-4 py-4 text-sm text-site-muted">
+        <summary className="cursor-pointer text-site-muted">このページについて</summary>
+        <section className="max-w-5xl px-4 py-6 text-sm leading-relaxed text-site-muted">
           <p>
             本ページでは、{config.label.ja}を<strong>ジャンル別</strong>に一覧で紹介しています。
             人気ジャンルはFANZA週間ランキングの入賞作品をもとに毎週自動で算出しています。

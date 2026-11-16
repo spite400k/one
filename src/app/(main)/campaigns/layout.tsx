@@ -19,15 +19,15 @@ export default function CampaignsLayout({
   return (
     <>
       <header className="mx-auto mb-6 max-w-6xl px-4 sm:px-6">
-        <h1 className="text-2xl font-bold text-neutral-100 sm:text-3xl">
+        <h1 className="text-2xl font-bold text-site-fg sm:text-3xl">
           {pageMeta.h1Text}
         </h1>
       </header>
       <section
-        className="mx-auto mb-8 max-w-6xl rounded-2xl border border-site-primary/30 bg-gradient-to-br from-site-primary/10 via-neutral-900 to-orange-500/10 px-4 py-6 leading-relaxed text-neutral-300 sm:px-6"
+        className="mx-auto mb-8 max-w-6xl rounded-2xl border border-site-primary/30 bg-gradient-to-br from-site-primary/10 via-site-surface to-orange-500/10 px-4 py-6 leading-relaxed text-site-muted sm:px-6"
         aria-labelledby="campaigns-page-intro-heading"
       >
-        <h2 id="campaigns-page-intro-heading" className="mb-3 text-lg font-semibold text-neutral-100">
+        <h2 id="campaigns-page-intro-heading" className="mb-3 text-lg font-semibold text-site-fg">
           セール・キャンペーン一覧の使い方
         </h2>
         <p className="mb-3 text-sm sm:text-base">
@@ -37,7 +37,7 @@ export default function CampaignsLayout({
         <p className="mb-3 text-sm sm:text-base">
           タブ「開催中（割引率順）」は割引の大きい順に並べ替え、「開催中（終了間近）」は終了日が近い順に並べ替えます。各作品カードから詳細ページへ進み、無料サンプルやあらすじを確認したうえで、FANZA 公式の購入・視聴へ進んでください。
         </p>
-        <p className="text-sm sm:text-base text-neutral-400">
+        <p className="text-sm sm:text-base text-site-muted">
           特典内容・対象期間・価格は変更されることがあります。購入前は必ず公式サイトの表示をご確認ください。新着作品の流れだけを追いたい場合は
           <Link href="/new" className="text-site-accent underline hover:text-site-accent">
             新着一覧

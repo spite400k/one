@@ -35,7 +35,7 @@ export default function AffiliateClickDailyChart({ rows, days }: Props) {
 
   if (series.length === 0) {
     return (
-      <p className="rounded-xl border border-white/10 bg-neutral-900 px-4 py-8 text-center text-sm text-neutral-400">
+      <p className="rounded-xl border border-site-border bg-site-surface px-4 py-8 text-center text-sm text-site-muted">
         直近{days}日のクリックデータがありません
       </p>
     );
@@ -43,7 +43,7 @@ export default function AffiliateClickDailyChart({ rows, days }: Props) {
 
   return (
     <div
-      className="h-80 w-full rounded-xl border border-white/10 bg-neutral-900 p-3 sm:p-4"
+      className="h-80 w-full rounded-xl border border-site-border bg-site-surface p-3 sm:p-4"
       data-testid="affiliate-click-daily-chart"
     >
       <ResponsiveContainer width="100%" height="100%">

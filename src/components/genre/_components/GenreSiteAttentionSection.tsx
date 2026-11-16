@@ -26,8 +26,8 @@ export default function GenreSiteAttentionSection({
     <section className="elev-1 mb-8 p-5 ring-1 ring-sky-500/20">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-neutral-100">👀 当サイトで注目のジャンル</h2>
-          <p className="mt-1 text-sm text-neutral-400">
+          <h2 className="text-lg font-bold text-site-fg">👀 当サイトで注目のジャンル</h2>
+          <p className="mt-1 text-sm text-site-muted">
             直近{days}日間の当サイト閲覧数から算出した、ユーザーが実際に見ているジャンルです。
           </p>
         </div>
@@ -43,13 +43,13 @@ export default function GenreSiteAttentionSection({
         {genres.map((genre) => (
           <li
             key={genre.genre_id}
-            className="rounded-lg border border-white/10 bg-neutral-900/50 p-4"
+            className="rounded-lg border border-site-border bg-site-surface/70 p-4"
           >
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <span className="text-sm font-bold text-sky-400">#{genre.sort}</span>
               <Link
                 href={`/${floor}/genre/${genre.genre_id}`}
-                className="font-medium text-neutral-100 hover:text-site-accent"
+                className="font-medium text-site-fg hover:text-site-accent"
               >
                 {genre.genres_name}
               </Link>
@@ -71,7 +71,7 @@ export default function GenreSiteAttentionSection({
                   className={isHorizontal ? "w-44 shrink-0 snap-start sm:w-52" : undefined}
                 >
                   <Link href={`/${floor}/${item.content_id}`} className="group block">
-                    <div className="overflow-hidden rounded-lg ring-1 ring-white/10">
+                    <div className="overflow-hidden rounded-lg ring-1 ring-site-border">
                       <AutoAspectImage
                         src={
                           item.image_large_url ||
@@ -82,7 +82,7 @@ export default function GenreSiteAttentionSection({
                         fit={imageFit}
                       />
                     </div>
-                    <p className="mt-1 line-clamp-2 text-xs text-neutral-400 group-hover:text-neutral-100">
+                    <p className="mt-1 line-clamp-2 text-xs text-site-muted group-hover:text-site-fg">
                       {item.title}
                     </p>
                   </Link>

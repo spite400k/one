@@ -29,9 +29,9 @@ function HighlightCard({
   return (
     <Link
       href={href}
-      className="group flex w-[10.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-white/10 bg-neutral-900/80 transition hover:-translate-y-0.5 hover:border-site-primary/30 hover:shadow-lg hover:shadow-black/40 sm:w-[11.5rem]"
+      className="group flex w-[10.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-site-border bg-site-surface/90 transition hover:-translate-y-0.5 hover:border-site-primary/30 hover:shadow-lg hover:shadow-black/40 sm:w-[11.5rem]"
     >
-      <div className="relative aspect-[2/3] w-full overflow-hidden bg-neutral-800">
+      <div className="relative aspect-[2/3] w-full overflow-hidden bg-site-hover">
         <Image
           src={src}
           alt={item.title}
@@ -40,13 +40,13 @@ function HighlightCard({
           sizes="184px"
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
-        <span className="absolute left-2 top-2 rounded-lg bg-neutral-950/80 px-2 py-0.5 text-xs font-bold tabular-nums text-neutral-100 ring-1 ring-white/20">
+        <span className="absolute left-2 top-2 rounded-lg bg-site-bg/80 px-2 py-0.5 text-xs font-bold tabular-nums text-site-fg ring-1 ring-site-border">
           {item.rank}位
         </span>
         <div className="absolute right-2 top-2">{badge}</div>
       </div>
       <div className="flex flex-1 flex-col p-2.5">
-        <p className="line-clamp-2 text-xs font-semibold leading-snug text-neutral-100 group-hover:text-site-accent">
+        <p className="line-clamp-2 text-xs font-semibold leading-snug text-site-fg group-hover:text-site-accent">
           {item.title}
         </p>
       </div>
@@ -78,15 +78,15 @@ function HighlightRow({
   return (
     <section
       aria-labelledby={id}
-      className={`rounded-2xl border border-white/10 p-4 sm:p-5 ${ringClass}`}
+      className={`rounded-2xl border border-site-border p-4 sm:p-5 ${ringClass}`}
     >
       <div className="mb-3 flex items-start gap-2">
         <span className="mt-0.5 text-site-accent">{icon}</span>
         <div>
-          <h2 id={id} className="text-base font-bold text-neutral-100 sm:text-lg">
+          <h2 id={id} className="text-base font-bold text-site-fg sm:text-lg">
             {title}
           </h2>
-          <p className="mt-0.5 text-xs text-neutral-400 sm:text-sm">{description}</p>
+          <p className="mt-0.5 text-xs text-site-muted sm:text-sm">{description}</p>
         </div>
       </div>
       <div className="overflow-x-auto no-scrollbar overscroll-x-contain scroll-px-4 snap-x">

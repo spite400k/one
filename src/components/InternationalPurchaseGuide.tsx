@@ -34,8 +34,8 @@ function StepList({
             {i + 1}
           </span>
           <div>
-            <p className="font-semibold text-neutral-100">{step.title}</p>
-            <p className="mt-1 text-sm text-neutral-300 leading-relaxed">{step.body}</p>
+            <p className="font-semibold text-site-fg">{step.title}</p>
+            <p className="mt-1 text-sm text-site-muted leading-relaxed">{step.body}</p>
           </div>
         </li>
       ))}
@@ -67,9 +67,9 @@ function SectionCard({
           <Icon size={22} />
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="text-xl font-bold text-neutral-100">{title}</h2>
+          <h2 className="text-xl font-bold text-site-fg">{title}</h2>
           {subtitle && (
-            <p className="mt-1 text-sm text-neutral-300 leading-relaxed">{subtitle}</p>
+            <p className="mt-1 text-sm text-site-muted leading-relaxed">{subtitle}</p>
           )}
         </div>
       </div>
@@ -80,12 +80,12 @@ function SectionCard({
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   return (
-    <details className="elev-2 group open:ring-white/20">
-      <summary className="cursor-pointer list-none px-4 py-3 font-medium text-neutral-100 flex items-center gap-2 [&::-webkit-details-marker]:hidden">
+    <details className="elev-2 group open:ring-site-border">
+      <summary className="cursor-pointer list-none px-4 py-3 font-medium text-site-fg flex items-center gap-2 [&::-webkit-details-marker]:hidden">
         <HelpCircle size={16} className="text-sky-400 shrink-0" />
         {q}
       </summary>
-      <p className="px-4 pb-4 text-sm text-neutral-300 leading-relaxed border-t border-white/10 pt-3">
+      <p className="px-4 pb-4 text-sm text-site-muted leading-relaxed border-t border-site-border pt-3">
         {a}
       </p>
     </details>
@@ -104,7 +104,7 @@ function ExternalCta({
   const base =
     variant === "primary"
       ? "bg-sky-600 text-white hover:bg-sky-700"
-      : "border border-amber-500/40 bg-neutral-900 text-amber-300 hover:bg-amber-500/10";
+      : "border border-amber-500/40 bg-site-surface text-amber-300 hover:bg-amber-500/10";
 
   return (
     <a
@@ -124,15 +124,15 @@ export default function InternationalPurchaseGuide() {
   const playAsiaGift = buildPlayAsiaGiftCardUrl("general");
 
   return (
-    <article className="mx-auto max-w-3xl pb-16 text-neutral-200">
-      <header className="mb-8 overflow-hidden rounded-2xl border border-sky-500/30 bg-linear-to-br from-sky-500/10 via-neutral-900 to-amber-500/10 px-6 py-8 shadow-sm">
+    <article className="mx-auto max-w-3xl pb-16 text-site-fg">
+      <header className="mb-8 overflow-hidden rounded-2xl border border-sky-500/30 bg-linear-to-br from-sky-500/10 via-site-surface to-amber-500/10 px-6 py-8 shadow-sm">
         <p className="text-xs font-medium uppercase tracking-wide text-sky-300/90">
           海外用户 / 新手指南
         </p>
-        <h1 className="mt-2 text-2xl font-bold text-neutral-100 md:text-3xl">
+        <h1 className="mt-2 text-2xl font-bold text-site-fg md:text-3xl">
           ZenMarket 与 Play-Asia 使用教程
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-neutral-300 md:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-site-muted md:text-base">
           面向从未使用过日本代购、礼品卡平台的朋友。本站商品页仅提供 FANZA / DMM
           官方购买链接；下列内容是独立平台的一般使用说明（非联盟广告）。
         </p>
@@ -147,7 +147,7 @@ export default function InternationalPurchaseGuide() {
             <a
               key={href}
               href={href}
-              className="rounded-full border border-sky-500/30 bg-neutral-900 px-3 py-1 text-sky-300 hover:bg-sky-500/10"
+              className="rounded-full border border-sky-500/30 bg-site-surface px-3 py-1 text-sky-300 hover:bg-sky-500/10"
             >
               {label}
             </a>
@@ -165,19 +165,19 @@ export default function InternationalPurchaseGuide() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-sky-500/20 bg-sky-500/10 p-4">
               <p className="font-bold text-sky-300">ZenMarket（代购）</p>
-              <p className="mt-2 text-sm text-neutral-300 leading-relaxed">
+              <p className="mt-2 text-sm text-site-muted leading-relaxed">
                 日本老牌代购服务。代你在乐天、Mercari、Amazon Japan 等店铺下单，并寄送到你的海外地址。适合购买实体商品。
               </p>
             </div>
             <div className="rounded-xl border border-amber-500/20 bg-amber-500/10 p-4">
               <p className="font-bold text-amber-300">Play-Asia（游戏网店）</p>
-              <p className="mt-2 text-sm text-neutral-300 leading-relaxed">
+              <p className="mt-2 text-sm text-site-muted leading-relaxed">
                 亚洲知名游戏与数字商品网店。可搜索游戏、周边，也可购买日本区礼品卡 / 点卡，为 Nintendo eShop、PSN、Steam 等账号充值后再去官方商店消费。
               </p>
             </div>
           </div>
-          <p className="mt-4 rounded-lg border border-dashed border-white/10 bg-neutral-900 px-4 py-3 text-sm text-neutral-300">
-            <strong className="text-neutral-100">与本站的关系：</strong>
+          <p className="mt-4 rounded-lg border border-dashed border-site-border bg-site-surface px-4 py-3 text-sm text-site-muted">
+            <strong className="text-site-fg">与本站的关系：</strong>
             本站是资讯导航站，不处理付款与发货。商品详情的购买按钮仅跳转 FANZA / DMM
             官方。代购与点卡流程请自行在各平台官网操作。
           </p>
@@ -222,7 +222,7 @@ export default function InternationalPurchaseGuide() {
             <ExternalCta href={zenPortal} label="打开 ZenMarket 官网" />
             <Link
               href="/"
-              className="inline-flex items-center gap-1 rounded-xl border border-white/10 px-4 py-2.5 text-sm font-medium text-neutral-300 hover:bg-neutral-800"
+              className="inline-flex items-center gap-1 rounded-xl border border-site-border px-4 py-2.5 text-sm font-medium text-site-muted hover:bg-site-hover"
             >
               去本站挑选作品
             </Link>
@@ -236,7 +236,7 @@ export default function InternationalPurchaseGuide() {
           subtitle="作品搜索与日区点卡购买。"
           accent="amber"
         >
-          <h3 className="mb-3 text-sm font-bold text-neutral-100">A. 按作品名搜索（游戏、周边等）</h3>
+          <h3 className="mb-3 text-sm font-bold text-site-fg">A. 按作品名搜索（游戏、周边等）</h3>
           <StepList
             steps={[
               {
@@ -258,7 +258,7 @@ export default function InternationalPurchaseGuide() {
             ]}
           />
 
-          <h3 className="mb-3 mt-8 text-sm font-bold text-neutral-100">
+          <h3 className="mb-3 mt-8 text-sm font-bold text-site-fg">
             B. 购买日本区礼品卡 / 点卡（无法直接付日币时）
           </h3>
           <StepList
@@ -295,29 +295,29 @@ export default function InternationalPurchaseGuide() {
           icon={ShoppingCart}
           title="如何配合本站与两个平台？"
         >
-          <ul className="space-y-4 text-sm text-neutral-300">
-            <li className="flex gap-3 rounded-xl bg-neutral-800/60 p-4">
+          <ul className="space-y-4 text-sm text-site-muted">
+            <li className="flex gap-3 rounded-xl bg-site-hover/80 p-4">
               <Search className="shrink-0 text-sky-400" size={20} />
               <div>
-                <p className="font-semibold text-neutral-100">想买实体版 / 日亚同款</p>
+                <p className="font-semibold text-site-fg">想买实体版 / 日亚同款</p>
                 <p className="mt-1 leading-relaxed">
                   在本站确认作品信息 → 自行打开 ZenMarket 搜索 → 在结果中挑选最接近的商品 → 代购下单。
                 </p>
               </div>
             </li>
-            <li className="flex gap-3 rounded-xl bg-neutral-800/60 p-4">
+            <li className="flex gap-3 rounded-xl bg-site-hover/80 p-4">
               <CreditCard className="shrink-0 text-amber-400" size={20} />
               <div>
-                <p className="font-semibold text-neutral-100">想在 DMM 买数字内容但没有日卡</p>
+                <p className="font-semibold text-site-fg">想在 DMM 买数字内容但没有日卡</p>
                 <p className="mt-1 leading-relaxed">
                   先用 Play-Asia 购买日区点卡并充值到对应账号 → 再前往 DMM 官方站用余额购买（本站「前往 DMM」按钮可跳转）。
                 </p>
               </div>
             </li>
-            <li className="flex gap-3 rounded-xl bg-neutral-800/60 p-4">
-              <UserPlus className="shrink-0 text-neutral-400" size={20} />
+            <li className="flex gap-3 rounded-xl bg-site-hover/80 p-4">
+              <UserPlus className="shrink-0 text-site-muted" size={20} />
               <div>
-                <p className="font-semibold text-neutral-100">第一次使用</p>
+                <p className="font-semibold text-site-fg">第一次使用</p>
                 <p className="mt-1 leading-relaxed">
                   建议两个平台都先注册，从小额商品或低面额点卡试单，熟悉运费、税费与到账时间后再买高价商品。
                 </p>
@@ -328,9 +328,9 @@ export default function InternationalPurchaseGuide() {
 
         <section
           id="faq"
-          className="scroll-mt-28 rounded-2xl border border-white/10 bg-neutral-900 p-6 shadow-sm"
+          className="scroll-mt-28 rounded-2xl border border-site-border bg-site-surface p-6 shadow-sm"
         >
-          <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-neutral-100">
+          <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-site-fg">
             <HelpCircle className="text-sky-400" size={22} />
             常见问题
           </h2>

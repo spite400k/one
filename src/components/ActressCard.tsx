@@ -20,7 +20,7 @@ export default function ItemCard({
   return (
     <Link
       href={`/${type}/${item.actress_id}`}
-      className="group flex flex-col items-center rounded-xl p-2.5 ring-1 ring-white/10 transition hover:bg-white/5 hover:ring-site-primary/40 sm:p-3"
+      className="group flex flex-col items-center rounded-xl p-2.5 ring-1 ring-site-border transition hover:bg-white/5 hover:ring-site-primary/40 sm:p-3"
     >
       <div className="relative h-14 w-11 shrink-0 overflow-hidden rounded-lg ring-1 ring-white/15 transition group-hover:ring-site-primary/30">
         <Image
@@ -36,7 +36,7 @@ export default function ItemCard({
         />
       </div>
 
-      <h3 className="mt-2 line-clamp-2 w-full text-center text-xs font-semibold text-neutral-100 group-hover:text-site-accent sm:text-sm">
+      <h3 className="mt-2 line-clamp-2 w-full text-center text-xs font-semibold text-site-fg group-hover:text-site-accent sm:text-sm">
         {item.name}
       </h3>
       {item.name_kana && (

@@ -20,7 +20,7 @@ export default function Error({
         ジャンル情報の取得に失敗しました
       </h1>
 
-      <p className="text-neutral-300 mb-6">
+      <p className="text-site-muted mb-6">
         一時的なエラーが発生している可能性があります。
         しばらく時間をおいて再度お試しください。
       </p>
@@ -35,7 +35,7 @@ export default function Error({
 
         <Link
           href="/"
-          className="px-6 py-2 rounded border border-white/10 hover:bg-neutral-800"
+          className="px-6 py-2 rounded border border-site-border hover:bg-site-hover"
         >
           トップへ戻る
         </Link>

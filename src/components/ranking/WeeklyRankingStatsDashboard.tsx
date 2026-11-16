@@ -14,12 +14,12 @@ function StatCard({
   sub?: string;
 }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-neutral-900/80 px-4 py-3">
+    <div className="rounded-xl border border-site-border bg-site-surface/90 px-4 py-3">
       <p className="text-[11px] font-medium uppercase tracking-wide text-neutral-500">
         {label}
       </p>
-      <p className="mt-1 text-xl font-bold tabular-nums text-neutral-100">{value}</p>
-      {sub ? <p className="mt-1 line-clamp-2 text-xs text-neutral-400">{sub}</p> : null}
+      <p className="mt-1 text-xl font-bold tabular-nums text-site-fg">{value}</p>
+      {sub ? <p className="mt-1 line-clamp-2 text-xs text-site-muted">{sub}</p> : null}
     </div>
   );
 }
@@ -37,9 +37,9 @@ export default function WeeklyRankingStatsDashboard({ stats }: Props) {
   return (
     <section
       aria-labelledby="weekly-stats-heading"
-      className="mb-10 rounded-2xl border border-white/10 bg-linear-to-br from-neutral-900 via-neutral-950 to-neutral-900 p-4 ring-1 ring-white/5 sm:p-5"
+      className="mb-10 rounded-2xl border border-site-border bg-linear-to-br from-site-surface via-site-bg to-site-surface p-4 ring-1 ring-site-border sm:p-5"
     >
-      <h2 id="weekly-stats-heading" className="mb-4 text-lg font-bold text-neutral-100">
+      <h2 id="weekly-stats-heading" className="mb-4 text-lg font-bold text-site-fg">
         今週の数字で見る
       </h2>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

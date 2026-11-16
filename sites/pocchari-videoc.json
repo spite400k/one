@@ -15,9 +15,10 @@
   "theme": {
     "primary": "#84cc16",
     "primaryHover": "#65a30d",
-    "accent": "#bef264",
-    "background": "#1a2410",
-    "surface": "#2a3518"
+    "accent": "#65a30d",
+    "background": "#f2f7e8",
+    "surface": "#ffffff",
+    "appearance": "light"
   },
   "dmm": {
     "gridType": "digital_videoc",
@@ -26,12 +27,19 @@
     "homeIsListing": true
   },
   "filters": {
-    "defaultGenreNames": ["ぽっちゃり"],
+    "defaultGenreNames": [
+      "ぽっちゃり"
+    ],
     "lockGenreFilter": true,
-    "sidebar": ["makers", "series"]
+    "sidebar": [
+      "makers",
+      "series"
+    ]
   },
   "features": {
-    "floors": ["digital_videoc"],
+    "floors": [
+      "digital_videoc"
+    ],
     "showActressHub": false,
     "showMultiFloorHome": false,
     "showGenreIndex": false

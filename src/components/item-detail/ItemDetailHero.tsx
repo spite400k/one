@@ -38,7 +38,7 @@ export default function ItemDetailHero({ initialWeeklyRank = null }: Props) {
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-10">
         <div id="item-hero-media" className="min-w-0">
           {item.sample_movie_url ? (
-            <div className="relative w-full overflow-hidden rounded-2xl bg-black shadow-xl ring-1 ring-white/10">
+            <div className="relative w-full overflow-hidden rounded-2xl bg-black shadow-xl ring-1 ring-site-border">
               <iframe
                 src={item.sample_movie_url}
                 title={item.title}
@@ -53,7 +53,7 @@ export default function ItemDetailHero({ initialWeeklyRank = null }: Props) {
               />
             </div>
           ) : item.tachiyomi_affiliate_url ? (
-            <div className="overflow-hidden rounded-2xl shadow-xl ring-1 ring-white/10">
+            <div className="overflow-hidden rounded-2xl shadow-xl ring-1 ring-site-border">
               <div className="relative mx-auto w-fit max-w-full">
                 <Image
                   src={item.image_large_url || getBrandPlaceholderPath()}
@@ -62,7 +62,7 @@ export default function ItemDetailHero({ initialWeeklyRank = null }: Props) {
                   height={480}
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="h-auto max-h-[min(70vh,520px)] w-full object-contain bg-neutral-800"
+                  className="h-auto max-h-[min(70vh,520px)] w-full object-contain bg-site-hover"
                   placeholder="blur"
                   blurDataURL={getBrandPlaceholderSmallPath()}
                 />
@@ -79,7 +79,7 @@ export default function ItemDetailHero({ initialWeeklyRank = null }: Props) {
                 </a>
               </div>
               {item.affiliate_url && (
-                <div className="border-t border-white/10 bg-neutral-900 px-4 py-3">
+                <div className="border-t border-site-border bg-site-surface px-4 py-3">
                   <FanzaButton
                     url={item.affiliate_url}
                     title={item.title}
@@ -90,7 +90,7 @@ export default function ItemDetailHero({ initialWeeklyRank = null }: Props) {
               )}
             </div>
           ) : (
-            <div className="overflow-hidden rounded-2xl bg-neutral-900 shadow-xl ring-1 ring-white/10">
+            <div className="overflow-hidden rounded-2xl bg-site-surface shadow-xl ring-1 ring-site-border">
               <Image
                 src={item.image_large_url || getBrandPlaceholderPath()}
                 alt={item.title}

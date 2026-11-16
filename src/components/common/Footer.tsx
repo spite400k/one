@@ -44,20 +44,20 @@ export default function Footer() {
     setMenuOpen(menuOpen === menu ? "none" : menu);
   };
 
-  const menuBg = "bg-neutral-800/60"; // 薄めの背景色
+  const menuBg = "bg-site-hover/80";
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname?.startsWith(href);
 
   const navItemClass = (active: boolean) =>
     `flex flex-col items-center flex-1 text-xs transition-colors ${
-      active ? "text-site-accent font-semibold" : "text-neutral-400 hover:text-site-accent"
+      active ? "text-site-accent font-semibold" : "text-site-muted hover:text-site-accent"
     }`;
 
   return (
     <>
       {/* モバイル固定ボトムバー（セーフエリア対応） */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-site-bg/95 backdrop-blur border-t border-white/10 md:hidden flex justify-around pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] z-50">
+      <nav className="fixed bottom-0 left-0 right-0 bg-site-bg/95 backdrop-blur border-t border-site-border md:hidden flex justify-around pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] z-50">
         <Link href="/" className={navItemClass(isActive("/"))}>
           <Home size={22} />
           <span>ホーム</span>
@@ -128,13 +128,13 @@ export default function Footer() {
 
       {/* サブメニュー モーダル */}
       <div
-        className={`fixed left-2 right-2 bottom-14 bg-site-surface text-neutral-200 z-50 shadow-2xl shadow-black/60 rounded-xl max-h-1/2 overflow-y-auto transform transition-transform duration-300 border border-white/10
+        className={`fixed left-2 right-2 bottom-14 bg-site-surface text-site-fg z-50 shadow-2xl shadow-black/60 rounded-xl max-h-1/2 overflow-y-auto transform transition-transform duration-300 border border-site-border
           ${menuOpen === "none" ? "translate-y-full opacity-0" : "translate-y-0 opacity-100"}
         `}
       >
         {menuOpen === "ranking" && (
           <div className="flex flex-col gap-2 p-4">
-            <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">ランキング</h4>
+            <h4 className="font-semibold text-site-muted mb-2 border-b border-site-border pb-1">ランキング</h4>
             <Link
               href="/ranking"
               className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
@@ -164,7 +164,7 @@ export default function Footer() {
 
         {menuOpen === "genre" && (
           <div className="flex flex-col gap-2 p-4">
-            <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">ジャンル別
+            <h4 className="font-semibold text-site-muted mb-2 border-b border-site-border pb-1">ジャンル別
             </h4>
             {enabledFloors.map((key) => (
               <Link
@@ -184,7 +184,7 @@ export default function Footer() {
           <div className="flex flex-col gap-2 p-4">
             {enabledVideoFloors.length > 0 && (
               <>
-                <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">動画カテゴリ</h4>
+                <h4 className="font-semibold text-site-muted mb-2 border-b border-site-border pb-1">動画カテゴリ</h4>
                 {enabledVideoFloors.map((key) => (
                   <Link
                     key={key}
@@ -200,7 +200,7 @@ export default function Footer() {
             )}
             {enabledComicFloors.length > 0 && (
               <>
-                <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">コミックカテゴリ</h4>
+                <h4 className="font-semibold text-site-muted mb-2 border-b border-site-border pb-1">コミックカテゴリ</h4>
                 {enabledComicFloors.map((key) => (
                   <Link
                     key={key}
@@ -216,7 +216,7 @@ export default function Footer() {
             )}
             {showActress && (
               <>
-                <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">女優カテゴリ</h4>
+                <h4 className="font-semibold text-site-muted mb-2 border-b border-site-border pb-1">女優カテゴリ</h4>
                 <Link
                   href="/actress"
                   className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
@@ -231,7 +231,7 @@ export default function Footer() {
         )}
         {menuOpen === "other" && (
           <div className="flex flex-col gap-2 p-4">
-            <h4 className="font-semibold text-neutral-300 mb-2 border-b border-white/10 pb-1">その他</h4>
+            <h4 className="font-semibold text-site-muted mb-2 border-b border-site-border pb-1">その他</h4>
             <Link href="/campaigns" className={`hover:underline hover:text-site-accent py-1 px-2 rounded ${menuBg}`} onClick={() => setMenuOpen("none")}>
               キャンペーン一覧
             </Link>

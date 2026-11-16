@@ -136,10 +136,10 @@ export default async function ActressDetailPage({ params }: Props) {
 
       <section id="works" className="mb-10 scroll-mt-24 space-y-4">
         <div>
-          <h2 className="text-2xl font-bold text-neutral-100 md:text-3xl">
+          <h2 className="text-2xl font-bold text-site-fg md:text-3xl">
             {actress.name}のAV出演動画・作品一覧
           </h2>
-          <p className="mt-1 text-sm text-neutral-400">
+          <p className="mt-1 text-sm text-site-muted">
             {actress.name}のAV出演作品を{works.length > 0 ? `${works.length}件` : ""}掲載しています。
             {featuredWorks.length > 0 && " 代表作以外の作品も以下で確認できます。"}
           </p>
@@ -147,7 +147,7 @@ export default async function ActressDetailPage({ params }: Props) {
         {remainingWorks.length > 0 ? (
           <ActressWorksGrid works={remainingWorks} actressName={actress.name} />
         ) : featuredWorks.length > 0 ? (
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-site-muted">
             代表作以外の掲載作品はありません。
           </p>
         ) : (
@@ -171,7 +171,7 @@ export default async function ActressDetailPage({ params }: Props) {
                 href={actress.listURL.monthly}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-semibold text-neutral-100 transition hover:bg-white/10"
+                className="rounded-lg border border-site-border bg-white/5 px-4 py-2.5 text-sm font-semibold text-site-fg transition hover:bg-white/10"
               >
                 月額見放題で見る
               </a>
@@ -181,7 +181,7 @@ export default async function ActressDetailPage({ params }: Props) {
                 href={actress.listURL.mono}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-semibold text-neutral-100 transition hover:bg-white/10"
+                className="rounded-lg border border-site-border bg-white/5 px-4 py-2.5 text-sm font-semibold text-site-fg transition hover:bg-white/10"
               >
                 DVDを探す
               </a>
@@ -192,8 +192,8 @@ export default async function ActressDetailPage({ params }: Props) {
 
       <ActressFaqSection faq={faq} actressName={actress.name} />
 
-      <nav className="elev-1 mt-8 p-5 text-sm text-neutral-300">
-        <p className="mb-2 font-semibold text-neutral-100">関連ページ</p>
+      <nav className="elev-1 mt-8 p-5 text-sm text-site-muted">
+        <p className="mb-2 font-semibold text-site-fg">関連ページ</p>
         <ul className="flex flex-wrap gap-x-4 gap-y-2">
           <li>
             <Link href="/actress" className="text-site-accent hover:text-site-accent">

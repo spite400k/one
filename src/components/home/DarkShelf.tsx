@@ -37,7 +37,7 @@ export default function DarkShelf({ title, emoji, moreHref, items }: Props) {
               href={item.href}
               className="w-32 shrink-0 snap-start transition active:scale-[0.97]"
             >
-              <div className="relative overflow-hidden rounded-lg ring-1 ring-white/10">
+              <div className="relative overflow-hidden rounded-lg ring-1 ring-site-border">
                 <Image
                   src={item.image ?? getBrandPlaceholderPath()}
                   alt={item.title}
@@ -53,7 +53,7 @@ export default function DarkShelf({ title, emoji, moreHref, items }: Props) {
                   </span>
                 )}
               </div>
-              <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-neutral-300">
+              <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-site-muted">
                 {item.title}
               </p>
               {item.price != null && (

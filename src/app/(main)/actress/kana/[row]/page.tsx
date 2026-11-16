@@ -88,10 +88,10 @@ export default async function ActressKanaPage({ params }: Props) {
         <Breadcrumb items={breadcrumbs} />
 
         <header className="mb-6">
-          <h1 className="text-2xl font-bold text-neutral-100 sm:text-3xl">
+          <h1 className="text-2xl font-bold text-site-fg sm:text-3xl">
             女優一覧（{label}行）
           </h1>
-          <p className="mt-2 text-sm text-neutral-400">
+          <p className="mt-2 text-sm text-site-muted">
             {label}行の女優・モデルを一覧しています（{actresses.length}名）。
             他の行は
             <Link href="/actress" className="text-site-accent underline hover:text-site-accent">

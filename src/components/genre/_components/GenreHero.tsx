@@ -18,8 +18,8 @@ export default function GenreHero({ categoryLabel, week, source }: Props) {
 
   return (
     <section className="elev-1 mb-6 p-5">
-      <h1 className="text-2xl font-bold text-neutral-100">{h1}</h1>
-      <p className="mt-2 text-sm text-neutral-400">{description}</p>
+      <h1 className="text-2xl font-bold text-site-fg">{h1}</h1>
+      <p className="mt-2 text-sm text-site-muted">{description}</p>
       {isWeekly && (
         <p className="mt-1 text-xs text-neutral-500">
           更新: {formatGenreWeekLabel(week.year, week.week)} ·

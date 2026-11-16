@@ -218,7 +218,7 @@ export default function NewListClient({ initialArticles }: Props) {
     <div className="p-4">
       {showCategoryFilter && (
         <>
-          <h3 className="font-semibold mb-2 text-neutral-100">📂 カテゴリ</h3>
+          <h3 className="font-semibold mb-2 text-site-fg">📂 カテゴリ</h3>
           <ul className="space-y-1">
             {categoryOptions.map((cat) => (
               <li
@@ -231,7 +231,7 @@ export default function NewListClient({ initialArticles }: Props) {
                 className={`cursor-pointer rounded-md px-3 py-2 text-sm transition ${
                   selectedCategory === cat.key
                     ? "bg-site-primary/15 font-semibold text-site-accent ring-1 ring-site-primary/30"
-                    : "text-neutral-300 hover:bg-neutral-800 hover:text-site-accent"
+                    : "text-site-muted hover:bg-site-hover hover:text-site-accent"
                 }`}
               >
                 {cat.label}
@@ -242,7 +242,7 @@ export default function NewListClient({ initialArticles }: Props) {
       )}
 
       <h3
-        className={`font-semibold mb-2 text-neutral-100 ${showCategoryFilter ? "mt-5" : ""}`}
+        className={`font-semibold mb-2 text-site-fg ${showCategoryFilter ? "mt-5" : ""}`}
       >
         📅 投稿数一覧
       </h3>
@@ -250,20 +250,20 @@ export default function NewListClient({ initialArticles }: Props) {
         <div key={month} className="mb-2">
           <button
             onClick={() => toggleMonth(month)}
-            className="flex w-full items-center rounded-md px-3 py-2 text-left text-sm text-neutral-300 transition hover:bg-neutral-800 hover:text-site-accent"
+            className="flex w-full items-center rounded-md px-3 py-2 text-left text-sm text-site-muted transition hover:bg-site-hover hover:text-site-accent"
           >
             {expandedMonths.includes(month) ? (
-              <ChevronDown className="mr-1 h-4 w-4 shrink-0 text-neutral-400" />
+              <ChevronDown className="mr-1 h-4 w-4 shrink-0 text-site-muted" />
             ) : (
-              <ChevronRight className="mr-1 h-4 w-4 shrink-0 text-neutral-400" />
+              <ChevronRight className="mr-1 h-4 w-4 shrink-0 text-site-muted" />
             )}
-            <span className="font-medium text-neutral-200">{month}</span>
-            <span className="ml-auto text-neutral-400">
+            <span className="font-medium text-site-fg">{month}</span>
+            <span className="ml-auto text-site-muted">
               {days.reduce((sum, d) => sum + d.count, 0)}
             </span>
           </button>
           {expandedMonths.includes(month) && (
-            <ul className="mt-1 space-y-0.5 border-l border-white/10 pl-4">
+            <ul className="mt-1 space-y-0.5 border-l border-site-border pl-4">
               {days.map((d) => {
                 const dateStr = d.date ?? d.period;
                 if (!dateStr || d.date === d.period) return null;
@@ -277,7 +277,7 @@ export default function NewListClient({ initialArticles }: Props) {
                     className={`flex cursor-pointer justify-between rounded-md px-3 py-1.5 text-sm transition ${
                       selectedPeriod === dateStr
                         ? "bg-site-primary/15 font-semibold text-site-accent ring-1 ring-site-primary/30"
-                        : "text-neutral-400 hover:bg-neutral-800 hover:text-site-accent"
+                        : "text-site-muted hover:bg-site-hover hover:text-site-accent"
                     }`}
                   >
                     <span>{formatToMonthDay(d)}</span>
@@ -300,7 +300,7 @@ export default function NewListClient({ initialArticles }: Props) {
       */}
       <aside
         data-testid="new-sidebar-desktop"
-        className="filter-sidebar-desktop sticky top-24 order-2 hidden w-64 shrink-0 self-start overflow-y-auto rounded-xl border border-white/10 bg-site-surface text-neutral-200 md:block"
+        className="filter-sidebar-desktop sticky top-24 order-2 hidden w-64 shrink-0 self-start overflow-y-auto rounded-xl border border-site-border bg-site-surface text-site-fg md:block"
         style={{ maxHeight: "calc(100vh - 8rem)", top: "6rem" }}
       >
         {renderSidebarBody(false)}
@@ -308,7 +308,7 @@ export default function NewListClient({ initialArticles }: Props) {
 
       <div className="order-1 min-w-0 flex-1 space-y-4">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-neutral-100">
+          <h2 className="text-xl font-bold text-site-fg">
             🆕 新着記事一覧{filterLabel}
           </h2>
 
@@ -318,7 +318,7 @@ export default function NewListClient({ initialArticles }: Props) {
                 setSelectedPeriod(null);
                 setSelectedCategory(null);
               }}
-              className="flex items-center text-sm text-neutral-300 hover:text-sky-400"
+              className="flex items-center text-sm text-site-muted hover:text-sky-400"
             >
               <XCircle className="mr-1 h-4 w-4" /> フィルタ解除
             </button>
@@ -341,19 +341,19 @@ export default function NewListClient({ initialArticles }: Props) {
                 href={getDetailPath(article.floor, article.content_id)}
                 className="block transition hover:opacity-90"
               >
-                <h3 className="text-xl font-semibold text-neutral-100 hover:text-site-accent">
+                <h3 className="text-xl font-semibold text-site-fg hover:text-site-accent">
                   {article.title}
                 </h3>
               </Link>
-              <p className="text-sm text-neutral-400">
+              <p className="text-sm text-site-muted">
                 {new Date(article.created_at).toLocaleDateString()}
               </p>
-              <p className="line-clamp-3 text-neutral-300">{article.auto_comment}</p>
+              <p className="line-clamp-3 text-site-muted">{article.auto_comment}</p>
             </div>
 
             {article.sample_movie_url &&
               (article.floor === "videoa" || article.floor === "videoc") && (
-                <div className="relative mx-4 mt-3 w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-md border border-white/10">
+                <div className="relative mx-4 mt-3 w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-md border border-site-border">
                   <div className="relative aspect-video w-full overflow-hidden">
                     <iframe
                       src={article.sample_movie_url}
@@ -416,7 +416,7 @@ export default function NewListClient({ initialArticles }: Props) {
 
         <div ref={loaderRef} className="flex h-16 items-center justify-center">
           {loading ? (
-            <p className="text-neutral-400">読み込み中...</p>
+            <p className="text-site-muted">読み込み中...</p>
           ) : !hasMore ? (
             <p className="text-neutral-500">すべての記事を表示しました。</p>
           ) : null}
@@ -433,14 +433,14 @@ export default function NewListClient({ initialArticles }: Props) {
       )}
       <aside
         data-testid="new-sidebar-mobile"
-        className={`fixed top-0 left-0 z-50 h-full w-64 overflow-y-auto border-r border-white/10 bg-site-surface text-neutral-200 shadow-lg shadow-black/40 transition-transform duration-300 md:hidden ${
+        className={`fixed top-0 left-0 z-50 h-full w-64 overflow-y-auto border-r border-site-border bg-site-surface text-site-fg shadow-lg shadow-black/40 transition-transform duration-300 md:hidden ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="flex justify-end p-2">
           <button
             onClick={() => setSidebarOpen(false)}
-            className="rounded-md p-2 text-neutral-300 hover:bg-neutral-800 hover:text-neutral-100"
+            className="rounded-md p-2 text-site-muted hover:bg-site-hover hover:text-site-fg"
             aria-label="サイドバーを閉じる"
           >
             <XCircle className="h-6 w-6" />

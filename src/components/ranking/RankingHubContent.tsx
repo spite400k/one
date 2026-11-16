@@ -30,8 +30,8 @@ function ChampionCard({ entry }: { entry: RankingHubChampion }) {
       href={entry.datedWeeklyHref}
       className="group w-[11rem] shrink-0 snap-start sm:w-[12rem]"
     >
-      <div className="overflow-hidden rounded-xl border border-white/10 bg-neutral-900 shadow-lg ring-1 ring-white/5 transition group-hover:-translate-y-0.5 group-hover:border-amber-500/30">
-        <div className="relative aspect-[2/3] bg-neutral-800">
+      <div className="overflow-hidden rounded-xl border border-site-border bg-site-surface shadow-lg ring-1 ring-site-border transition group-hover:-translate-y-0.5 group-hover:border-amber-500/30">
+        <div className="relative aspect-[2/3] bg-site-hover">
           <Image
             src={src}
             alt={item?.title ?? entry.title}
@@ -44,14 +44,14 @@ function ChampionCard({ entry }: { entry: RankingHubChampion }) {
             {entry.icon} 1位
           </span>
           {entry.weekLabel && (
-            <span className="absolute right-2 top-2 rounded bg-neutral-950/80 px-1.5 py-0.5 text-[10px] text-neutral-200">
+            <span className="absolute right-2 top-2 rounded bg-site-bg/80 px-1.5 py-0.5 text-[10px] text-site-fg">
               {entry.weekLabel}
             </span>
           )}
         </div>
         <div className="p-2.5">
           <p className="text-xs font-semibold text-site-accent">{entry.title}</p>
-          <p className="mt-1 line-clamp-2 text-xs leading-snug text-neutral-200 group-hover:text-site-accent">
+          <p className="mt-1 line-clamp-2 text-xs leading-snug text-site-fg group-hover:text-site-accent">
             {item?.title ?? "集計中"}
           </p>
         </div>
@@ -68,15 +68,15 @@ function HubFloorStatCard({ stat }: { stat: RankingHubFloorStat }) {
   return (
     <Link
       href={stat.weeklyHref}
-      className="rounded-xl border border-white/10 bg-neutral-900/80 px-4 py-3 transition hover:border-sky-500/40 hover:bg-neutral-800"
+      className="rounded-xl border border-site-border bg-site-surface/90 px-4 py-3 transition hover:border-sky-500/40 hover:bg-site-hover"
     >
-      <p className="text-sm font-semibold text-neutral-100">
+      <p className="text-sm font-semibold text-site-fg">
         {stat.icon} {stat.title}
       </p>
       {stat.weekLabel ? (
         <p className="mt-0.5 text-[11px] text-neutral-500">{stat.weekLabel}</p>
       ) : null}
-      <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-neutral-300">
+      <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-site-muted">
         {stat.newEntryCount > 0 ? (
           <span className="rounded-full bg-site-primary/15 px-2 py-0.5 text-site-accent">
             初登場 {stat.newEntryCount}
@@ -101,10 +101,10 @@ function HubHighlightCard({ item }: { item: RankingHubHighlight }) {
   return (
     <Link
       href={item.detailHref}
-      className="block min-w-[14rem] shrink-0 snap-start rounded-xl border border-white/10 bg-neutral-900 px-3 py-3 transition hover:border-site-primary/30"
+      className="block min-w-[14rem] shrink-0 snap-start rounded-xl border border-site-border bg-site-surface px-3 py-3 transition hover:border-site-primary/30"
     >
       <div className="mb-1 flex items-center gap-2 text-[11px]">
-        <span className="font-semibold text-neutral-300">
+        <span className="font-semibold text-site-muted">
           {item.icon} {item.floorTitle}
         </span>
         {item.kind === "rising" ? (
@@ -119,7 +119,7 @@ function HubHighlightCard({ item }: { item: RankingHubHighlight }) {
           </span>
         )}
       </div>
-      <p className="line-clamp-2 text-sm font-medium text-neutral-100">{item.title}</p>
+      <p className="line-clamp-2 text-sm font-medium text-site-fg">{item.title}</p>
       <p className="mt-1 text-[11px] text-neutral-500">{item.rank}位</p>
     </Link>
   );
@@ -150,7 +150,7 @@ export default function RankingHubContent({
       desc: genreLabel
         ? `${genreLabel}作品の直近7日間アクセス`
         : "直近7日間のサイト内アクセス数",
-      accent: "from-sky-600/20 to-neutral-900",
+      accent: "from-sky-600/20 to-site-surface",
     },
     {
       href: "/ranking/likes",
@@ -158,7 +158,7 @@ export default function RankingHubContent({
       desc: genreLabel
         ? `${genreLabel}作品の直近7日間いいね`
         : "直近7日間のユーザーいいね",
-      accent: "from-site-primary/20 to-neutral-900",
+      accent: "from-site-primary/20 to-site-surface",
     },
     {
       href: weeklyHref,
@@ -166,7 +166,7 @@ export default function RankingHubContent({
       desc: genreLabel
         ? `${genreLabel}の先週比・初登場付き週次チャート`
         : "先週比・初登場付き週次チャート",
-      accent: "from-amber-600/20 to-neutral-900",
+      accent: "from-amber-600/20 to-site-surface",
     },
   ] as const;
 
@@ -197,22 +197,22 @@ export default function RankingHubContent({
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <h1 className="mb-2 text-2xl font-bold text-neutral-100">ランキング</h1>
-      <p className="mb-8 text-sm text-neutral-400 sm:text-base">{intro}</p>
+      <h1 className="mb-2 text-2xl font-bold text-site-fg">ランキング</h1>
+      <p className="mb-8 text-sm text-site-muted sm:text-base">{intro}</p>
 
       {champions.length > 0 && (
         <section
           aria-labelledby="hub-champions-heading"
-          className="mb-12 rounded-3xl border border-amber-500/20 bg-linear-to-b from-amber-950/25 to-neutral-950 p-4 sm:p-6"
+          className="mb-12 rounded-3xl border border-amber-500/20 bg-linear-to-b from-amber-950/25 to-site-bg p-4 sm:p-6"
         >
           <h2
             id="hub-champions-heading"
-            className="mb-1 flex items-center gap-2 text-lg font-bold text-neutral-100"
+            className="mb-1 flex items-center gap-2 text-lg font-bold text-site-fg"
           >
             <Crown size={20} className="text-amber-400" aria-hidden />
             {championsHeading}
           </h2>
-          <p className="mb-4 text-sm text-neutral-400">{championsLead}</p>
+          <p className="mb-4 text-sm text-site-muted">{championsLead}</p>
           <div className="overflow-x-auto no-scrollbar overscroll-x-contain snap-x">
             <div className="flex gap-3 pb-1">
               {champions.map((entry) => (
@@ -225,7 +225,7 @@ export default function RankingHubContent({
 
       {visibleStats.length > 0 && (
         <section aria-labelledby="hub-stats-heading" className="mb-12">
-          <h2 id="hub-stats-heading" className="mb-4 text-lg font-bold text-neutral-100">
+          <h2 id="hub-stats-heading" className="mb-4 text-lg font-bold text-site-fg">
             {statsHeading}
           </h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -238,7 +238,7 @@ export default function RankingHubContent({
 
       {(risingHighlights.length > 0 || newHighlights.length > 0) && (
         <section aria-labelledby="hub-highlights-heading" className="mb-12">
-          <h2 id="hub-highlights-heading" className="mb-4 text-lg font-bold text-neutral-100">
+          <h2 id="hub-highlights-heading" className="mb-4 text-lg font-bold text-site-fg">
             今週の注目
           </h2>
           {risingHighlights.length > 0 && (
@@ -275,7 +275,7 @@ export default function RankingHubContent({
       )}
 
       <section aria-labelledby="hub-types-heading" className="mb-12">
-        <h2 id="hub-types-heading" className="mb-4 text-lg font-bold text-neutral-100">
+        <h2 id="hub-types-heading" className="mb-4 text-lg font-bold text-site-fg">
           ランキングの種類
         </h2>
         <div className="grid gap-4 sm:grid-cols-3">
@@ -283,10 +283,10 @@ export default function RankingHubContent({
             <Link
               key={t.href}
               href={t.href}
-              className={`rounded-2xl border border-white/10 bg-linear-to-br ${t.accent} p-5 transition hover:-translate-y-0.5 hover:border-site-primary/30`}
+              className={`rounded-2xl border border-site-border bg-linear-to-br ${t.accent} p-5 transition hover:-translate-y-0.5 hover:border-site-primary/30`}
             >
-              <h3 className="font-bold text-neutral-100">{t.title}</h3>
-              <p className="mt-2 text-sm text-neutral-400">{t.desc}</p>
+              <h3 className="font-bold text-site-fg">{t.title}</h3>
+              <p className="mt-2 text-sm text-site-muted">{t.desc}</p>
               <span className="mt-3 inline-block text-sm font-medium text-site-accent">
                 見る →
               </span>
@@ -297,7 +297,7 @@ export default function RankingHubContent({
 
       {!singleFloor && displayFloors.length > 0 ? (
         <section aria-labelledby="hub-weekly-heading" className="mb-12">
-          <h2 id="hub-weekly-heading" className="mb-4 text-lg font-bold text-neutral-100">
+          <h2 id="hub-weekly-heading" className="mb-4 text-lg font-bold text-site-fg">
             フロア別 週間ランキング
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -305,10 +305,10 @@ export default function RankingHubContent({
               <Link
                 key={g.floor}
                 href={rankingWeeklyHref(g.floor)}
-                className="rounded-xl border border-white/10 bg-neutral-900 px-3 py-4 text-center transition hover:border-sky-500/40 hover:bg-neutral-800"
+                className="rounded-xl border border-site-border bg-site-surface px-3 py-4 text-center transition hover:border-sky-500/40 hover:bg-site-hover"
               >
                 <div className="text-2xl">{g.icon}</div>
-                <div className="mt-2 text-sm font-semibold text-neutral-100">{g.title}</div>
+                <div className="mt-2 text-sm font-semibold text-site-fg">{g.title}</div>
               </Link>
             ))}
           </div>
@@ -316,17 +316,17 @@ export default function RankingHubContent({
       ) : null}
 
       <section aria-labelledby="hub-access-likes-heading">
-        <h2 id="hub-access-likes-heading" className="mb-4 text-lg font-bold text-neutral-100">
+        <h2 id="hub-access-likes-heading" className="mb-4 text-lg font-bold text-site-fg">
           {singleFloor ? "7日間ランキング" : "7日間ランキング（フロア別）"}
         </h2>
         {singleFloor ? (
           <div className="grid gap-3 sm:grid-cols-2">
             <Link
               href="/ranking/access"
-              className="rounded-xl border border-white/10 bg-neutral-900 px-4 py-4 transition hover:border-sky-500/40 hover:bg-neutral-800"
+              className="rounded-xl border border-site-border bg-site-surface px-4 py-4 transition hover:border-sky-500/40 hover:bg-site-hover"
             >
               <p className="font-semibold text-sky-400">アクセス数</p>
-              <p className="mt-1 text-sm text-neutral-400">
+              <p className="mt-1 text-sm text-site-muted">
                 {genreLabel
                   ? `${genreLabel}作品の直近7日間アクセス`
                   : "直近7日間のアクセス"}
@@ -334,10 +334,10 @@ export default function RankingHubContent({
             </Link>
             <Link
               href="/ranking/likes"
-              className="rounded-xl border border-white/10 bg-neutral-900 px-4 py-4 transition hover:border-site-primary/40 hover:bg-neutral-800"
+              className="rounded-xl border border-site-border bg-site-surface px-4 py-4 transition hover:border-site-primary/40 hover:bg-site-hover"
             >
               <p className="font-semibold text-site-accent">いいね数</p>
-              <p className="mt-1 text-sm text-neutral-400">
+              <p className="mt-1 text-sm text-site-muted">
                 {genreLabel
                   ? `${genreLabel}作品の直近7日間いいね`
                   : "直近7日間のいいね"}
@@ -353,7 +353,7 @@ export default function RankingHubContent({
                   <li key={`a-${g.floor}`}>
                     <Link
                       href={rankingAccessHref(g.floor)}
-                      className="block rounded-lg border border-white/10 px-2 py-2 text-center text-xs text-neutral-300 hover:bg-neutral-800"
+                      className="block rounded-lg border border-site-border px-2 py-2 text-center text-xs text-site-muted hover:bg-site-hover"
                     >
                       {g.icon} {g.title}
                     </Link>
@@ -368,7 +368,7 @@ export default function RankingHubContent({
                   <li key={`l-${g.floor}`}>
                     <Link
                       href={rankingLikesHref(g.floor)}
-                      className="block rounded-lg border border-white/10 px-2 py-2 text-center text-xs text-neutral-300 hover:bg-neutral-800"
+                      className="block rounded-lg border border-site-border px-2 py-2 text-center text-xs text-site-muted hover:bg-site-hover"
                     >
                       {g.icon} {g.title}
                     </Link>

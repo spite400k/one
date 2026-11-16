@@ -118,10 +118,10 @@ export default function ManualCampaignsSection({
     <section className="elev-1 px-4 py-6 sm:px-6" aria-labelledby={headingId}>
       <div className="mb-6 flex flex-col items-center gap-2 sm:flex-row sm:justify-between sm:items-end">
         <div className="text-center sm:text-left">
-          <h2 id={headingId} className="text-xl font-bold text-neutral-100">
+          <h2 id={headingId} className="text-xl font-bold text-site-fg">
             開催中キャンペーン
           </h2>
-          <p className="mt-1 text-sm text-neutral-400">
+          <p className="mt-1 text-sm text-site-muted">
             FANZAで開催中のセール・特典情報
           </p>
         </div>

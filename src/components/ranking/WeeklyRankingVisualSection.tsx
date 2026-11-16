@@ -28,21 +28,21 @@ const PODIUM_TIER_STYLES: Record<
   }
 > = {
   gold: {
-    ring: "ring-2 ring-amber-400/90 ring-offset-2 ring-offset-neutral-950 shadow-amber-500/20 shadow-2xl",
+    ring: "ring-2 ring-amber-400/90 ring-offset-2 ring-offset-site-bg shadow-amber-500/20 shadow-2xl",
     badge: "bg-linear-to-r from-amber-500 to-orange-500 text-amber-950",
     rankBadge:
       "border-amber-100/90 bg-linear-to-br from-amber-300 via-amber-500 to-orange-600 ring-4 ring-white/90",
     label: "今週の王座",
   },
   silver: {
-    ring: "ring-2 ring-slate-300/70 ring-offset-2 ring-offset-neutral-950",
+    ring: "ring-2 ring-slate-300/70 ring-offset-2 ring-offset-site-bg",
     badge: "bg-linear-to-r from-slate-300 to-slate-400 text-slate-900",
     rankBadge:
       "border-slate-200/90 bg-linear-to-br from-slate-200 via-slate-400 to-slate-600 ring-[3px] ring-white/80",
     label: "2位",
   },
   bronze: {
-    ring: "ring-2 ring-orange-600/60 ring-offset-2 ring-offset-neutral-950",
+    ring: "ring-2 ring-orange-600/60 ring-offset-2 ring-offset-site-bg",
     badge: "bg-linear-to-r from-orange-700 to-amber-800 text-orange-100",
     rankBadge:
       "border-orange-200/80 bg-linear-to-br from-orange-400 via-orange-600 to-amber-800 ring-[3px] ring-white/70",
@@ -83,14 +83,14 @@ function RankMovement({ item }: { item: WeeklyRankingItem }) {
   }
   if (item.rank_diff < 0) {
     return (
-      <span className="inline-flex items-center gap-0.5 rounded-full bg-neutral-700/80 px-2.5 py-1 text-xs font-semibold text-neutral-300">
+      <span className="inline-flex items-center gap-0.5 rounded-full bg-neutral-700/80 px-2.5 py-1 text-xs font-semibold text-site-muted">
         <TrendingDown size={12} aria-hidden />
         {Math.abs(item.rank_diff)}
       </span>
     );
   }
   return (
-    <span className="rounded-full bg-neutral-800 px-2.5 py-1 text-xs text-neutral-500">
+    <span className="rounded-full bg-site-hover px-2.5 py-1 text-xs text-neutral-500">
       → 変動なし
     </span>
   );
@@ -132,13 +132,13 @@ function WeeklyRankCard({
   return (
     <article
       id={`rank-${item.rank}`}
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-md shadow-black/40 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/40 ${
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-site-border bg-site-surface shadow-md shadow-black/40 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/40 ${
         tierStyle?.ring ?? ""
       } ${isChampion ? "md:min-h-[32rem]" : ""}`}
     >
       <Link
         href={detailHref}
-        className={`relative block w-full shrink-0 overflow-hidden bg-neutral-800 ${aspectClass} ${
+        className={`relative block w-full shrink-0 overflow-hidden bg-site-hover ${aspectClass} ${
           isChampion ? "md:aspect-[4/5]" : ""
         }`}
       >
@@ -212,7 +212,7 @@ function WeeklyRankCard({
         )}
       </Link>
 
-      <div className="border-b border-white/10 bg-neutral-950/40 px-3 py-2">
+      <div className="border-b border-site-border bg-site-bg/40 px-3 py-2">
         <Link
           href={detailHref}
           className="inline-flex items-center gap-1 text-xs font-semibold text-site-accent hover:text-site-accent hover:underline"
@@ -224,14 +224,14 @@ function WeeklyRankCard({
 
       {thumbStrip.length > 0 && (
         <div
-          className={`flex gap-1 overflow-x-auto border-b border-white/10 bg-neutral-950/40 px-2 py-1.5 no-scrollbar ${
+          className={`flex gap-1 overflow-x-auto border-b border-site-border bg-site-bg/40 px-2 py-1.5 no-scrollbar ${
             isChampion ? "md:flex-wrap md:overflow-visible" : ""
           }`}
         >
           {thumbStrip.map((src, i) => (
             <div
               key={`${item.content_id}-s-${i}`}
-              className={`relative shrink-0 overflow-hidden rounded-md ring-1 ring-white/10 ${
+              className={`relative shrink-0 overflow-hidden rounded-md ring-1 ring-site-border ${
                 isChampion ? "h-12 w-12 sm:h-14 sm:w-14" : "h-11 w-11"
               }`}
             >
@@ -249,7 +249,7 @@ function WeeklyRankCard({
 
       <div className="flex flex-1 flex-col p-4 pt-3">
         <h2
-          className={`line-clamp-2 font-bold leading-snug text-neutral-100 ${
+          className={`line-clamp-2 font-bold leading-snug text-site-fg ${
             isChampion ? "text-lg sm:text-xl" : "text-base"
           }`}
         >
@@ -259,7 +259,7 @@ function WeeklyRankCard({
         </h2>
 
         {item.maker && (
-          <p className="mt-1 text-xs text-neutral-400">{item.maker}</p>
+          <p className="mt-1 text-xs text-site-muted">{item.maker}</p>
         )}
 
         {history && history.length >= 2 && (
@@ -286,7 +286,7 @@ function WeeklyRankCard({
                 }
               />
             ))}
-            <span className="ml-1 text-xs font-medium text-neutral-300">
+            <span className="ml-1 text-xs font-medium text-site-muted">
               {rating.toFixed(1)}
               {item.review_count != null ? (
                 <span className="text-neutral-500">（{item.review_count}件）</span>
@@ -328,7 +328,7 @@ function WeeklyRankCard({
           ) : null}
           <Link
             href={detailHref}
-            className="block w-full rounded-xl border border-white/10 bg-neutral-800 py-2.5 text-center text-xs font-semibold text-neutral-300 transition hover:bg-neutral-700"
+            className="block w-full rounded-xl border border-site-border bg-site-hover py-2.5 text-center text-xs font-semibold text-site-muted transition hover:bg-neutral-700"
           >
             このサイトで詳細・サンプル一覧
           </Link>
@@ -357,7 +357,7 @@ function WeeklyTop3Podium({
   return (
     <section
       aria-labelledby="weekly-top3-heading"
-      className="relative overflow-hidden rounded-3xl border border-amber-500/20 bg-linear-to-b from-amber-950/30 via-neutral-900/80 to-neutral-950 p-4 sm:p-6 md:p-8"
+      className="relative overflow-hidden rounded-3xl border border-amber-500/20 bg-linear-to-b from-amber-950/30 via-site-surface/80 to-site-bg p-4 sm:p-6 md:p-8"
     >
       <div
         aria-hidden
@@ -371,12 +371,12 @@ function WeeklyTop3Podium({
           </p>
           <h2
             id="weekly-top3-heading"
-            className="flex items-center gap-2 text-xl font-bold text-neutral-100 sm:text-2xl"
+            className="flex items-center gap-2 text-xl font-bold text-site-fg sm:text-2xl"
           >
             <Crown size={22} className="text-amber-400" aria-hidden />
             今週のトップ3
           </h2>
-          <p className="mt-1 text-sm text-neutral-400">
+          <p className="mt-1 text-sm text-site-muted">
             1位は今週イチ推し。2・3位とあわせて、まずはこの3作品からチェック
           </p>
         </div>
@@ -451,7 +451,7 @@ export default function WeeklyRankingVisualSection({
 }: Props) {
   if (!items.length) {
     return (
-      <p className="text-neutral-400">この週の掲載作品はありません。</p>
+      <p className="text-site-muted">この週の掲載作品はありません。</p>
     );
   }
 
@@ -477,7 +477,7 @@ export default function WeeklyRankingVisualSection({
         <section aria-labelledby="weekly-rest-heading">
           <h2
             id="weekly-rest-heading"
-            className="mb-5 text-lg font-bold text-neutral-100"
+            className="mb-5 text-lg font-bold text-site-fg"
           >
             4位以下の注目作
           </h2>

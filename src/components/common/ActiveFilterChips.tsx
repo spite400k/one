@@ -28,11 +28,11 @@ export default function ActiveFilterChips({
 
   return (
     <div
-      className="mb-4 rounded-xl border border-white/10 bg-neutral-900/70 p-3"
+      className="mb-4 rounded-xl border border-site-border bg-site-surface/80 p-3"
       data-testid="active-filter-chips"
     >
       <div className="mb-2 flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold tracking-wide text-neutral-400">
+        <p className="text-xs font-semibold tracking-wide text-site-muted">
           選択中の条件
         </p>
         {activeGroups.length > 0 && (
@@ -60,10 +60,10 @@ export default function ActiveFilterChips({
               <button
                 type="button"
                 onClick={() => group.onRemove(value)}
-                className="inline-flex items-center gap-1 rounded-full bg-neutral-800 px-2.5 py-1 text-xs text-neutral-200 ring-1 ring-white/10 transition hover:bg-neutral-700 hover:text-white"
+                className="inline-flex items-center gap-1 rounded-full bg-site-hover px-2.5 py-1 text-xs text-site-fg ring-1 ring-site-border transition hover:bg-neutral-300 hover:text-site-fg dark:hover:bg-neutral-700 dark:hover:text-white"
                 aria-label={`${group.label}「${value}」を解除`}
               >
-                <span className="text-neutral-500">{group.label}</span>
+                <span className="text-site-muted">{group.label}</span>
                 <span>{value}</span>
                 <span aria-hidden className="text-site-accent">
                   ×

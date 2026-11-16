@@ -18,13 +18,13 @@ export default function AffiliateClickDailyTable({ rows }: Props) {
 
   return (
     <div
-      className="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-neutral-900"
+      className="mt-4 overflow-x-auto rounded-xl border border-site-border bg-site-surface"
       data-testid="affiliate-click-daily-table"
     >
       <table className="min-w-full border-collapse text-left text-sm">
         <thead>
-          <tr className="border-b border-white/10 bg-neutral-950/80 text-xs text-neutral-400">
-            <th className="sticky left-0 z-10 bg-neutral-950 px-3 py-2.5 font-semibold whitespace-nowrap">
+          <tr className="border-b border-site-border bg-site-bg/80 text-xs text-site-muted">
+            <th className="sticky left-0 z-10 bg-site-bg px-3 py-2.5 font-semibold whitespace-nowrap">
               作品
             </th>
             {days.map((day) => (
@@ -49,11 +49,11 @@ export default function AffiliateClickDailyTable({ rows }: Props) {
             return (
               <tr
                 key={s.content_id}
-                className="border-b border-white/5 last:border-b-0 hover:bg-white/5"
+                className="border-b border-site-border last:border-b-0 hover:bg-white/5"
               >
                 <th
                   scope="row"
-                  className="sticky left-0 z-10 max-w-[14rem] truncate bg-neutral-900 px-3 py-2 font-medium text-neutral-100"
+                  className="sticky left-0 z-10 max-w-[14rem] truncate bg-site-surface px-3 py-2 font-medium text-site-fg"
                   title={s.title}
                 >
                   {s.title}
@@ -64,7 +64,7 @@ export default function AffiliateClickDailyTable({ rows }: Props) {
                     <td
                       key={`${s.content_id}-${point.day}`}
                       className={`px-2 py-2 text-center tabular-nums ${
-                        count > 0 ? "text-neutral-100" : "text-neutral-600"
+                        count > 0 ? "text-site-fg" : "text-neutral-600"
                       }`}
                     >
                       {count}

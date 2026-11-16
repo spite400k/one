@@ -68,7 +68,7 @@ export default async function NewPage() {
             <p className="mb-3 sm:text-base">
               画面左の投稿数カレンダーから期間を選ぶと、条件に合わせてリストを絞り込めます。各カードには作品タイトルや掲載日が表示され、詳細ではサンプル動画・サンプル画像、あらすじ、メーカーなどのメタ情報を読み比べたうえで、FANZA 公式サイトの無料サンプルや購入ページへ移動できます。
             </p>
-            <p className="text-neutral-400 sm:text-base">
+            <p className="text-site-muted sm:text-base">
               価格・割引・視聴可否は公式の最新表示が正となります。セールやキャンペーンは
               <Link href="/campaigns" className="text-site-accent underline hover:text-site-accent">
                 キャンペーン一覧

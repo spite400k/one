@@ -13,9 +13,9 @@ import AffiliateClickDailyTable from "./AffiliateClickDailyTable";
 const PLACEHOLDER = getBrandPlaceholderPath();
 
 const PODIUM_RING = [
-  "ring-2 ring-amber-400/90 ring-offset-2 ring-offset-neutral-950",
-  "ring-2 ring-slate-300/70 ring-offset-2 ring-offset-neutral-950",
-  "ring-2 ring-orange-600/60 ring-offset-2 ring-offset-neutral-950",
+  "ring-2 ring-amber-400/90 ring-offset-2 ring-offset-site-bg",
+  "ring-2 ring-slate-300/70 ring-offset-2 ring-offset-site-bg",
+  "ring-2 ring-orange-600/60 ring-offset-2 ring-offset-site-bg",
 ] as const;
 
 const PODIUM_BADGE = [
@@ -54,7 +54,7 @@ function RankDiffBadge({
         : `${changeRate}%`;
 
   return (
-    <span className="text-[10px] text-neutral-300">
+    <span className="text-[10px] text-site-muted">
       {[rankText, rateText].filter(Boolean).join(" / ")}
     </span>
   );
@@ -75,14 +75,14 @@ function RankingCard({
   return (
     <Link
       href={href}
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-md transition hover:-translate-y-0.5 hover:shadow-xl ${
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-site-border bg-site-surface shadow-md transition hover:-translate-y-0.5 hover:shadow-xl ${
         featured && podiumIndex >= 0 && podiumIndex < 3
           ? PODIUM_RING[podiumIndex]
           : ""
       }`}
     >
       <div
-        className={`relative overflow-hidden bg-neutral-800 ${
+        className={`relative overflow-hidden bg-site-hover ${
           featured ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[2/3]"
         }`}
       >
@@ -99,12 +99,12 @@ function RankingCard({
             className={`rounded-full px-2.5 py-1 text-xs font-bold text-white ${
               featured && podiumIndex >= 0 && podiumIndex < 3
                 ? PODIUM_BADGE[podiumIndex]
-                : "bg-neutral-800 ring-1 ring-white/20"
+                : "bg-site-hover ring-1 ring-site-border"
             }`}
           >
             {item.rank}位
           </span>
-          <span className="rounded-full bg-neutral-950/80 px-2 py-0.5 text-[10px] font-semibold text-neutral-200 ring-1 ring-white/10">
+          <span className="rounded-full bg-site-bg/80 px-2 py-0.5 text-[10px] font-semibold text-site-fg ring-1 ring-site-border">
             クリック: {item.count.toLocaleString()}
           </span>
         </div>
@@ -112,7 +112,7 @@ function RankingCard({
 
       <div className="flex flex-1 flex-col gap-1 p-3">
         <p
-          className={`line-clamp-2 font-semibold text-neutral-100 ${
+          className={`line-clamp-2 font-semibold text-site-fg ${
             featured ? "text-base" : "text-sm"
           }`}
         >
@@ -157,10 +157,10 @@ export default function AffiliateClickAdminView({
         <p className="text-xs font-semibold uppercase tracking-wide text-amber-400/90">
           Admin only
         </p>
-        <h1 className="mt-1 text-2xl font-bold text-neutral-100">
+        <h1 className="mt-1 text-2xl font-bold text-site-fg">
           アフィリエイトクリック数ランキング
         </h1>
-        <p className="mt-2 text-sm text-neutral-400">
+        <p className="mt-2 text-sm text-site-muted">
           直近{days}日間の CTA クリック（access_type: click / button_click）。
           ページ閲覧（display）は含みません。
         </p>
@@ -178,7 +178,7 @@ export default function AffiliateClickAdminView({
       </section>
 
       {items.length === 0 ? (
-        <p className="rounded-xl border border-white/10 bg-neutral-900 px-4 py-10 text-center text-sm text-neutral-400">
+        <p className="rounded-xl border border-site-border bg-site-surface px-4 py-10 text-center text-sm text-site-muted">
           クリックデータがありません
         </p>
       ) : (

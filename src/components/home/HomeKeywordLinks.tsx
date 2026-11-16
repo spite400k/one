@@ -14,7 +14,7 @@ export default function HomeKeywordLinks() {
   return (
     <nav
       aria-label="キーワードから探す"
-      className="mb-3 flex flex-wrap justify-center gap-x-3 gap-y-1 px-4 text-xs text-neutral-400"
+      className="mb-3 flex flex-wrap justify-center gap-x-3 gap-y-1 px-4 text-xs text-site-muted"
     >
       {LINKS.map((link, index) => (
         <Fragment key={link.href}>
@@ -25,7 +25,7 @@ export default function HomeKeywordLinks() {
           )}
           <Link
             href={link.href}
-            className="underline-offset-2 hover:text-neutral-200 hover:underline"
+            className="underline-offset-2 hover:text-site-fg hover:underline"
           >
             {link.label}
           </Link>

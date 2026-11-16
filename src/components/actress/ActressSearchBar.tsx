@@ -41,7 +41,7 @@ export default function ActressSearchBar({ actresses, onFilter }: Props) {
 
   return (
     <div className="mb-6">
-      <label htmlFor="actress-search" className="mb-2 block text-xs font-medium text-neutral-400">
+      <label htmlFor="actress-search" className="mb-2 block text-xs font-medium text-site-muted">
         名前で検索
       </label>
       <input
@@ -50,10 +50,10 @@ export default function ActressSearchBar({ actresses, onFilter }: Props) {
         value={query}
         onChange={(e) => handleChange(e.target.value)}
         placeholder="女優名・かな・英字で検索"
-        className="w-full rounded-xl border border-white/10 bg-neutral-900/80 px-4 py-2.5 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-site-primary/50 focus:outline-none focus:ring-2 focus:ring-site-primary/20"
+        className="w-full rounded-xl border border-site-border bg-site-surface/90 px-4 py-2.5 text-sm text-site-fg placeholder:text-site-muted focus:border-site-primary/50 focus:outline-none focus:ring-2 focus:ring-site-primary/20"
       />
       {query && (
-        <p className="mt-2 text-xs text-neutral-400">
+        <p className="mt-2 text-xs text-site-muted">
           {filtered.length}件ヒット
         </p>
       )}

@@ -9,7 +9,7 @@ type ItemGridProps = {
 export default function ActressGrid({ items, type }: ItemGridProps) {
   if (!items || items.length === 0) {
     return (
-      <p className="py-8 text-center text-neutral-400">
+      <p className="py-8 text-center text-site-muted">
         該当する女優が見つかりませんでした。
       </p>
     );

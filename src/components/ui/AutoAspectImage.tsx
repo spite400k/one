@@ -38,7 +38,7 @@ export default function AutoAspectImage({
         alt={alt}
         loading="lazy"
         decoding="async"
-        className="aspect-video w-full bg-neutral-900/40 object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+        className="aspect-video w-full bg-site-surface/40 object-contain transition-transform duration-300 group-hover:scale-[1.02]"
       />
     );
   }

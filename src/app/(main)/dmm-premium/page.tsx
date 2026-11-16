@@ -26,7 +26,7 @@ export default function DMMPremiumPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 text-neutral-100">
+    <div className="mx-auto max-w-4xl px-4 py-12 text-site-fg">
       <AccessLogger accessType="display" screenId="DmmPremium" />
 
       {/* ヒーロー */}
@@ -34,7 +34,7 @@ export default function DMMPremiumPage() {
         <h1 className="mb-6 text-3xl font-bold text-white">
           DMMプレミアムとは？特典・メリットまとめ
         </h1>
-        <p className="mb-8 text-lg leading-relaxed text-neutral-300">
+        <p className="mb-8 text-lg leading-relaxed text-site-muted">
           DMMプレミアムは、動画・読み放題・ポイント特典など、DMMのサービスをまとめてお得に楽しめるサブスクです。
           初回登録時550円分のポイント付与もあるので、お試し無料で利用できます。
         </p>
@@ -64,9 +64,9 @@ export default function DMMPremiumPage() {
           ].map((text, idx) => (
             <div
               key={idx}
-              className="rounded border border-white/10 border-l-4 border-l-orange-500 bg-neutral-900 p-4 shadow-sm"
+              className="rounded border border-site-border border-l-4 border-l-orange-500 bg-site-surface p-4 shadow-sm"
             >
-              <p className="text-neutral-100">{text}</p>
+              <p className="text-site-fg">{text}</p>
             </div>
           ))}
         </div>
@@ -74,7 +74,7 @@ export default function DMMPremiumPage() {
 
       {/* FANZA公式バナー（外部ウィジェットは黒文字のため白背景で囲む） */}
       <section className="mb-12 text-center">
-        <div className="mx-auto max-w-2xl overflow-hidden rounded-xl border border-white/10 bg-white p-4 shadow-sm">
+        <div className="mx-auto max-w-2xl overflow-hidden rounded-xl border border-site-border bg-white p-4 shadow-sm">
           <ins className="widget-banner block min-h-[200px]" />
         </div>
       </section>
@@ -82,7 +82,7 @@ export default function DMMPremiumPage() {
       {/* 月額料金 */}
       <section className="mb-12 text-center">
         <h2 className="mb-4 text-2xl font-bold text-white">💰 月額料金</h2>
-        <p className="text-lg text-neutral-300">
+        <p className="text-lg text-site-muted">
           月額料金は{" "}
           <b className="font-bold text-orange-400">550円</b>
           。ぶっちゃけ作品買うより安い！
@@ -102,9 +102,9 @@ export default function DMMPremiumPage() {
           ].map((text, idx) => (
             <div
               key={idx}
-              className="mx-auto w-full rounded border border-white/10 border-l-4 border-l-orange-500 bg-neutral-900 p-4 shadow-sm md:w-1/2"
+              className="mx-auto w-full rounded border border-site-border border-l-4 border-l-orange-500 bg-site-surface p-4 shadow-sm md:w-1/2"
             >
-              <p className="text-neutral-100">{text}</p>
+              <p className="text-site-fg">{text}</p>
             </div>
           ))}
         </div>
@@ -119,13 +119,13 @@ export default function DMMPremiumPage() {
           {DMM_PREMIUM_FAQ.map((item) => (
             <details
               key={item.question}
-              className="group rounded-xl border border-white/10 bg-neutral-900/50 px-4 py-3 open:bg-neutral-900/80"
+              className="group rounded-xl border border-site-border bg-site-surface/70 px-4 py-3 open:bg-site-surface/90"
             >
-              <summary className="cursor-pointer list-none font-medium text-neutral-100 marker:content-none [&::-webkit-details-marker]:hidden">
+              <summary className="cursor-pointer list-none font-medium text-site-fg marker:content-none [&::-webkit-details-marker]:hidden">
                 <span className="text-orange-400">Q.</span> {item.question}
               </summary>
-              <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-relaxed text-neutral-300">
-                <span className="font-medium text-neutral-400">A.</span>{" "}
+              <p className="mt-3 border-t border-site-border pt-3 text-sm leading-relaxed text-site-muted">
+                <span className="font-medium text-site-muted">A.</span>{" "}
                 {item.answer}
               </p>
             </details>
@@ -134,7 +134,7 @@ export default function DMMPremiumPage() {
       </section>
 
       {/* 関連リンク */}
-      <section className="mb-12 text-center text-sm text-neutral-400">
+      <section className="mb-12 text-center text-sm text-site-muted">
         <p>
           期間限定のお得情報は
           <Link

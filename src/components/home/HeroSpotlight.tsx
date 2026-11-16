@@ -33,7 +33,7 @@ export default function HeroSpotlight({ item, categoryLabel }: Props) {
           sizes="100vw"
           className="scale-110 object-cover opacity-40 blur-2xl"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-neutral-950/80" />
+        <div className="absolute inset-0 bg-gradient-to-t from-site-bg via-site-bg/40 to-site-bg/80" />
       </div>
 
       <div className="relative z-10 flex flex-col items-center px-4 pb-6 pt-4 text-center">
@@ -54,7 +54,7 @@ export default function HeroSpotlight({ item, categoryLabel }: Props) {
             fetchPriority="high"
             unoptimized
             sizes="(max-width: 768px) 85vw, 280px"
-            className="mx-auto h-auto w-auto max-h-[50vh] max-w-[min(280px,85vw)] rounded-xl object-contain shadow-2xl shadow-site-primary/60 ring-1 ring-white/20"
+            className="mx-auto h-auto w-auto max-h-[50vh] max-w-[min(280px,85vw)] rounded-xl object-contain shadow-2xl shadow-site-primary/60 ring-1 ring-site-border"
           />
         </Link>
 
@@ -68,7 +68,7 @@ export default function HeroSpotlight({ item, categoryLabel }: Props) {
               <Star size={14} className="fill-amber-400 stroke-amber-400" />
               {item.reviewAverage.toFixed(1)}
               {item.reviewCount != null && (
-                <span className="text-neutral-400">({item.reviewCount})</span>
+                <span className="text-site-muted">({item.reviewCount})</span>
               )}
             </span>
           )}

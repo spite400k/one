@@ -63,7 +63,7 @@ export default function ItemCard({ item, type, highPriority = false }: ItemCardP
         : raw;
 
   return (
-    <div className="elev-1 flex w-40 shrink-0 flex-col p-2">
+    <div className="elev-1 flex w-40 shrink-0 flex-col bg-site-surface p-2 text-site-fg">
 
       {/* クリックで詳細ページへ */}
       <Link
@@ -91,7 +91,7 @@ export default function ItemCard({ item, type, highPriority = false }: ItemCardP
           <div className="absolute inset-0 bg-yellow-100 opacity-0 group-hover:opacity-40 transition" />
 
           {/* タイトル */}
-          <h3 className="mt-2 text-sm font-semibold line-clamp-2 grow relative z-10 p-1 text-neutral-100 group-hover:text-site-accent">
+          <h3 className="mt-2 text-sm font-semibold line-clamp-2 grow relative z-10 p-1 text-site-fg group-hover:text-site-accent">
             {item.title}
           </h3>
         </div>
@@ -152,14 +152,14 @@ export default function ItemCard({ item, type, highPriority = false }: ItemCardP
           ))}
           <span className="ml-1">{item.review_average.toFixed(1)}</span>
           {item.review_count != null && (
-            <span className="ml-1 text-neutral-400">({item.review_count}件)</span>
+            <span className="ml-1 text-site-muted">({item.review_count}件)</span>
           )}
         </div>
       )}
 
       {/* 配信日 */}
       {item.release_date && (
-        <p className="text-xs text-neutral-100 mt-1">
+        <p className="text-xs text-site-fg mt-1">
           <span className="font-bold">発売日：</span>
           {new Date(item.release_date).toLocaleDateString("ja-JP")}
         </p>

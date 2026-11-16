@@ -55,7 +55,7 @@ export default function CampaignStrip({ campaigns }: Props) {
                   });
                   trackAffiliateClick(c.title);
                 }}
-                className="relative w-64 shrink-0 snap-start overflow-hidden rounded-xl ring-1 ring-white/10 transition active:scale-[0.97]"
+                className="relative w-64 shrink-0 snap-start overflow-hidden rounded-xl ring-1 ring-site-border transition active:scale-[0.97]"
               >
                 <div className="relative h-32">
                   {c.picture_url ? (
@@ -74,7 +74,7 @@ export default function CampaignStrip({ campaigns }: Props) {
                       </span>
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-site-bg/90 via-site-bg/20 to-transparent" />
 
                   <div className="absolute left-2 top-2 flex gap-1.5">
                     <span className="rounded-full bg-site-primary px-2 py-0.5 text-[10px] font-bold text-white shadow">

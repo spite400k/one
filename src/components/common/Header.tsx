@@ -29,7 +29,7 @@ export default function Header() {
   const primaryFloor = site.dmm.floor;
 
   return (
-    <header className="md:fixed md:top-0 md:left-0 w-full bg-site-bg/95 backdrop-blur shadow-md shadow-black/40 z-[100] flex flex-wrap items-center justify-center md:justify-between px-3 py-1 md:py-2 border-b border-white/10 gap-2">
+    <header className="md:fixed md:top-0 md:left-0 w-full bg-site-bg/95 backdrop-blur shadow-md shadow-black/10 dark:shadow-black/40 z-[100] flex flex-wrap items-center justify-center md:justify-between px-3 py-1 md:py-2 border-b border-site-border gap-2">
       
       {/* ロゴ */}
       <Link href="/" className="flex items-center flex-shrink-0">
@@ -43,7 +43,7 @@ export default function Header() {
       </Link>
 
       {/* PCナビ（2行対応） */}
-      <nav className="hidden md:flex flex-wrap items-center gap-2 font-medium text-sm text-neutral-300">
+      <nav className="hidden md:flex flex-wrap items-center gap-2 font-medium text-sm text-site-muted">
         {/* ホーム・新着 */}
         {[
           { href: "/", label: "ホーム", icon: "🏡" },
@@ -70,7 +70,7 @@ export default function Header() {
           </button>
 
           {rankingOpen && (
-            <div className="absolute top-full left-0 mt-1 bg-site-surface border border-white/10 rounded shadow-xl shadow-black/50 z-50 w-52">
+            <div className="absolute top-full left-0 mt-1 bg-site-surface border border-site-border rounded shadow-xl shadow-black/50 z-50 w-52">
               <MenuItem href="/ranking" close={setRankingOpen}>
                 📊 ランキングトップ
               </MenuItem>
@@ -164,7 +164,7 @@ function MenuItem({ href, children, close, highlight = false }: MenuItemProps) {
       className={`block py-2 px-3 rounded transition-all ${
         highlight
           ? "bg-site-primary/15 text-site-accent font-semibold"
-          : "text-neutral-200 hover:bg-site-primary/10 hover:text-site-accent"
+          : "text-site-fg hover:bg-site-primary/10 hover:text-site-accent"
       }`}
     >
       {children}

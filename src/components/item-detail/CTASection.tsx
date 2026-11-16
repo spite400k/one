@@ -34,17 +34,17 @@ export default function CTASection({ item, variant, onFreeSample }: Props) {
 
   return (
     <section
-      className={`elev-1 w-full bg-linear-to-br from-neutral-900 to-neutral-950 px-6 py-10 ${
+      className={`elev-1 w-full bg-linear-to-br from-site-surface to-site-bg px-6 py-10 ${
         isBottom ? "mt-20" : "mt-16"
       }`}
     >
       <div className="mx-auto max-w-2xl text-center">
-        <h2 className="text-xl font-bold text-neutral-100">
+        <h2 className="text-xl font-bold text-site-fg">
           {isBottom
             ? "気になったら、公式で完了までスムーズに"
             : "作品の続きは公式サイトで"}
         </h2>
-        <p className="mt-2 text-sm text-neutral-400">
+        <p className="mt-2 text-sm text-site-muted">
           {isBottom
             ? "限定セールや特典は公式の表示が最新です"
             : "無料サンプルで雰囲気を確かめてから購入できます"}

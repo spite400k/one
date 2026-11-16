@@ -15,9 +15,10 @@
   "theme": {
     "primary": "#7c3aed",
     "primaryHover": "#6d28d9",
-    "accent": "#c4b5fd",
-    "background": "#1a1030",
-    "surface": "#2a1a45"
+    "accent": "#6d28d9",
+    "background": "#f3effa",
+    "surface": "#ffffff",
+    "appearance": "light"
   },
   "dmm": {
     "gridType": "ebook_comic",
@@ -26,12 +27,19 @@
     "homeIsListing": true
   },
   "filters": {
-    "defaultGenreNames": ["寝取り・寝取られ・NTR"],
+    "defaultGenreNames": [
+      "寝取り・寝取られ・NTR"
+    ],
     "lockGenreFilter": true,
-    "sidebar": ["makers", "series"]
+    "sidebar": [
+      "makers",
+      "series"
+    ]
   },
   "features": {
-    "floors": ["ebook_comic"],
+    "floors": [
+      "ebook_comic"
+    ],
     "showActressHub": false,
     "showMultiFloorHome": false,
     "showGenreIndex": false

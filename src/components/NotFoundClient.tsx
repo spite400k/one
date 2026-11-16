@@ -32,7 +32,7 @@ export default function NotFoundClient() {
   }, []);
 
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-neutral-950 to-neutral-900 text-center px-6">
+    <main className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-site-bg to-site-surface text-center px-6">
       <div className="max-w-md mt-10">
         <div className="floating mb-6">
           <Image
@@ -46,11 +46,11 @@ export default function NotFoundClient() {
 
         <h1 className="text-6xl font-extrabold text-site-accent mb-2">404</h1>
 
-        <h2 className="text-2xl font-semibold text-neutral-100 mb-3">
+        <h2 className="text-2xl font-semibold text-site-fg mb-3">
           ページが見つかりません
         </h2>
 
-        <p className="text-neutral-300 mb-8 leading-relaxed">
+        <p className="text-site-muted mb-8 leading-relaxed">
           お探しのページは削除されたか、URLが間違っている可能性があります。<br />
           迷子になってしまいました…。
         </p>
@@ -65,7 +65,7 @@ export default function NotFoundClient() {
 
       {items.length > 0 && (
         <div className="mt-16 w-full max-w-2xl px-4">
-          <h3 className="text-lg font-bold text-neutral-100 mb-4">
+          <h3 className="text-lg font-bold text-site-fg mb-4">
             あなたへのおすすめ作品
           </h3>
 
@@ -74,7 +74,7 @@ export default function NotFoundClient() {
               <Link
                 key={item.content_id}
                 href={`/comic/${item.content_id}`}
-                className="block p-2 rounded-lg border border-white/10 bg-neutral-900 hover:shadow transition"
+                className="block p-2 rounded-lg border border-site-border bg-site-surface hover:shadow transition"
               >
                 <Image
                   src={item.thumbnail}

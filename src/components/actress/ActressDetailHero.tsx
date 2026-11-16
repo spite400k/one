@@ -12,9 +12,9 @@ type Props = {
 
 function StatPill({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-center">
-      <p className="text-[10px] text-neutral-400">{label}</p>
-      <p className="text-sm font-semibold text-neutral-100">{value}</p>
+    <div className="rounded-lg border border-site-border bg-white/5 px-3 py-2 text-center">
+      <p className="text-[10px] text-site-muted">{label}</p>
+      <p className="text-sm font-semibold text-site-fg">{value}</p>
     </div>
   );
 }
@@ -43,7 +43,7 @@ export default function ActressDetailHero({ actress, workCount }: Props) {
           sizes="100vw"
           className="scale-110 object-cover opacity-30 blur-2xl"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/80 to-neutral-950/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-site-bg via-site-bg/80 to-site-bg/50" />
       </div>
 
       <div className="relative z-10 flex flex-col items-center gap-6 p-6 md:flex-row md:items-end md:p-10">
@@ -65,7 +65,7 @@ export default function ActressDetailHero({ actress, workCount }: Props) {
             {buildActressProfileH1(actress.name, workCount)}
           </h1>
           {actress.ruby && (
-            <p className="mt-1 text-lg text-neutral-300">（{actress.ruby}）</p>
+            <p className="mt-1 text-lg text-site-muted">（{actress.ruby}）</p>
           )}
 
           {stats.length > 0 && (
@@ -88,7 +88,7 @@ export default function ActressDetailHero({ actress, workCount }: Props) {
                 href={actress.listURL.digital}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-neutral-100 transition hover:bg-white/10"
+                className="rounded-lg border border-site-border bg-white/5 px-5 py-2.5 text-sm font-semibold text-site-fg transition hover:bg-white/10"
               >
                 FANZAで検索
               </a>
@@ -98,36 +98,36 @@ export default function ActressDetailHero({ actress, workCount }: Props) {
       </div>
 
       {(actress.bust || actress.waist || actress.hip || actress.birthday || actress.hobby) && (
-        <div className="relative z-10 border-t border-white/10 bg-neutral-950/60 px-6 py-4 md:px-10">
+        <div className="relative z-10 border-t border-site-border bg-site-bg/60 px-6 py-4 md:px-10">
           <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 md:grid-cols-4">
             {actress.bust && (
               <div>
-                <dt className="text-neutral-400">バスト</dt>
-                <dd className="font-medium text-neutral-100">{actress.bust}cm</dd>
+                <dt className="text-site-muted">バスト</dt>
+                <dd className="font-medium text-site-fg">{actress.bust}cm</dd>
               </div>
             )}
             {actress.waist && (
               <div>
-                <dt className="text-neutral-400">ウエスト</dt>
-                <dd className="font-medium text-neutral-100">{actress.waist}cm</dd>
+                <dt className="text-site-muted">ウエスト</dt>
+                <dd className="font-medium text-site-fg">{actress.waist}cm</dd>
               </div>
             )}
             {actress.hip && (
               <div>
-                <dt className="text-neutral-400">ヒップ</dt>
-                <dd className="font-medium text-neutral-100">{actress.hip}cm</dd>
+                <dt className="text-site-muted">ヒップ</dt>
+                <dd className="font-medium text-site-fg">{actress.hip}cm</dd>
               </div>
             )}
             {actress.birthday && (
               <div>
-                <dt className="text-neutral-400">生年月日</dt>
-                <dd className="font-medium text-neutral-100">{actress.birthday}</dd>
+                <dt className="text-site-muted">生年月日</dt>
+                <dd className="font-medium text-site-fg">{actress.birthday}</dd>
               </div>
             )}
             {actress.hobby && (
               <div className="col-span-2">
-                <dt className="text-neutral-400">趣味</dt>
-                <dd className="font-medium text-neutral-100">{actress.hobby}</dd>
+                <dt className="text-site-muted">趣味</dt>
+                <dd className="font-medium text-site-fg">{actress.hobby}</dd>
               </div>
             )}
           </dl>

@@ -15,9 +15,10 @@
   "theme": {
     "primary": "#db2777",
     "primaryHover": "#be185d",
-    "accent": "#f9a8d4",
-    "background": "#2a1520",
-    "surface": "#3d1f2e"
+    "accent": "#be185d",
+    "background": "#faf0f5",
+    "surface": "#ffffff",
+    "appearance": "light"
   },
   "dmm": {
     "gridType": "ebook_comic",
@@ -26,12 +27,19 @@
     "homeIsListing": true
   },
   "filters": {
-    "defaultGenreNames": ["ギャル"],
+    "defaultGenreNames": [
+      "ギャル"
+    ],
     "lockGenreFilter": true,
-    "sidebar": ["makers", "series"]
+    "sidebar": [
+      "makers",
+      "series"
+    ]
   },
   "features": {
-    "floors": ["ebook_comic"],
+    "floors": [
+      "ebook_comic"
+    ],
     "showActressHub": false,
     "showMultiFloorHome": false,
     "showGenreIndex": false

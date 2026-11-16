@@ -153,7 +153,7 @@ export default function ItemDetailBody({
                 <div>
                   <p className="text-sm font-semibold text-red-300">{c.title}</p>
                   {c.description && (
-                    <p className="text-xs text-neutral-300">{c.description}</p>
+                    <p className="text-xs text-site-muted">{c.description}</p>
                   )}
                 </div>
               </a>
@@ -162,9 +162,9 @@ export default function ItemDetailBody({
         </div>
       )}
 
-      <section className="mt-16 border-t border-white/10 pt-12">
-        <h2 className="text-xl font-bold text-neutral-100">関連作品</h2>
-        <p className="mt-1 text-sm text-neutral-400">
+      <section className="mt-16 border-t border-site-border pt-12">
+        <h2 className="text-xl font-bold text-site-fg">関連作品</h2>
+        <p className="mt-1 text-sm text-site-muted">
           あなたへのおすすめ順（順序は今後チューニング予定）
         </p>
         <div className="mt-8">

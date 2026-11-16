@@ -93,13 +93,13 @@ export default function GenreGrid({
             {/* ヘッダー */}
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h2 className="flex items-center gap-2 text-xl font-bold text-neutral-100">
+                <h2 className="flex items-center gap-2 text-xl font-bold text-site-fg">
                   <RankBadge rank={genre.sort} />
                   {genre.genres_name}
                   <RankDiffBadge rankDiff={genre.rank_diff} isNew={genre.is_new} />
                 </h2>
                 {desc && (
-                  <p className="mt-1 text-sm text-neutral-400">
+                  <p className="mt-1 text-sm text-site-muted">
                     {desc}
                   </p>
                 )}
@@ -124,7 +124,7 @@ export default function GenreGrid({
                     href={`/${category}/${item.content_id}`}
                     className="group block"
                   >
-                    <div className="overflow-hidden rounded-lg ring-1 ring-white/10">
+                    <div className="overflow-hidden rounded-lg ring-1 ring-site-border">
                       <AutoAspectImage
                         src={
                           item.image_large_url ||
@@ -135,7 +135,7 @@ export default function GenreGrid({
                         fit={imageFit}
                       />
                     </div>
-                    <p className="mt-1 line-clamp-2 text-xs text-neutral-400 group-hover:text-neutral-100">
+                    <p className="mt-1 line-clamp-2 text-xs text-site-muted group-hover:text-site-fg">
                       {item.title}
                     </p>
                   </Link>

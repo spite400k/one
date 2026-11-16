@@ -41,13 +41,13 @@ export default function ActressRelatedWorksClient({ actorId }: Props) {
   }, [actorId]);
 
   if (loading) {
-    return <p className="mt-2 text-neutral-400">作品情報を読み込み中…</p>;
+    return <p className="mt-2 text-site-muted">作品情報を読み込み中…</p>;
   }
   if (error) {
     return <p className="mt-2 text-site-accent">{error}</p>;
   }
   if (!works.length) {
-    return <p className="mt-2 text-neutral-400">作品情報が見つかりません。</p>;
+    return <p className="mt-2 text-site-muted">作品情報が見つかりません。</p>;
   }
 
   return (
@@ -58,7 +58,7 @@ export default function ActressRelatedWorksClient({ actorId }: Props) {
           key={work.id}
           className="group"
         >
-          <div className="rounded-lg bg-neutral-900 ring-1 ring-white/10 p-1 shadow transition-shadow hover:shadow-lg">
+          <div className="rounded-lg bg-site-surface ring-1 ring-site-border p-1 shadow transition-shadow hover:shadow-lg">
             <div className="relative h-32 w-full overflow-hidden rounded-lg md:h-36">
               <Image
                 src={

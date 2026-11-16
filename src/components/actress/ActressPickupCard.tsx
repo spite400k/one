@@ -36,7 +36,7 @@ export default function ActressPickupCard({
         />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-xs font-bold text-neutral-100">{actress.name}</p>
+        <p className="truncate text-xs font-bold text-site-fg">{actress.name}</p>
         {actress.name_kana && (
           <p className="truncate text-[10px] text-neutral-500">{actress.name_kana}</p>
         )}
@@ -46,17 +46,17 @@ export default function ActressPickupCard({
 
   return (
     <div
-      className={`flex w-36 shrink-0 snap-start flex-col rounded-xl ring-1 ring-white/10 bg-neutral-900/80 transition hover:ring-site-primary/40 sm:w-40 ${className}`}
+      className={`flex w-36 shrink-0 snap-start flex-col rounded-xl ring-1 ring-site-border bg-site-surface/90 transition hover:ring-site-primary/40 sm:w-40 ${className}`}
     >
       <Link
         href={`/actress/${actress.actress_id}`}
-        className="flex items-center gap-2 border-b border-white/10 px-2.5 py-2"
+        className="flex items-center gap-2 border-b border-site-border px-2.5 py-2"
       >
         {faceHeader}
       </Link>
 
       <Link href={workHref} className="group flex flex-1 flex-col p-2">
-        <div className="relative mb-1.5 aspect-[3/4] w-full overflow-hidden rounded-lg bg-neutral-950">
+        <div className="relative mb-1.5 aspect-[3/4] w-full overflow-hidden rounded-lg bg-site-bg">
           <Image
             src={workImg}
             alt={work?.title ?? `${actress.name}の最新作`}
@@ -71,7 +71,7 @@ export default function ActressPickupCard({
             </span>
           )}
         </div>
-        <p className="line-clamp-2 min-h-[2rem] text-[11px] leading-snug text-neutral-300 group-hover:text-site-accent">
+        <p className="line-clamp-2 min-h-[2rem] text-[11px] leading-snug text-site-muted group-hover:text-site-accent">
           {work?.title ?? "出演作品を見る"}
         </p>
       </Link>

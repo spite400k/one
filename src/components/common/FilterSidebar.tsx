@@ -15,7 +15,7 @@ function CheckboxList({ label, items, selected, setSelected }: CheckboxListProps
 
   return (
     <div className="mb-4">
-      <h3 className="mb-2 font-bold text-neutral-100">{label}</h3>
+      <h3 className="mb-2 font-bold text-site-fg">{label}</h3>
       <ul className="space-y-1">
         {visibleItems.map((item) => {
           const isChecked = selected.includes(item);
@@ -25,7 +25,7 @@ function CheckboxList({ label, items, selected, setSelected }: CheckboxListProps
                 className={`flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-sm transition ${
                   isChecked
                     ? "bg-site-primary/15 text-site-accent ring-1 ring-site-primary/30"
-                    : "text-neutral-300 hover:bg-neutral-800 hover:text-neutral-100"
+                    : "text-site-muted hover:bg-site-hover hover:text-site-fg"
                 }`}
               >
                 <input
@@ -118,12 +118,12 @@ function FilterBody({
   return (
     <>
       {showTitle && (
-        <h2 className="mb-4 font-semibold text-neutral-100">絞り込み</h2>
+        <h2 className="mb-4 font-semibold text-site-fg">絞り込み</h2>
       )}
 
       {lockedGenreLabels.length > 0 && (
         <div className="mb-4">
-          <h3 className="mb-2 font-bold text-neutral-100">固定ジャンル</h3>
+          <h3 className="mb-2 font-bold text-site-fg">固定ジャンル</h3>
           <ul className="space-y-1">
             {lockedGenreLabels.map((label) => (
               <li
@@ -277,10 +277,10 @@ export default function FilterSidebar({
         type="button"
         className="
           fixed top-22 right-2 z-50 md:hidden
-          rounded-full bg-gradient-to-r from-site-primary to-site-primary-hover
-          px-4 py-2 font-semibold text-white shadow-lg shadow-site-primary/40
+          rounded-full bg-site-primary
+          px-4 py-2 font-semibold text-white shadow-lg
           transition hover:scale-105 hover:shadow-xl
-          focus:outline-none focus:ring-2 focus:ring-site-accent focus:ring-offset-2 focus:ring-offset-neutral-950
+          focus:outline-none focus:ring-2 focus:ring-site-accent focus:ring-offset-2 focus:ring-offset-site-bg
         "
         onClick={() => setIsOpen(true)}
       >
@@ -298,14 +298,14 @@ export default function FilterSidebar({
       {/* モバイル専用: fixed ドロワー（デスクトップでは非表示） */}
       <aside
         data-testid="filter-sidebar-mobile"
-        className={`fixed top-0 left-0 z-50 h-full w-72 overflow-y-auto border-r border-white/10 bg-site-surface p-4 text-neutral-200 shadow-lg shadow-black/40 transition-transform duration-300 ease-in-out md:hidden ${
+        className={`fixed top-0 left-0 z-50 h-full w-72 overflow-y-auto border-r border-site-border bg-site-surface p-4 text-site-fg shadow-lg shadow-black/40 transition-transform duration-300 ease-in-out md:hidden ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {isOpen && (
           <button
             type="button"
-            className="mb-4 rounded-md bg-neutral-800 px-3 py-1.5 text-sm font-medium text-neutral-200 transition hover:bg-neutral-700"
+            className="mb-4 rounded-md bg-site-hover px-3 py-1.5 text-sm font-medium text-site-fg transition hover:bg-neutral-700"
             onClick={closeDrawer}
           >
             閉じる
@@ -336,7 +336,7 @@ export default function FilterSidebar({
       */}
       <aside
         data-testid="filter-sidebar"
-        className="filter-sidebar-desktop sticky top-24 hidden w-64 shrink-0 self-start overflow-y-auto rounded-xl border border-white/10 bg-site-surface p-4 text-neutral-200 md:block"
+        className="filter-sidebar-desktop sticky top-24 hidden w-64 shrink-0 self-start overflow-y-auto rounded-xl border border-site-border bg-site-surface p-4 text-site-fg md:block"
         style={{ maxHeight: "calc(100vh - 8rem)", top: "6rem" }}
       >
         <FilterBody {...bodyProps} showTitle />

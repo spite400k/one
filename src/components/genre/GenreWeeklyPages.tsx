@@ -56,8 +56,8 @@ export default async function GenreWeeklyIndexPage({ gridType }: Props) {
 
       {pageData.week && (
         <section className="elev-1 mb-8 p-5">
-          <h2 className="text-lg font-bold text-neutral-100">最新週の人気ジャンル</h2>
-          <p className="mt-1 text-sm text-neutral-400">
+          <h2 className="text-lg font-bold text-site-fg">最新週の人気ジャンル</h2>
+          <p className="mt-1 text-sm text-site-muted">
             {formatGenreWeekLabel(pageData.week.year, pageData.week.week)} のランキング
           </p>
           <div className="mt-4">
@@ -72,7 +72,7 @@ export default async function GenreWeeklyIndexPage({ gridType }: Props) {
       )}
 
       <section className="elev-1 p-5">
-        <h2 className="text-lg font-bold text-neutral-100">過去の週次ジャンルランキング</h2>
+        <h2 className="text-lg font-bold text-site-fg">過去の週次ジャンルランキング</h2>
         <ul className="mt-4 space-y-2">
           {recentWeeks.map((weekDate) => (
             <li key={weekDate}>
@@ -88,7 +88,7 @@ export default async function GenreWeeklyIndexPage({ gridType }: Props) {
       </section>
 
       <div className="mt-8">
-        <Link href={`${cfg.href}/genre`} className="text-neutral-400 hover:underline">
+        <Link href={`${cfg.href}/genre`} className="text-site-muted hover:underline">
           ← ジャンル一覧へ戻る
         </Link>
       </div>
@@ -164,10 +164,10 @@ export async function GenreWeeklyArchivePage({ gridType, date }: ArchiveProps) {
       />
 
       <div className="mt-10 flex flex-wrap gap-4 text-sm">
-        <Link href={`${cfg.href}/genre/weekly`} className="text-neutral-400 hover:underline">
+        <Link href={`${cfg.href}/genre/weekly`} className="text-site-muted hover:underline">
           ← 週次ジャンル一覧へ
         </Link>
-        <Link href={`${cfg.href}/genre`} className="text-neutral-400 hover:underline">
+        <Link href={`${cfg.href}/genre`} className="text-site-muted hover:underline">
           ジャンルTOPへ
         </Link>
       </div>

@@ -19,7 +19,7 @@ export default function DmmWidgetSection() {
       <h2 className="text-center text-sm text-neutral-500 mb-3">PR / Advertisement</h2>
 
       <div
-        className="rounded-xl bg-neutral-900 p-4 shadow"
+        className="rounded-xl bg-site-surface p-4 shadow"
         style={{ minHeight: "200px" }}
       >
         <ins

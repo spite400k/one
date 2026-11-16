@@ -4,6 +4,8 @@ export type SiteFloorKey = GridType;
 
 export type SiteSidebarKey = "genres" | "makers" | "series" | "actresses" | "directors";
 
+export type SiteThemeAppearance = "light" | "dark";
+
 export interface SiteBrandConfig {
   name: string;
   shortName: string;
@@ -27,12 +29,17 @@ export interface SiteThemeConfig {
   primary: string;
   /** Hover / pressed CTA (hex) */
   primaryHover: string;
-  /** Soft text / link accents (hex) */
+  /** Soft text / link accents (hex). Light サイトでは濃色を推奨 */
   accent: string;
-  /** Page / shell background near-black with brand hue (hex) */
+  /** Page / shell background (hex) */
   background: string;
   /** Elevated panels (header cards, elev-1) (hex) */
   surface: string;
+  /**
+   * UI 明度。省略時は dark（AV シアター）。
+   * videoc / comic / 同人は light を想定。
+   */
+  appearance?: SiteThemeAppearance;
 }
 
 export interface SiteDmmConfig {

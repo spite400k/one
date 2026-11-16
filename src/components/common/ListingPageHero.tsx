@@ -15,12 +15,12 @@ export default function ListingPageHero({
 }: ListingPageHeroProps) {
   return (
     <header className="mb-8 max-w-7xl mx-auto">
-      <h1 className="text-2xl font-bold text-neutral-100 mb-4 sm:text-3xl">{h1}</h1>
-      <details className="rounded-xl border border-white/10 bg-neutral-900/60 px-4 py-3 text-sm text-neutral-300 open:bg-neutral-900 sm:px-6">
-        <summary className="cursor-pointer list-none text-neutral-400 hover:text-neutral-200 [&::-webkit-details-marker]:hidden">
+      <h1 className="text-2xl font-bold text-site-fg mb-4 sm:text-3xl">{h1}</h1>
+      <details className="rounded-xl border border-site-border bg-site-surface/80 px-4 py-3 text-sm text-site-muted open:bg-site-surface sm:px-6">
+        <summary className="cursor-pointer list-none text-site-muted hover:text-site-fg [&::-webkit-details-marker]:hidden">
           {detailsSummary}
         </summary>
-        <section className="mt-3 border-t border-white/10 pt-4 leading-relaxed text-neutral-300">
+        <section className="mt-3 border-t border-site-border pt-4 leading-relaxed text-site-muted">
           {intro}
         </section>
       </details>

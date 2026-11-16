@@ -15,9 +15,10 @@
   "theme": {
     "primary": "#0ea5e9",
     "primaryHover": "#0284c7",
-    "accent": "#7dd3fc",
-    "background": "#0c2430",
-    "surface": "#143344"
+    "accent": "#0284c7",
+    "background": "#e5f4fb",
+    "surface": "#ffffff",
+    "appearance": "light"
   },
   "dmm": {
     "gridType": "digital_videoc",
@@ -26,12 +27,19 @@
     "homeIsListing": true
   },
   "filters": {
-    "defaultGenreNames": ["マッサージ・リフレ"],
+    "defaultGenreNames": [
+      "マッサージ・リフレ"
+    ],
     "lockGenreFilter": true,
-    "sidebar": ["makers", "series"]
+    "sidebar": [
+      "makers",
+      "series"
+    ]
   },
   "features": {
-    "floors": ["digital_videoc"],
+    "floors": [
+      "digital_videoc"
+    ],
     "showActressHub": false,
     "showMultiFloorHome": false,
     "showGenreIndex": false

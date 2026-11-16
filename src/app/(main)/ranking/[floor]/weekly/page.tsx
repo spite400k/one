@@ -142,13 +142,13 @@ export default async function WeeklyRankingPage({ params }: Props) {
       <WeeklyRankingIntroSection label={label} />
 
       {!ranking && (
-        <p className="mb-8 text-neutral-300">
+        <p className="mb-8 text-site-muted">
           まだ今週のランキングデータがありません。過去の週をご確認ください。
         </p>
       )}
 
       {page?.created_at && (
-        <p className="mb-6 text-sm text-neutral-400">
+        <p className="mb-6 text-sm text-site-muted">
           最終更新日:{" "}
           {new Date(page.created_at).toLocaleDateString("ja-JP", {
             year: "numeric",
@@ -171,7 +171,7 @@ export default async function WeeklyRankingPage({ params }: Props) {
           historyByContentId={extras?.historyByContentId}
         />
       ) : ranking ? (
-        <p className="text-neutral-400">この週の掲載作品はありません。</p>
+        <p className="text-site-muted">この週の掲載作品はありません。</p>
       ) : null}
 
       {navDates?.prevDate && (
@@ -188,7 +188,7 @@ export default async function WeeklyRankingPage({ params }: Props) {
       <section className="mt-16">
         <h2 className="mb-4 text-lg font-semibold">過去のランキング</h2>
         {recentWeeks.length === 0 ? (
-          <p className="text-neutral-400">過去の週データはまだありません。</p>
+          <p className="text-site-muted">過去の週データはまだありません。</p>
         ) : (
           <ul className="space-y-2">
             {recentWeeks.map((week) => (

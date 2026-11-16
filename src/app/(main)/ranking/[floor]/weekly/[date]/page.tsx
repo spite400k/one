@@ -148,7 +148,7 @@ export default async function WeeklyDetailPage({ params }: Props) {
       />
 
       {created_at && (
-        <p className="mb-6 text-sm text-neutral-400">
+        <p className="mb-6 text-sm text-site-muted">
           最終更新日:{" "}
           {new Date(created_at).toLocaleDateString("ja-JP", {
             year: "numeric",
@@ -171,7 +171,7 @@ export default async function WeeklyDetailPage({ params }: Props) {
           historyByContentId={extras?.historyByContentId}
         />
       ) : (
-        <p className="text-neutral-400">この週の掲載作品はありません。</p>
+        <p className="text-site-muted">この週の掲載作品はありません。</p>
       )}
 
       <div className="mt-12 flex flex-wrap gap-4">
@@ -184,7 +184,7 @@ export default async function WeeklyDetailPage({ params }: Props) {
         {prevDate && (
           <Link
             href={`/ranking/${floor}/weekly/${prevDate}`}
-            className="text-neutral-400 hover:text-neutral-200 hover:underline"
+            className="text-site-muted hover:text-site-fg hover:underline"
           >
             前週を見る
           </Link>

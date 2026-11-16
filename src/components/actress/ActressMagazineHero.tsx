@@ -27,7 +27,7 @@ export default function ActressMagazineHero({ actress }: Props) {
           sizes="100vw"
           className="scale-110 object-cover opacity-30 blur-2xl"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/85 to-neutral-950/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-site-bg via-site-bg/85 to-site-bg/60" />
       </div>
 
       <div className="relative z-10 flex flex-col gap-5 p-5 md:flex-row md:items-stretch md:gap-8 md:p-8">
@@ -58,7 +58,7 @@ export default function ActressMagazineHero({ actress }: Props) {
                 </Link>
               </h2>
               {actress.name_kana && (
-                <p className="text-sm text-neutral-400">{actress.name_kana}</p>
+                <p className="text-sm text-site-muted">{actress.name_kana}</p>
               )}
             </div>
           </div>
@@ -70,13 +70,13 @@ export default function ActressMagazineHero({ actress }: Props) {
               </p>
               <Link
                 href={`/${work.floor}/${work.content_id}`}
-                className="line-clamp-2 text-sm font-medium text-neutral-200 transition hover:text-site-accent md:text-base"
+                className="line-clamp-2 text-sm font-medium text-site-fg transition hover:text-site-accent md:text-base"
               >
                 {work.title}
               </Link>
             </div>
           ) : (
-            <p className="mb-4 text-sm text-neutral-400">
+            <p className="mb-4 text-sm text-site-muted">
               プロフィール・出演作品・AI解説をまとめて確認できます。
             </p>
           )}
@@ -91,14 +91,14 @@ export default function ActressMagazineHero({ actress }: Props) {
             {work ? (
               <Link
                 href={`/${work.floor}/${work.content_id}`}
-                className="rounded-lg border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold text-neutral-100 transition hover:bg-white/10"
+                className="rounded-lg border border-site-border bg-white/5 px-4 py-2 text-sm font-semibold text-site-fg transition hover:bg-white/10"
               >
                 最新作を見る
               </Link>
             ) : (
               <Link
                 href={`/actress/${actress.actress_id}#works`}
-                className="rounded-lg border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold text-neutral-100 transition hover:bg-white/10"
+                className="rounded-lg border border-site-border bg-white/5 px-4 py-2 text-sm font-semibold text-site-fg transition hover:bg-white/10"
               >
                 出演作品へ
               </Link>

@@ -28,11 +28,11 @@ export default function CampaignDiscountSection({ campaigns }: Props) {
       <div className="mb-6">
         <h2
           id="campaigns-discount-heading"
-          className="text-xl font-bold text-neutral-100"
+          className="text-xl font-bold text-site-fg"
         >
           割引対象作品
         </h2>
-        <p className="mt-1 text-sm text-neutral-400">
+        <p className="mt-1 text-sm text-site-muted">
           割引率や終了日が近い順に並べ替えて表示しています
         </p>
       </div>
@@ -46,7 +46,7 @@ export default function CampaignDiscountSection({ campaigns }: Props) {
             className={`rounded-full px-4 py-2 text-sm font-medium transition ${
               activeTab === tab.key
                 ? "bg-site-primary text-white shadow-sm"
-                : "elev-3 text-neutral-300 hover:text-site-accent"
+                : "elev-3 text-site-muted hover:text-site-accent"
             }`}
           >
             {tab.label}
@@ -55,7 +55,7 @@ export default function CampaignDiscountSection({ campaigns }: Props) {
       </div>
 
       {groups.length === 0 ? (
-        <p className="text-sm text-neutral-400">該当するキャンペーンはありません。</p>
+        <p className="text-sm text-site-muted">該当するキャンペーンはありません。</p>
       ) : (
         groups.map((group, idx) => (
           <div
@@ -84,7 +84,7 @@ export default function CampaignDiscountSection({ campaigns }: Props) {
 
             {group.campaigns.map((c) => (
               <div key={c.campaign_title} className="mb-6 last:mb-0">
-                <h3 className="mb-3 border-l-4 border-site-primary pl-3 text-base font-semibold text-neutral-100">
+                <h3 className="mb-3 border-l-4 border-site-primary pl-3 text-base font-semibold text-site-fg">
                   {c.campaign_title}
                 </h3>
 

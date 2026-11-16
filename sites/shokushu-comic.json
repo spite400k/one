@@ -15,9 +15,10 @@
   "theme": {
     "primary": "#22c55e",
     "primaryHover": "#16a34a",
-    "accent": "#86efac",
-    "background": "#102418",
-    "surface": "#1a3524"
+    "accent": "#15803d",
+    "background": "#eaf7ef",
+    "surface": "#ffffff",
+    "appearance": "light"
   },
   "dmm": {
     "gridType": "ebook_comic",
@@ -26,12 +27,19 @@
     "homeIsListing": true
   },
   "filters": {
-    "defaultGenreNames": ["触手"],
+    "defaultGenreNames": [
+      "触手"
+    ],
     "lockGenreFilter": true,
-    "sidebar": ["makers", "series"]
+    "sidebar": [
+      "makers",
+      "series"
+    ]
   },
   "features": {
-    "floors": ["ebook_comic"],
+    "floors": [
+      "ebook_comic"
+    ],
     "showActressHub": false,
     "showMultiFloorHome": false,
     "showGenreIndex": false

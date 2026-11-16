@@ -34,7 +34,7 @@ export default function ProductWeeklyRankBadge({ rank }: Props) {
             </span>
           ) : null}
         </div>
-        <p className="mt-2 text-xs text-neutral-400 group-hover:text-neutral-300">
+        <p className="mt-2 text-xs text-site-muted group-hover:text-site-muted">
           週間チャートで順位推移を見る →
         </p>
       </Link>

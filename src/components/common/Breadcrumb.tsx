@@ -42,7 +42,7 @@ export function buildBreadcrumbSegments(items: BreadcrumbItem[]): BreadcrumbSegm
 
 function BreadcrumbLabel({ item, isLast }: { item: BreadcrumbItem; isLast: boolean }) {
   const className = cn(
-    isLast ? "block min-w-0 truncate text-neutral-300" : "shrink-0 whitespace-nowrap",
+    isLast ? "block min-w-0 truncate text-site-muted" : "shrink-0 whitespace-nowrap",
     item.href && item.label !== "…" && "text-sky-400 hover:text-sky-300 hover:underline",
     item.label === "…" && "text-neutral-500",
   );
@@ -66,7 +66,7 @@ export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
   const segments = buildBreadcrumbSegments(items);
 
   return (
-    <nav aria-label="Breadcrumb" className="mb-2 min-w-0 text-sm text-neutral-400">
+    <nav aria-label="Breadcrumb" className="mb-2 min-w-0 text-sm text-site-muted">
       <ol className="flex min-w-0 items-center gap-x-1">
         {segments.map((segment, idx) => {
           const showSeparator = idx < segments.length - 1;

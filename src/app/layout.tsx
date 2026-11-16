@@ -8,7 +8,12 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { getBrandOgImagePath } from "@/lib/brandImages";
 import { getSiteConfig } from "@/lib/siteConfig";
-import { getSiteThemeStyle } from "@/lib/siteTheme";
+import {
+  getSiteAppearance,
+  getSiteForeground,
+  getSiteMutedForeground,
+  getSiteThemeStyle,
+} from "@/lib/siteTheme";
 import { getSiteUrl } from "@/lib/siteUrl";
 
 const siteUrl = getSiteUrl();
@@ -73,10 +78,43 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
   const themeStyle = getSiteThemeStyle(site);
+  const appearance = getSiteAppearance(site);
+  const fg = getSiteForeground(site);
+  const muted = getSiteMutedForeground(site);
+  const bg = site.theme.background;
+  const surface = site.theme.surface;
+  const primary = site.theme.primary;
+  const primaryHover = site.theme.primaryHover;
+  const accent = site.theme.accent;
+  const hover = appearance === "light" ? "#e7e5e4" : "#262626";
 
   return (
-    <html lang="ja" className="dark" style={themeStyle}>
+    <html
+      lang="ja"
+      className={appearance === "dark" ? "dark" : undefined}
+      style={themeStyle}
+      data-appearance={appearance}
+    >
       <head>
+        {/* appearance 連動の実色。ビルド CSS の var(--site-*) 解決に依存しない */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+html,body{background-color:${bg}!important;color:${fg}!important}
+.text-site-fg{color:${fg}!important}
+.text-site-muted{color:${muted}!important}
+.text-site-accent{color:${accent}!important}
+.bg-site-bg{background-color:${bg}!important}
+.bg-site-surface,.elev-1{background-color:${surface}!important;color:${fg}!important}
+.bg-site-primary{background-color:${primary}!important}
+.bg-site-hover,.elev-2,.elev-3{background-color:${hover}!important}
+.bg-site-bg\\/95{background-color:color-mix(in oklab,${bg} 95%,transparent)!important}
+.bg-site-primary\\/15{background-color:color-mix(in oklab,${primary} 15%,transparent)!important}
+.from-site-primary{--tw-gradient-from:${primary}!important;--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from) var(--tw-gradient-from-position),var(--tw-gradient-to) var(--tw-gradient-to-position))!important}
+.to-site-primary-hover{--tw-gradient-to:${primaryHover}!important}
+`,
+          }}
+        />
         <link
           rel="preconnect"
           href="https://ebook-assets.dmm.co.jp"
@@ -117,7 +155,13 @@ gtag('config',${JSON.stringify(gaId)},{send_page_view:false,page_path:typeof loc
         <link rel="describedby" href={`${siteUrl}/llms.txt`} type="text/plain" />
         <meta name="apple-mobile-web-app-title" content={site.brand.shortName} />
       </head>
-      <body className="min-h-screen">
+      <body
+        className="min-h-screen bg-site-bg text-site-fg"
+        style={{
+          backgroundColor: "var(--site-bg)",
+          color: "var(--site-fg)",
+        }}
+      >
         {children}
         {gaId ? <DeferredGtagLoader gaId={gaId} /> : null}
         {clarityId ? <DeferredClarityLoader projectId={clarityId} /> : null}

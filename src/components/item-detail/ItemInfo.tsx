@@ -50,11 +50,11 @@ export default function ItemInfo({
   const showActressHub = getSiteConfig().features.showActressHub;
 
   return (
-    <section className="w-full border-t border-white/10 pt-12">
+    <section className="w-full border-t border-site-border pt-12">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-xl font-bold text-neutral-100">作品詳細</h2>
-          <p className="mt-1 text-sm text-neutral-400">読む・比べるための情報です</p>
+          <h2 className="text-xl font-bold text-site-fg">作品詳細</h2>
+          <p className="mt-1 text-sm text-site-muted">読む・比べるための情報です</p>
         </div>
         <LikeIconButton
           contentId={item.content_id}
@@ -64,7 +64,7 @@ export default function ItemInfo({
       </div>
 
       <div className="elev-1 p-5 sm:p-6">
-        <div className="grid gap-4 text-neutral-200 lg:grid-cols-2 lg:gap-5">
+        <div className="grid gap-4 text-site-fg lg:grid-cols-2 lg:gap-5">
           <div className="space-y-4">
             {actressLinks.length > 0 && (
               <MetaGroup label="出演">
@@ -156,8 +156,8 @@ export default function ItemInfo({
 
       {item.auto_summary && (
         <div className="elev-1 mt-8 p-6">
-          <h3 className="text-xl font-bold text-neutral-100">あらすじ</h3>
-          <div className="mt-3 pl-2 text-base leading-relaxed text-neutral-300">
+          <h3 className="text-xl font-bold text-site-fg">あらすじ</h3>
+          <div className="mt-3 pl-2 text-base leading-relaxed text-site-muted">
             {item.auto_summary.split("。").filter(Boolean).map((line, i) => (
               <span key={i}>
                 {line}。<br />
@@ -169,10 +169,10 @@ export default function ItemInfo({
 
       {descriptionText.trim().length > 0 && !hideDescription && (
         <div className="elev-1 mt-8 p-6">
-          <h3 className="text-xl font-bold text-neutral-100">
+          <h3 className="text-xl font-bold text-site-fg">
             {item.title}の見どころ・レビュー・評価
           </h3>
-          <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-neutral-300">
+          <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-site-muted">
             {descriptionText}
           </p>
         </div>

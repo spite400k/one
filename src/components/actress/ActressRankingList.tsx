@@ -15,7 +15,7 @@ function rankBadgeClass(rank: number): string {
   if (rank === 1) return "bg-yellow-500 text-neutral-950";
   if (rank === 2) return "bg-gray-300 text-neutral-900";
   if (rank === 3) return "bg-orange-500 text-white";
-  return "bg-neutral-700 text-neutral-100";
+  return "bg-neutral-700 text-site-fg";
 }
 
 export default function ActressRankingList({
@@ -26,7 +26,7 @@ export default function ActressRankingList({
 }: Props) {
   if (items.length === 0) {
     return (
-      <p className="py-8 text-center text-neutral-400">
+      <p className="py-8 text-center text-site-muted">
         ランキングデータを取得できませんでした。
       </p>
     );
@@ -39,7 +39,7 @@ export default function ActressRankingList({
   return (
     <div>
       {!compact && (
-        <p className="mb-6 text-sm text-neutral-400">
+        <p className="mb-6 text-sm text-site-muted">
           直近{days}日間の人気作品アクセス数を、出演女優ごとに集計しています。
         </p>
       )}
@@ -59,11 +59,11 @@ export default function ActressRankingList({
             return (
               <div
                 key={item.actress_id}
-                className="w-36 shrink-0 snap-start rounded-xl elev-1 ring-1 ring-white/10 transition hover:ring-site-primary/30 sm:w-40"
+                className="w-36 shrink-0 snap-start rounded-xl elev-1 ring-1 ring-site-border transition hover:ring-site-primary/30 sm:w-40"
               >
                 <Link
                   href={profileHref}
-                  className="flex items-center gap-2 border-b border-white/10 px-2.5 py-2"
+                  className="flex items-center gap-2 border-b border-site-border px-2.5 py-2"
                 >
                   <span
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-extrabold ${rankBadgeClass(rank)}`}
@@ -80,13 +80,13 @@ export default function ActressRankingList({
                       className="object-cover object-top"
                     />
                   </div>
-                  <p className="min-w-0 flex-1 truncate text-xs font-bold text-neutral-100">
+                  <p className="min-w-0 flex-1 truncate text-xs font-bold text-site-fg">
                     {item.name}
                   </p>
                 </Link>
 
                 <Link href={workHref} className="group block p-2">
-                  <div className="relative mb-1.5 aspect-[3/4] overflow-hidden rounded-lg bg-neutral-950">
+                  <div className="relative mb-1.5 aspect-[3/4] overflow-hidden rounded-lg bg-site-bg">
                     <Image
                       src={workImg}
                       alt={item.top_work_title ?? item.name}
@@ -95,11 +95,11 @@ export default function ActressRankingList({
                       sizes="160px"
                       className="object-cover transition group-hover:scale-105"
                     />
-                    <span className="absolute right-1 top-1 rounded bg-neutral-950/80 px-1.5 py-0.5 text-[9px] font-semibold text-site-accent">
+                    <span className="absolute right-1 top-1 rounded bg-site-bg/80 px-1.5 py-0.5 text-[9px] font-semibold text-site-accent">
                       {item.access_score.toLocaleString()}
                     </span>
                   </div>
-                  <p className="line-clamp-2 min-h-[2rem] text-[11px] leading-snug text-neutral-300 group-hover:text-site-accent">
+                  <p className="line-clamp-2 min-h-[2rem] text-[11px] leading-snug text-site-muted group-hover:text-site-accent">
                     {item.top_work_title ?? "プロフィールを見る"}
                   </p>
                 </Link>
@@ -127,7 +127,7 @@ export default function ActressRankingList({
                     >
                       {rank}
                     </span>
-                    <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/10">
+                    <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl ring-1 ring-site-border">
                       <Image
                         src={img}
                         alt={item.name}
@@ -138,11 +138,11 @@ export default function ActressRankingList({
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-lg font-bold text-neutral-100 group-hover:text-site-accent">
+                      <p className="truncate text-lg font-bold text-site-fg group-hover:text-site-accent">
                         {item.name}
                       </p>
                       {item.name_kana && (
-                        <p className="truncate text-xs text-neutral-400">{item.name_kana}</p>
+                        <p className="truncate text-xs text-site-muted">{item.name_kana}</p>
                       )}
                       <p className="mt-1 text-xs font-semibold text-site-accent">
                         スコア {item.access_score.toLocaleString()}
@@ -151,7 +151,7 @@ export default function ActressRankingList({
                   </div>
 
                   {item.top_work_title && (
-                    <div className="border-t border-white/10 bg-neutral-950/50 px-4 py-3">
+                    <div className="border-t border-site-border bg-site-bg/50 px-4 py-3">
                       <p className="mb-1 text-[10px] text-neutral-500">話題作</p>
                       <div className="flex items-center gap-2">
                         {item.top_work_image && (
@@ -166,7 +166,7 @@ export default function ActressRankingList({
                             />
                           </div>
                         )}
-                        <p className="line-clamp-2 text-xs text-neutral-300">
+                        <p className="line-clamp-2 text-xs text-site-muted">
                           {item.top_work_title}
                         </p>
                       </div>
@@ -191,7 +191,7 @@ export default function ActressRankingList({
                     className="group elev-1 rounded-xl p-3 transition hover:ring-1 hover:ring-site-primary/30"
                   >
                     <div className="mb-2 flex items-center justify-between">
-                      <span className="text-xs font-bold text-neutral-400">{rank}位</span>
+                      <span className="text-xs font-bold text-site-muted">{rank}位</span>
                       <span className="text-[10px] text-site-accent">
                         {item.access_score.toLocaleString()}
                       </span>
@@ -206,7 +206,7 @@ export default function ActressRankingList({
                         className="object-cover transition group-hover:scale-105"
                       />
                     </div>
-                    <p className="line-clamp-2 text-center text-sm font-semibold text-neutral-100 group-hover:text-site-accent">
+                    <p className="line-clamp-2 text-center text-sm font-semibold text-site-fg group-hover:text-site-accent">
                       {item.name}
                     </p>
                   </Link>

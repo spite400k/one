@@ -143,11 +143,11 @@ export default async function VideoDetailPage({ params }: PageProps) {
         descriptionText={descriptionText}
       />
       
-      <div className="w-full bg-neutral-900 border border-white/10 py-8 mt-10 rounded-xl shadow-sm">
+      <div className="w-full bg-site-surface border border-site-border py-8 mt-10 rounded-xl shadow-sm">
         <div className="max-w-[720px] mx-auto px-4">
 
           {/* タイトル */}
-          <h2 className="text-center text-neutral-300 text-sm font-semibold tracking-wide mb-6">
+          <h2 className="text-center text-site-muted text-sm font-semibold tracking-wide mb-6">
             PR（広告）
           </h2>
 

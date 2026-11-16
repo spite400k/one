@@ -60,10 +60,10 @@ export default async function ActressAccessRankingPage() {
       <Breadcrumb items={breadcrumbs} />
 
       <header className="mb-8">
-        <h1 className="text-2xl font-bold text-neutral-100 sm:text-3xl">
+        <h1 className="text-2xl font-bold text-site-fg sm:text-3xl">
           {pageMeta.h1Text}
         </h1>
-        <p className="mt-2 text-sm text-neutral-400">
+        <p className="mt-2 text-sm text-site-muted">
           人気作品へのアクセス数をもとに、注目女優をランキング形式で紹介しています。
           プロフィール・出演作品は各女優ページから確認できます。
         </p>

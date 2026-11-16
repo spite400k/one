@@ -42,10 +42,10 @@ export default function ActressFeaturedWorks({ works, actressName }: Props) {
   return (
     <section className="mb-10 space-y-4">
       <div>
-        <h2 className="text-2xl font-bold text-neutral-100 md:text-3xl">
+        <h2 className="text-2xl font-bold text-site-fg md:text-3xl">
           代表作ピックアップ
         </h2>
-        <p className="mt-1 text-sm text-neutral-400">
+        <p className="mt-1 text-sm text-site-muted">
           {actressName}の注目作品をピックアップしました。
         </p>
       </div>
@@ -54,10 +54,10 @@ export default function ActressFeaturedWorks({ works, actressName }: Props) {
         <Link
           href={`/${hero.floor}/${hero.content_id}`}
           rel={productDiscoveryRel(hero)}
-          className="group relative min-h-[280px] overflow-hidden rounded-2xl ring-1 ring-white/10 md:col-span-2 md:row-span-2 md:min-h-[420px]"
+          className="group relative min-h-[280px] overflow-hidden rounded-2xl ring-1 ring-site-border md:col-span-2 md:row-span-2 md:min-h-[420px]"
         >
           <WorkImage work={hero} priority className="transition duration-500 group-hover:scale-105" />
-          <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-site-bg via-site-bg/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5">
             <span className="mb-2 inline-block rounded-full bg-site-primary px-2.5 py-0.5 text-[11px] font-bold text-white">
               おすすめ No.1
@@ -79,10 +79,10 @@ export default function ActressFeaturedWorks({ works, actressName }: Props) {
             key={work.content_id}
             href={`/${work.floor}/${work.content_id}`}
             rel={productDiscoveryRel(work)}
-            className="group relative min-h-[160px] overflow-hidden rounded-xl ring-1 ring-white/10 md:min-h-0"
+            className="group relative min-h-[160px] overflow-hidden rounded-xl ring-1 ring-site-border md:min-h-0"
           >
             <WorkImage work={work} className="transition duration-300 group-hover:scale-105" />
-            <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/10 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-site-bg via-site-bg/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-3">
               <span className="text-[10px] font-bold text-site-accent">
                 おすすめ No.{index + 2}

@@ -205,7 +205,7 @@ export default function FloorListingClient({
         <div ref={loadMoreRef} className="h-1"></div>
         {isLoading && <p className="text-center my-4">読み込み中...</p>}
         {!hasMore && !isLoading && (
-          <p className="text-center py-4 text-neutral-400">
+          <p className="text-center py-4 text-site-muted">
             これ以上アイテムはありません
           </p>
         )}

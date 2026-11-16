@@ -39,13 +39,13 @@ export function RankingGenreLinks({
             <Link
               key={g.floor}
               href={href(g.floor)}
-              className="group rounded-xl border border-white/10 bg-neutral-900 py-2 text-center shadow transition hover:-translate-y-1 hover:shadow-lg"
+              className="group rounded-xl border border-site-border bg-site-surface py-2 text-center shadow transition hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="mb-2 text-2xl">{g.icon}</div>
-              <div className="font-semibold text-neutral-100 group-hover:text-sky-400">
+              <div className="font-semibold text-site-fg group-hover:text-sky-400">
                 {g.title}
               </div>
-              <div className="mt-1 text-sm text-neutral-400">{g[descKey]}</div>
+              <div className="mt-1 text-sm text-site-muted">{g[descKey]}</div>
             </Link>
           ))}
         </div>

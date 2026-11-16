@@ -11,6 +11,10 @@
   --color-site-accent: var(--site-accent);
   --color-site-bg: var(--site-bg);
   --color-site-surface: var(--site-surface);
+  --color-site-fg: var(--site-fg);
+  --color-site-muted: var(--site-muted);
+  --color-site-border: var(--site-border);
+  --color-site-hover: var(--site-hover);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -55,6 +59,10 @@
   --site-accent: #fecdd3;
   --site-bg: #3f1a28;
   --site-surface: #552436;
+  --site-fg: #f5f5f5;
+  --site-muted: #a3a3a3;
+  --site-border: rgba(255, 255, 255, 0.1);
+  --site-hover: #262626;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -91,8 +99,8 @@
 
 .dark {
   /* Prefer site theme background when injected on <html> */
-  --background: var(--site-bg, oklch(0.145 0 0));
-  --foreground: oklch(0.985 0 0);
+  --background: var(--site-bg);
+  --foreground: var(--site-fg);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
@@ -128,20 +136,56 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
 }
 
-/* src/app/globals.css */
+/*
+ * サイト別クロマ（appearance 連動）
+ * --site-* / --foreground は <html style> で注入。
+ * フォールバック付き var() はビルド最適化で定数化されることがあるため使わない。
+ * @layer 外に置き、text-site-fg 等が効かなくても継承で読めるようにする。
+ */
+html {
+  background-color: var(--site-bg);
+  color: var(--site-fg);
+}
+
+html[data-appearance="light"] {
+  color-scheme: light;
+}
+
+html[data-appearance="dark"] {
+  color-scheme: dark;
+}
 
 body {
   font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI",
     "Yu Gothic", "Noto Sans JP", Meiryo, system-ui, -apple-system, sans-serif;
-  /* サイト別ダーク背景（--site-bg は <html style> で注入） */
-  background: var(--site-bg, #0a0a0a);
-  color: #f5f5f5;
+  background-color: var(--site-bg);
+  color: var(--site-fg);
   -webkit-font-smoothing: antialiased;
+}
+
+/* site トークンユーティリティの保険（@layer utilities より優先） */
+.text-site-fg {
+  color: var(--site-fg);
+}
+.text-site-muted {
+  color: var(--site-muted);
+}
+.text-site-accent {
+  color: var(--site-accent);
+}
+.bg-site-bg {
+  background-color: var(--site-bg);
+}
+.bg-site-surface {
+  background-color: var(--site-surface);
+}
+.bg-site-hover {
+  background-color: var(--site-hover);
+}
+.border-site-border {
+  border-color: var(--site-border);
 }
 
 img {
@@ -188,7 +232,7 @@ h1, h2, h3 {
 }
 
 /*
- * ダークシアター・エレベーション階層（案C）
+ * エレベーション階層（appearance 連動: site-* トークン）
  * L0: body (var(--site-bg)) — ページ背景
  * L1: elev-1 — カード面（購入ボックス、作品詳細パネル）
  * L2: elev-2 — カード内セクション（AIスコア、メタ情報グループ）
@@ -196,20 +240,30 @@ h1, h2, h3 {
  */
 @layer utilities {
   .elev-1 {
-    @apply rounded-2xl border border-white/20 bg-site-surface shadow-xl shadow-black/60 ring-1 ring-white/20;
+    @apply rounded-2xl border border-site-border shadow-xl shadow-black/10 ring-1 ring-site-border dark:shadow-black/60;
   }
   .elev-2 {
-    @apply rounded-xl border border-white/15 bg-neutral-800;
+    @apply rounded-xl border border-site-border;
   }
   .elev-3 {
-    @apply rounded-lg border border-white/20 bg-neutral-700 shadow-sm shadow-black/30;
+    @apply rounded-lg border border-site-border shadow-sm shadow-black/10;
   }
   .elev-divider {
-    @apply border-white/15;
+    @apply border-site-border;
   }
   .text-elev-label {
-    @apply text-xs font-semibold uppercase tracking-wide text-neutral-400;
+    @apply text-xs font-semibold uppercase tracking-wide text-site-muted;
   }
+}
+
+/* elev 背景は @layer 外で site-surface / site-hover を直指定（var 解決失敗対策） */
+.elev-1 {
+  background-color: var(--site-surface);
+  color: var(--site-fg);
+}
+.elev-2,
+.elev-3 {
+  background-color: var(--site-hover);
 }
 
 /*

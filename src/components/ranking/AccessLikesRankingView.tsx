@@ -13,9 +13,9 @@ import { RankingGenreLinks } from "@/components/ranking/RankingGenreLinks";
 const PLACEHOLDER = getBrandPlaceholderPath();
 
 const PODIUM_RING = [
-  "ring-2 ring-amber-400/90 ring-offset-2 ring-offset-neutral-950",
-  "ring-2 ring-slate-300/70 ring-offset-2 ring-offset-neutral-950",
-  "ring-2 ring-orange-600/60 ring-offset-2 ring-offset-neutral-950",
+  "ring-2 ring-amber-400/90 ring-offset-2 ring-offset-site-bg",
+  "ring-2 ring-slate-300/70 ring-offset-2 ring-offset-site-bg",
+  "ring-2 ring-orange-600/60 ring-offset-2 ring-offset-site-bg",
 ] as const;
 
 const PODIUM_BADGE = [
@@ -50,12 +50,12 @@ function AccessLikesCard({
   return (
     <Link
       href={href}
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-md transition hover:-translate-y-0.5 hover:shadow-xl ${
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-site-border bg-site-surface shadow-md transition hover:-translate-y-0.5 hover:shadow-xl ${
         featured && podiumIndex >= 0 && podiumIndex < 3 ? PODIUM_RING[podiumIndex] : ""
       }`}
     >
       <div
-        className={`relative overflow-hidden bg-neutral-800 ${
+        className={`relative overflow-hidden bg-site-hover ${
           featured ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[2/3]"
         }`}
       >
@@ -72,12 +72,12 @@ function AccessLikesCard({
             className={`rounded-full px-2.5 py-1 text-xs font-bold text-white ${
               featured && podiumIndex >= 0 && podiumIndex < 3
                 ? PODIUM_BADGE[podiumIndex]
-                : "bg-neutral-800 ring-1 ring-white/20"
+                : "bg-site-hover ring-1 ring-site-border"
             }`}
           >
             {rank}位
           </span>
-          <span className="rounded-full bg-neutral-950/80 px-2 py-0.5 text-[10px] font-semibold text-neutral-200 ring-1 ring-white/10">
+          <span className="rounded-full bg-site-bg/80 px-2 py-0.5 text-[10px] font-semibold text-site-fg ring-1 ring-site-border">
             {countLabel}: {item.count.toLocaleString()}
           </span>
         </div>
@@ -85,12 +85,12 @@ function AccessLikesCard({
 
       <div className="flex flex-1 flex-col p-3">
         {(item.actress || item.author) && (
-          <p className="mb-1 line-clamp-1 text-xs text-neutral-400">
+          <p className="mb-1 line-clamp-1 text-xs text-site-muted">
             {item.actress || item.author}
           </p>
         )}
         <p
-          className={`line-clamp-2 font-semibold text-neutral-100 ${
+          className={`line-clamp-2 font-semibold text-site-fg ${
             featured ? "text-base" : "text-sm"
           }`}
         >
@@ -146,7 +146,7 @@ export default function AccessLikesRankingView({
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-neutral-100">{title}</h1>
+        <h1 className="text-2xl font-bold text-site-fg">{title}</h1>
         <Link href="/ranking" className="text-sm text-sky-400 hover:underline">
           ← ランキングトップ
         </Link>
@@ -155,7 +155,7 @@ export default function AccessLikesRankingView({
       {showGenreLinks && (
         <section className="mb-10">
           {genreHeading ? (
-            <h2 className="mb-5 text-center text-lg font-bold text-neutral-100 sm:text-xl">
+            <h2 className="mb-5 text-center text-lg font-bold text-site-fg sm:text-xl">
               {genreHeading}
             </h2>
           ) : null}
@@ -168,17 +168,17 @@ export default function AccessLikesRankingView({
       )}
 
       {items.length === 0 ? (
-        <p className="text-neutral-400">ランキングデータがありません。</p>
+        <p className="text-site-muted">ランキングデータがありません。</p>
       ) : (
         <div className="space-y-12">
           {top3.length > 0 && (
             <section
               aria-labelledby="access-likes-top3-heading"
-              className="rounded-3xl border border-white/10 bg-linear-to-b from-neutral-900 to-neutral-950 p-4 sm:p-6"
+              className="rounded-3xl border border-site-border bg-linear-to-b from-site-surface to-site-bg p-4 sm:p-6"
             >
               <h2
                 id="access-likes-top3-heading"
-                className="mb-5 flex items-center gap-2 text-lg font-bold text-neutral-100"
+                className="mb-5 flex items-center gap-2 text-lg font-bold text-site-fg"
               >
                 <Crown size={20} className="text-amber-400" aria-hidden />
                 {countLabel} TOP3
@@ -207,7 +207,7 @@ export default function AccessLikesRankingView({
             <section aria-labelledby="access-likes-rest-heading">
               <h2
                 id="access-likes-rest-heading"
-                className="mb-5 text-lg font-bold text-neutral-100"
+                className="mb-5 text-lg font-bold text-site-fg"
               >
                 4位以下
               </h2>

@@ -15,9 +15,10 @@
   "theme": {
     "primary": "#ea580c",
     "primaryHover": "#c2410c",
-    "accent": "#fdba74",
-    "background": "#2a1810",
-    "surface": "#3d2418"
+    "accent": "#c2410c",
+    "background": "#faf0e8",
+    "surface": "#ffffff",
+    "appearance": "light"
   },
   "dmm": {
     "gridType": "digital_videoc",
@@ -26,12 +27,19 @@
     "homeIsListing": true
   },
   "filters": {
-    "defaultGenreNames": ["ハメ撮り"],
+    "defaultGenreNames": [
+      "ハメ撮り"
+    ],
     "lockGenreFilter": true,
-    "sidebar": ["makers", "series"]
+    "sidebar": [
+      "makers",
+      "series"
+    ]
   },
   "features": {
-    "floors": ["digital_videoc"],
+    "floors": [
+      "digital_videoc"
+    ],
     "showActressHub": false,
     "showMultiFloorHome": false,
     "showGenreIndex": false

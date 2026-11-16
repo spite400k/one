@@ -98,7 +98,7 @@ export default function LikeIconButton({
         initial={{ scale: 0.7, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 12 }}
-        className="text-sm text-neutral-300"
+        className="text-sm text-site-muted"
       >
         {count} いいね！
       </motion.span>

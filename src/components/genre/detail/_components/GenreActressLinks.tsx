@@ -12,11 +12,11 @@ export default function GenreActressLinks({ genreName, actresses }: Props) {
   if (actresses.length === 0) return null;
 
   return (
-    <section className="mt-8 rounded-2xl border border-white/10 bg-neutral-900/60 p-5">
-      <h2 className="text-base font-bold text-neutral-100">
+    <section className="mt-8 rounded-2xl border border-site-border bg-site-surface/80 p-5">
+      <h2 className="text-base font-bold text-site-fg">
         「{genreName}」の人気出演女優
       </h2>
-      <p className="mt-2 text-sm text-neutral-400">
+      <p className="mt-2 text-sm text-site-muted">
         このジャンルでよく見られる女優のプロフィール・出演作品一覧へ進めます。
       </p>
       <ul className="mt-4 flex flex-wrap gap-2">

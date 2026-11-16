@@ -19,7 +19,7 @@ export default function RankingItemCard({ item, type }: Props) {
     <div id={`rank-${item.rank}`} className="elev-1 mb-4 p-4">
       {/* 上部：ランク＋変動 */}
       <div className="mb-2 flex items-center justify-between">
-        <span className="elev-3 px-2.5 py-0.5 text-lg font-bold text-neutral-100">
+        <span className="elev-3 px-2.5 py-0.5 text-lg font-bold text-site-fg">
           #{item.rank}
         </span>
 
@@ -30,7 +30,7 @@ export default function RankingItemCard({ item, type }: Props) {
         )}
 
         {!item.is_new && item.rank_diff !== null && (
-          <span className="text-xs text-neutral-400">
+          <span className="text-xs text-site-muted">
             {item.rank_diff > 0
               ? `⬆️ ${item.rank_diff}`
               : item.rank_diff < 0
@@ -41,7 +41,7 @@ export default function RankingItemCard({ item, type }: Props) {
       </div>
 
       {/* タイトル */}
-      <h3 className="mb-2 text-sm font-semibold leading-snug text-neutral-100">
+      <h3 className="mb-2 text-sm font-semibold leading-snug text-site-fg">
         <Link
           href={detailHref}
           className="hover:underline"
@@ -75,7 +75,7 @@ export default function RankingItemCard({ item, type }: Props) {
             {item.review_average.toFixed(1)}
           </span>
           {item.review_count != null && (
-            <span className="ml-1 text-neutral-400 text-xs">
+            <span className="ml-1 text-site-muted text-xs">
               ({item.review_count}件)
             </span>
           )}

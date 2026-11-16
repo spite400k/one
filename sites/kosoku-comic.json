@@ -15,9 +15,10 @@
   "theme": {
     "primary": "#b45309",
     "primaryHover": "#92400e",
-    "accent": "#fbbf24",
-    "background": "#24180c",
-    "surface": "#3a2814"
+    "accent": "#92400e",
+    "background": "#faf3ea",
+    "surface": "#ffffff",
+    "appearance": "light"
   },
   "dmm": {
     "gridType": "ebook_comic",
@@ -26,12 +27,19 @@
     "homeIsListing": true
   },
   "filters": {
-    "defaultGenreNames": ["拘束"],
+    "defaultGenreNames": [
+      "拘束"
+    ],
     "lockGenreFilter": true,
-    "sidebar": ["makers", "series"]
+    "sidebar": [
+      "makers",
+      "series"
+    ]
   },
   "features": {
-    "floors": ["ebook_comic"],
+    "floors": [
+      "ebook_comic"
+    ],
     "showActressHub": false,
     "showMultiFloorHome": false,
     "showGenreIndex": false

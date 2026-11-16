@@ -88,7 +88,7 @@ export default function ActressClient({ initialActress }: Props) {
       <ItemGrid items={displayList} type="actress" />
 
       <div ref={loadMoreRef} className="h-1" />
-      {isLoading && <p className="my-4 text-center text-neutral-400">読み込み中...</p>}
+      {isLoading && <p className="my-4 text-center text-site-muted">読み込み中...</p>}
       {!hasMore && !isLoading && actressList.length > 0 && (
         <p className="py-4 text-center text-neutral-500">すべての女優を表示しました</p>
       )}

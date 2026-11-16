@@ -16,7 +16,7 @@ export default function WeeklyRankingWeekNav({
   return (
     <nav
       aria-label="週間ランキングの週移動"
-      className="sticky top-0 z-20 -mx-4 mb-6 flex items-center justify-between border-b border-white/10 bg-neutral-950/90 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:rounded-xl sm:border sm:px-4"
+      className="sticky top-0 z-20 -mx-4 mb-6 flex items-center justify-between border-b border-site-border bg-site-bg/90 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:rounded-xl sm:border sm:px-4"
     >
       {prevDate ? (
         <Link
@@ -29,7 +29,7 @@ export default function WeeklyRankingWeekNav({
         <span className="text-sm text-neutral-600">← 前週なし</span>
       )}
 
-      <span className="text-sm font-semibold text-neutral-300">{weekLabel}</span>
+      <span className="text-sm font-semibold text-site-muted">{weekLabel}</span>
 
       {nextDate ? (
         <Link

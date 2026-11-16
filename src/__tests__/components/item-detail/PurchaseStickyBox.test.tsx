@@ -97,6 +97,6 @@ describe("PurchaseStickyBox", () => {
     rerender(
       <PurchaseStickyBox item={item} aiReview={{ current_score: 30 } as never} onFreeSample={() => {}} />,
     );
-    expect(document.querySelector(".text-neutral-300")).toBeTruthy();
+    expect(document.querySelector(".text-site-muted")).toBeTruthy();
   });
 });

@@ -41,11 +41,11 @@ export default function ManualCampaignCard({ campaign: c }: Props) {
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <p className="font-semibold text-neutral-100 transition group-hover:text-site-accent">
+        <p className="font-semibold text-site-fg transition group-hover:text-site-accent">
           {c.title}
         </p>
         {c.description && (
-          <p className="mt-1 line-clamp-2 text-sm text-neutral-300">
+          <p className="mt-1 line-clamp-2 text-sm text-site-muted">
             {c.description}
           </p>
         )}

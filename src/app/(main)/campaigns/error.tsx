@@ -8,7 +8,7 @@ export default function CampaignsError({
 }) {
   return (
     <div className="px-4 py-8 text-center">
-      <p className="mb-4 text-sm text-neutral-300">
+      <p className="mb-4 text-sm text-site-muted">
         キャンペーン情報の取得に失敗しました。
       </p>
       <button

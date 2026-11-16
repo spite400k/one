@@ -231,7 +231,7 @@ export default async function HomePage() {
   ];
 
   return (
-    <div className="-mx-4 w-auto min-w-0 bg-neutral-950 pb-8 text-neutral-100 md:mx-0 md:rounded-3xl md:pb-12">
+    <div className="-mx-4 w-auto min-w-0 bg-site-bg pb-8 text-site-fg md:mx-0 md:rounded-3xl md:pb-12">
       {lcpImageUrl && (
         <link rel="preload" as="image" href={lcpImageUrl} fetchPriority="high" />
       )}

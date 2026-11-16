@@ -14,8 +14,8 @@ function getScoreTierStyle(score: number | undefined) {
   if (score === undefined || score === null) {
     return {
       container: "elev-2",
-      label: "text-neutral-400",
-      score: "text-neutral-100",
+      label: "text-site-muted",
+      score: "text-site-fg",
       denominator: "text-neutral-500",
     };
   }
@@ -48,8 +48,8 @@ function getScoreTierStyle(score: number | undefined) {
   }
   return {
     container: "elev-2",
-    label: "text-neutral-400",
-    score: "text-neutral-100",
+    label: "text-site-muted",
+    score: "text-site-fg",
     denominator: "text-neutral-500",
   };
 }
@@ -89,9 +89,9 @@ export default function AIScoreSection({
   const showReviewDigest = !hideReviewDigest && Boolean(aiReview?.review_digest);
 
   return (
-    <section className="w-full border-t border-white/10 pt-12">
-      <h2 className="text-xl font-bold text-neutral-100">AI評価</h2>
-      <p className="mt-1 text-sm text-neutral-400">
+    <section className="w-full border-t border-site-border pt-12">
+      <h2 className="text-xl font-bold text-site-fg">AI評価</h2>
+      <p className="mt-1 text-sm text-site-muted">
         レビューと評価をもとにした参考指標です
       </p>
 
@@ -103,13 +103,13 @@ export default function AIScoreSection({
       </div>
 
       {(aiComment || showReviewDigest) && (
-        <div className="mt-10 space-y-8 rounded-2xl border border-indigo-500/30 bg-linear-to-br from-indigo-500/10 to-neutral-900 p-6 md:p-8">
+        <div className="mt-10 space-y-8 rounded-2xl border border-indigo-500/30 bg-linear-to-br from-indigo-500/10 to-site-surface p-6 md:p-8">
           {aiComment && (
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-wide text-indigo-300">
                 AIコメント
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-neutral-100 whitespace-pre-line">
+              <p className="mt-3 text-base leading-relaxed text-site-fg whitespace-pre-line">
                 {aiComment}
               </p>
             </div>
@@ -119,7 +119,7 @@ export default function AIScoreSection({
               <h3 className="text-sm font-semibold uppercase tracking-wide text-indigo-300">
                 レビュー要約
               </h3>
-              <div className="mt-3 space-y-2 text-base leading-relaxed text-neutral-300">
+              <div className="mt-3 space-y-2 text-base leading-relaxed text-site-muted">
                 {aiReview.review_digest.split("。").filter(Boolean).map((line, i) => (
                   <p key={i}>{line}。</p>
                 ))}

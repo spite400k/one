@@ -36,7 +36,7 @@ export default function ItemDetailSeoSection({
 
   return (
     <section
-      className={`${ITEM_DETAIL_LAYOUT_AREA.seo} space-y-6 border-t border-white/10 pt-12`}
+      className={`${ITEM_DETAIL_LAYOUT_AREA.seo} space-y-6 border-t border-site-border pt-12`}
       aria-label="作品解説"
     >
       <h1 id="item-detail-title" className="sr-only" itemProp="name">
@@ -44,10 +44,10 @@ export default function ItemDetailSeoSection({
       </h1>
       {trimmedDescription.length > 0 && (
         <div>
-          <h2 className="text-lg font-bold text-neutral-100">
+          <h2 className="text-lg font-bold text-site-fg">
             {item.title}の見どころ・レビュー・評価
           </h2>
-          <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-neutral-300">
+          <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-site-muted">
             {trimmedDescription}
           </p>
         </div>
