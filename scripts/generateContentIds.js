@@ -170,6 +170,8 @@ const enabledProductRankingFloors = productRankingFloors.filter((floor) =>
   enabledFiletypes.has(floor),
 );
 
+const isGenreAxisSite = defaultGenreNames.length > 0;
+
 const staticPathList = [
   "/",
   "/about",
@@ -181,14 +183,24 @@ const staticPathList = [
     .map((f) => `/${f}`),
   ...(enabledFiletypes.has("actress") ? ["/actress"] : []),
   "/ranking",
-  "/ranking/access",
-  "/ranking/likes",
+  ...(isGenreAxisSite
+    ? [
+        "/ranking/genre/access",
+        "/ranking/genre/likes",
+        "/ranking/genre/weekly",
+      ]
+    : [
+        "/ranking/access",
+        "/ranking/likes",
+        ...enabledProductRankingFloors.flatMap((floor) => [
+          `/ranking/${floor}/access`,
+          `/ranking/${floor}/likes`,
+          ...(WEEKLY_RANKING_EXCLUDED_FLOORS.has(floor)
+            ? []
+            : [`/ranking/${floor}/weekly`]),
+        ]),
+      ]),
   ...(enabledFiletypes.has("actress") ? ["/ranking/actress/access"] : []),
-  ...enabledProductRankingFloors.flatMap((floor) => [
-    `/ranking/${floor}/access`,
-    `/ranking/${floor}/likes`,
-    ...(WEEKLY_RANKING_EXCLUDED_FLOORS.has(floor) ? [] : [`/ranking/${floor}/weekly`]),
-  ]),
 ];
 
 // =======================
@@ -590,8 +602,14 @@ async function collectWeeklyRankingEntries() {
       continue;
     }
     const date = `${row.year}-w${String(row.week).padStart(2, "0")}`;
-    const urlPath = `/ranking/${row.floor}/weekly/${date}`;
-    const keep = keptIndexedPaths.has(normalizePathname(urlPath));
+    const urlPath = isGenreAxisSite
+      ? `/ranking/genre/weekly/${date}`
+      : `/ranking/${row.floor}/weekly/${date}`;
+    const keep =
+      keptIndexedPaths.has(normalizePathname(urlPath)) ||
+      keptIndexedPaths.has(
+        normalizePathname(`/ranking/${row.floor}/weekly/${date}`),
+      );
     const recent = isWithinLookbackWeeks(
       row.year,
       row.week,
@@ -632,6 +650,7 @@ function filterExistingWeeklyRankingSitemap() {
     }
     const m = pathname.match(/^\/ranking\/([^/]+)\/weekly(?:\/|$)/);
     if (!m) return false;
+    if (m[1] === "genre") return isGenreAxisSite;
     return isWeeklyRankingFloorEnabled(
       m[1],
       enabledFiletypes,

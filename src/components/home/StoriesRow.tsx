@@ -1,4 +1,8 @@
 import Link from "next/link";
+import {
+  getSiteAccessRankingHref,
+  getSiteLikesRankingHref,
+} from "@/lib/ranking/siteRankingScope";
 
 const STORIES = [
   { href: "/actress", label: "女優", title: "女優名で探す", emoji: "🚺" },
@@ -19,8 +23,8 @@ const STORIES = [
   { href: "/new", label: "新着", emoji: "🆕" },
   { href: "/campaigns", label: "セール", emoji: "🏷️" },
   { href: "/dmm-premium", label: "プレミアム", emoji: "🎁" },
-  { href: "/ranking/access", label: "急上昇", emoji: "📈" },
-  { href: "/ranking/likes", label: "いいね", emoji: "❤️" },
+  { href: getSiteAccessRankingHref(), label: "急上昇", emoji: "📈" },
+  { href: getSiteLikesRankingHref(), label: "いいね", emoji: "❤️" },
   { href: "/videoa", label: "AV", emoji: "🎬" },
   { href: "/digital_doujin", label: "同人", emoji: "📕" },
   { href: "/comic", label: "コミック", emoji: "📘" },

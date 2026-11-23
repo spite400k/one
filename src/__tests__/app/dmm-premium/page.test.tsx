@@ -36,7 +36,7 @@ describe("DMMPremiumPage", () => {
     ).toHaveAttribute("href", "/campaigns");
     expect(
       screen.getByRole("link", { name: "週間ランキング" }),
-    ).toHaveAttribute("href", "/ranking/videoa/weekly");
+    ).toHaveAttribute("href", "/ranking/genre/weekly");
     expect(screen.getByRole("link", { name: "新着一覧" })).toHaveAttribute(
       "href",
       "/new",

@@ -92,7 +92,7 @@ export default async function ActressPage() {
                   動画(AV)一覧
                 </Link>
                 、週間の人気作は
-                <Link href="/ranking/videoa/weekly" className="text-site-accent underline hover:text-site-accent">
+                <Link href="/ranking/genre/weekly" className="text-site-accent underline hover:text-site-accent">
                   週間ランキング
                 </Link>
                 、女優の人気傾向は

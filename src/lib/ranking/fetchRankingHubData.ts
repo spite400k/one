@@ -3,15 +3,17 @@ import { getLatestWeekRanking, getWeekList, getWeeklyRankingByDate } from "@/lib
 import { formatWeeklyRankingLabel } from "@/lib/formatWeeklyRankingLabel";
 import { getServiceFloorFromSegment, getItemDetailHref } from "@/lib/typeMapping";
 import {
+  rankingWeeklyDatedHref,
   rankingWeeklyHref,
   type RankingHubFloor,
 } from "@/lib/ranking/rankingHubLinks";
 import {
+  getRankingAxis,
   getRankingGenreLabel,
   getSiteRankingWeeklyUiFloors,
   type RankingHubFloorEntry,
 } from "@/lib/ranking/siteRankingScope";
-import { applySiteWeeklyGenreFilter } from "@/lib/ranking/applySiteWeeklyGenreFilter";
+import { loadSiteScopedWeeklyItems } from "@/lib/ranking/loadSiteScopedWeeklyItems";
 import { getSiteConfig } from "@/lib/siteConfig";
 import {
   fromWeeklyItem,
@@ -104,11 +106,17 @@ export async function fetchRankingHubPageData(): Promise<RankingHubPageData> {
       ).catch(() => null);
 
       const page = ranking?.page;
-      const items = applySiteWeeklyGenreFilter(ranking?.items ?? [], site);
+      const items = await loadSiteScopedWeeklyItems(
+        ranking,
+        resolved.service,
+        resolved.floor,
+        site,
+      );
+      const axis = getRankingAxis(site);
       const weekSlug = page ? toWeeklySlug(page.year, page.week) : null;
       const datedWeeklyHref = weekSlug
-        ? `/ranking/${hub.floor}/weekly/${weekSlug}`
-        : rankingWeeklyHref(hub.floor);
+        ? rankingWeeklyDatedHref(hub.floor, weekSlug, axis)
+        : rankingWeeklyHref(hub.floor, axis);
       const weekLabel = page
         ? formatWeeklyRankingLabel(page.year, page.week)
         : null;
@@ -120,7 +128,7 @@ export async function fetchRankingHubPageData(): Promise<RankingHubPageData> {
         floor: hub.floor as RankingHubFloor,
         title: displayTitle,
         icon: hub.icon,
-        weeklyHref: rankingWeeklyHref(hub.floor),
+        weeklyHref: rankingWeeklyHref(hub.floor, axis),
         datedWeeklyHref,
         floorHref: gridHref,
         weekLabel,
@@ -146,8 +154,10 @@ export async function fetchRankingHubPageData(): Promise<RankingHubPageData> {
           resolved.floor,
           navDates.prevDate,
         ).catch(() => null);
-        const prevItems = applySiteWeeklyGenreFilter(
-          prevWeek?.items ?? [],
+        const prevItems = await loadSiteScopedWeeklyItems(
+          prevWeek,
+          resolved.service,
+          resolved.floor,
           site,
         );
         prevChampionId =
@@ -234,12 +244,13 @@ function emptyChampion(
   hub: RankingHubFloorEntry,
   title: string,
 ): RankingHubChampion {
+  const axis = getRankingAxis();
   return {
     floor: hub.floor as RankingHubFloor,
     title,
     icon: hub.icon,
-    weeklyHref: rankingWeeklyHref(hub.floor),
-    datedWeeklyHref: rankingWeeklyHref(hub.floor),
+    weeklyHref: rankingWeeklyHref(hub.floor, axis),
+    datedWeeklyHref: rankingWeeklyHref(hub.floor, axis),
     floorHref: `/${hub.floor}`,
     weekLabel: null,
     weekSlug: null,

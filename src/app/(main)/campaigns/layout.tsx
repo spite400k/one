@@ -43,7 +43,7 @@ export default function CampaignsLayout({
             新着一覧
           </Link>
           、ジャンル内の人気作を知りたい場合は
-          <Link href="/ranking/videoa/weekly" className="text-site-accent underline hover:text-site-accent">
+          <Link href="/ranking/genre/weekly" className="text-site-accent underline hover:text-site-accent">
             週間ランキング
           </Link>
           、月額での見放題・ポイント特典は

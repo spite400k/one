@@ -14,6 +14,7 @@ import { fetchHomeData } from "@/lib/fetchHomeData";
 import { fetchItemsFromDb } from "@/lib/fetchItemsData";
 import { getLatestWeekRanking } from "@/lib/ranking";
 import { applySiteWeeklyGenreFilter } from "@/lib/ranking/applySiteWeeklyGenreFilter";
+import { getSitePrimaryWeeklyHref } from "@/lib/ranking/siteRankingScope";
 import { getSiteConfig } from "@/lib/siteConfig";
 import type { ManualCampaignRow } from "@/lib/manualCampaigns";
 import DeferredViewport from "@/components/util/DeferredViewport";
@@ -49,7 +50,7 @@ const FLOORS = [
     service: "digital",
     floor: "videoa",
     href: "/videoa",
-    rankingHref: "/ranking/videoa/weekly",
+    rankingHref: "/ranking/genre/weekly",
     emoji: "🎬",
   },
   {
@@ -59,7 +60,7 @@ const FLOORS = [
     service: "digital",
     floor: "videoc",
     href: "/videoc",
-    rankingHref: "/ranking/videoc/weekly",
+    rankingHref: "/ranking/genre/weekly",
     emoji: "🎥",
   },
   {
@@ -69,7 +70,7 @@ const FLOORS = [
     service: "ebook",
     floor: "comic",
     href: "/comic",
-    rankingHref: "/ranking/comic/weekly",
+    rankingHref: "/ranking/genre/weekly",
     emoji: "📘",
   },
   {
@@ -79,7 +80,7 @@ const FLOORS = [
     service: "doujin",
     floor: "digital_doujin",
     href: "/digital_doujin",
-    rankingHref: "/ranking/digital_doujin/weekly",
+    rankingHref: "/ranking/genre/weekly",
     emoji: "📕",
   },
 ] as const;
@@ -131,7 +132,7 @@ async function GenreListingHome() {
               </Link>
               からも閲覧できます。人気傾向は
               <Link
-                href={`/ranking/${site.dmm.floor}/weekly`}
+                href={getSitePrimaryWeeklyHref(site)}
                 className="text-site-accent underline hover:text-site-accent"
               >
                 {genreLabel}週間ランキング

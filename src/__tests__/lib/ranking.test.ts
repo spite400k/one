@@ -106,7 +106,7 @@ describe("ranking", () => {
     expect(jsonLd.numberOfItems).toBe(1);
     expect(jsonLd.itemListElement[0].position).toBe(1);
     expect(jsonLd.itemListElement[0].url).toBe(
-      `${getSiteUrl()}/ranking/videoa/weekly/2024-w01#rank-1`,
+      `${getSiteUrl()}/ranking/genre/weekly/2024-w01#rank-1`,
     );
   });
 });

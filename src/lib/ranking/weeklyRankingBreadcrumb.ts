@@ -15,13 +15,15 @@ export function buildWeeklyRankingBreadcrumbList(
   floor: string,
   floorLabel: string,
   current?: { name: string; path: string },
+  /** Override weekly hub path (e.g. `/ranking/genre/weekly`) */
+  weeklyPathOverride?: string,
 ): {
   "@context": "https://schema.org";
   "@type": "BreadcrumbList";
   itemListElement: WeeklyRankingBreadcrumbItem[];
 } {
   const base = siteUrl.replace(/\/+$/, "");
-  const weeklyPath = `/ranking/${floor}/weekly`;
+  const weeklyPath = weeklyPathOverride ?? `/ranking/${floor}/weekly`;
   const items: WeeklyRankingBreadcrumbItem[] = [
     {
       "@type": "ListItem",

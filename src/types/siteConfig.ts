@@ -51,8 +51,10 @@ export interface SiteDmmConfig {
 
 export interface SiteFiltersConfig {
   defaultGenreNames: string[];
-  /** Optional FANZA genre_id for deep links; name filter remains primary */
+  /** Optional FANZA genre_id (primary); ranking prefers IDs over names when set */
   defaultGenreId?: number | null;
+  /** Optional extra FANZA genre_ids (OR match with defaultGenreId) */
+  defaultGenreIds?: number[] | null;
   lockGenreFilter: boolean;
   sidebar: SiteSidebarKey[];
 }
