@@ -8,6 +8,8 @@ import {
   resolveWeeklyRankingWeekList,
   WeeklyRankingNotFoundError,
 } from "@/lib/ranking/weeklyRankingService";
+import { getRankingAxis } from "@/lib/ranking/siteRankingScope";
+import { rankingWeeklyDatedHref } from "@/lib/ranking/rankingHubLinks";
 
 /* =========================
    Types
@@ -34,6 +36,8 @@ export type WeeklyRankingItem = {
   sample_images?: string[] | string | null;
   /** ジャンル名（サイト固定ジャンルのサブチャート用） */
   genres?: string[] | null;
+  /** FANZA genre_ids（ジャンル軸フィルタの正） */
+  genre_ids?: number[] | null;
 };
 
 export type WeeklyRankingResponse = {
@@ -180,7 +184,11 @@ export function buildItemListJsonLd(
       "@type": "ListItem",
       position: item.rank,
       name: item.title,
-      url: `${getSiteUrl()}/ranking/${floor}/weekly/${year}-w${week}#rank-${item.rank}`,
+      url: `${getSiteUrl()}${rankingWeeklyDatedHref(
+        floor,
+        `${year}-w${week}`,
+        getRankingAxis(),
+      )}#rank-${item.rank}`,
     })),
   };
 }

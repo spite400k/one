@@ -72,7 +72,8 @@ describe("middleware admin Basic auth", () => {
   it("does not require auth for public ranking pages", () => {
     vi.stubEnv("ADMIN_USER", "admin");
     vi.stubEnv("ADMIN_PASSWORD", "secret");
-    const res = middleware(requestWithAuth("/ranking/access"));
+    const res = middleware(requestWithAuth("/ranking/genre/access"));
     expect(res.status).toBe(200);
   });
 });
+

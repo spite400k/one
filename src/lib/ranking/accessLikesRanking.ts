@@ -2,12 +2,14 @@ import { getSiteConfig } from "@/lib/siteConfig";
 import { supabaseServer as supabase } from "@/lib/supabaseServer";
 import { getServiceFloorFromSegment } from "@/lib/typeMapping";
 import {
+  filterItemsByGenreIds,
   filterItemsByGenreNames,
   getRankingGenreNames,
   getSitePrimaryRankingFloor,
   isSingleFloorRankingSite,
   shouldFilterRankingByGenre,
 } from "@/lib/ranking/siteRankingScope";
+import { resolveSiteRankingGenreIds } from "@/lib/ranking/resolveRankingGenreIds";
 import type { SiteConfig } from "@/types/siteConfig";
 
 export type AccessLikesKind = "access" | "likes";
@@ -28,18 +30,29 @@ export type AccessLikesRankingItem = {
   service: string;
   floor: string;
   affiliate_url?: string;
-  /** ジャンル名（enrich 後に付与。サイト固定ジャンル絞り込み用） */
+  /** ジャンル名（legacy enrich / フォールバック用） */
   genres?: string[] | null;
+  /** FANZA genre_ids（RPC ジャンル条件の正） */
+  genre_ids?: number[] | null;
 };
 
 export const ACCESS_LIKES_DEFAULT_DAYS = 7;
 export const ACCESS_LIKES_DEFAULT_LIMIT = 30;
-/** Over-fetch before genre filter so niche genres still fill the chart. */
+/**
+ * Legacy over-fetch before app-side genre filter.
+ * Prefer RPC `p_genre_ids`; this remains as fallback when IDs cannot be resolved.
+ */
 export const ACCESS_LIKES_GENRE_FETCH_LIMIT = 200;
 
 function normalizeCount(raw: Record<string, unknown>): number {
   const n = raw.count ?? raw.access_count ?? raw.like_count;
   return typeof n === "number" ? n : Number(n) || 0;
+}
+
+function normalizeGenreIds(raw: unknown): number[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const ids = raw.map(Number).filter(Number.isFinite);
+  return ids.length ? ids : undefined;
 }
 
 function normalizeItem(raw: Record<string, unknown>): AccessLikesRankingItem {
@@ -66,6 +79,7 @@ function normalizeItem(raw: Record<string, unknown>): AccessLikesRankingItem {
     floor: String(raw.floor ?? ""),
     affiliate_url: raw.affiliate_url ? String(raw.affiliate_url) : undefined,
     genres,
+    genre_ids: normalizeGenreIds(raw.genre_ids),
   };
 }
 
@@ -75,7 +89,7 @@ export function filterValidAccessLikesItems(
   return items.filter((it) => it.content_id && it.content_id !== "none");
 }
 
-/** Attach genres from vw_posted_dmm_items for post-RPC genre filtering. */
+/** Attach genres from vw_posted_dmm_items for post-RPC genre filtering (fallback). */
 export async function enrichAccessLikesWithGenres(
   items: AccessLikesRankingItem[],
 ): Promise<AccessLikesRankingItem[]> {
@@ -86,25 +100,36 @@ export async function enrichAccessLikesWithGenres(
   try {
     const { data, error } = await supabase
       .from("vw_posted_dmm_items")
-      .select("content_id, genres")
+      .select("content_id, genres, genre_ids")
       .in("content_id", ids);
     if (error) {
       console.error("[enrichAccessLikesWithGenres]", error.message);
-      return items.map((item) => ({ ...item, genres: item.genres ?? null }));
+      return items.map((item) => ({
+        ...item,
+        genres: item.genres ?? null,
+        genre_ids: item.genre_ids ?? null,
+      }));
     }
-    const byId = new Map<string, string[] | null>();
+    const byId = new Map<
+      string,
+      { genres: string[] | null; genre_ids: number[] | null }
+    >();
     for (const row of data ?? []) {
       const id = String(row.content_id ?? "");
       if (!id) continue;
-      byId.set(
-        id,
-        Array.isArray(row.genres) ? row.genres.map(String) : null,
-      );
+      byId.set(id, {
+        genres: Array.isArray(row.genres) ? row.genres.map(String) : null,
+        genre_ids: normalizeGenreIds(row.genre_ids) ?? null,
+      });
     }
-    return items.map((item) => ({
-      ...item,
-      genres: byId.get(item.content_id) ?? item.genres ?? null,
-    }));
+    return items.map((item) => {
+      const hit = byId.get(item.content_id);
+      return {
+        ...item,
+        genres: hit?.genres ?? item.genres ?? null,
+        genre_ids: hit?.genre_ids ?? item.genre_ids ?? null,
+      };
+    });
   } catch (e) {
     console.error("[enrichAccessLikesWithGenres]", e);
     return items;
@@ -120,16 +145,29 @@ export function filterAccessLikesByGenreNames(
   return filterItemsByGenreNames(items, genreNames).slice(0, limit);
 }
 
+export function filterAccessLikesByGenreIds(
+  items: AccessLikesRankingItem[],
+  genreIds: number[],
+  limit = ACCESS_LIKES_DEFAULT_LIMIT,
+): AccessLikesRankingItem[] {
+  if (!genreIds.length) return items.slice(0, limit);
+  return filterItemsByGenreIds(items, genreIds).slice(0, limit);
+}
+
 export async function fetchGlobalAccessLikesRanking(
   kind: AccessLikesKind,
   days = ACCESS_LIKES_DEFAULT_DAYS,
   limit = ACCESS_LIKES_DEFAULT_LIMIT,
+  genreIds?: number[],
 ): Promise<AccessLikesRankingItem[]> {
   const rpc = kind === "access" ? "get_access_ranking" : "get_like_ranking";
-  const args =
+  const args: Record<string, unknown> =
     kind === "access"
       ? { days, limit_count: limit }
       : { days, limit_count: limit };
+  if (genreIds?.length) {
+    args.p_genre_ids = genreIds;
+  }
 
   try {
     const { data, error } = await supabase.rpc(rpc, args);
@@ -141,7 +179,6 @@ export async function fetchGlobalAccessLikesRanking(
       ((data ?? []) as Record<string, unknown>[]).map(normalizeItem),
     );
   } catch (e) {
-    // SSG/ビルド中のネットワーク障害で next build を落とさない
     console.error(`[fetchGlobalAccessLikesRanking] ${rpc}:`, e);
     return [];
   }
@@ -153,18 +190,24 @@ export async function fetchFloorAccessLikesRanking(
   floor: string,
   days = ACCESS_LIKES_DEFAULT_DAYS,
   limit = ACCESS_LIKES_DEFAULT_LIMIT,
+  genreIds?: number[],
 ): Promise<AccessLikesRankingItem[]> {
   const rpc =
     kind === "access"
       ? "get_access_ranking_service_floor"
       : "get_like_ranking_service_floor";
+  const args: Record<string, unknown> = {
+    p_service: service,
+    p_floor: floor,
+    p_days: days,
+    p_limit: limit,
+  };
+  if (genreIds?.length) {
+    args.p_genre_ids = genreIds;
+  }
+
   try {
-    const { data, error } = await supabase.rpc(rpc, {
-      p_service: service,
-      p_floor: floor,
-      p_days: days,
-      p_limit: limit,
-    });
+    const { data, error } = await supabase.rpc(rpc, args);
     if (error) {
       console.error(`[fetchFloorAccessLikesRanking] ${rpc}:`, error.message);
       return [];
@@ -181,9 +224,7 @@ export async function fetchFloorAccessLikesRanking(
 /**
  * Site-aware access/likes ranking:
  * - single-floor sites use primary floor RPC
- * - when defaultGenreNames are set (genre axis), over-fetch → enrich genres → filter → slice
- * - if fewer than `limit` match after filter, returns the thinner list as-is
- *   (RPC genre predicate is a follow-up; v1 uses ACCESS_LIKES_GENRE_FETCH_LIMIT)
+ * - genre-axis: pass p_genre_ids to RPC when IDs resolve; else legacy over-fetch + filter
  */
 export async function fetchSiteAccessLikesRanking(
   kind: AccessLikesKind,
@@ -198,9 +239,14 @@ export async function fetchSiteAccessLikesRanking(
   const days = options.days ?? ACCESS_LIKES_DEFAULT_DAYS;
   const limit = options.limit ?? ACCESS_LIKES_DEFAULT_LIMIT;
   const genreFilter = shouldFilterRankingByGenre(config);
-  const fetchLimit = genreFilter
-    ? Math.max(limit, ACCESS_LIKES_GENRE_FETCH_LIMIT)
-    : limit;
+  const genreIds = genreFilter
+    ? await resolveSiteRankingGenreIds(config)
+    : [];
+  const useRpcGenre = genreFilter && genreIds.length > 0;
+  const fetchLimit =
+    genreFilter && !useRpcGenre
+      ? Math.max(limit, ACCESS_LIKES_GENRE_FETCH_LIMIT)
+      : limit;
 
   const floorSegment =
     options.floorSegment ??
@@ -218,14 +264,31 @@ export async function fetchSiteAccessLikesRanking(
           resolved.floor,
           days,
           fetchLimit,
+          useRpcGenre ? genreIds : undefined,
         )
-      : await fetchGlobalAccessLikesRanking(kind, days, fetchLimit);
+      : await fetchGlobalAccessLikesRanking(
+          kind,
+          days,
+          fetchLimit,
+          useRpcGenre ? genreIds : undefined,
+        );
   } else {
-    items = await fetchGlobalAccessLikesRanking(kind, days, fetchLimit);
+    items = await fetchGlobalAccessLikesRanking(
+      kind,
+      days,
+      fetchLimit,
+      useRpcGenre ? genreIds : undefined,
+    );
   }
 
   if (!genreFilter) return items.slice(0, limit);
 
+  if (useRpcGenre) {
+    // RPC already applied p_genre_ids before LIMIT; trust rows (may omit genre_ids column)
+    return items.slice(0, limit);
+  }
+
+  // Fallback: name-based path when genre_ids could not be resolved
   const enriched = await enrichAccessLikesWithGenres(items);
   return filterAccessLikesByGenreNames(
     enriched,

@@ -62,7 +62,7 @@ export default async function VideoaPage() {
                 新着一覧
               </Link>
               、人気傾向は
-              <Link href="/ranking/videoa/weekly" className="text-site-accent underline hover:text-site-accent">
+              <Link href="/ranking/genre/weekly" className="text-site-accent underline hover:text-site-accent">
                 週間ランキング
               </Link>
               からも探せます。

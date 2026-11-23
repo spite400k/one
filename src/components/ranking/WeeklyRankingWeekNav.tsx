@@ -1,10 +1,13 @@
 import Link from "next/link";
 
 type Props = {
+  /** Data floor segment (e.g. videoa) — unused for href when basePath set */
   floor: string;
   weekLabel: string;
   prevDate: string | null;
   nextDate: string | null;
+  /** e.g. `/ranking/genre` or `/ranking/videoa` */
+  basePath?: string;
 };
 
 export default function WeeklyRankingWeekNav({
@@ -12,7 +15,10 @@ export default function WeeklyRankingWeekNav({
   weekLabel,
   prevDate,
   nextDate,
+  basePath,
 }: Props) {
+  const root = basePath ?? `/ranking/${floor}`;
+
   return (
     <nav
       aria-label="週間ランキングの週移動"
@@ -20,7 +26,7 @@ export default function WeeklyRankingWeekNav({
     >
       {prevDate ? (
         <Link
-          href={`/ranking/${floor}/weekly/${prevDate}`}
+          href={`${root}/weekly/${prevDate}`}
           className="text-sm font-medium text-sky-400 hover:underline"
         >
           ← 前週
@@ -33,7 +39,7 @@ export default function WeeklyRankingWeekNav({
 
       {nextDate ? (
         <Link
-          href={`/ranking/${floor}/weekly/${nextDate}`}
+          href={`${root}/weekly/${nextDate}`}
           className="text-sm font-medium text-sky-400 hover:underline"
         >
           次週 →

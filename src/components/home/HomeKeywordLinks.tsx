@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Fragment } from "react";
+import { getSitePrimaryWeeklyHref } from "@/lib/ranking/siteRankingScope";
 
 const LINKS = [
   { href: "/actress", label: "女優名で探す" },
   { href: "/digital_doujin/genre/weekly", label: "同人のジャンル" },
   { href: "/comic/genre/weekly", label: "コミックのジャンル" },
   { href: "/videoa", label: "動画AV" },
-  { href: "/ranking/videoa/weekly", label: "AVランキング" },
+  { href: getSitePrimaryWeeklyHref(), label: "AVランキング" },
 ] as const;
 
 /** H1直下のテキスト内部リンク。女優名・ジャンル名の入口を先に見せる */

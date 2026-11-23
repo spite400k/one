@@ -72,7 +72,7 @@ export default async function ActressAccessRankingPage() {
             女優一覧へ
           </Link>
           <span className="mx-2 text-neutral-600">|</span>
-          <Link href="/ranking/access" className="text-site-accent underline hover:text-site-accent">
+          <Link href="/ranking/genre/access" className="text-site-accent underline hover:text-site-accent">
             作品アクセスランキング
           </Link>
         </p>

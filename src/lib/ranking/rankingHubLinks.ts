@@ -1,3 +1,6 @@
+/** ジャンル軸サイトの canonical セグメント（`/ranking/genre/...`） */
+export const GENRE_RANKING_SEGMENT = "genre";
+
 /** サイト内で有効なランキング floor（typeMapping と一致） */
 export const RANKING_HUB_FLOORS = [
   {
@@ -56,18 +59,49 @@ export const RANKING_HUB_DISPLAY_FLOORS = RANKING_HUB_WEEKLY_UI_FLOORS;
 
 export type RankingHubFloor = (typeof RANKING_HUB_FLOORS)[number]["floor"];
 
-export function rankingAccessHref(floor: string): string {
+export type RankingHrefAxis = "genre" | "floor";
+
+export function rankingAccessHref(
+  floor: string,
+  axis: RankingHrefAxis = "floor",
+): string {
+  if (axis === "genre") return `/ranking/${GENRE_RANKING_SEGMENT}/access`;
   return `/ranking/${floor}/access`;
 }
 
-export function rankingLikesHref(floor: string): string {
+export function rankingLikesHref(
+  floor: string,
+  axis: RankingHrefAxis = "floor",
+): string {
+  if (axis === "genre") return `/ranking/${GENRE_RANKING_SEGMENT}/likes`;
   return `/ranking/${floor}/likes`;
 }
 
 /** 週間ランキングのルート URL（除外フロアは access へフォールバック） */
-export function rankingWeeklyHref(floor: string): string {
+export function rankingWeeklyHref(
+  floor: string,
+  axis: RankingHrefAxis = "floor",
+): string {
+  if (axis === "genre") {
+    if (!isWeeklyRankingUiFloor(floor)) {
+      return rankingAccessHref(floor, "genre");
+    }
+    return `/ranking/${GENRE_RANKING_SEGMENT}/weekly`;
+  }
   if (!isWeeklyRankingUiFloor(floor)) {
     return rankingAccessHref(floor);
   }
   return `/ranking/${floor}/weekly`;
+}
+
+/** `/ranking/{floor}/weekly/{slug}` or genre canonical */
+export function rankingWeeklyDatedHref(
+  floor: string,
+  weekSlug: string,
+  axis: RankingHrefAxis = "floor",
+): string {
+  if (axis === "genre") {
+    return `/ranking/${GENRE_RANKING_SEGMENT}/weekly/${weekSlug}`;
+  }
+  return `/ranking/${floor}/weekly/${weekSlug}`;
 }

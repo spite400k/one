@@ -5,11 +5,16 @@ import {
   getRankingAxis,
   getRankingChartLabel,
   getRankingGenreNames,
+  getSiteAccessRankingHref,
+  getSiteLikesRankingHref,
   getSitePrimaryRankingFloor,
+  getSitePrimaryWeeklyHref,
   getSiteRankingDisplayFloors,
   getSiteRankingWeeklyUiFloors,
+  getWeeklyRankingBasePath,
   isRankingFloorAllowed,
   isSingleFloorRankingSite,
+  itemMatchesGenreIds,
   itemMatchesGenreNames,
   shouldFilterRankingByGenre,
   shouldShowWeeklyRankingSummary,
@@ -100,5 +105,21 @@ describe("siteRankingScope", () => {
     expect(filterItemsByGenreNames(items, ["巨乳"]).map((i) => i.id)).toEqual([
       "1",
     ]);
+  });
+
+  it("matches genre_ids and exposes genre-axis canonical hrefs", () => {
+    expect(itemMatchesGenreIds([1, 2], [2])).toBe(true);
+    expect(itemMatchesGenreIds([1], [9])).toBe(false);
+    expect(getSitePrimaryWeeklyHref(baseSite)).toBe("/ranking/genre/weekly");
+    expect(getSiteAccessRankingHref(baseSite)).toBe("/ranking/genre/access");
+    expect(getSiteLikesRankingHref(baseSite)).toBe("/ranking/genre/likes");
+    expect(getWeeklyRankingBasePath("videoa", baseSite)).toBe("/ranking/genre");
+
+    const floorSite = {
+      ...baseSite,
+      filters: { ...baseSite.filters, defaultGenreNames: [] },
+    };
+    expect(getSitePrimaryWeeklyHref(floorSite)).toBe("/ranking/videoa/weekly");
+    expect(getSiteAccessRankingHref(floorSite)).toBe("/ranking/access");
   });
 });

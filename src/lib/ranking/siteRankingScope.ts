@@ -114,14 +114,52 @@ export function getSitePrimaryRankingFloor(
   return (first?.floor ?? "videoa") as RankingHubFloor;
 }
 
+/**
+ * Canonical weekly ranking href for this site.
+ * Genre-axis → `/ranking/genre/weekly` (or access when weekly UI excluded).
+ * Floor-axis → `/ranking/{floor}/weekly`.
+ */
 export function getSitePrimaryWeeklyHref(
   config: SiteConfig = getSiteConfig(),
 ): string {
   const floor = getSitePrimaryRankingFloor(config);
+  if (getRankingAxis(config) === "genre") {
+    if (!isWeeklyRankingUiFloor(floor)) {
+      return "/ranking/genre/access";
+    }
+    return "/ranking/genre/weekly";
+  }
   if (!isWeeklyRankingUiFloor(floor)) {
     return `/ranking/${floor}/access`;
   }
   return `/ranking/${floor}/weekly`;
+}
+
+/** Canonical access ranking href (genre-axis uses `/ranking/genre/access`). */
+export function getSiteAccessRankingHref(
+  config: SiteConfig = getSiteConfig(),
+): string {
+  if (getRankingAxis(config) === "genre") return "/ranking/genre/access";
+  return "/ranking/access";
+}
+
+/** Canonical likes ranking href (genre-axis uses `/ranking/genre/likes`). */
+export function getSiteLikesRankingHref(
+  config: SiteConfig = getSiteConfig(),
+): string {
+  if (getRankingAxis(config) === "genre") return "/ranking/genre/likes";
+  return "/ranking/likes";
+}
+
+/**
+ * Base path for weekly ranking links (`/ranking/genre` or `/ranking/{floor}`).
+ */
+export function getWeeklyRankingBasePath(
+  floorSegment: string,
+  config: SiteConfig = getSiteConfig(),
+): string {
+  if (getRankingAxis(config) === "genre") return "/ranking/genre";
+  return `/ranking/${floorSegment}`;
 }
 
 /** True when the site exposes only one product floor in ranking UI. */
@@ -173,4 +211,24 @@ export function filterItemsByGenreNames<T extends { genres?: string[] | null }>(
 ): T[] {
   if (!requiredNames.length) return items;
   return items.filter((item) => itemMatchesGenreNames(item.genres, requiredNames));
+}
+
+/**
+ * Item has at least one of the required genre_ids (OR match).
+ */
+export function itemMatchesGenreIds(
+  genreIds: number[] | null | undefined,
+  requiredIds: number[],
+): boolean {
+  if (!requiredIds.length) return true;
+  if (!genreIds?.length) return false;
+  const set = new Set(genreIds.map(Number).filter(Number.isFinite));
+  return requiredIds.some((id) => set.has(id));
+}
+
+export function filterItemsByGenreIds<
+  T extends { genre_ids?: number[] | null },
+>(items: T[], requiredIds: number[]): T[] {
+  if (!requiredIds.length) return items;
+  return items.filter((item) => itemMatchesGenreIds(item.genre_ids, requiredIds));
 }

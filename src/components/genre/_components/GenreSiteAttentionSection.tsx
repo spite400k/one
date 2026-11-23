@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { SiteAttentionGenre } from "@/types/mstGenreSort";
 import AutoAspectImage from "@/components/ui/AutoAspectImage";
 import type { GenreItemLayout } from "@/components/genre/_components/GenreGrid";
+import { getSiteAccessRankingHref } from "@/lib/ranking/siteRankingScope";
 
 interface Props {
   floor: string;
@@ -32,7 +33,7 @@ export default function GenreSiteAttentionSection({
           </p>
         </div>
         <Link
-          href={`/ranking/${floor}/access`}
+          href={getSiteAccessRankingHref()}
           className="text-sm text-sky-400 hover:underline"
         >
           アクセスランキングを見る →

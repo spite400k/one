@@ -12,7 +12,7 @@ describe("HomeKeywordLinks", () => {
     expect(hrefs).toContain("/digital_doujin/genre/weekly");
     expect(hrefs).toContain("/comic/genre/weekly");
     expect(hrefs).toContain("/videoa");
-    expect(hrefs).toContain("/ranking/videoa/weekly");
+    expect(hrefs).toContain("/ranking/genre/weekly");
     expect(screen.getByRole("link", { name: "女優名で探す" })).toHaveAttribute(
       "href",
       "/actress",

@@ -11,6 +11,7 @@ vi.mock("@/lib/supabaseServer", () => ({
 }));
 
 const getRankingGenreNames = vi.fn(() => [] as string[]);
+const getRankingAxis = vi.fn(() => "floor" as "floor" | "genre");
 
 vi.mock("@/lib/ranking/siteRankingScope", async (importOriginal) => {
   const actual =
@@ -19,8 +20,14 @@ vi.mock("@/lib/ranking/siteRankingScope", async (importOriginal) => {
     ...actual,
     getRankingGenreNames: (...args: unknown[]) =>
       getRankingGenreNames(...(args as [])),
+    getRankingAxis: (...args: unknown[]) => getRankingAxis(...(args as [])),
   };
 });
+
+vi.mock("@/lib/ranking/resolveRankingGenreIds", () => ({
+  resolveSiteRankingGenreIds: vi.fn(async () => [] as number[]),
+  getConfiguredRankingGenreIds: vi.fn(() => [] as number[]),
+}));
 
 import {
   appendWeeklyRankToMetaDescription,
@@ -47,6 +54,7 @@ describe("productWeeklyRank", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     getRankingGenreNames.mockReturnValue([]);
+    getRankingAxis.mockReturnValue("floor");
   });
 
   it("returns null when no ranking row exists", async () => {
@@ -119,6 +127,7 @@ describe("productWeeklyRank", () => {
       floorLabel: "巨乳",
       rankDiff: null,
       isNew: true,
+      weeklyHref: expect.stringContaining("/ranking/genre/weekly/"),
       portalRankLabel: expect.stringContaining("巨乳 週間ランキング 1位"),
     });
   });
@@ -145,6 +154,7 @@ describe("productWeeklyRank", () => {
 
   it("fetchRecentWeeklyRankForProduct uses genre chart when genreKey set", async () => {
     getRankingGenreNames.mockReturnValue(["巨乳"]);
+    getRankingAxis.mockReturnValue("genre");
     const current = isoYearWeek(new Date());
     mockFrom
       .mockReturnValueOnce(

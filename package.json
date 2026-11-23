@@ -19,6 +19,8 @@
     "sync:brand-logos": "node scripts/syncBrandLogoCustomSites.mjs",
     "sync:genre-ranking": "node scripts/weeklyGenreRanking.js",
     "sync:genre-ranking:all": "node scripts/weeklyGenreRanking.js --all",
+    "sync:genre-item-ranking": "node scripts/weeklyGenreItemRanking.js",
+    "sync:genre-item-ranking:all": "node scripts/weeklyGenreItemRanking.js --all",
     "generate:indexnow": "node scripts/generate-indexnow-sitemaps-json.js",
     "generate:indexnow-actress": "node scripts/generate-indexnow-sitemaps-json.js",
     "generate:cloudflare-waf": "tsx scripts/generate-cloudflare-waf-rules.ts",
