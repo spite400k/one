@@ -37,8 +37,21 @@ type MaterializedRow = {
   is_new?: boolean | null;
   rank_diff?: number | null;
   genre_id: number;
-  item?: Record<string, unknown> | null;
+  item?: Record<string, unknown> | Record<string, unknown>[] | null;
 };
+
+function normalizeItem(
+  item: MaterializedRow["item"],
+): Record<string, unknown> | null {
+  if (!item) return null;
+  if (Array.isArray(item)) {
+    const first = item[0];
+    return first && typeof first === "object"
+      ? (first as Record<string, unknown>)
+      : null;
+  }
+  return item;
+}
 
 /**
  * Load genre-axis weekly chart from dmm_weekly_genre_item_rankings.
@@ -74,7 +87,8 @@ export async function fetchMaterializedGenreItemRanking(
     return null;
   }
 
-  const rows = (data ?? []) as MaterializedRow[];
+  // Supabase join typing can infer `item` as an array; normalize via unknown.
+  const rows = (data ?? []) as unknown as MaterializedRow[];
   if (!rows.length) return null;
 
   // Dedupe content_id across genre_ids: keep earliest floor_rank / rank
@@ -99,16 +113,17 @@ export async function fetchMaterializedGenreItemRanking(
   });
 
   return merged.map((row, index) => {
+    const item = normalizeItem(row.item);
     const enriched = withAffiliateUrls({
       ...row,
-      ...row.item,
+      ...item,
       content_id: row.content_id,
       rank: index + 1,
       is_new: Boolean(row.is_new),
       rank_diff: row.rank_diff == null ? null : Number(row.rank_diff),
       final_score: 0,
-      avg_rating: Number(row.item?.review_average) || 0,
-      review_count: Number(row.item?.review_count) || 0,
+      avg_rating: Number(item?.review_average) || 0,
+      review_count: Number(item?.review_count) || 0,
     } as AffiliateUrlFields) as WeeklyRankingItem;
     return enriched;
   });
