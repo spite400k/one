@@ -1,7 +1,11 @@
 # ジャンル特化ポータル量産基盤
 
 `my-dmm-portal` をベースにした **サイト設定駆動** の 1 コードベースです。  
-FANZA 動画検索キーワード上位（videoa）と、videoc 試作（ギャル）向けの特化サイト設定を同梱しています。
+FANZA 動画検索キーワード上位（videoa）と、videoc / comic 向けの特化サイト設定を同梱しています。
+
+**現在の運用:** 本命は `kyonyu-av` / `hitodzuma-av` / `jukujo-av` の3本のみ全力。  
+他サイトの新規デプロイは凍結 → [docs/focus-sites-2026-11.md](docs/focus-sites-2026-11.md)  
+調査・方針メモ（toro比較 / vercel.app / 独自ドメイン判断）→ [docs/affiliate-ops-notes-2026-11.md](docs/affiliate-ops-notes-2026-11.md)
 
 ## クイックスタート
 

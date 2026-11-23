@@ -1,11 +1,12 @@
 {
-  "note": "SEO Rank Watch Daily targets. Add GSC URL-prefix property + service account access before enabling.",
+  "note": "Focus sites only (2026-11). See docs/focus-sites-2026-11.md. Add GSC URL-prefix + SA access before enabling.",
   "sites": [
     {
       "id": "kyonyu-av",
       "origin": "https://kyonyu.vercel.app",
       "gscSiteUrl": "https://kyonyu.vercel.app/",
       "enabled": true,
+      "priority": 1,
       "inspectionPaths": ["/", "/new", "/actress"]
     },
     {
@@ -13,6 +14,7 @@
       "origin": "https://hitoduma.vercel.app",
       "gscSiteUrl": "https://hitoduma.vercel.app/",
       "enabled": true,
+      "priority": 2,
       "inspectionPaths": ["/", "/new", "/actress"]
     },
     {
@@ -20,20 +22,23 @@
       "origin": "https://jukujo.vercel.app",
       "gscSiteUrl": "https://jukujo.vercel.app/",
       "enabled": true,
+      "priority": 3,
       "inspectionPaths": ["/", "/new", "/actress"]
     },
     {
       "id": "ntr-av",
       "origin": "https://netori.vercel.app",
       "gscSiteUrl": "https://netori.vercel.app/",
-      "enabled": true,
+      "enabled": false,
+      "pausedReason": "Focus freeze: watch-only until focus trio shows clicks",
       "inspectionPaths": ["/", "/new", "/actress"]
     },
     {
       "id": "menseste-videoc",
       "origin": "https://nanpa.vercel.app",
       "gscSiteUrl": "https://nanpa.vercel.app/",
-      "enabled": true,
+      "enabled": false,
+      "pausedReason": "Focus freeze: hostname/content mismatch; not a focus site",
       "inspectionPaths": ["/", "/new"]
     }
   ]
