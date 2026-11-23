@@ -7,6 +7,10 @@ import { getSiteConfig } from "@/lib/siteConfig";
 import { typeMapping } from "@/lib/typeMapping";
 import type { SiteFloorKey } from "@/types/siteConfig";
 import { Home, Sparkles, Film, BookOpen, ChevronRight, ChevronDown, Medal } from "lucide-react";
+import {
+  getSiteAccessRankingHref,
+  getSiteLikesRankingHref,
+} from "@/lib/ranking/siteRankingScope";
 
 const VIDEO_FLOOR_KEYS: SiteFloorKey[] = ["digital_videoa", "digital_videoc"];
 const COMIC_FLOOR_KEYS: SiteFloorKey[] = [
@@ -28,6 +32,8 @@ export default function Footer() {
   const isChinese = useChineseLocale();
   const pathname = usePathname();
   const site = getSiteConfig();
+  const accessHref = getSiteAccessRankingHref(site);
+  const likesHref = getSiteLikesRankingHref(site);
   const enabledFloorSet = new Set(site.features.floors);
   const enabledFloors = site.features.floors.filter(
     (key) => key !== "actress" && typeMapping[key],
@@ -144,7 +150,7 @@ export default function Footer() {
               📊 ランキングトップ
             </Link>
             <Link
-              href="/ranking/access"
+              href={accessHref}
               className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >
@@ -152,7 +158,7 @@ export default function Footer() {
               📈 アクセス数ランキング
             </Link>
             <Link
-              href="/ranking/likes"
+              href={likesHref}
               className={`hover:underline hover:text-site-accent py-1 px-2 rounded flex items-center gap-1 ${menuBg}`}
               onClick={() => setMenuOpen("none")}
             >

@@ -7,7 +7,10 @@ import {
   rankingWeeklyHref,
 } from "@/lib/ranking/rankingHubLinks";
 import {
+  getRankingAxis,
   getRankingGenreLabel,
+  getSiteAccessRankingHref,
+  getSiteLikesRankingHref,
   getSitePrimaryRankingFloor,
   getSitePrimaryWeeklyHref,
   getSiteRankingDisplayFloors,
@@ -142,10 +145,13 @@ export default function RankingHubContent({
   const genreLabel = getRankingGenreLabel(site);
   const primaryFloor = getSitePrimaryRankingFloor(site);
   const weeklyHref = getSitePrimaryWeeklyHref(site);
+  const accessHref = getSiteAccessRankingHref(site);
+  const likesHref = getSiteLikesRankingHref(site);
+  const axis = getRankingAxis(site);
 
   const rankingTypes = [
     {
-      href: "/ranking/access",
+      href: accessHref,
       title: genreLabel ? `${genreLabel}アクセス` : "アクセス数",
       desc: genreLabel
         ? `${genreLabel}作品の直近7日間アクセス`
@@ -153,7 +159,7 @@ export default function RankingHubContent({
       accent: "from-sky-600/20 to-site-surface",
     },
     {
-      href: "/ranking/likes",
+      href: likesHref,
       title: genreLabel ? `${genreLabel}いいね` : "いいね数",
       desc: genreLabel
         ? `${genreLabel}作品の直近7日間いいね`
@@ -304,7 +310,7 @@ export default function RankingHubContent({
             {displayFloors.map((g) => (
               <Link
                 key={g.floor}
-                href={rankingWeeklyHref(g.floor)}
+                href={rankingWeeklyHref(g.floor, axis)}
                 className="rounded-xl border border-site-border bg-site-surface px-3 py-4 text-center transition hover:border-sky-500/40 hover:bg-site-hover"
               >
                 <div className="text-2xl">{g.icon}</div>
@@ -322,7 +328,7 @@ export default function RankingHubContent({
         {singleFloor ? (
           <div className="grid gap-3 sm:grid-cols-2">
             <Link
-              href="/ranking/access"
+              href={accessHref}
               className="rounded-xl border border-site-border bg-site-surface px-4 py-4 transition hover:border-sky-500/40 hover:bg-site-hover"
             >
               <p className="font-semibold text-sky-400">アクセス数</p>
@@ -333,7 +339,7 @@ export default function RankingHubContent({
               </p>
             </Link>
             <Link
-              href="/ranking/likes"
+              href={likesHref}
               className="rounded-xl border border-site-border bg-site-surface px-4 py-4 transition hover:border-site-primary/40 hover:bg-site-hover"
             >
               <p className="font-semibold text-site-accent">いいね数</p>
@@ -352,7 +358,7 @@ export default function RankingHubContent({
                 {displayFloors.map((g) => (
                   <li key={`a-${g.floor}`}>
                     <Link
-                      href={rankingAccessHref(g.floor)}
+                      href={rankingAccessHref(g.floor, axis)}
                       className="block rounded-lg border border-site-border px-2 py-2 text-center text-xs text-site-muted hover:bg-site-hover"
                     >
                       {g.icon} {g.title}
@@ -367,7 +373,7 @@ export default function RankingHubContent({
                 {displayFloors.map((g) => (
                   <li key={`l-${g.floor}`}>
                     <Link
-                      href={rankingLikesHref(g.floor)}
+                      href={rankingLikesHref(g.floor, axis)}
                       className="block rounded-lg border border-site-border px-2 py-2 text-center text-xs text-site-muted hover:bg-site-hover"
                     >
                       {g.icon} {g.title}
@@ -388,7 +394,7 @@ export default function RankingHubContent({
         {singleFloor ? (
           <p className="mt-4">
             <Link
-              href={rankingWeeklyHref(primaryFloor)}
+              href={rankingWeeklyHref(primaryFloor, axis)}
               className="text-sky-400 hover:underline"
             >
               {genreLabel

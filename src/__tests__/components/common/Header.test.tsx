@@ -28,7 +28,7 @@ describe("Header", () => {
     expect(screen.getByText(/🎬 動画\(AV\)週間ランキング/)).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /🎬 動画\(AV\)週間ランキング/ }),
-    ).toHaveAttribute("href", "/ranking/videoa/weekly");
+    ).toHaveAttribute("href", "/ranking/genre/weekly");
     const likesLink = screen.getByText(/❤️ いいねランキング/);
     expect(likesLink).toBeInTheDocument();
     fireEvent.click(likesLink);

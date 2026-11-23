@@ -1,4 +1,4 @@
-// app/ranking/[service]/[floor]/weekly/page.tsx
+// app/ranking/[floor]/weekly/page.tsx
 
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -8,10 +8,11 @@ import { getGridType, getServiceFloorFromSegment, isProductRankingFloor, typeMap
 import { isWeeklyRankingUiFloor } from "@/lib/ranking/rankingHubLinks";
 import {
   getRankingChartLabel,
+  getWeeklyRankingBasePath,
   isRankingFloorAllowed,
   shouldShowWeeklyRankingSummary,
 } from "@/lib/ranking/siteRankingScope";
-import { applySiteWeeklyGenreFilter } from "@/lib/ranking/applySiteWeeklyGenreFilter";
+import { loadSiteScopedWeeklyItems } from "@/lib/ranking/loadSiteScopedWeeklyItems";
 import {
   formatWeeklyRankingLabel,
   formatWeeklyRankingLabelFromSlug,
@@ -51,9 +52,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const gridType = getGridType(resolved.service, resolved.floor);
   if (!gridType) return {};
   const label = getRankingChartLabel(typeMapping[gridType].label.ja);
+  const basePath = getWeeklyRankingBasePath(floorSegment);
   return generatePageMeta({
     pageTitle: `${label}週間人気ランキング一覧・過去週からTOPを確認`,
-    path: `/ranking/${floorSegment}/weekly`,
+    path: `${basePath}/weekly`,
     description:
       `${label}の週間人気ランキング一覧ページです。最新週の人気作から過去週まで辿り、順位推移や初登場作品を比較しながら今週の注目タイトルをチェックできます。`,
   }).metadata;
@@ -64,7 +66,7 @@ export default async function WeeklyRankingPage({ params }: Props) {
   if (!isProductRankingFloor(floorSegment)) notFound();
   if (!isRankingFloorAllowed(floorSegment)) notFound();
   if (!isWeeklyRankingUiFloor(floorSegment)) {
-    permanentRedirect(`/ranking/${floorSegment}/access`);
+    permanentRedirect(`${getWeeklyRankingBasePath(floorSegment)}/access`);
   }
   const resolved = getServiceFloorFromSegment(floorSegment);
   if (!resolved) notFound();
@@ -75,6 +77,8 @@ export default async function WeeklyRankingPage({ params }: Props) {
 
   const label = getRankingChartLabel(typeMapping[gridType].label.ja);
   const siteUrl = getSiteUrl();
+  const basePath = getWeeklyRankingBasePath(floorSegment);
+  const weeklyHubPath = `${basePath}/weekly`;
 
   const ranking = await getLatestWeekRanking(service, floor);
   const [recentWeeks, navWeeks] = await Promise.all([
@@ -83,7 +87,7 @@ export default async function WeeklyRankingPage({ params }: Props) {
   ]);
 
   const page = ranking?.page;
-  const items = applySiteWeeklyGenreFilter(ranking?.items ?? []);
+  const items = await loadSiteScopedWeeklyItems(ranking, service, floor);
   const weekLabel = page
     ? formatWeeklyRankingLabel(page.year, page.week)
     : null;
@@ -133,6 +137,7 @@ export default async function WeeklyRankingPage({ params }: Props) {
       {page && weekLabel && navDates && (
         <WeeklyRankingWeekNav
           floor={floor}
+          basePath={basePath}
           weekLabel={weekLabel}
           prevDate={navDates.prevDate}
           nextDate={navDates.nextDate}
@@ -177,7 +182,7 @@ export default async function WeeklyRankingPage({ params }: Props) {
       {navDates?.prevDate && (
         <div className="mt-12">
           <Link
-            href={`/ranking/${floor}/weekly/${navDates.prevDate}`}
+            href={`${basePath}/weekly/${navDates.prevDate}`}
             className="text-sky-400 hover:underline"
           >
             ← 前週のランキングを見る
@@ -194,7 +199,7 @@ export default async function WeeklyRankingPage({ params }: Props) {
             {recentWeeks.map((week) => (
               <li key={week}>
                 <Link
-                  href={`/ranking/${floor}/weekly/${week}`}
+                  href={`${basePath}/weekly/${week}`}
                   className="text-sky-400 hover:underline"
                 >
                   {formatWeeklyRankingLabelFromSlug(week) ?? week}のランキングを見る
@@ -209,7 +214,13 @@ export default async function WeeklyRankingPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            buildWeeklyRankingBreadcrumbList(siteUrl, floor, label),
+            buildWeeklyRankingBreadcrumbList(
+              siteUrl,
+              floor,
+              label,
+              undefined,
+              weeklyHubPath,
+            ),
           ),
         }}
       />

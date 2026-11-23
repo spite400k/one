@@ -8,6 +8,11 @@ import { getBrandLogoPath } from "@/lib/brandImages";
 import { getSiteConfig } from "@/lib/siteConfig";
 import { typeMapping } from "@/lib/typeMapping";
 import type { SiteFloorKey } from "@/types/siteConfig";
+import {
+  getSiteAccessRankingHref,
+  getSiteLikesRankingHref,
+  getSitePrimaryWeeklyHref,
+} from "@/lib/ranking/siteRankingScope";
 
 const FLOOR_ICONS: Partial<Record<SiteFloorKey, string>> = {
   digital_videoa: "🎬",
@@ -26,7 +31,9 @@ export default function Header() {
     (key) => key !== "actress" && typeMapping[key],
   );
   const showActress = site.features.showActressHub;
-  const primaryFloor = site.dmm.floor;
+  const weeklyHref = getSitePrimaryWeeklyHref(site);
+  const accessHref = getSiteAccessRankingHref(site);
+  const likesHref = getSiteLikesRankingHref(site);
 
   return (
     <header className="md:fixed md:top-0 md:left-0 w-full bg-site-bg/95 backdrop-blur shadow-md shadow-black/10 dark:shadow-black/40 z-[100] flex flex-wrap items-center justify-center md:justify-between px-3 py-1 md:py-2 border-b border-site-border gap-2">
@@ -74,13 +81,13 @@ export default function Header() {
               <MenuItem href="/ranking" close={setRankingOpen}>
                 📊 ランキングトップ
               </MenuItem>
-              <MenuItem href={`/ranking/${primaryFloor}/weekly`} close={setRankingOpen}>
+              <MenuItem href={weeklyHref} close={setRankingOpen}>
                 🎬 {typeMapping[site.dmm.gridType].label.ja}週間ランキング
               </MenuItem>
-              <MenuItem href="/ranking/access" close={setRankingOpen}>
+              <MenuItem href={accessHref} close={setRankingOpen}>
                 📈 アクセス数ランキング
               </MenuItem>
-              <MenuItem href="/ranking/likes" close={setRankingOpen}>
+              <MenuItem href={likesHref} close={setRankingOpen}>
                 ❤️ いいねランキング
               </MenuItem>
             </div>

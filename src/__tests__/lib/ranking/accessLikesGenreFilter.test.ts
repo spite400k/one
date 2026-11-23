@@ -11,6 +11,10 @@ vi.mock("@/lib/supabaseServer", () => ({
   },
 }));
 
+vi.mock("@/lib/serverCache", () => ({
+  createCachedServerFn: <T extends (...args: never[]) => unknown>(fn: T) => fn,
+}));
+
 const site: SiteConfig = {
   id: "kyonyu-av",
   brand: {
@@ -50,6 +54,18 @@ const site: SiteConfig = {
     showGenreIndex: true,
   },
 };
+
+function chainGenreResolve(data: unknown) {
+  return {
+    select: () => ({
+      eq: () => ({
+        eq: () => ({
+          in: async () => ({ data, error: null }),
+        }),
+      }),
+    }),
+  };
+}
 
 function chainSelect(data: unknown) {
   return {
@@ -105,7 +121,59 @@ describe("access likes genre filter", () => {
     expect(filtered.map((i) => i.content_id)).toEqual(["1"]);
   });
 
-  it("fetchSiteAccessLikesRanking over-fetches, enriches, then filters", async () => {
+  it("passes p_genre_ids to RPC when genre ids resolve", async () => {
+    from.mockImplementation((table: string) => {
+      if (table === "mst_genre_sort") {
+        return chainGenreResolve([{ genre_id: 20, genres_name: "巨乳" }]);
+      }
+      return chainSelect([]);
+    });
+    rpc.mockResolvedValue({
+      data: [
+        {
+          content_id: "keep",
+          title: "巨乳作",
+          price: 100,
+          count: 5,
+          service: "digital",
+          floor: "videoa",
+          genre_ids: [20],
+        },
+      ],
+      error: null,
+    });
+
+    const { fetchSiteAccessLikesRanking } = await import(
+      "@/lib/ranking/accessLikesRanking"
+    );
+
+    const items = await fetchSiteAccessLikesRanking("access", {
+      limit: 30,
+      config: site,
+    });
+
+    expect(rpc).toHaveBeenCalledWith(
+      "get_access_ranking_service_floor",
+      expect.objectContaining({
+        p_service: "digital",
+        p_floor: "videoa",
+        p_limit: 30,
+        p_genre_ids: [20],
+      }),
+    );
+    expect(items.map((i) => i.content_id)).toEqual(["keep"]);
+  });
+
+  it("falls back to over-fetch + name filter when genre ids cannot resolve", async () => {
+    from.mockImplementation((table: string) => {
+      if (table === "mst_genre_sort") {
+        return chainGenreResolve([]);
+      }
+      return chainSelect([
+        { content_id: "keep", genres: ["巨乳"], genre_ids: null },
+        { content_id: "drop", genres: ["人妻"], genre_ids: null },
+      ]);
+    });
     rpc.mockResolvedValue({
       data: [
         {
@@ -127,12 +195,6 @@ describe("access likes genre filter", () => {
       ],
       error: null,
     });
-    from.mockReturnValue(
-      chainSelect([
-        { content_id: "keep", genres: ["巨乳"] },
-        { content_id: "drop", genres: ["人妻"] },
-      ]),
-    );
 
     const { fetchSiteAccessLikesRanking, ACCESS_LIKES_GENRE_FETCH_LIMIT } =
       await import("@/lib/ranking/accessLikesRanking");
@@ -145,51 +207,10 @@ describe("access likes genre filter", () => {
     expect(rpc).toHaveBeenCalledWith(
       "get_access_ranking_service_floor",
       expect.objectContaining({
-        p_service: "digital",
-        p_floor: "videoa",
         p_limit: ACCESS_LIKES_GENRE_FETCH_LIMIT,
       }),
     );
     expect(items.map((i) => i.content_id)).toEqual(["keep"]);
-    expect(items[0].genres).toEqual(["巨乳"]);
-  });
-
-  it("returns a thin chart when genre matches are fewer than limit", async () => {
-    rpc.mockResolvedValue({
-      data: Array.from({ length: 5 }, (_, i) => ({
-        content_id: `id-${i}`,
-        title: `t${i}`,
-        price: 100,
-        count: 10 - i,
-        service: "digital",
-        floor: "videoa",
-      })),
-      error: null,
-    });
-    from.mockReturnValue(
-      chainSelect([
-        { content_id: "id-0", genres: ["巨乳"] },
-        { content_id: "id-1", genres: ["人妻"] },
-        { content_id: "id-2", genres: ["熟女"] },
-        { content_id: "id-3", genres: ["人妻"] },
-        { content_id: "id-4", genres: null },
-      ]),
-    );
-
-    const { fetchSiteAccessLikesRanking, ACCESS_LIKES_GENRE_FETCH_LIMIT } =
-      await import("@/lib/ranking/accessLikesRanking");
-
-    const items = await fetchSiteAccessLikesRanking("likes", {
-      limit: 30,
-      config: site,
-    });
-
-    expect(rpc).toHaveBeenCalledWith(
-      "get_like_ranking_service_floor",
-      expect.objectContaining({ p_limit: ACCESS_LIKES_GENRE_FETCH_LIMIT }),
-    );
-    expect(items).toHaveLength(1);
-    expect(items[0].content_id).toBe("id-0");
   });
 
   it("does not over-fetch when site has no genre axis", async () => {

@@ -15,13 +15,31 @@ import { GET } from "@/app/api/ranking/access/route";
 describe("GET /api/ranking/access", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockFrom.mockReturnValue({
-      select: () => ({
-        in: async () => ({
-          data: [{ content_id: "abc123", genres: ["巨乳"] }],
-          error: null,
+    mockFrom.mockImplementation((table: string) => {
+      if (table === "mst_genre_sort") {
+        return {
+          select: () => ({
+            eq: () => ({
+              eq: () => ({
+                in: async () => ({
+                  data: [{ genre_id: 20, genres_name: "巨乳" }],
+                  error: null,
+                }),
+              }),
+            }),
+          }),
+        };
+      }
+      return {
+        select: () => ({
+          in: async () => ({
+            data: [
+              { content_id: "abc123", genres: ["巨乳"], genre_ids: [20] },
+            ],
+            error: null,
+          }),
         }),
-      }),
+      };
     });
   });
 

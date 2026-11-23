@@ -17,6 +17,7 @@ import {
 } from "@/lib/botControl";
 import { shouldRejectDirectOriginAccess } from "@/lib/cloudflareRequest";
 import { resolveLegacyPath } from "@/lib/seo/legacyPathRedirect";
+import { resolveGenreAxisRankingPath } from "@/lib/seo/genreAxisRankingRedirect";
 import {
   isAuthorizedAdmin,
   requiresAdminAuth,
@@ -96,9 +97,11 @@ export function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const search = request.nextUrl.search;
   const legacyPath = resolveLegacyPath(path);
-  const canonicalPath = legacyPath ?? path;
+  const afterLegacy = legacyPath ?? path;
+  const genreAxisPath = resolveGenreAxisRankingPath(afterLegacy);
+  const canonicalPath = genreAxisPath ?? afterLegacy;
   const needsApexRedirect = shouldRedirectToCanonicalHost(host);
-  const needsPathRedirect = legacyPath !== null;
+  const needsPathRedirect = legacyPath !== null || genreAxisPath !== null;
 
   // bltl / av: 拒否・www転送より先に 410。永続リダイレクトはクロール予算を溶かすため。
   if (isBlockedCrawlHost(host)) {

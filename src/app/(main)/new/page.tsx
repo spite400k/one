@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { generatePageMeta, formatPortalListDocumentTitle } from "@/lib/metadata";
 import { fetchNewArticles } from "@/lib/fetchNewArticles";
 import { getSiteConfig } from "@/lib/siteConfig";
+import { getSitePrimaryWeeklyHref } from "@/lib/ranking/siteRankingScope";
 import { typeMapping } from "@/lib/typeMapping";
 import ListingPageHero from "@/components/common/ListingPageHero";
 import NewListClient from "./NewListClient";
@@ -43,7 +44,7 @@ export default async function NewPage() {
     console.error("[NewPage] fetchNewArticles", err);
     return [];
   });
-  const weeklyHref = `/ranking/${site.dmm.floor}/weekly`;
+  const weeklyHref = getSitePrimaryWeeklyHref();
 
   return (
     <>

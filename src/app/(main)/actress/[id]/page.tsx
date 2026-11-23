@@ -211,7 +211,7 @@ export default async function ActressDetailPage({ params }: Props) {
             </Link>
           </li>
           <li>
-            <Link href="/ranking/videoa/weekly" className="text-site-accent hover:text-site-accent">
+            <Link href="/ranking/genre/weekly" className="text-site-accent hover:text-site-accent">
               週間ランキング
             </Link>
           </li>

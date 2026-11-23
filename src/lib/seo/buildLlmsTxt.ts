@@ -38,7 +38,9 @@ ${floorLines}
 
 - [女優一覧](${base}/actress): 女優名で検索・プロフィールへ
 - [ランキング](${base}/ranking): ${site.filters.defaultGenreNames.join("・") || typeMapping[site.dmm.gridType].label.ja}の週間・アクセス・いいね入口
-- [${site.filters.defaultGenreNames.join("・") || typeMapping[site.dmm.gridType].label.ja}週間ランキング](${base}/ranking/${site.dmm.floor}/weekly): 固定ジャンルの直近週人気作品
+- [${site.filters.defaultGenreNames.join("・") || typeMapping[site.dmm.gridType].label.ja}週間ランキング](${base}/ranking/genre/weekly): 固定ジャンルの直近週人気作品
+- [アクセスランキング](${base}/ranking/genre/access): 固定ジャンル作品の直近アクセス
+- [いいねランキング](${base}/ranking/genre/likes): 固定ジャンル作品の直近いいね
 - [女優アクセスランキング](${base}/ranking/actress/access): 当サイト内の女優ページ閲覧数順
 
 ## URL パターン（動的ページ）
@@ -46,7 +48,7 @@ ${floorLines}
 - 作品詳細: \`/${site.dmm.floor}/{content_id}\`
 - 女優詳細: \`/actress/{actress_id}\` — 出演作品一覧・AI 解説・FAQ
 - ジャンル詳細: \`/${site.dmm.floor}/genre/{genre_id}\` — ジャンル別作品一覧
-- 週間ランキング（過去週）: \`/ranking/${site.dmm.floor}/weekly/{YYYY-MM-DD}\`
+- 週間ランキング（過去週）: \`/ranking/genre/weekly/{YYYY}-w{WW}\`
 
 ## クロール・インデックス
 

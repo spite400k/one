@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { WeeklyRankingItem } from "@/lib/ranking";
-import { filterWeeklyRankingByGenreNames } from "@/lib/ranking/filterWeeklyByGenre";
+import {
+  filterWeeklyRankingByGenreIds,
+  filterWeeklyRankingByGenreNames,
+  filterWeeklyRankingByGenreScope,
+} from "@/lib/ranking/filterWeeklyByGenre";
 
 function item(
   partial: Partial<WeeklyRankingItem> & Pick<WeeklyRankingItem, "content_id" | "rank" | "title">,
@@ -12,6 +16,7 @@ function item(
     avg_rating: 4,
     review_count: 1,
     genres: null,
+    genre_ids: null,
     ...partial,
   };
 }
@@ -39,3 +44,43 @@ describe("filterWeeklyRankingByGenreNames", () => {
     ]);
   });
 });
+
+describe("filterWeeklyRankingByGenreIds", () => {
+  it("prefers genre_ids and renumbers", () => {
+    const items = [
+      item({ content_id: "a", rank: 1, title: "A", genre_ids: [10], genres: ["人妻"] }),
+      item({ content_id: "b", rank: 3, title: "B", genre_ids: [20, 30], genres: ["巨乳"] }),
+      item({ content_id: "c", rank: 7, title: "C", genre_ids: [20], genres: ["別表記"] }),
+    ];
+    const filtered = filterWeeklyRankingByGenreIds(items, [20]);
+    expect(filtered.map((i) => ({ id: i.content_id, rank: i.rank }))).toEqual([
+      { id: "b", rank: 1 },
+      { id: "c", rank: 2 },
+    ]);
+  });
+
+  it("filterWeeklyRankingByGenreScope prefers ids over names", () => {
+    const items = [
+      item({
+        content_id: "a",
+        rank: 1,
+        title: "A",
+        genre_ids: [99],
+        genres: ["巨乳"],
+      }),
+      item({
+        content_id: "b",
+        rank: 2,
+        title: "B",
+        genre_ids: [20],
+        genres: ["人妻"],
+      }),
+    ];
+    const filtered = filterWeeklyRankingByGenreScope(items, {
+      genreIds: [20],
+      genreNames: ["巨乳"],
+    });
+    expect(filtered.map((i) => i.content_id)).toEqual(["b"]);
+  });
+});
+

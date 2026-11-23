@@ -1,4 +1,4 @@
-// app/(main)/ranking/[service]/[floor]/weekly/[date]/page.tsx
+// app/(main)/ranking/[floor]/weekly/[date]/page.tsx
 
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -11,10 +11,11 @@ import {
 import { isWeeklyRankingUiFloor } from "@/lib/ranking/rankingHubLinks";
 import {
   getRankingChartLabel,
+  getWeeklyRankingBasePath,
   isRankingFloorAllowed,
   shouldShowWeeklyRankingSummary,
 } from "@/lib/ranking/siteRankingScope";
-import { applySiteWeeklyGenreFilter } from "@/lib/ranking/applySiteWeeklyGenreFilter";
+import { loadSiteScopedWeeklyItems } from "@/lib/ranking/loadSiteScopedWeeklyItems";
 import {
   formatWeeklyRankingLabel,
   formatWeeklyRankingTitle,
@@ -35,11 +36,7 @@ import WeeklyRankingVisualSection from "@/components/ranking/WeeklyRankingVisual
 import WeeklyRankingStatsDashboard from "@/components/ranking/WeeklyRankingStatsDashboard";
 import { WeeklyRankingSummarySection } from "@/components/ranking/WeeklyRankingPageSections";
 import { loadWeeklyRankingPageExtras } from "@/lib/ranking/loadWeeklyRankingPageExtras";
-import { isIndexablePublicPath } from "@/lib/seo/indexablePaths";
-import {
-  isIndexableWeeklyArchive,
-  productRobots,
-} from "@/lib/seo/indexingPolicy";
+import { buildWeeklyArchiveMetadata } from "@/lib/ranking/weeklyRankingPageShared";
 import { buildWeeklyRankingBreadcrumbList } from "@/lib/ranking/weeklyRankingBreadcrumb";
 
 export const revalidate = 86400;
@@ -50,36 +47,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props) {
   const { floor: floorSegment, date } = await params;
-  if (!isProductRankingFloor(floorSegment)) return {};
-  if (!isRankingFloorAllowed(floorSegment)) return {};
-  if (!isWeeklyRankingUiFloor(floorSegment)) {
-    return { robots: { index: false, follow: false } };
-  }
-  const resolved = getServiceFloorFromSegment(floorSegment);
-  if (!resolved) return {};
-  const { service, floor } = resolved;
-
-  const parsed = parseDate(date);
-  if (!parsed) return {};
-
-  const gridType = getGridType(service, floor);
-  if (!gridType) return {};
-
-  const label = getRankingChartLabel(typeMapping[gridType].label.ja);
-  const pathname = `/ranking/${floor}/weekly/${date}`;
-  const indexable =
-    isIndexablePublicPath(pathname) || isIndexableWeeklyArchive(date);
-
-  return {
-    title: `【最新】${label}人気ランキング（${formatWeeklyRankingLabel(parsed.year, parsed.week)}）`,
-    description:
-      `${label}の週間人気ランキングを掲載。` +
-      `先週比・初登場・順位推移をまとめて確認でき、今週注目の作品探しや比較チェックに役立ちます。`,
-    alternates: {
-      canonical: `${getSiteUrl()}/ranking/${floor}/weekly/${date}`,
-    },
-    robots: productRobots(indexable),
-  };
+  return buildWeeklyArchiveMetadata(floorSegment, date);
 }
 
 export default async function WeeklyDetailPage({ params }: Props) {
@@ -87,7 +55,7 @@ export default async function WeeklyDetailPage({ params }: Props) {
   if (!isProductRankingFloor(floorSegment)) return notFound();
   if (!isRankingFloorAllowed(floorSegment)) return notFound();
   if (!isWeeklyRankingUiFloor(floorSegment)) {
-    permanentRedirect(`/ranking/${floorSegment}/access`);
+    permanentRedirect(`${getWeeklyRankingBasePath(floorSegment)}/access`);
   }
   const resolved = getServiceFloorFromSegment(floorSegment);
   if (!resolved) return notFound();
@@ -103,11 +71,14 @@ export default async function WeeklyDetailPage({ params }: Props) {
 
   const label = getRankingChartLabel(typeMapping[gridType].label.ja);
   const siteUrl = getSiteUrl();
+  const basePath = getWeeklyRankingBasePath(floorSegment);
+  const weeklyHubPath = `${basePath}/weekly`;
+  const archivePath = `${basePath}/weekly/${date}`;
 
   const data = await getWeeklyRankingByDate(service, floor, date);
   if (!data) return notFound();
 
-  const items = applySiteWeeklyGenreFilter(data.items);
+  const items = await loadSiteScopedWeeklyItems(data, service, floor);
   const { page } = data;
   const { summary, created_at } = page;
   const navWeeks = await getWeekList(service, floor, WEEKLY_NAV_WEEK_LIST_LIMIT);
@@ -142,6 +113,7 @@ export default async function WeeklyDetailPage({ params }: Props) {
 
       <WeeklyRankingWeekNav
         floor={floor}
+        basePath={basePath}
         weekLabel={weekLabel}
         prevDate={prevDate}
         nextDate={nextDate}
@@ -175,15 +147,12 @@ export default async function WeeklyDetailPage({ params }: Props) {
       )}
 
       <div className="mt-12 flex flex-wrap gap-4">
-        <Link
-          href={`/ranking/${floor}/weekly`}
-          className="text-sky-400 hover:underline"
-        >
+        <Link href={weeklyHubPath} className="text-sky-400 hover:underline">
           ← 最新週のランキングへ
         </Link>
         {prevDate && (
           <Link
-            href={`/ranking/${floor}/weekly/${prevDate}`}
+            href={`${basePath}/weekly/${prevDate}`}
             className="text-site-muted hover:text-site-fg hover:underline"
           >
             前週を見る
@@ -195,10 +164,16 @@ export default async function WeeklyDetailPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            buildWeeklyRankingBreadcrumbList(siteUrl, floor, label, {
-              name: weekLabel,
-              path: `/ranking/${floor}/weekly/${date}`,
-            }),
+            buildWeeklyRankingBreadcrumbList(
+              siteUrl,
+              floor,
+              label,
+              {
+                name: weekLabel,
+                path: archivePath,
+              },
+              weeklyHubPath,
+            ),
           ),
         }}
       />

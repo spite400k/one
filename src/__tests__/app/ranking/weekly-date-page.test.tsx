@@ -43,6 +43,12 @@ vi.mock("@/lib/ranking/loadWeeklyRankingPageExtras", () => ({
   }),
 }));
 
+vi.mock("@/lib/ranking/loadSiteScopedWeeklyItems", () => ({
+  loadSiteScopedWeeklyItems: vi.fn(async (ranking: { items?: unknown[] } | null) =>
+    ranking?.items ?? [],
+  ),
+}));
+
 const getData = vi.mocked(getWeeklyRankingByDate);
 const getWeeks = vi.mocked(getWeekList);
 
@@ -103,7 +109,7 @@ describe("WeeklyDetailPage", () => {
       params: Promise.resolve({ floor: "videoa", date: "2026-w10" }),
     });
     expect(meta.title).toContain("巨乳");
-    expect(meta.alternates?.canonical).toContain("/ranking/videoa/weekly/2026-w10");
+    expect(meta.alternates?.canonical).toContain("/ranking/genre/weekly/2026-w10");
   });
 
   it("indexes recent weekly archive weeks even when not in indexable-paths", async () => {
@@ -190,16 +196,16 @@ describe("WeeklyDetailPage", () => {
     expect(screen.getByText(/最終更新日/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "← 前週" })).toHaveAttribute(
       "href",
-      "/ranking/videoa/weekly/2026-w09",
+      "/ranking/genre/weekly/2026-w09",
     );
     expect(screen.getByText("次週なし →")).toBeInTheDocument();
     expect(screen.getByText("今週のトップ3")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "← 最新週のランキングへ" }),
-    ).toHaveAttribute("href", "/ranking/videoa/weekly");
+    ).toHaveAttribute("href", "/ranking/genre/weekly");
     expect(screen.getByRole("link", { name: "前週を見る" })).toHaveAttribute(
       "href",
-      "/ranking/videoa/weekly/2026-w09",
+      "/ranking/genre/weekly/2026-w09",
     );
   });
 
@@ -225,11 +231,11 @@ describe("WeeklyDetailPage", () => {
 
     expect(screen.getByRole("link", { name: "← 前週" })).toHaveAttribute(
       "href",
-      "/ranking/videoa/weekly/2026-w09",
+      "/ranking/genre/weekly/2026-w09",
     );
     expect(screen.getByRole("link", { name: "次週 →" })).toHaveAttribute(
       "href",
-      "/ranking/videoa/weekly/2026-w11",
+      "/ranking/genre/weekly/2026-w11",
     );
   });
 
@@ -256,7 +262,7 @@ describe("WeeklyDetailPage", () => {
     expect(screen.getByText("← 前週なし")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "次週 →" })).toHaveAttribute(
       "href",
-      "/ranking/videoa/weekly/2026-w11",
+      "/ranking/genre/weekly/2026-w11",
     );
     expect(screen.getByText("この週の掲載作品はありません。")).toBeInTheDocument();
     expect(screen.queryByText("ランキング総評")).not.toBeInTheDocument();

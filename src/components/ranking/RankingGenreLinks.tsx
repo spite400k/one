@@ -5,7 +5,9 @@ import {
   rankingWeeklyHref,
 } from "@/lib/ranking/rankingHubLinks";
 import {
+  getRankingAxis,
   getSitePrimaryRankingFloor,
+  getSitePrimaryWeeklyHref,
   getSiteRankingDisplayFloors,
 } from "@/lib/ranking/siteRankingScope";
 
@@ -24,21 +26,26 @@ export function RankingGenreLinks({
   currentFloor,
   weeklyFloor,
 }: Props) {
+  const axis = getRankingAxis();
   const href = kind === "access" ? rankingAccessHref : rankingLikesHref;
   const descKey = kind === "access" ? "accessDesc" : "likesDesc";
   const floors = getSiteRankingDisplayFloors().filter(
     (g) => g.floor !== currentFloor,
   );
   const weekly = weeklyFloor ?? getSitePrimaryRankingFloor();
+  const weeklyHref =
+    axis === "genre"
+      ? getSitePrimaryWeeklyHref()
+      : rankingWeeklyHref(weekly, axis);
 
   return (
     <>
-      {floors.length > 0 ? (
+      {floors.length > 0 && axis === "floor" ? (
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
           {floors.map((g) => (
             <Link
               key={g.floor}
-              href={href(g.floor)}
+              href={href(g.floor, axis)}
               className="group rounded-xl border border-site-border bg-site-surface py-2 text-center shadow transition hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="mb-2 text-2xl">{g.icon}</div>
@@ -52,7 +59,7 @@ export function RankingGenreLinks({
       ) : null}
 
       <p className="mt-6 mb-6">
-        <Link href={rankingWeeklyHref(weekly)} className="text-sky-400 hover:underline">
+        <Link href={weeklyHref} className="text-sky-400 hover:underline">
           週間ランキングを見る →
         </Link>
       </p>

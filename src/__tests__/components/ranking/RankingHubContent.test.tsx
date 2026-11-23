@@ -33,7 +33,7 @@ describe("RankingHubContent", () => {
     expect(screen.getByText("Champion Work")).toBeInTheDocument();
     expect(
       screen.getAllByRole("link", { name: /アクセス数/ })[0],
-    ).toHaveAttribute("href", "/ranking/access");
+    ).toHaveAttribute("href", "/ranking/genre/access");
     expect(screen.queryByText("コミック")).not.toBeInTheDocument();
     expect(screen.queryByText("同人誌")).not.toBeInTheDocument();
   });

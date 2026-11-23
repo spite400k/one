@@ -1,8 +1,14 @@
 import { formatWeeklyRankingLabel } from "@/lib/formatWeeklyRankingLabel";
 import type { WeeklyRankingItem } from "@/lib/ranking";
-import { filterWeeklyRankingByGenreNames } from "@/lib/ranking/filterWeeklyByGenre";
-import { getRankingGenreNames } from "@/lib/ranking/siteRankingScope";
-import { isWeeklyRankingUiFloor } from "@/lib/ranking/rankingHubLinks";
+import { filterWeeklyRankingByGenreScope } from "@/lib/ranking/filterWeeklyByGenre";
+import {
+  getRankingAxis,
+  getRankingGenreNames,
+} from "@/lib/ranking/siteRankingScope";
+import {
+  isWeeklyRankingUiFloor,
+  rankingWeeklyDatedHref,
+} from "@/lib/ranking/rankingHubLinks";
 import { toWeeklySlug } from "@/lib/ranking/weeklyNav";
 import {
   resolveWeeklyRankingByYearWeek,
@@ -53,8 +59,17 @@ export function resolveSiteProductWeeklyRank(input: {
   row: RankRow;
   weekItems: WeeklyRankingItem[] | null;
   genreNames: string[];
+  genreIds?: number[];
 }): ProductWeeklyRank | null {
-  const { contentId, service, floor, row, weekItems, genreNames } = input;
+  const {
+    contentId,
+    service,
+    floor,
+    row,
+    weekItems,
+    genreNames,
+    genreIds = [],
+  } = input;
   if (!isWeeklyRankingUiFloor(floor)) return null;
 
   const gridType = getGridType(service, floor);
@@ -68,17 +83,19 @@ export function resolveSiteProductWeeklyRank(input: {
   const weekLabel = formatWeeklyRankingLabel(year, week);
   const floorLabelJa = typeMapping[gridType].label.ja;
   const floorSegment = typeMapping[gridType].floor;
+  const useGenreScope = genreIds.length > 0 || genreNames.length > 0;
   const chartLabel = genreNames.length ? genreNames.join("・") : floorLabelJa;
+  const axis = useGenreScope ? "genre" : "floor";
 
   let rank: number;
   let rankDiff: number | null;
   let isNew: boolean;
 
-  if (genreNames.length) {
-    const filtered = filterWeeklyRankingByGenreNames(
-      weekItems ?? [],
+  if (useGenreScope) {
+    const filtered = filterWeeklyRankingByGenreScope(weekItems ?? [], {
+      genreIds,
       genreNames,
-    );
+    });
     const match = filtered.find((item) => item.content_id === contentId);
     if (!match) return null;
     rank = match.rank;
@@ -100,7 +117,7 @@ export function resolveSiteProductWeeklyRank(input: {
     floorSegment,
     rankDiff,
     isNew,
-    weeklyHref: `/ranking/${floorSegment}/weekly/${weekSlug}`,
+    weeklyHref: rankingWeeklyDatedHref(floorSegment, weekSlug, axis),
     portalRankLabel: `${chartLabel} 週間ランキング ${rank}位（${weekLabel}）`,
   };
 }
@@ -110,6 +127,7 @@ async function fetchRecentWeeklyRankUncached(
   service: string,
   floor: string,
   genreKey: string,
+  genreIdsKey: string,
 ): Promise<ProductWeeklyRank | null> {
   if (!isWeeklyRankingUiFloor(floor)) return null;
 
@@ -130,9 +148,12 @@ async function fetchRecentWeeklyRankUncached(
   const genreNames = genreKey
     ? genreKey.split("|").map((s) => s.trim()).filter(Boolean)
     : [];
+  const genreIds = genreIdsKey
+    ? genreIdsKey.split("|").map(Number).filter(Number.isFinite)
+    : [];
 
   let weekItems: WeeklyRankingItem[] | null = null;
-  if (genreNames.length) {
+  if (genreNames.length || genreIds.length) {
     try {
       const weekRanking = await resolveWeeklyRankingByYearWeek(
         supabaseServer,
@@ -157,6 +178,7 @@ async function fetchRecentWeeklyRankUncached(
     row,
     weekItems,
     genreNames,
+    genreIds,
   });
 }
 
@@ -172,8 +194,19 @@ export async function fetchRecentWeeklyRankForProduct(
   service: string,
   floor: string,
 ): Promise<ProductWeeklyRank | null> {
-  const genreKey = getRankingGenreNames().join("|");
-  return fetchRecentWeeklyRankCached(contentId, service, floor, genreKey);
+  const { resolveSiteRankingGenreIds } = await import(
+    "@/lib/ranking/resolveRankingGenreIds"
+  );
+  const genreNames = getRankingGenreNames();
+  const genreIds =
+    getRankingAxis() === "genre" ? await resolveSiteRankingGenreIds() : [];
+  return fetchRecentWeeklyRankCached(
+    contentId,
+    service,
+    floor,
+    genreNames.join("|"),
+    genreIds.join("|"),
+  );
 }
 
 /** TOP10 のみ meta description に週間順位を追記 */

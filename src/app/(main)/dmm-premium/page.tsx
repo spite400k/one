@@ -145,7 +145,7 @@ export default function DMMPremiumPage() {
           </Link>
           、人気作品は
           <Link
-            href="/ranking/videoa/weekly"
+            href="/ranking/genre/weekly"
             className="mx-1 text-site-accent underline hover:text-site-accent"
           >
             週間ランキング

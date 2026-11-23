@@ -20,7 +20,8 @@ const RANKING_ITEM_SELECT = `
     image_small_url,
     image_large_url,
     sample_images,
-    genres
+    genres,
+    genre_ids
   )
 `;
 
