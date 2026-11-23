@@ -1,0 +1,95 @@
+# Materialize dmm_weekly_genre_item_rankings from floor weekly charts.
+# DB write only (no git commit). Depends on dmm_weekly_ranking_pages / dmm_weekly_rankings.
+# Requires secrets:
+#   NEXT_PUBLIC_SUPABASE_URL
+#   SUPABASE_SERVICE_ROLE_KEY
+
+name: Genre Item Ranking Weekly
+
+on:
+  schedule:
+    # 大本のフロア週間は月曜深夜〜早朝(JST)に作成される想定。
+    # Tue UTC 1:00 ≈ JST 10:00 に実行してその後に回す。
+    - cron: "0 1 * * 2"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Sync mode"
+        required: false
+        default: "latest"
+        type: choice
+        options:
+          - "latest"
+          - "force-latest"
+          - "all"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: genre-item-ranking-weekly
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check Supabase credentials
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$NEXT_PUBLIC_SUPABASE_URL" ]; then
+            echo "Missing secret: NEXT_PUBLIC_SUPABASE_URL"
+            exit 1
+          fi
+          if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "Missing secret: SUPABASE_SERVICE_ROLE_KEY"
+            exit 1
+          fi
+
+      - name: Sync genre-item rankings
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'latest' }}"
+          case "$MODE" in
+            force-latest)
+              npm run sync:genre-item-ranking -- --force
+              ;;
+            all)
+              npm run sync:genre-item-ranking:all
+              ;;
+            *)
+              npm run sync:genre-item-ranking
+              ;;
+          esac
+
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            echo "## Genre Item Ranking Weekly"
+            echo ""
+            echo "- date (UTC): $(date -u +'%Y-%m-%d %H:%M')"
+            echo "- mode: ${{ github.event.inputs.mode || 'latest' }}"
+            echo "- target: \`dmm_weekly_genre_item_rankings\`"
+            echo "- note: hub page ISR may lag up to ~1h after sync"
+          } >> "$GITHUB_STEP_SUMMARY"
