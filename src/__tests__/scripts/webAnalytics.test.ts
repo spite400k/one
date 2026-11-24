@@ -7,9 +7,13 @@ import {
   detectSignals,
   getPreferredSnapshotPair,
   hasFlag,
+  historyPathForSite,
+  listFetchableWatchSites,
+  listWatchSitesMissingProjectId,
   mapAggregateRows,
   normalizeAggregateRow,
   parseArg,
+  parseWatchSites,
   pctChange,
   toNum,
   upsertHistorySnapshot,
@@ -98,36 +102,80 @@ describe("toNum / pctChange", () => {
   });
 });
 
+describe("parseWatchSites / historyPathForSite", () => {
+  it("parses enabled sites and separates missing project ids", () => {
+    const config = parseWatchSites({
+      sites: [
+        { id: "b", vercelProjectId: "prj_b", enabled: true, priority: 2 },
+        { id: "a", vercelProjectId: "", enabled: true, priority: 1 },
+        { id: "off", vercelProjectId: "prj_x", enabled: false },
+        { id: "  " },
+      ],
+    });
+    expect(config.sites.map((s) => s.id)).toEqual(["a", "b", "off"]);
+    expect(listFetchableWatchSites(config).map((s) => s.id)).toEqual(["b"]);
+    expect(listWatchSitesMissingProjectId(config).map((s) => s.id)).toEqual([
+      "a",
+    ]);
+  });
+
+  it("builds per-site and legacy history paths", () => {
+    expect(historyPathForSite("/repo", "kyonyu-av")).toBe(
+      "/repo/data/analytics/sites/kyonyu-av/history.json",
+    );
+    expect(historyPathForSite("/repo", "")).toBe(
+      "/repo/data/analytics/history.json",
+    );
+  });
+});
+
 describe("upsertHistorySnapshot / getPreferredSnapshotPair", () => {
-  it("upserts by date+windowDays+source and pairs prefer window", () => {
+  it("upserts by date+windowDays+source+siteId and pairs prefer window", () => {
     let history: object[] = [];
     history = upsertHistorySnapshot(history, {
       date: "2026-09-20",
       windowDays: 7,
       source: "vercel-web-analytics",
+      siteId: "kyonyu-av",
       totals: { pageviews: 1, visitors: 1 },
     });
     history = upsertHistorySnapshot(history, {
       date: "2026-09-27",
       windowDays: 7,
       source: "vercel-web-analytics",
+      siteId: "kyonyu-av",
       totals: { pageviews: 2, visitors: 2 },
     });
     history = upsertHistorySnapshot(history, {
       date: "2026-09-27",
       windowDays: 7,
       source: "vercel-web-analytics",
+      siteId: "kyonyu-av",
       totals: { pageviews: 3, visitors: 3 },
     });
-    expect(history).toHaveLength(2);
-    expect((history[1] as { totals: { pageviews: number } }).totals.pageviews).toBe(
-      3,
-    );
+    history = upsertHistorySnapshot(history, {
+      date: "2026-09-27",
+      windowDays: 7,
+      source: "vercel-web-analytics",
+      siteId: "jukujo-av",
+      totals: { pageviews: 9, visitors: 9 },
+    });
+    expect(history).toHaveLength(3);
+    const kyonyuLatest = history.find(
+      (h) =>
+        (h as { siteId?: string; date?: string }).siteId === "kyonyu-av" &&
+        (h as { date?: string }).date === "2026-09-27",
+    ) as { totals: { pageviews: number } };
+    expect(kyonyuLatest.totals.pageviews).toBe(3);
 
-    const pair = getPreferredSnapshotPair(history, { preferWindowDays: 7 });
+    const pair = getPreferredSnapshotPair(history, {
+      preferWindowDays: 7,
+      siteId: "kyonyu-av",
+    });
     expect(pair.current?.date).toBe("2026-09-27");
     expect(pair.previous?.date).toBe("2026-09-20");
     expect(pair.usedWindowDays).toBe(7);
+    expect((pair.current as { siteId?: string }).siteId).toBe("kyonyu-av");
   });
 
   it("returns single snapshot when only one exists", () => {
@@ -265,5 +313,21 @@ describe("detectSignals / buildAnalyticsSummaryMarkdown", () => {
     expect(md).toContain("`/`");
     expect(md).toContain("特記事項なし");
     expect(md).toContain("Referrer movers");
+
+    const withSite = buildAnalyticsSummaryMarkdown({
+      current: {
+        date: "2026-09-27",
+        windowDays: 7,
+        siteId: "kyonyu-av",
+        projectId: "prj_x",
+        totals: { pageviews: 1, visitors: 1 },
+      },
+      previous: null,
+      today: "2026-09-28",
+      usedWindowDays: 7,
+      siteId: "kyonyu-av",
+    });
+    expect(withSite).toContain("kyonyu-av");
+    expect(withSite).toContain("prj_x");
   });
 });

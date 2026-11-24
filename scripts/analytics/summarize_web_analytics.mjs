@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * Summarize delta between the last two Web Analytics snapshots.
+ * Summarize delta between the last two Web Analytics snapshots (per site).
  *
  * Usage:
  *   node scripts/analytics/summarize_web_analytics.mjs --repo <REPO> [--out path.md] [--window-days 7]
+ *   node scripts/analytics/summarize_web_analytics.mjs --repo <REPO> --site-id kyonyu-av
  */
 
 import fs from "node:fs";
@@ -15,29 +16,31 @@ import {
   computeTotalsDelta,
   detectSignals,
   getPreferredSnapshotPair,
+  historyPathForSite,
   parseArg,
+  parseWatchSites,
 } from "./lib/webAnalytics.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const WATCH_SITES_REL = "data/analytics/watch-sites.json";
 
 function readJson(filePath, fallback) {
   if (!fs.existsSync(filePath)) return fallback;
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
-async function main() {
-  const argv = process.argv.slice(2);
-  const repo = parseArg("--repo", argv) || path.resolve(__dirname, "../..");
-  const out = parseArg("--out", argv);
-  const preferRaw = parseArg("--window-days", argv);
-  const preferWindowDays =
-    preferRaw == null ? 7 : Math.max(1, Math.floor(Number(preferRaw) || 7));
-
-  const historyPath = path.join(repo, "data/analytics/history.json");
+/**
+ * @param {string} repo
+ * @param {string} siteId
+ * @param {number} preferWindowDays
+ * @param {string} today
+ */
+function summarizeSite(repo, siteId, preferWindowDays, today) {
+  const historyPath = historyPathForSite(repo, siteId);
   const history = readJson(historyPath, []);
   const { current, previous, usedWindowDays } = getPreferredSnapshotPair(
     history,
-    { preferWindowDays },
+    { preferWindowDays, siteId },
   );
 
   const totalsDelta = computeTotalsDelta(current, previous);
@@ -54,9 +57,8 @@ async function main() {
       })
     : [];
   const signals = detectSignals(current, previous);
-  const today = new Date().toISOString().slice(0, 10);
 
-  const md = buildAnalyticsSummaryMarkdown({
+  return buildAnalyticsSummaryMarkdown({
     current,
     previous,
     totalsDelta,
@@ -65,7 +67,41 @@ async function main() {
     signals,
     today,
     usedWindowDays,
+    siteId,
   });
+}
+
+async function main() {
+  const argv = process.argv.slice(2);
+  const repo = parseArg("--repo", argv) || path.resolve(__dirname, "../..");
+  const out = parseArg("--out", argv);
+  const siteIdArg = parseArg("--site-id", argv) || "";
+  const preferRaw = parseArg("--window-days", argv);
+  const preferWindowDays =
+    preferRaw == null ? 7 : Math.max(1, Math.floor(Number(preferRaw) || 7));
+  const today = new Date().toISOString().slice(0, 10);
+
+  /** @type {string[]} */
+  let siteIds = [];
+  if (siteIdArg) {
+    siteIds = [siteIdArg];
+  } else {
+    const watchPath = path.join(repo, WATCH_SITES_REL);
+    if (fs.existsSync(watchPath)) {
+      const config = parseWatchSites(readJson(watchPath, { sites: [] }));
+      siteIds = config.sites.filter((s) => s.enabled !== false).map((s) => s.id);
+    }
+    // Always include legacy root history if present and no sites configured
+    if (siteIds.length === 0) {
+      siteIds = [""];
+    }
+  }
+
+  const parts = [];
+  for (const siteId of siteIds) {
+    parts.push(summarizeSite(repo, siteId, preferWindowDays, today));
+  }
+  const md = parts.join("\n");
 
   if (out) {
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });

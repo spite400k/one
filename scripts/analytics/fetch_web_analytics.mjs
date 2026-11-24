@@ -1,47 +1,56 @@
 #!/usr/bin/env node
 /**
- * Fetch Vercel Web Analytics for FANZA Portal and append to data/analytics/history.json.
+ * Fetch Vercel Web Analytics for configured genre sites and append history.
  *
- * Collects (for a rolling window ending on --date):
- *   - totals (visits/count)
- *   - daily series (by=day)
- *   - topPaths / topRoutes / topReferrers / topCountries / topDevices
+ * Sites + project IDs: data/analytics/watch-sites.json
+ * History: data/analytics/sites/<siteId>/history.json
  *
  * Usage:
  *   node scripts/analytics/fetch_web_analytics.mjs --repo <REPO> --append
- *   node scripts/analytics/fetch_web_analytics.mjs --repo <REPO> --append --window-days 7
- *   node scripts/analytics/fetch_web_analytics.mjs --repo <REPO> --append --fixture path/to/fixture.json
+ *   node scripts/analytics/fetch_web_analytics.mjs --repo <REPO> --append --site-id kyonyu-av
+ *   node scripts/analytics/fetch_web_analytics.mjs --repo <REPO> --append --fixture path/to/fixture.json --site-id kyonyu-av
  *
- * Auth / project (env):
- *   VERCEL_TOKEN          — Vercel access token (required unless --fixture)
- *   VERCEL_PROJECT_ID     — project id or name (required unless --fixture)
- *   VERCEL_TEAM_ID        — team id (optional)
- *   VERCEL_TEAM_SLUG      — team slug (optional alternative to team id)
+ * Auth (env):
+ *   VERCEL_TOKEN          — required unless --fixture
+ *   VERCEL_TEAM_ID        — optional default team (overridden by site.teamId)
+ *   VERCEL_TEAM_SLUG      — optional default team slug
+ *   VERCEL_PROJECT_ID     — legacy single-project override (writes legacy history.json)
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import dotenv from "dotenv";
 import {
   defaultSnapshotDate,
   hasFlag,
+  historyPathForSite,
+  listFetchableWatchSites,
+  listWatchSitesMissingProjectId,
   mapAggregateRows,
   parseArg,
+  parseWatchSites,
   toNum,
   upsertHistorySnapshot,
   windowStartDate,
 } from "./lib/webAnalytics.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRootDefault = path.resolve(__dirname, "../..");
+dotenv.config({ path: path.join(repoRootDefault, ".env.local"), quiet: true });
+dotenv.config({ path: path.join(repoRootDefault, ".env"), quiet: true });
 const API_BASE = "https://api.vercel.com/v1/query/web-analytics";
 const DEFAULT_WINDOW_DAYS = 7;
 const TOP_LIMIT = 25;
+const WATCH_SITES_REL = "data/analytics/watch-sites.json";
 
 function usage() {
   console.error(`Usage:
   node scripts/analytics/fetch_web_analytics.mjs --repo <REPO> --append [--date YYYY-MM-DD]
-       [--window-days N] [--project-id ID] [--team-id ID] [--team-slug SLUG]
-  node scripts/analytics/fetch_web_analytics.mjs --repo <REPO> --append --fixture <JSON>`);
+       [--window-days N] [--site-id ID]
+  node scripts/analytics/fetch_web_analytics.mjs --repo <REPO> --append --fixture <JSON> [--site-id ID]
+  Legacy single project:
+  node scripts/analytics/fetch_web_analytics.mjs --repo <REPO> --append --project-id prj_...`);
   process.exit(1);
 }
 
@@ -56,7 +65,7 @@ function writeJson(filePath, data) {
 }
 
 /**
- * @param {string} endpoint path after API_BASE, e.g. "visits/count"
+ * @param {string} endpoint
  * @param {Record<string, string|number|undefined|null>} params
  * @param {string} token
  */
@@ -103,6 +112,7 @@ async function fetchLiveSnapshot(opts) {
     startDate,
     endDate,
     windowDays,
+    siteId,
   } = opts;
 
   const base = {
@@ -162,6 +172,7 @@ async function fetchLiveSnapshot(opts) {
     endDate,
     windowDays,
     source: "vercel-web-analytics",
+    siteId: siteId || "",
     projectId,
     teamId: teamId || null,
     teamSlug: teamSlug || null,
@@ -184,9 +195,8 @@ async function fetchLiveSnapshot(opts) {
 }
 
 /**
- * Fixture may be a full snapshot, { snapshot }, or the same shape without date fields.
  * @param {string} fixturePath
- * @param {{ endDate: string, startDate: string, windowDays: number }} ctx
+ * @param {{ endDate: string, startDate: string, windowDays: number, siteId?: string }} ctx
  */
 function loadFixtureSnapshot(fixturePath, ctx) {
   const raw = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
@@ -197,6 +207,7 @@ function loadFixtureSnapshot(fixturePath, ctx) {
     endDate: ctx.endDate,
     windowDays: ctx.windowDays,
     source: "fixture",
+    siteId: ctx.siteId || base.siteId || "",
     projectId: base.projectId || "fixture",
     teamId: base.teamId ?? null,
     teamSlug: base.teamSlug ?? null,
@@ -218,6 +229,28 @@ function loadFixtureSnapshot(fixturePath, ctx) {
   };
 }
 
+/**
+ * @param {string} repo
+ * @param {object} snapshot
+ */
+function appendSnapshot(repo, snapshot) {
+  const historyPath = historyPathForSite(repo, snapshot.siteId);
+  const history = readJson(historyPath, []);
+  const next = upsertHistorySnapshot(history, snapshot);
+  writeJson(historyPath, next);
+  console.log(
+    `[fetch_web_analytics] wrote ${historyPath} site=${snapshot.siteId || "(legacy)"} date=${snapshot.date} windowDays=${snapshot.windowDays} pv=${snapshot.totals.pageviews} visitors=${snapshot.totals.visitors} source=${snapshot.source}`,
+  );
+}
+
+function loadWatchConfig(repo) {
+  const watchPath = path.join(repo, WATCH_SITES_REL);
+  if (!fs.existsSync(watchPath)) {
+    throw new Error(`Missing ${WATCH_SITES_REL}`);
+  }
+  return parseWatchSites(readJson(watchPath, { sites: [] }));
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   if (hasFlag("--help", argv) || hasFlag("-h", argv)) usage();
@@ -226,7 +259,7 @@ async function main() {
     usage();
   }
 
-  const repo = parseArg("--repo", argv) || path.resolve(__dirname, "../..");
+  const repo = parseArg("--repo", argv) || repoRootDefault;
   const fixture = parseArg("--fixture", argv);
   const endDate = parseArg("--date", argv) || defaultSnapshotDate();
   const windowRaw = parseArg("--window-days", argv);
@@ -235,49 +268,108 @@ async function main() {
     Math.floor(Number(windowRaw == null ? DEFAULT_WINDOW_DAYS : windowRaw) || DEFAULT_WINDOW_DAYS),
   );
   const startDate = windowStartDate(endDate, windowDays);
-
-  const projectId =
+  const siteIdArg = parseArg("--site-id", argv) || "";
+  const projectIdOverride =
     parseArg("--project-id", argv) || process.env.VERCEL_PROJECT_ID || "";
-  const teamId = parseArg("--team-id", argv) || process.env.VERCEL_TEAM_ID || "";
-  const teamSlug =
+  const defaultTeamId = parseArg("--team-id", argv) || process.env.VERCEL_TEAM_ID || "";
+  const defaultTeamSlug =
     parseArg("--team-slug", argv) || process.env.VERCEL_TEAM_SLUG || "";
   const token = process.env.VERCEL_TOKEN || "";
 
-  let snapshot;
   if (fixture) {
-    snapshot = loadFixtureSnapshot(path.resolve(fixture), {
+    const snapshot = loadFixtureSnapshot(path.resolve(fixture), {
       endDate,
       startDate,
       windowDays,
+      siteId: siteIdArg,
     });
-  } else {
+    appendSnapshot(repo, snapshot);
+    return;
+  }
+
+  // Legacy: explicit project id without watch-sites loop → root history.json
+  if (projectIdOverride && !siteIdArg && hasFlag("--legacy", argv)) {
     if (!token) {
       throw new Error("Missing VERCEL_TOKEN (or pass --fixture for offline runs).");
     }
-    if (!projectId) {
-      throw new Error(
-        "Missing VERCEL_PROJECT_ID (or --project-id). Find it in Vercel project settings.",
-      );
-    }
-    snapshot = await fetchLiveSnapshot({
+    const snapshot = await fetchLiveSnapshot({
       token,
-      projectId,
-      teamId,
-      teamSlug,
+      projectId: projectIdOverride,
+      teamId: defaultTeamId,
+      teamSlug: defaultTeamSlug,
       startDate,
       endDate,
       windowDays,
+      siteId: "",
     });
+    appendSnapshot(repo, snapshot);
+    return;
   }
 
-  const historyPath = path.join(repo, "data/analytics/history.json");
-  const history = readJson(historyPath, []);
-  const next = upsertHistorySnapshot(history, snapshot);
-  writeJson(historyPath, next);
+  if (!token) {
+    throw new Error("Missing VERCEL_TOKEN (or pass --fixture for offline runs).");
+  }
 
-  console.log(
-    `[fetch_web_analytics] wrote ${historyPath} date=${snapshot.date} windowDays=${windowDays} pv=${snapshot.totals.pageviews} visitors=${snapshot.totals.visitors} source=${snapshot.source}`,
-  );
+  const config = loadWatchConfig(repo);
+  /** @type {typeof config.sites} */
+  let targets = [];
+
+  if (siteIdArg) {
+    const site = config.sites.find((s) => s.id === siteIdArg);
+    if (!site) {
+      throw new Error(`Unknown site-id "${siteIdArg}" in ${WATCH_SITES_REL}`);
+    }
+    const projectId = projectIdOverride || site.vercelProjectId;
+    if (!projectId) {
+      throw new Error(
+        `Site "${siteIdArg}" has empty vercelProjectId. Set it in ${WATCH_SITES_REL} (or pass --project-id).`,
+      );
+    }
+    targets = [{ ...site, vercelProjectId: projectId }];
+  } else {
+    targets = listFetchableWatchSites(config);
+    const missing = listWatchSitesMissingProjectId(config);
+    for (const s of missing) {
+      console.warn(
+        `[fetch_web_analytics] SKIP ${s.id}: enabled but vercelProjectId is empty (${WATCH_SITES_REL})`,
+      );
+    }
+    if (targets.length === 0) {
+      throw new Error(
+        `No fetchable sites. Fill vercelProjectId for enabled entries in ${WATCH_SITES_REL}.`,
+      );
+    }
+  }
+
+  let ok = 0;
+  let fail = 0;
+  for (const site of targets) {
+    try {
+      const snapshot = await fetchLiveSnapshot({
+        token,
+        projectId: site.vercelProjectId,
+        teamId: site.teamId || defaultTeamId,
+        teamSlug: site.teamSlug || defaultTeamSlug,
+        startDate,
+        endDate,
+        windowDays,
+        siteId: site.id,
+      });
+      appendSnapshot(repo, snapshot);
+      ok += 1;
+    } catch (err) {
+      fail += 1;
+      console.error(
+        `[fetch_web_analytics] FAIL ${site.id}:`,
+        err?.message || err,
+      );
+    }
+  }
+
+  console.log(`[fetch_web_analytics] done OK=${ok} FAIL=${fail}`);
+  if (ok === 0) {
+    throw new Error("All sites failed");
+  }
 }
 
 main().catch((err) => {

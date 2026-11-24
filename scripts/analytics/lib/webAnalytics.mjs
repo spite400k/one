@@ -95,7 +95,15 @@ export function mapAggregateRows(rows, dimension, limit = 50) {
 }
 
 /**
- * Upsert a snapshot into history by (date, windowDays, source).
+ * Normalize siteId for history keys (empty → "").
+ * @param {unknown} siteId
+ */
+export function normalizeSiteId(siteId) {
+  return siteId == null || siteId === "" ? "" : String(siteId);
+}
+
+/**
+ * Upsert a snapshot into history by (date, windowDays, source, siteId).
  *
  * @param {object[]} history
  * @param {object} snapshot
@@ -105,11 +113,13 @@ export function upsertHistorySnapshot(history, snapshot) {
   const date = snapshot.date;
   const windowDays = snapshot.windowDays ?? 1;
   const source = snapshot.source || "vercel-web-analytics";
+  const siteId = normalizeSiteId(snapshot.siteId);
   const idx = list.findIndex(
     (h) =>
       h?.date === date &&
       (h?.windowDays ?? 1) === windowDays &&
-      (h?.source || "vercel-web-analytics") === source,
+      (h?.source || "vercel-web-analytics") === source &&
+      normalizeSiteId(h?.siteId) === siteId,
   );
   if (idx >= 0) {
     list[idx] = snapshot;
@@ -119,20 +129,27 @@ export function upsertHistorySnapshot(history, snapshot) {
   list.sort((a, b) => {
     const d = String(a.date).localeCompare(String(b.date));
     if (d !== 0) return d;
-    return (a.windowDays ?? 1) - (b.windowDays ?? 1);
+    const w = (a.windowDays ?? 1) - (b.windowDays ?? 1);
+    if (w !== 0) return w;
+    return normalizeSiteId(a.siteId).localeCompare(normalizeSiteId(b.siteId));
   });
   return list;
 }
 
 /**
- * Prefer the latest two snapshots with the same windowDays.
+ * Prefer the latest two snapshots with the same windowDays (and optional siteId).
  *
  * @param {object[]} history
- * @param {{ preferWindowDays?: number }} [opts]
+ * @param {{ preferWindowDays?: number, siteId?: string }} [opts]
  */
 export function getPreferredSnapshotPair(history, opts = {}) {
   const preferWindowDays = opts.preferWindowDays ?? 7;
-  const list = Array.isArray(history) ? history : [];
+  const filterSiteId =
+    opts.siteId === undefined ? null : normalizeSiteId(opts.siteId);
+  const list = (Array.isArray(history) ? history : []).filter((h) => {
+    if (filterSiteId == null) return true;
+    return normalizeSiteId(h?.siteId) === filterSiteId;
+  });
   const matching = list.filter((h) => (h?.windowDays ?? 1) === preferWindowDays);
   if (matching.length >= 2) {
     return {
@@ -337,6 +354,61 @@ function fmtSignedPct(pct) {
  *
  * @param {object} opts
  */
+/**
+ * Pure parse of watch-sites JSON body.
+ * @param {any} raw
+ */
+export function parseWatchSites(raw) {
+  const sites = Array.isArray(raw?.sites) ? raw.sites : [];
+  return {
+    sites: sites
+      .filter((s) => s && typeof s.id === "string" && s.id.trim())
+      .map((s) => ({
+        id: String(s.id).trim(),
+        origin: s.origin ? String(s.origin) : "",
+        vercelProjectId: s.vercelProjectId ? String(s.vercelProjectId).trim() : "",
+        teamId: s.teamId ? String(s.teamId).trim() : "",
+        teamSlug: s.teamSlug ? String(s.teamSlug).trim() : "",
+        enabled: s.enabled !== false,
+        priority: Number.isFinite(Number(s.priority)) ? Number(s.priority) : 999,
+      }))
+      .sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id)),
+  };
+}
+
+/**
+ * Enabled sites that have a vercelProjectId (ready to fetch).
+ * @param {{ sites: Array<{ id: string, vercelProjectId?: string, enabled?: boolean }> }} config
+ */
+export function listFetchableWatchSites(config) {
+  return (config?.sites || []).filter(
+    (s) => s.enabled !== false && s.vercelProjectId,
+  );
+}
+
+/**
+ * Enabled sites missing vercelProjectId (need config fill-in).
+ * @param {{ sites: Array<{ id: string, vercelProjectId?: string, enabled?: boolean }> }} config
+ */
+export function listWatchSitesMissingProjectId(config) {
+  return (config?.sites || []).filter(
+    (s) => s.enabled !== false && !s.vercelProjectId,
+  );
+}
+
+/**
+ * History path for a site (per-site file) or legacy root history.
+ * @param {string} repoRoot
+ * @param {string} [siteId]
+ */
+export function historyPathForSite(repoRoot, siteId) {
+  const id = normalizeSiteId(siteId);
+  if (!id) {
+    return `${repoRoot.replace(/\\/g, "/")}/data/analytics/history.json`;
+  }
+  return `${repoRoot.replace(/\\/g, "/")}/data/analytics/sites/${id}/history.json`;
+}
+
 export function buildAnalyticsSummaryMarkdown({
   current,
   previous,
@@ -346,9 +418,15 @@ export function buildAnalyticsSummaryMarkdown({
   signals,
   today,
   usedWindowDays,
+  siteId,
 }) {
   const lines = [];
-  lines.push(`### Web Analytics (${today})`);
+  const siteLabel = normalizeSiteId(siteId) || normalizeSiteId(current?.siteId);
+  lines.push(
+    siteLabel
+      ? `### Web Analytics — ${siteLabel} (${today})`
+      : `### Web Analytics (${today})`,
+  );
   lines.push("");
 
   if (!current) {
@@ -362,7 +440,7 @@ export function buildAnalyticsSummaryMarkdown({
       ? `${current.startDate}..${current.endDate}`
       : current.date;
   lines.push(
-    `- current: **${current.date}** (windowDays=${usedWindowDays ?? current.windowDays ?? 7}, range=${rangeLabel}, source=${current.source || "-"})`,
+    `- current: **${current.date}** (windowDays=${usedWindowDays ?? current.windowDays ?? 7}, range=${rangeLabel}, source=${current.source || "-"}${current.projectId ? `, projectId=${current.projectId}` : ""})`,
   );
   lines.push(
     previous

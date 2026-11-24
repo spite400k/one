@@ -34,7 +34,7 @@
     "seo:summarize": "node scripts/seo/summarize_rank_delta.mjs --repo . --window-days 28",
     "seo:summarize:bing": "node scripts/seo/summarize_rank_delta.mjs --repo . --window-days 28 --history data/seo/bing-rank-history.json --candidates data/seo/bing-discovered-candidates.json --skip-inspection",
     "analytics:fetch": "node scripts/analytics/fetch_web_analytics.mjs --repo . --append --window-days 7",
-    "analytics:fetch:fixture": "node scripts/analytics/fetch_web_analytics.mjs --repo . --append --window-days 7 --fixture scripts/analytics/fixtures/sample-window.json",
+    "analytics:fetch:fixture": "node scripts/analytics/fetch_web_analytics.mjs --repo . --append --window-days 7 --site-id kyonyu-av --fixture scripts/analytics/fixtures/sample-window.json",
     "analytics:summarize": "node scripts/analytics/summarize_web_analytics.mjs --repo . --window-days 7",
     "test": "vitest run",
     "test:watch": "vitest",
