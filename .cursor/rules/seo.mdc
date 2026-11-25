@@ -5,6 +5,8 @@
 - **「FANZA」は title 末尾の `｜FANZA Portal` のみ**に置く
 - **H1 / description の先頭に「FANZA」「FANZAの」を置かない**
 - H1 は title からブランド suffix を除いた文言と意味を揃える
+- **時短SEO（優先）**: 新規KW探査の前に、GSC（目安: 過去12ヶ月）で「すでに順位がついているのに意図を満たすコンテンツが弱い語」を拾う。手順・抽出プロンプトは `docs/jitan-seo.md`
+
 
 ## title / description
 - 全ページで generateMetadata を実装する
