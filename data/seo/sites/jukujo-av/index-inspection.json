@@ -86,5 +86,49 @@
         "error": null
       }
     ]
+  },
+  {
+    "date": "2026-11-26",
+    "siteUrl": "https://jukujo.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-11-26T07:46:27.918Z",
+    "rows": [
+      {
+        "url": "https://jukujo.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-14T06:14:34Z",
+        "googleCanonical": "https://jukujo.vercel.app/",
+        "userCanonical": "https://jukujo.vercel.app/",
+        "error": null
+      },
+      {
+        "url": "https://jukujo.vercel.app/new",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-14T21:24:08Z",
+        "googleCanonical": "https://jukujo.vercel.app/new",
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://jukujo.vercel.app/actress",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-14T21:24:08Z",
+        "googleCanonical": "https://jukujo.vercel.app/actress",
+        "userCanonical": null,
+        "error": null
+      }
+    ]
   }
 ]

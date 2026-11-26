@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-24",
+  "date": "2026-11-25",
   "windowDays": 28,
-  "generatedAt": "2026-11-25T07:55:24.335Z",
+  "generatedAt": "2026-11-26T07:46:08.130Z",
   "note": "Not auto-registered. Review before adding to watchwords.json.",
   "candidates": [
     {
@@ -35,6 +35,14 @@
       "impressions": 1,
       "clicks": 1,
       "ctr": 1
+    },
+    {
+      "keyword": "av セール",
+      "page": "/campaigns",
+      "position": 45,
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0
     },
     {
       "keyword": "dmmプレミアムとは",
