@@ -319,5 +319,91 @@
       "apiVersion": 1,
       "endpoint": "visits"
     }
+  },
+  {
+    "date": "2026-11-27",
+    "startDate": "2026-11-21",
+    "endDate": "2026-11-27",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "siteId": "jukujo-av",
+    "projectId": "prj_rlv0orb8AcRsLhySwZu5y2sGQmVz",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-11-27T09:30:18.850Z",
+    "totals": {
+      "pageviews": 1,
+      "visitors": 1
+    },
+    "daily": [
+      {
+        "key": "2026-11-21",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-11-22",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-11-23",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-11-24",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-11-25",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-11-26",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-11-27",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/videoa/gqhb00022",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
   }
 ]
