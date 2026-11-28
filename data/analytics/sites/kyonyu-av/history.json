@@ -406,5 +406,107 @@
       "apiVersion": 1,
       "endpoint": "visits"
     }
+  },
+  {
+    "date": "2026-11-28",
+    "startDate": "2026-11-22",
+    "endDate": "2026-11-28",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "siteId": "kyonyu-av",
+    "projectId": "prj_8BHkr691YViyNwNgOBAh0Pjoq3R2",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-11-28T08:43:51.603Z",
+    "totals": {
+      "pageviews": 3,
+      "visitors": 1
+    },
+    "daily": [
+      {
+        "key": "2026-11-23",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "2026-11-22",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-11-24",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-11-25",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-11-26",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-11-27",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-11-28",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/ranking/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/ranking/genre/weekly",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "vercel.com",
+        "pageviews": 2,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 3,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 3,
+        "visitors": 1
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
   }
 ]
