@@ -168,5 +168,39 @@
       "discoveredCount": 10,
       "fixture": null
     }
+  },
+  {
+    "date": "2026-11-28",
+    "startDate": "2026-11-28",
+    "endDate": "2026-11-28",
+    "windowDays": 1,
+    "source": "gsc",
+    "siteUrl": "https://jukujo.vercel.app/",
+    "fetchedAt": "2026-11-29T06:46:01.727Z",
+    "rows": [],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 0,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "startDate": "2026-11-01",
+    "endDate": "2026-11-28",
+    "windowDays": 28,
+    "source": "gsc",
+    "siteUrl": "https://jukujo.vercel.app/",
+    "fetchedAt": "2026-11-29T06:46:02.471Z",
+    "rows": [],
+    "meta": {
+      "gscRowCount": 13,
+      "matchedCount": 0,
+      "matchedNonZero": 0,
+      "discoveredCount": 12,
+      "fixture": null
+    }
   }
 ]
