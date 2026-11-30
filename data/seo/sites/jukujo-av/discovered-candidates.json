@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "windowDays": 28,
-  "generatedAt": "2026-11-29T06:46:02.472Z",
+  "generatedAt": "2026-11-30T07:29:04.289Z",
   "note": "Not auto-registered. Review before adding to watchwords.json.",
   "candidates": [
     {
@@ -56,6 +56,14 @@
       "keyword": "dmmプレミアムとは",
       "page": "/dmm-premium",
       "position": 87,
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0
+    },
+    {
+      "keyword": "fanza セール カレンダー",
+      "page": "/campaigns",
+      "position": 48,
       "impressions": 1,
       "clicks": 0,
       "ctr": 0
