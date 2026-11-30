@@ -790,5 +790,31 @@
       "apiVersion": 1,
       "endpoint": "visits"
     }
+  },
+  {
+    "date": "2026-11-30",
+    "startDate": "2026-11-24",
+    "endDate": "2026-11-30",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "siteId": "hitodzuma-av",
+    "projectId": "prj_6FUXddaCLoOKhNwmrJqfH2sUhjVZ",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-11-30T09:33:54.958Z",
+    "totals": {
+      "pageviews": 0,
+      "visitors": 0
+    },
+    "daily": [],
+    "topPaths": [],
+    "topRoutes": [],
+    "topReferrers": [],
+    "topCountries": [],
+    "topDevices": [],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
   }
 ]
