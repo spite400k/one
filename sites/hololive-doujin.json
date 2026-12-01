@@ -1,0 +1,51 @@
+{
+  "id": "hololive-doujin",
+  "brand": {
+    "name": "ホロライブ同人ナビ",
+    "shortName": "ホロライブ同人",
+    "logoPath": "/img/hololive-doujin/logo-240.webp",
+    "ogImagePath": "/img/hololive-doujin/og-1200x630.webp",
+    "faviconPath": "/img/hololive-doujin/favicon-32.png",
+    "iconPath": "/img/hololive-doujin/icon.png",
+    "placeholderPath": "/img/hololive-doujin/placeholder-240.webp",
+    "placeholderSmallPath": "/img/hololive-doujin/placeholder-120.webp",
+    "titleSuffix": "｜ホロライブ同人ナビ",
+    "description": "ホロライブジャンルの同人誌を新着・人気から比較。立ち読みサンプルやあらすじを確認して気になる作品を探せます。"
+  },
+  "theme": {
+    "primary": "#0891b2",
+    "primaryHover": "#0e7490",
+    "accent": "#0e7490",
+    "background": "#eef9fb",
+    "surface": "#ffffff",
+    "appearance": "light"
+  },
+  "dmm": {
+    "gridType": "doujin_digital_doujin",
+    "service": "doujin",
+    "floor": "digital_doujin",
+    "homeIsListing": true
+  },
+  "filters": {
+    "defaultGenreNames": [
+      "ホロライブ"
+    ],
+    "lockGenreFilter": true,
+    "sidebar": [
+      "makers",
+      "series"
+    ]
+  },
+  "features": {
+    "floors": [
+      "doujin_digital_doujin"
+    ],
+    "showActressHub": false,
+    "showMultiFloorHome": false,
+    "showGenreIndex": false
+  },
+  "seo": {
+    "siteUrl": "https://hololive-doujin.vercel.app",
+    "googleSiteVerification": "E2DRjlG21euHIybTq8NkbPLeqnwggWCBNVfSPqEx6Lk"
+  }
+}

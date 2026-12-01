@@ -91,6 +91,33 @@ describe("FloorListingClient", () => {
     });
   });
 
+  it("fetches with doujin_digital_doujin when that gridType is passed", async () => {
+    render(
+      <FloorListingClient
+        gridType="doujin_digital_doujin"
+        initialVideos={[]}
+        genres={[]}
+        makers={[]}
+        series={[]}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(fetchItems).toHaveBeenCalledWith(
+        "doujin_digital_doujin",
+        expect.objectContaining({
+          genres: ["巨乳"],
+          page: 1,
+          limit: 30,
+        }),
+      );
+    });
+    expect(screen.getByTestId("item-grid")).toHaveAttribute(
+      "data-type",
+      "doujin_digital_doujin",
+    );
+  });
+
   it("locks genre filter UI from site config", async () => {
     render(
       <FloorListingClient

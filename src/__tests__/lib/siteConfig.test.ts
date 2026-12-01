@@ -174,6 +174,7 @@ describe("siteConfig", () => {
         "shyuchi-comic",
         "kosoku-comic",
         "shokushu-comic",
+        "hololive-doujin",
       ]),
     );
   });
@@ -297,6 +298,26 @@ describe("siteConfig", () => {
       expect(isFloorAllowed("digital_videoa", config)).toBe(false);
     },
   );
+
+  it("registers hololive-doujin specialty site with locked genre and no actress hub", () => {
+    const config = getSiteConfig("hololive-doujin");
+    expect(config.id).toBe("hololive-doujin");
+    expect(config.brand.name).toBe("ホロライブ同人ナビ");
+    expect(config.filters.defaultGenreNames).toEqual(["ホロライブ"]);
+    expect(config.filters.lockGenreFilter).toBe(true);
+    expect(config.filters.sidebar).toEqual(["makers", "series"]);
+    expect(config.dmm.gridType).toBe("doujin_digital_doujin");
+    expect(config.dmm.service).toBe("doujin");
+    expect(config.dmm.floor).toBe("digital_doujin");
+    expect(config.dmm.homeIsListing).toBe(true);
+    expect(config.features.floors).toEqual(["doujin_digital_doujin"]);
+    expect(config.features.showActressHub).toBe(false);
+    expect(config.theme.primary).toBe("#0891b2");
+    expect(config.theme.appearance).toBe("light");
+    expect(isFloorAllowed("doujin_digital_doujin", config)).toBe(true);
+    expect(isFloorAllowed("digital_videoa", config)).toBe(false);
+    expect(isFloorAllowed("ebook_comic", config)).toBe(false);
+  });
 
   it("merges default genres ahead of request genres without duplicates", () => {
     const config = getSiteConfig("kyonyu-av");

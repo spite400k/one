@@ -36,6 +36,7 @@ FANZA 動画検索需要上位 × 本番200 × ホスト名とジャンルが一
 | videoa 未完 | `nakadashi-av` / `bishojo-av` |
 | videoc | `gyaru-videoc` / `hametori-videoc` / `nanpa-videoc` / `massage-videoc` / `pocchari-videoc` |
 | comic | `futanari-comic` / `ntr-comic` / `gyaru-comic` / `nyotaika-comic` / `shyuchi-comic` / `kosoku-comic` / `shokushu-comic` |
+| doujin | `hololive-doujin`（2026-11 同人検索1位。定義のみ・デプロイ凍結） |
 
 JSON 定義の削除は不要。**デプロイ・GSC追加・Rank Watch 有効化だけ止める。**
 
