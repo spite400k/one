@@ -2,7 +2,7 @@
 
 記録日: 2026-11-14  
 更新日: 2026-11-18  
-ステータス: videoc 6 + comic 7 サイト定義済み / **拡充は凍結**（本命 videoa 3本優先 → [focus-sites-2026-11.md](./focus-sites-2026-11.md)）
+ステータス: videoc 6 + comic 7 + doujin 1 サイト定義済み / **拡充は凍結**（本命 videoa 3本優先 → [focus-sites-2026-11.md](./focus-sites-2026-11.md)）。同人は検索1位帯の `hololive-doujin` のみ定義。
 
 ## 背景
 
@@ -98,6 +98,17 @@
 | `shokushu-comic` | 触手 |
 
 次: 各ジャンルの DB overlaps 検証 → ローカル確認 → Vercel 別プロジェクトデプロイ。
+
+### doujin サイト（定義済み）
+
+| SITE_ID | defaultGenreNames | 備考 |
+|---------|-------------------|------|
+| `hololive-doujin` | ホロライブ | 2026-11 同人検索ランキング1位。デプロイは本命達成後 |
+
+共通:
+- `showActressHub: false`
+- サイドバー: makers / series のみ
+- 一覧 CSR は `DigitalDoujinClient` → `FloorListingClient`（`lockGenreFilter` 対応）
 
 ## 関連パス
 
