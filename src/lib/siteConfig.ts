@@ -5,6 +5,7 @@ import gyaruComic from "../../sites/gyaru-comic.json";
 import gyaruVideoc from "../../sites/gyaru-videoc.json";
 import hametoriVideoc from "../../sites/hametori-videoc.json";
 import hitodzumaAv from "../../sites/hitodzuma-av.json";
+import hololiveDoujin from "../../sites/hololive-doujin.json";
 import jukujoAv from "../../sites/jukujo-av.json";
 import kosokuComic from "../../sites/kosoku-comic.json";
 import kyonyuAv from "../../sites/kyonyu-av.json";
@@ -26,6 +27,7 @@ const SITE_REGISTRY: Record<string, SiteConfig> = {
   "gyaru-videoc": gyaruVideoc as SiteConfig,
   "hametori-videoc": hametoriVideoc as SiteConfig,
   "hitodzuma-av": hitodzumaAv as SiteConfig,
+  "hololive-doujin": hololiveDoujin as SiteConfig,
   "jukujo-av": jukujoAv as SiteConfig,
   "kosoku-comic": kosokuComic as SiteConfig,
   "kyonyu-av": kyonyuAv as SiteConfig,

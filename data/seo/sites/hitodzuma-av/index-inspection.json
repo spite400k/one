@@ -3,7 +3,7 @@
     "date": "2026-11-24",
     "siteUrl": "https://hitoduma.vercel.app/",
     "source": "gsc-url-inspection",
-    "fetchedAt": "2026-11-24T00:33:19.543Z",
+    "fetchedAt": "2026-11-24T09:21:50.521Z",
     "rows": [
       {
         "url": "https://hitoduma.vercel.app/",
@@ -33,6 +33,490 @@
         "url": "https://hitoduma.vercel.app/actress",
         "verdict": "NEUTRAL",
         "coverageState": "URL が Google に認識されていません",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-11-25",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-11-25T07:55:22.716Z",
+    "rows": [
+      {
+        "url": "https://hitoduma.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-13T16:20:34Z",
+        "googleCanonical": "https://hitoduma.vercel.app/",
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-11-26",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-11-26T07:46:06.897Z",
+    "rows": [
+      {
+        "url": "https://hitoduma.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-13T16:20:34Z",
+        "googleCanonical": "https://hitoduma.vercel.app/",
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-11-27",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-11-27T07:45:10.674Z",
+    "rows": [
+      {
+        "url": "https://hitoduma.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-13T16:20:34Z",
+        "googleCanonical": "https://hitoduma.vercel.app/",
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-11-28",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-11-28T07:13:31.991Z",
+    "rows": [
+      {
+        "url": "https://hitoduma.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-13T16:20:34Z",
+        "googleCanonical": "https://hitoduma.vercel.app/",
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-11-29T06:46:00.659Z",
+    "rows": [
+      {
+        "url": "https://hitoduma.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-13T16:20:34Z",
+        "googleCanonical": "https://hitoduma.vercel.app/",
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-11-30T07:29:02.557Z",
+    "rows": [
+      {
+        "url": "https://hitoduma.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-13T16:20:34Z",
+        "googleCanonical": "https://hitoduma.vercel.app/",
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL が Google に認識されていません",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-12-01T15:23:27.736Z",
+    "rows": [
+      {
+        "url": "https://hitoduma.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-13T16:20:34Z",
+        "googleCanonical": "https://hitoduma.vercel.app/",
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL が Google に認識されていません",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL が Google に認識されていません",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-12-02T21:02:05.698Z",
+    "rows": [
+      {
+        "url": "https://hitoduma.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-13T16:20:34Z",
+        "googleCanonical": "https://hitoduma.vercel.app/",
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-12-04T00:40:31.090Z",
+    "rows": [
+      {
+        "url": "https://hitoduma.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-13T16:20:34Z",
+        "googleCanonical": "https://hitoduma.vercel.app/",
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-12-05T07:01:51.023Z",
+    "rows": [
+      {
+        "url": "https://hitoduma.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-13T16:20:34Z",
+        "googleCanonical": "https://hitoduma.vercel.app/",
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-12-06T06:52:00.658Z",
+    "rows": [
+      {
+        "url": "https://hitoduma.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-13T16:20:34Z",
+        "googleCanonical": "https://hitoduma.vercel.app/",
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://hitoduma.vercel.app/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
         "indexingState": "INDEXING_STATE_UNSPECIFIED",
         "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
         "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
