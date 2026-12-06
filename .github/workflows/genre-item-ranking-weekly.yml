@@ -70,17 +70,32 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           MODE="${{ github.event.inputs.mode || 'latest' }}"
-          case "$MODE" in
-            force-latest)
-              npm run sync:genre-item-ranking -- --force
-              ;;
-            all)
-              npm run sync:genre-item-ranking:all
-              ;;
-            *)
-              npm run sync:genre-item-ranking
-              ;;
-          esac
+          run_sync() {
+            case "$MODE" in
+              force-latest)
+                npm run sync:genre-item-ranking -- --force
+                ;;
+              all)
+                npm run sync:genre-item-ranking:all
+                ;;
+              *)
+                npm run sync:genre-item-ranking
+                ;;
+            esac
+          }
+
+          # Job-level retries for longer Supabase / Cloudflare outages (script also retries per call).
+          max_attempts=3
+          attempt=1
+          until run_sync; do
+            if [ "$attempt" -ge "$max_attempts" ]; then
+              echo "Sync failed after ${max_attempts} attempts"
+              exit 1
+            fi
+            echo "Sync failed (attempt ${attempt}/${max_attempts}); waiting 90s before retry"
+            attempt=$((attempt + 1))
+            sleep 90
+          done
 
       - name: Write job summary
         if: always()

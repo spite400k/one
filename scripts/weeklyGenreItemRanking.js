@@ -9,15 +9,23 @@
  */
 import dotenv from "dotenv";
 import { createClient } from "@supabase/supabase-js";
+import { withSupabaseRetry } from "./lib/retrySupabase.mjs";
 
 dotenv.config();
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!url || !key) {
+  console.error(
+    "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY",
+  );
+  process.exit(1);
+}
+
+const supabase = createClient(url, key);
 
 const EXCLUDED_SORT_THRESHOLD = 999;
+const RETRY = { retries: 5, baseDelayMs: 2000, maxDelayMs: 30000 };
 
 const typeMapping = {
   digital_videoa: { service: "digital", floor: "videoa" },
@@ -27,10 +35,13 @@ const typeMapping = {
 };
 
 async function fetchWeeklyRankings(service, floor, year, week) {
-  const { data, error } = await supabase
-    .from("dmm_weekly_rankings")
-    .select(
-      `
+  const { data } = await withSupabaseRetry(
+    `fetchWeeklyRankings ${service}/${floor} ${year}-w${week}`,
+    () =>
+      supabase
+        .from("dmm_weekly_rankings")
+        .select(
+          `
       rank,
       content_id,
       is_new,
@@ -38,31 +49,34 @@ async function fetchWeeklyRankings(service, floor, year, week) {
       item:vw_posted_dmm_items (
         genre_ids
       )
-    `
-    )
-    .eq("service", service)
-    .eq("floor", floor)
-    .eq("year", year)
-    .eq("week", week)
-    .order("rank", { ascending: true });
-
-  if (error) throw error;
+    `,
+        )
+        .eq("service", service)
+        .eq("floor", floor)
+        .eq("year", year)
+        .eq("week", week)
+        .order("rank", { ascending: true }),
+    RETRY,
+  );
   return data ?? [];
 }
 
 async function fetchEligibleGenreIds(service, floor) {
-  const { data, error } = await supabase
-    .from("mst_genre_sort")
-    .select("genre_id, sort")
-    .eq("service_code", service)
-    .eq("floor_code", floor);
-
-  if (error) throw error;
+  const { data } = await withSupabaseRetry(
+    `fetchEligibleGenreIds ${service}/${floor}`,
+    () =>
+      supabase
+        .from("mst_genre_sort")
+        .select("genre_id, sort")
+        .eq("service_code", service)
+        .eq("floor_code", floor),
+    RETRY,
+  );
   return new Set(
     (data ?? [])
       .filter((g) => g.sort != null && g.sort < EXCLUDED_SORT_THRESHOLD)
       .map((g) => Number(g.genre_id))
-      .filter(Number.isFinite)
+      .filter(Number.isFinite),
   );
 }
 
@@ -112,50 +126,60 @@ function buildGenreItemRows(service, floor, year, week, rankings, eligibleIds) {
 }
 
 async function listWeeksToSync(service, floor) {
-  const { data, error } = await supabase
-    .from("dmm_weekly_ranking_pages")
-    .select("year, week")
-    .eq("service", service)
-    .eq("floor", floor)
-    .order("year", { ascending: true })
-    .order("week", { ascending: true });
-
-  if (error) throw error;
+  const { data } = await withSupabaseRetry(
+    `listWeeksToSync ${service}/${floor}`,
+    () =>
+      supabase
+        .from("dmm_weekly_ranking_pages")
+        .select("year, week")
+        .eq("service", service)
+        .eq("floor", floor)
+        .order("year", { ascending: true })
+        .order("week", { ascending: true }),
+    RETRY,
+  );
   return data ?? [];
 }
 
 async function hasStoredWeek(service, floor, year, week) {
-  const { count, error } = await supabase
-    .from("dmm_weekly_genre_item_rankings")
-    .select("content_id", { count: "exact", head: true })
-    .eq("service", service)
-    .eq("floor", floor)
-    .eq("year", year)
-    .eq("week", week);
-
-  if (error) throw error;
+  const { count } = await withSupabaseRetry(
+    `hasStoredWeek ${service}/${floor} ${year}-w${week}`,
+    () =>
+      supabase
+        .from("dmm_weekly_genre_item_rankings")
+        .select("content_id", { count: "exact", head: true })
+        .eq("service", service)
+        .eq("floor", floor)
+        .eq("year", year)
+        .eq("week", week),
+    RETRY,
+  );
   return (count ?? 0) > 0;
 }
 
 async function upsertWeek(service, floor, year, week, rows) {
-  const { error: deleteError } = await supabase
-    .from("dmm_weekly_genre_item_rankings")
-    .delete()
-    .eq("service", service)
-    .eq("floor", floor)
-    .eq("year", year)
-    .eq("week", week);
-
-  if (deleteError) throw deleteError;
+  await withSupabaseRetry(
+    `deleteWeek ${service}/${floor} ${year}-w${week}`,
+    () =>
+      supabase
+        .from("dmm_weekly_genre_item_rankings")
+        .delete()
+        .eq("service", service)
+        .eq("floor", floor)
+        .eq("year", year)
+        .eq("week", week),
+    RETRY,
+  );
   if (!rows.length) return;
 
   const chunkSize = 500;
   for (let i = 0; i < rows.length; i += chunkSize) {
     const chunk = rows.slice(i, i + chunkSize);
-    const { error } = await supabase
-      .from("dmm_weekly_genre_item_rankings")
-      .insert(chunk);
-    if (error) throw error;
+    await withSupabaseRetry(
+      `insertWeek ${service}/${floor} ${year}-w${week} chunk=${i / chunkSize}`,
+      () => supabase.from("dmm_weekly_genre_item_rankings").insert(chunk),
+      RETRY,
+    );
   }
 }
 
@@ -183,12 +207,12 @@ async function syncCategory(categoryKey, { force = false, latestOnly = false } =
       year,
       week,
       rankings,
-      eligibleIds
+      eligibleIds,
     );
     await upsertWeek(service, floor, year, week, rows);
     synced += 1;
     console.log(
-      `Synced genre-item ${categoryKey} ${year}-w${String(week).padStart(2, "0")} (${rows.length} rows)`
+      `Synced genre-item ${categoryKey} ${year}-w${String(week).padStart(2, "0")} (${rows.length} rows)`,
     );
   }
 
