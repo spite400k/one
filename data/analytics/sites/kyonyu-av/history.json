@@ -636,5 +636,31 @@
       "apiVersion": 1,
       "endpoint": "visits"
     }
+  },
+  {
+    "date": "2026-12-06",
+    "startDate": "2026-11-30",
+    "endDate": "2026-12-06",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "siteId": "kyonyu-av",
+    "projectId": "prj_8BHkr691YViyNwNgOBAh0Pjoq3R2",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-12-06T18:34:00.604Z",
+    "totals": {
+      "pageviews": 0,
+      "visitors": 0
+    },
+    "daily": [],
+    "topPaths": [],
+    "topRoutes": [],
+    "topReferrers": [],
+    "topCountries": [],
+    "topDevices": [],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
   }
 ]
