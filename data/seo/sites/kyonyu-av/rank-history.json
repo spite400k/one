@@ -372,5 +372,39 @@
       "discoveredCount": 0,
       "fixture": null
     }
+  },
+  {
+    "date": "2026-12-05",
+    "startDate": "2026-12-05",
+    "endDate": "2026-12-05",
+    "windowDays": 1,
+    "source": "gsc",
+    "siteUrl": "https://kyonyu.vercel.app/",
+    "fetchedAt": "2026-12-06T06:51:17.707Z",
+    "rows": [],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 0,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
+  },
+  {
+    "date": "2026-12-05",
+    "startDate": "2026-11-08",
+    "endDate": "2026-12-05",
+    "windowDays": 28,
+    "source": "gsc",
+    "siteUrl": "https://kyonyu.vercel.app/",
+    "fetchedAt": "2026-12-06T06:51:18.319Z",
+    "rows": [],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 0,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
   }
 ]
