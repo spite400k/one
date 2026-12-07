@@ -575,5 +575,97 @@
       "apiVersion": 1,
       "endpoint": "visits"
     }
+  },
+  {
+    "date": "2026-12-07",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-07",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "siteId": "jukujo-av",
+    "projectId": "prj_rlv0orb8AcRsLhySwZu5y2sGQmVz",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-12-07T09:33:17.845Z",
+    "totals": {
+      "pageviews": 1,
+      "visitors": 1
+    },
+    "daily": [
+      {
+        "key": "2026-12-01",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "2026-12-02",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-03",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-04",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-05",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-06",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-07",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/campaigns",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "search.yahoo.co.jp",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "mobile",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
   }
 ]
