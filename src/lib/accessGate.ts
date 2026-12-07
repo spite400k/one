@@ -8,10 +8,12 @@
  */
 
 import { resolveCountryCodeFromHeaders } from "@/lib/geoCountry";
+import { AI_SEARCH_CRAWLER_USER_AGENTS } from "@/lib/botControl";
 
 /**
  * 日本国外でも通す主要検索クローラー。部分一致・大文字小文字は区別しない。
  * `Googlebot` を含まない Google 系（GoogleOther / Storebot-Google 等）も列挙する。
+ * AI は検索・引用向けのみ（GPTBot / ClaudeBot / CCBot 等の学習系は含めない）。
  * ※ Cloudflare Bot Fight Mode は UA 許可だけでは回避できない（検証済み Bot / AS15169）。
  */
 export const ALLOWED_SEARCH_CRAWLER_UA_TOKENS = [
@@ -31,6 +33,7 @@ export const ALLOWED_SEARCH_CRAWLER_UA_TOKENS = [
   "Y!J-WSC",
   "DuckDuckBot",
   "Applebot",
+  ...AI_SEARCH_CRAWLER_USER_AGENTS,
 ] as const;
 
 /** 国に関係なく拒否するクローラー。許可リストに含まれる UA は除く。 */

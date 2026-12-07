@@ -135,7 +135,26 @@ describe("accessGate", () => {
     expect(isDeniedCrawler(null)).toBe(false);
   });
 
-  it("does not allow link previews or AI crawlers through the country gate", () => {
+  it("allows AI search crawlers from outside Japan", () => {
+    vi.stubEnv("VERCEL", "1");
+    for (const token of [
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "Claude-SearchBot",
+      "Claude-User",
+      "PerplexityBot",
+      "Perplexity-User",
+    ]) {
+      const headers = new Headers({
+        "user-agent": `Mozilla/5.0 (compatible; ${token}/1.0)`,
+        "x-vercel-ip-country": "US",
+      });
+      expect(shouldDenyAccess(headers)).toBe(false);
+      expect(isAllowedSearchCrawler(headers.get("user-agent"))).toBe(true);
+    }
+  });
+
+  it("does not allow link previews or AI training crawlers through the country gate", () => {
     vi.stubEnv("VERCEL", "1");
     for (const token of [
       "Twitterbot",
@@ -145,9 +164,9 @@ describe("accessGate", () => {
       "Linespider",
       "GPTBot",
       "ClaudeBot",
-      "PerplexityBot",
       "Amazonbot",
       "CCBot",
+      "Google-Extended",
       "BraveBot",
     ]) {
       expect(

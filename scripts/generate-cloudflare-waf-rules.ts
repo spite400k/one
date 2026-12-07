@@ -30,7 +30,7 @@ const output = {
       action: "Block",
       expression: buildNonJapanVisitorBlockExpression(),
       notes:
-        "JP 以外を Block。Googlebot / Bingbot 等の主要検索クローラーのみ除外。ダッシュボードへ最優先で追加すること。",
+        "JP 以外を Block。Googlebot / Bingbot / OAI-SearchBot 等の検索クローラーのみ除外（学習系 AI は含めない）。ダッシュボードへ最優先で追加すること。",
     },
     {
       name: "Block overseas spam crawlers",

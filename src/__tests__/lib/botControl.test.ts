@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  AI_SEARCH_CRAWLER_UA_TOKENS,
+  AI_TRAINING_CRAWLER_UA_TOKENS,
   buildAiCrawlerRobotsRules,
   buildSpamCrawlerRobotsRules,
   isAllowedSearchOrPreviewBot,
@@ -89,5 +91,18 @@ describe("botControl", () => {
     expect(rules.some((r) => r.userAgent === "GPTBot")).toBe(true);
     expect(rules.some((r) => r.userAgent === "OAI-SearchBot")).toBe(true);
     expect(rules.some((r) => r.userAgent === "PerplexityBot")).toBe(true);
+  });
+
+  it("keeps AI search and training crawler token lists disjoint", () => {
+    const search = new Set(AI_SEARCH_CRAWLER_UA_TOKENS);
+    const training = new Set(AI_TRAINING_CRAWLER_UA_TOKENS);
+    expect(search.has("oai-searchbot")).toBe(true);
+    expect(search.has("perplexitybot")).toBe(true);
+    expect(training.has("gptbot")).toBe(true);
+    expect(training.has("claudebot")).toBe(true);
+    expect(training.has("ccbot")).toBe(true);
+    for (const token of search) {
+      expect(training.has(token)).toBe(false);
+    }
   });
 });
