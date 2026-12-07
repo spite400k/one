@@ -26,18 +26,35 @@ export const SPAM_CRAWLER_UA_TOKENS = [
 ] as const;
 
 /**
- * AI 検索・引用・学習向けクローラーの UA 部分一致トークン。
- * robots.txt の明示 Allow と middleware / WAF の通過判定で共用する。
+ * AI 検索・リアルタイム引用向けクローラーの UA 部分一致トークン。
+ * 国ゲート（accessGate）許可・robots Allow・スパム誤爆回避で共用する。
  */
-export const AI_CRAWLER_UA_TOKENS = [
-  "gptbot",
+export const AI_SEARCH_CRAWLER_UA_TOKENS = [
   "oai-searchbot",
   "chatgpt-user",
-  "claudebot",
   "claude-searchbot",
   "claude-user",
   "perplexitybot",
   "perplexity-user",
+] as const;
+
+/** AI 検索向け robots.txt User-agent 名（公式表記） */
+export const AI_SEARCH_CRAWLER_USER_AGENTS = [
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "Perplexity-User",
+] as const;
+
+/**
+ * AI 学習・モデル拡張向けクローラーの UA 部分一致トークン。
+ * robots Allow とスパム誤爆回避には含めるが、国ゲートは通さない。
+ */
+export const AI_TRAINING_CRAWLER_UA_TOKENS = [
+  "gptbot",
+  "claudebot",
   "google-extended",
   "applebot-extended",
   "amazonbot",
@@ -46,22 +63,31 @@ export const AI_CRAWLER_UA_TOKENS = [
   "meta-externalfetcher",
 ] as const;
 
-/** robots.txt の User-agent 名（公式表記） */
-export const AI_CRAWLER_USER_AGENTS = [
+/** AI 学習向け robots.txt User-agent 名（公式表記） */
+export const AI_TRAINING_CRAWLER_USER_AGENTS = [
   "GPTBot",
-  "OAI-SearchBot",
-  "ChatGPT-User",
   "ClaudeBot",
-  "Claude-SearchBot",
-  "Claude-User",
-  "PerplexityBot",
-  "Perplexity-User",
   "Google-Extended",
   "Applebot-Extended",
   "Amazonbot",
   "CCBot",
   "Meta-ExternalAgent",
   "Meta-ExternalFetcher",
+] as const;
+
+/**
+ * AI 検索・引用・学習向けクローラーの UA 部分一致トークン。
+ * robots.txt の明示 Allow と middleware / WAF の通過判定で共用する。
+ */
+export const AI_CRAWLER_UA_TOKENS = [
+  ...AI_SEARCH_CRAWLER_UA_TOKENS,
+  ...AI_TRAINING_CRAWLER_UA_TOKENS,
+] as const;
+
+/** robots.txt の User-agent 名（公式表記） */
+export const AI_CRAWLER_USER_AGENTS = [
+  ...AI_SEARCH_CRAWLER_USER_AGENTS,
+  ...AI_TRAINING_CRAWLER_USER_AGENTS,
 ] as const;
 
 /** WAF で必ず通す主要クローラー・プレビューボットの UA トークン */

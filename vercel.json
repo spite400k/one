@@ -17,7 +17,7 @@
           "type": "header",
           "key": "user-agent",
           "value": {
-            "re": "(?i)(?:Googlebot|Google-InspectionTool|Google-Site-Verification|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
+            "re": "(?i)(?:Googlebot|Google-InspectionTool|Google-Site-Verification|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot|OAI-SearchBot|ChatGPT-User|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User)"
           }
         }
       ],
@@ -41,7 +41,7 @@
           "type": "header",
           "key": "user-agent",
           "value": {
-            "re": "(?i)(?:Googlebot|Google-InspectionTool|Google-Site-Verification|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
+            "re": "(?i)(?:Googlebot|Google-InspectionTool|Google-Site-Verification|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot|OAI-SearchBot|ChatGPT-User|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User)"
           }
         }
       ],
@@ -64,7 +64,7 @@
           "type": "header",
           "key": "user-agent",
           "value": {
-            "re": "(?i)(?:Googlebot|Google-InspectionTool|Google-Site-Verification|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
+            "re": "(?i)(?:Googlebot|Google-InspectionTool|Google-Site-Verification|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot|OAI-SearchBot|ChatGPT-User|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User)"
           }
         }
       ],
@@ -92,7 +92,7 @@
           "type": "header",
           "key": "user-agent",
           "value": {
-            "re": "(?i)(?:Googlebot|Google-InspectionTool|Google-Site-Verification|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot)"
+            "re": "(?i)(?:Googlebot|Google-InspectionTool|Google-Site-Verification|GoogleOther|Storebot-Google|AdsBot-Google|Mediapartners-Google|FeedFetcher-Google|bingbot|BingPreview|Yahoo! Slurp|Y!J-ASR|Y!J-WSC|DuckDuckBot|Applebot|OAI-SearchBot|ChatGPT-User|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User)"
           }
         }
       ],
