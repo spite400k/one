@@ -980,5 +980,107 @@
       "apiVersion": 1,
       "endpoint": "visits"
     }
+  },
+  {
+    "date": "2026-12-08",
+    "startDate": "2026-12-02",
+    "endDate": "2026-12-08",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "siteId": "hitodzuma-av",
+    "projectId": "prj_6FUXddaCLoOKhNwmrJqfH2sUhjVZ",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-12-08T11:42:53.978Z",
+    "totals": {
+      "pageviews": 4,
+      "visitors": 1
+    },
+    "daily": [
+      {
+        "key": "2026-12-06",
+        "pageviews": 4,
+        "visitors": 1
+      },
+      {
+        "key": "2026-12-02",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-03",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-04",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-05",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-07",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-08",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/ranking/genre/weekly",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/ranking/genre/weekly",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "/",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "vercel.com",
+        "pageviews": 3,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 4,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 4,
+        "visitors": 1
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
   }
 ]
