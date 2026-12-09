@@ -319,6 +319,24 @@ describe("siteConfig", () => {
     expect(isFloorAllowed("ebook_comic", config)).toBe(false);
   });
 
+  it("aligns hololive-doujin fixed genre with content-id tagging manifest", () => {
+    const manifest = JSON.parse(
+      readFileSync(
+        path.join(process.cwd(), "data/hololive-doujin-content-ids.json"),
+        "utf8",
+      ),
+    ) as {
+      siteId: string;
+      genreTag: string;
+      contentIds: string[];
+    };
+    const config = getSiteConfig("hololive-doujin");
+    expect(manifest.siteId).toBe(config.id);
+    expect(manifest.genreTag).toBe(config.filters.defaultGenreNames[0]);
+    expect(manifest.contentIds.length).toBeGreaterThan(0);
+    expect(new Set(manifest.contentIds).size).toBe(manifest.contentIds.length);
+  });
+
   it("merges default genres ahead of request genres without duplicates", () => {
     const config = getSiteConfig("kyonyu-av");
     expect(mergeDefaultGenres(["人妻", "巨乳"], config)).toEqual([
