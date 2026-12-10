@@ -1,9 +1,17 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "windowDays": 28,
-  "generatedAt": "2026-12-09T10:43:21.177Z",
+  "generatedAt": "2026-12-10T13:59:03.068Z",
   "note": "Not auto-registered. Review before adding to watchwords.json.",
   "candidates": [
+    {
+      "keyword": "jukujo new av",
+      "page": "/new",
+      "position": 52,
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0
+    },
     {
       "keyword": "あずみひな av",
       "page": "/actress/1039995",
