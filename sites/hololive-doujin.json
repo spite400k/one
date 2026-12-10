@@ -28,7 +28,8 @@
   },
   "filters": {
     "defaultGenreNames": [
-      "ホロライブ"
+      "ホロライブ",
+      "VTuber"
     ],
     "lockGenreFilter": true,
     "sidebar": [

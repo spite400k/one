@@ -303,7 +303,7 @@ describe("siteConfig", () => {
     const config = getSiteConfig("hololive-doujin");
     expect(config.id).toBe("hololive-doujin");
     expect(config.brand.name).toBe("ホロライブ同人ナビ");
-    expect(config.filters.defaultGenreNames).toEqual(["ホロライブ"]);
+    expect(config.filters.defaultGenreNames).toEqual(["ホロライブ", "VTuber"]);
     expect(config.filters.lockGenreFilter).toBe(true);
     expect(config.filters.sidebar).toEqual(["makers", "series"]);
     expect(config.dmm.gridType).toBe("doujin_digital_doujin");
@@ -332,7 +332,8 @@ describe("siteConfig", () => {
     };
     const config = getSiteConfig("hololive-doujin");
     expect(manifest.siteId).toBe(config.id);
-    expect(manifest.genreTag).toBe(config.filters.defaultGenreNames[0]);
+    expect(config.filters.defaultGenreNames).toContain(manifest.genreTag);
+    expect(config.filters.defaultGenreNames).toContain("VTuber");
     expect(manifest.contentIds.length).toBeGreaterThan(0);
     expect(new Set(manifest.contentIds).size).toBe(manifest.contentIds.length);
   });

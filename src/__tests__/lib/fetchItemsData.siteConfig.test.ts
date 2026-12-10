@@ -118,6 +118,7 @@ vi.mock("@/lib/dmmAffiliate", () => ({
 describe("fetchItemsFromDb site defaults", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.unstubAllEnvs();
     overlapsCalls.length = 0;
     delete process.env.NEXT_PHASE;
   });
@@ -198,5 +199,20 @@ describe("fetchItemsFromDb site defaults", () => {
     await expect(
       fetchItemsFromDb("ebook_comic", { limit: 10 }),
     ).rejects.toThrow(/not enabled/);
+  });
+
+  it("overlaps OR genres for hololive-doujin via vw_posted_dmm_items", async () => {
+    vi.stubEnv("SITE_ID", "hololive-doujin");
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "hololive-doujin");
+    const { fetchItemsFromDb } = await import("@/lib/fetchItemsData");
+    await fetchItemsFromDb("doujin_digital_doujin", {
+      genres: [],
+      limit: 30,
+      page: 1,
+      includeFacets: false,
+    });
+
+    expect(from).toHaveBeenCalledWith("vw_posted_dmm_items");
+    expect(overlapsCalls[0]).toEqual(["genres", ["ホロライブ", "VTuber"]]);
   });
 });

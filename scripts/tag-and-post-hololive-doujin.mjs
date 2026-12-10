@@ -1,9 +1,8 @@
 /**
- * ホロライブ同人サイト用: 手動投入した作品にサイト固定ジャンル「ホロライブ」を付与し、
- * is_posted を立てて vw_posted_dmm_items から overlaps 抽出できるようにする。
+ * ホロライブ同人サイト用: 手動投入した作品にサイト固定ジャンル「ホロライブ」を付与する。
+ * （FANZA 同人に正式ジャンル「ホロライブ」が無いため。抽出は vw_posted_dmm_items の overlaps）
  *
- * FANZA 同人に正式ジャンル「ホロライブ」が無いため、site の defaultGenreNames と
- * 整合するタグを genres text[] へ追加する。
+ * Note: vw_posted_dmm_items は is_posted で絞らない（trn_dmm_items の投影 + discount）。
  *
  * Usage:
  *   node scripts/tag-and-post-hololive-doujin.mjs
@@ -47,7 +46,7 @@ for (let i = 0; i < contentIds.length; i += BATCH) {
   const chunk = contentIds.slice(i, i + BATCH);
   const { data, error } = await supabase
     .from("trn_dmm_items")
-    .select("content_id, genres, is_posted, posted_at")
+    .select("content_id, genres")
     .in("content_id", chunk)
     .eq("service", "doujin")
     .eq("floor", "digital_doujin");
@@ -70,25 +69,18 @@ for (let i = 0; i < contentIds.length; i += BATCH) {
     const genres = Array.isArray(row.genres)
       ? row.genres.map(String).filter(Boolean)
       : [];
-    const hasTag = genres.includes(genreTag);
-    const alreadyPosted = row.is_posted === true;
-    if (hasTag && alreadyPosted) {
+    if (genres.includes(genreTag)) {
       skipped += 1;
       continue;
     }
 
-    const nextGenres = hasTag ? genres : [...genres, genreTag];
     const patch = {
-      genres: nextGenres,
-      is_posted: true,
-      posted_at: row.posted_at || nowIso,
+      genres: [...genres, genreTag],
       updated_at: nowIso,
     };
 
     if (dryRun) {
-      console.log(
-        `[dry-run] ${row.content_id}: genres+=${hasTag ? "(keep)" : genreTag}, is_posted=true`,
-      );
+      console.log(`[dry-run] ${row.content_id}: genres+=${genreTag}`);
       updated += 1;
       continue;
     }
@@ -113,7 +105,7 @@ const { count, error: countErr } = await supabase
   .select("content_id", { count: "exact", head: true })
   .eq("service", "doujin")
   .eq("floor", "digital_doujin")
-  .overlaps("genres", [genreTag]);
+  .overlaps("genres", [genreTag, "VTuber"]);
 
 if (countErr) {
   console.error("verify count failed:", countErr.message);
@@ -129,7 +121,7 @@ console.log(
       updated,
       skipped,
       missing,
-      postedOverlapsCount: count ?? 0,
+      overlapsCount: count ?? 0,
     },
     null,
     2,
