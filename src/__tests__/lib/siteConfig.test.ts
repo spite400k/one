@@ -338,14 +338,33 @@ describe("siteConfig", () => {
     expect(new Set(manifest.contentIds).size).toBe(manifest.contentIds.length);
   });
 
-  it("merges default genres ahead of request genres without duplicates", () => {
+  it("ignores request genres when lockGenreFilter is on", () => {
     const config = getSiteConfig("kyonyu-av");
+    expect(config.filters.lockGenreFilter).toBe(true);
+    expect(mergeDefaultGenres(["人妻", "巨乳"], config)).toEqual(["巨乳"]);
+    expect(mergeDefaultGenres([], config)).toEqual(["巨乳"]);
+    expect(mergeDefaultGenres(null, config)).toEqual(["巨乳"]);
+  });
+
+  it("drops stale client genres on locked specialty site switch", () => {
+    const config = getSiteConfig("futanari-comic");
+    expect(
+      mergeDefaultGenres(["ホロライブ", "VTuber"], config),
+    ).toEqual(["ふたなり"]);
+  });
+
+  it("merges default genres ahead of request genres when unlocked", () => {
+    const config = {
+      ...getSiteConfig("kyonyu-av"),
+      filters: {
+        ...getSiteConfig("kyonyu-av").filters,
+        lockGenreFilter: false,
+      },
+    };
     expect(mergeDefaultGenres(["人妻", "巨乳"], config)).toEqual([
       "巨乳",
       "人妻",
     ]);
-    expect(mergeDefaultGenres([], config)).toEqual(["巨乳"]);
-    expect(mergeDefaultGenres(null, config)).toEqual(["巨乳"]);
   });
 
   it("allows only configured floors", () => {

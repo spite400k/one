@@ -45,4 +45,11 @@ describe("CTASection", () => {
     const link = screen.getByRole("link", { name: "DMMプレミアムの特典を見る" });
     expect(link).toHaveAttribute("href", "/dmm-premium");
   });
+
+  it("uses light-readable sample CTA colors with dark variants", () => {
+    render(<CTASection item={item} variant="middle" onFreeSample={() => {}} />);
+    const sample = screen.getByRole("button", { name: "無料サンプルを見る" });
+    expect(sample.className).toContain("text-sky-800");
+    expect(sample.className).toContain("dark:text-sky-200");
+  });
 });

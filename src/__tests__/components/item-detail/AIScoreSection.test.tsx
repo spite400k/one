@@ -27,6 +27,17 @@ describe("AIScoreSection", () => {
     expect(screen.getByText("AIコメント本文")).toBeInTheDocument();
     expect(screen.getByText(/要約1/)).toBeInTheDocument();
     expect(screen.getAllByText("おすすめポイント").length).toBeGreaterThan(0);
+
+    const recommendHeading = screen.getByRole("heading", {
+      name: "おすすめポイント",
+    });
+    expect(recommendHeading.className).toContain("text-amber-800");
+    expect(recommendHeading.className).toContain("dark:text-amber-300");
+    const recommendBody = screen.getByText("おすすめポイント", {
+      selector: "p",
+    });
+    expect(recommendBody.className).toContain("text-amber-950");
+    expect(recommendBody.className).toContain("dark:text-amber-100/90");
   });
 
   it("renders dashes when scores missing", () => {

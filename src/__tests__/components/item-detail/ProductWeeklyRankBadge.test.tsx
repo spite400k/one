@@ -24,8 +24,12 @@ describe("ProductWeeklyRankBadge", () => {
     );
 
     expect(screen.getByText("動画(AV)週間ランキング")).toBeInTheDocument();
-    expect(screen.getByText("第3位")).toBeInTheDocument();
-    expect(screen.getByText(/先週比 \+4/)).toBeInTheDocument();
+    const rank = screen.getByText("第3位");
+    expect(rank.className).toContain("text-amber-950");
+    expect(rank.className).toContain("dark:text-amber-100");
+    const diff = screen.getByText(/先週比 \+4/);
+    expect(diff.className).toContain("text-emerald-700");
+    expect(diff.className).toContain("dark:text-emerald-300");
     expect(screen.getByRole("link")).toHaveAttribute(
       "href",
       "/ranking/videoa/weekly/2026-w33#rank-3",

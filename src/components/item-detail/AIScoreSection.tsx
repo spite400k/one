@@ -23,27 +23,27 @@ function getScoreTierStyle(score: number | undefined) {
     return {
       container:
         "rounded-xl border border-yellow-400/55 bg-linear-to-br from-yellow-500/30 via-amber-400/20 to-orange-500/25 shadow-lg shadow-yellow-500/25 ring-1 ring-yellow-300/30",
-      label: "text-yellow-300/90",
-      score: "text-yellow-200",
-      denominator: "text-yellow-400/70",
+      label: "text-yellow-800 dark:text-yellow-300/90",
+      score: "text-yellow-900 dark:text-yellow-200",
+      denominator: "text-yellow-700/80 dark:text-yellow-400/70",
     };
   }
   if (score >= 90) {
     return {
       container:
         "rounded-xl border border-fuchsia-500/45 bg-linear-to-br from-fuchsia-500/25 via-site-primary/15 to-site-primary-hover/15 shadow-md shadow-fuchsia-500/20 ring-1 ring-fuchsia-400/25",
-      label: "text-fuchsia-300/85",
-      score: "text-fuchsia-200",
-      denominator: "text-fuchsia-400/65",
+      label: "text-fuchsia-800 dark:text-fuchsia-300/85",
+      score: "text-fuchsia-900 dark:text-fuchsia-200",
+      denominator: "text-fuchsia-700/80 dark:text-fuchsia-400/65",
     };
   }
   if (score >= 80) {
     return {
       container:
         "rounded-xl border border-amber-500/40 bg-linear-to-br from-amber-500/20 to-orange-500/15 shadow-md shadow-amber-500/15 ring-1 ring-amber-400/20",
-      label: "text-amber-300/85",
-      score: "text-amber-200",
-      denominator: "text-amber-400/65",
+      label: "text-amber-800 dark:text-amber-300/85",
+      score: "text-amber-900 dark:text-amber-200",
+      denominator: "text-amber-700/80 dark:text-amber-400/65",
     };
   }
   return {
@@ -106,7 +106,7 @@ export default function AIScoreSection({
         <div className="mt-10 space-y-8 rounded-2xl border border-indigo-500/30 bg-linear-to-br from-indigo-500/10 to-site-surface p-6 md:p-8">
           {aiComment && (
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-indigo-300">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
                 AIコメント
               </h3>
               <p className="mt-3 text-base leading-relaxed text-site-fg whitespace-pre-line">
@@ -116,7 +116,7 @@ export default function AIScoreSection({
           )}
           {showReviewDigest && aiReview?.review_digest && (
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-indigo-300">
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
                 レビュー要約
               </h3>
               <div className="mt-3 space-y-2 text-base leading-relaxed text-site-muted">
@@ -130,9 +130,11 @@ export default function AIScoreSection({
       )}
 
       {item.auto_point && (
-        <div className="mt-8 rounded-xl border border-amber-500/30 bg-amber-500/10 p-6">
-          <h3 className="font-semibold text-amber-300">おすすめポイント</h3>
-          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-amber-100/90">
+        <div className="mt-8 rounded-xl border border-amber-600/40 bg-amber-500/10 p-6 dark:border-amber-500/30">
+          <h3 className="font-semibold text-amber-800 dark:text-amber-300">
+            おすすめポイント
+          </h3>
+          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-amber-950 dark:text-amber-100/90">
             {item.auto_point}
           </p>
         </div>

@@ -54,7 +54,7 @@ export default function CTASection({ item, variant, onFreeSample }: Props) {
           <button
             type="button"
             onClick={onSample}
-            className="elev-3 border-sky-500/40 bg-sky-500/15 px-6 py-4 text-2xl font-semibold text-sky-200 transition hover:bg-sky-500/25 sm:min-w-[200px]"
+            className="elev-3 border-sky-600/50 bg-sky-500/15 px-6 py-4 text-2xl font-semibold text-sky-800 transition hover:bg-sky-500/25 dark:border-sky-500/40 dark:text-sky-200 sm:min-w-[200px]"
           >
             無料サンプルを見る
           </button>
@@ -75,7 +75,7 @@ export default function CTASection({ item, variant, onFreeSample }: Props) {
           月額見放題も検討するなら{" "}
           <Link
             href="/dmm-premium"
-            className="text-orange-400 underline underline-offset-2 hover:text-orange-300"
+            className="text-orange-700 underline underline-offset-2 hover:text-orange-600 dark:text-orange-400 dark:hover:text-orange-300"
           >
             DMMプレミアムの特典を見る
           </Link>

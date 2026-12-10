@@ -4,6 +4,7 @@ import {
   assertSiteTheme,
   DEFAULT_SITE_THEME,
   getSiteAppearance,
+  getSiteHoverSurface,
   getSiteThemeStyle,
 } from "@/lib/siteTheme";
 
@@ -34,8 +35,24 @@ describe("siteTheme", () => {
     expect(style["--site-fg" as string]).toBe("#171717");
     expect(style["--foreground" as string]).toBe("#171717");
     expect(style["--site-muted" as string]).toBe("#57534e");
+    expect(style["--site-hover" as string]).toBe(getSiteHoverSurface(site));
+    expect(style["--site-hover" as string]).not.toBe("#e7e5e4");
     expect(style.backgroundColor).toBe("#faf0f2");
     expect(style.color).toBe("#171717");
+  });
+
+  it("derives light hover from primary tint (no gray surface)", () => {
+    const holo = getSiteConfig("hololive-doujin");
+    const comic = getSiteConfig("futanari-comic");
+    const holoHover = getSiteHoverSurface(holo);
+    const comicHover = getSiteHoverSurface(comic);
+
+    expect(holoHover).toMatch(/^#[0-9a-f]{6}$/);
+    expect(comicHover).toMatch(/^#[0-9a-f]{6}$/);
+    expect(holoHover).not.toBe("#e7e5e4");
+    expect(comicHover).not.toBe("#e7e5e4");
+    expect(holoHover).not.toBe(comicHover);
+    expect(getSiteHoverSurface(getSiteConfig("jukujo-av"))).toBe("#262626");
   });
 
   it("defaults AV sites to dark appearance", () => {

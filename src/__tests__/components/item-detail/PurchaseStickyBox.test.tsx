@@ -87,16 +87,31 @@ describe("PurchaseStickyBox", () => {
     const { rerender } = render(
       <PurchaseStickyBox item={item} aiReview={{ current_score: 75 } as never} onFreeSample={() => {}} />,
     );
-    expect(document.querySelector(".text-orange-400")).toBeTruthy();
+    expect(screen.getByText("75").className).toContain("text-orange-600");
+    expect(screen.getByText("75").className).toContain("dark:text-orange-400");
 
     rerender(
       <PurchaseStickyBox item={item} aiReview={{ current_score: 55 } as never} onFreeSample={() => {}} />,
     );
-    expect(document.querySelector(".text-amber-400")).toBeTruthy();
+    expect(screen.getByText("55").className).toContain("text-amber-700");
+    expect(screen.getByText("55").className).toContain("dark:text-amber-400");
 
     rerender(
       <PurchaseStickyBox item={item} aiReview={{ current_score: 30 } as never} onFreeSample={() => {}} />,
     );
-    expect(document.querySelector(".text-site-muted")).toBeTruthy();
+    expect(screen.getByText("30").className).toContain("text-site-muted");
+  });
+
+  it("uses light-readable sample CTA colors with dark variants", () => {
+    render(
+      <PurchaseStickyBox
+        item={item}
+        aiReview={{ current_score: 88 } as never}
+        onFreeSample={() => {}}
+      />,
+    );
+    const sample = screen.getByRole("button", { name: "無料サンプルを見る" });
+    expect(sample.className).toContain("text-sky-800");
+    expect(sample.className).toContain("dark:text-sky-200");
   });
 });

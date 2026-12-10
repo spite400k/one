@@ -25,8 +25,8 @@ function starRounded(rating: number | undefined) {
 
 function scoreAccent(score: number) {
   if (score >= 85) return "text-site-accent";
-  if (score >= 70) return "text-orange-400";
-  if (score >= 50) return "text-amber-400";
+  if (score >= 70) return "text-orange-600 dark:text-orange-400";
+  if (score >= 50) return "text-amber-700 dark:text-amber-400";
   return "text-site-muted";
 }
 
@@ -94,7 +94,9 @@ export default function PurchaseStickyBox({
 
       {/* L2: AI人気スコア */}
       <section className="border-t elev-divider elev-2 m-0 rounded-none border-x-0 p-5">
-        <p className="text-elev-label text-amber-300/90">AI人気スコア</p>
+        <p className="text-elev-label text-amber-800 dark:text-amber-300/90">
+          AI人気スコア
+        </p>
         <div className="relative mt-1">
           <div
             className="pointer-events-none invisible flex select-none items-baseline gap-2"
@@ -135,7 +137,7 @@ export default function PurchaseStickyBox({
         <button
           type="button"
           onClick={onSample}
-          className="elev-3 w-full border-sky-500/40 bg-sky-500/15 px-4 py-4 text-center text-xl font-semibold text-sky-200 transition hover:bg-sky-500/25 active:scale-[0.99] sm:text-2xl"
+          className="elev-3 w-full border-sky-600/50 bg-sky-500/15 px-4 py-4 text-center text-xl font-semibold text-sky-800 transition hover:bg-sky-500/25 active:scale-[0.99] dark:border-sky-500/40 dark:text-sky-200 sm:text-2xl"
         >
           無料サンプルを見る
         </button>

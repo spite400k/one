@@ -77,12 +77,19 @@ export function getSiteConfig(
   return config;
 }
 
-/** Merge request genres with site defaultGenreNames (unique, defaults first). */
+/**
+ * Merge request genres with site defaultGenreNames (unique, defaults first).
+ * lockGenreFilter 時はクライアント送信ジャンルを無視し、サイト固定のみ返す
+ * （SITE_ID 切替直後の古いクライアント残骸を混ぜない）。
+ */
 export function mergeDefaultGenres(
   requestGenres: string[] | undefined | null,
   config: SiteConfig = getSiteConfig(),
 ): string[] {
-  const defaults = config.filters.defaultGenreNames ?? [];
+  const defaults = (config.filters.defaultGenreNames ?? []).filter(Boolean);
+  if (config.filters.lockGenreFilter) {
+    return [...defaults];
+  }
   const extra = (requestGenres ?? []).filter(Boolean);
   const seen = new Set<string>();
   const merged: string[] = [];

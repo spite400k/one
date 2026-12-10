@@ -12,14 +12,14 @@ export default function ProductWeeklyRankBadge({ rank }: Props) {
       <p className="text-elev-label mb-2">{rank.floorLabel}週間ランキング</p>
       <Link
         href={`${rank.weeklyHref}#rank-${rank.rank}`}
-        className="group block rounded-xl border border-amber-500/25 bg-amber-950/20 px-4 py-3 transition hover:border-amber-400/40 hover:bg-amber-950/35"
+        className="group block rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 transition hover:border-amber-500/55 hover:bg-amber-500/15 dark:border-amber-500/25 dark:bg-amber-950/20 dark:hover:border-amber-400/40 dark:hover:bg-amber-950/35"
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-200">
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-900 dark:text-amber-200">
             <Crown size={12} aria-hidden />
             {rank.floorLabel} {rank.weekLabel}
           </span>
-          <span className="text-lg font-extrabold tabular-nums text-amber-100">
+          <span className="text-lg font-extrabold tabular-nums text-amber-950 dark:text-amber-100">
             第{rank.rank}位
           </span>
           {rank.isNew ? (
@@ -28,7 +28,7 @@ export default function ProductWeeklyRankBadge({ rank }: Props) {
             </span>
           ) : null}
           {!rank.isNew && rank.rankDiff != null && rank.rankDiff > 0 ? (
-            <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
               <TrendingUp size={10} aria-hidden />
               先週比 +{rank.rankDiff}
             </span>

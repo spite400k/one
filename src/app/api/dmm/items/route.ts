@@ -17,7 +17,8 @@ import { typeMapping } from "@/lib/typeMapping";
  *   "page": 1
  * }
  *
- * Site defaultGenreNames are always merged server-side (cannot be bypassed).
+ * Site defaultGenreNames are always applied server-side.
+ * lockGenreFilter サイトでは body.genres を無視し固定ジャンルのみ使う。
  */
 export async function POST(req: Request) {
   try {

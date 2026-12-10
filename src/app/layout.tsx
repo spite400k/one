@@ -11,6 +11,7 @@ import { getSiteConfig } from "@/lib/siteConfig";
 import {
   getSiteAppearance,
   getSiteForeground,
+  getSiteHoverSurface,
   getSiteMutedForeground,
   getSiteThemeStyle,
 } from "@/lib/siteTheme";
@@ -86,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const primary = site.theme.primary;
   const primaryHover = site.theme.primaryHover;
   const accent = site.theme.accent;
-  const hover = appearance === "light" ? "#e7e5e4" : "#262626";
+  const hover = getSiteHoverSurface(site);
 
   return (
     <html
