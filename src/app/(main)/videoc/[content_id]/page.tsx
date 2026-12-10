@@ -142,43 +142,6 @@ export default async function VideoDetailPage({ params }: PageProps) {
         initialCount={likeData.count}
         descriptionText={descriptionText}
       />
-      
-      <div className="w-full bg-site-surface border border-site-border py-8 mt-10 rounded-xl shadow-sm">
-        <div className="max-w-[720px] mx-auto px-4">
-
-          {/* タイトル */}
-          <h2 className="text-center text-site-muted text-sm font-semibold tracking-wide mb-6">
-            PR（広告）
-          </h2>
-
-          <div className="w-full flex flex-col items-center">
-
-            {/* PC専用：640×200 */}
-            <iframe
-              id="onlineBannerLarge"
-              className="hidden md:block rounded-xl shadow-md w-full max-w-[640px]"
-              src="https://www.dmm.co.jp/live/api/-/online-banner/?af_id=adultselectl-004&size=640_200&type=avevent"
-              width="640"
-              height="200"
-              frameBorder="0"
-              scrolling="no"
-            />
-
-            {/* スマホ専用：300×250 */}
-            <iframe
-              id="onlineBannerSmall"
-              className="block md:hidden rounded-xl shadow-md"
-              src="https://www.dmm.co.jp/live/api/-/online-banner/?af_id=adultselectl-002&size=300_250&type=avevent"
-              width="300"
-              height="250"
-              frameBorder="0"
-              scrolling="no"
-            />
-
-          </div>
-        </div>
-      </div>
-
     </>
   );
 }

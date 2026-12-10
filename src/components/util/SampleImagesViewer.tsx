@@ -157,11 +157,13 @@ export default function SampleImagesViewer({
         : c.value;
 
       try {
-        const res = await fetch(
-          `/api/works/related?type=${c.type}&value=${encodeURIComponent(
-            keyword
-          )}&excludeId=${product_id}`
-        );
+        const params = new URLSearchParams({
+          type: c.type,
+          value: String(keyword),
+          excludeId: product_id,
+          floor,
+        });
+        const res = await fetch(`/api/works/related?${params.toString()}`);
 
         const json = await res.json();
         const list: RecommendItem[] = json.data || [];

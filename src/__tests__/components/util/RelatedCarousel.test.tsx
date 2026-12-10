@@ -24,24 +24,25 @@ describe("normalizeRelatedLabelAndKeyword", () => {
 
 describe("RelatedCarousel", () => {
   it("shows loading then renders list", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        json: async () => ({
-          data: [
-            {
-              content_id: "c1",
-              title: "tt",
-              image_large_url: "/x.jpg",
-              floor: "videoa",
-            },
-          ],
-        }),
+    const fetchMock = vi.fn().mockResolvedValue({
+      json: async () => ({
+        data: [
+          {
+            content_id: "c1",
+            title: "tt",
+            image_large_url: "/x.jpg",
+            floor: "videoa",
+          },
+        ],
       }),
-    );
+    });
+    vi.stubGlobal("fetch", fetchMock);
     render(<RelatedCarousel type="maker" value="maker" excludeId="x" floor="videoa" />);
     expect(screen.getByText("読み込み中...")).toBeInTheDocument();
     expect(await screen.findByText("tt")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("floor=videoa"),
+    );
   });
 
   it("returns null for empty data and handles actress parsing", async () => {

@@ -11,6 +11,7 @@ import {
   buildActressLinksFromItem,
   pickActressLinkByName,
 } from "@/lib/actress/buildActressLinksFromItem";
+import { pickGenreForRelated } from "@/lib/pickGenreForRelated";
 import { getSiteConfig } from "@/lib/siteConfig";
 
 const RelatedCarousel = dynamic(
@@ -32,6 +33,7 @@ type Props = {
  */
 export default function ItemDetailRelatedCarousels({ item }: Props) {
   const floor = item.floor ?? "";
+  const site = getSiteConfig();
   const actressLinks = useMemo(
     () => buildActressLinksFromItem(item),
     [item],
@@ -44,9 +46,14 @@ export default function ItemDetailRelatedCarousels({ item }: Props) {
     [item.actress]
   );
   const actressProfileId = useMemo(() => {
-    if (!getSiteConfig().features.showActressHub) return undefined;
+    if (!site.features.showActressHub) return undefined;
     return pickActressLinkByName(actressLinks, actressNameForRelated)?.id;
-  }, [actressLinks, actressNameForRelated]);
+  }, [actressLinks, actressNameForRelated, site.features.showActressHub]);
+  const genreForRelated = useMemo(
+    () =>
+      pickGenreForRelated(item.genres, site.filters.defaultGenreNames),
+    [item.genres, site.filters.defaultGenreNames],
+  );
 
   return (
     <div className="space-y-6">
@@ -67,18 +74,14 @@ export default function ItemDetailRelatedCarousels({ item }: Props) {
           floor={floor}
         />
       )}
-      {item.genres && item.genres.length > 0 && (() => {
-        const randomIndex = Math.floor(Math.random() * item.genres.length);
-        const randomGenre = item.genres[randomIndex];
-        return (
-          <RelatedCarousel
-            type="genre"
-            value={randomGenre}
-            excludeId={item.content_id}
-            floor={floor}
-          />
-        );
-      })()}
+      {genreForRelated && (
+        <RelatedCarousel
+          type="genre"
+          value={genreForRelated}
+          excludeId={item.content_id}
+          floor={floor}
+        />
+      )}
       {item.maker && (
         <RelatedCarousel
           type="maker"

@@ -87,6 +87,7 @@ export default function RelatedCarousel({
   value,
   excludeId,
   title,
+  floor,
   actressProfileId,
 }: RelatedCarouselProps) {
   const [related, setRelated] = useState<DMMItem[]>([]);
@@ -100,9 +101,13 @@ export default function RelatedCarousel({
     if (!apiKeyword) return;
     const fetchRelated = async () => {
       try {
-        const res = await fetch(
-          `/api/works/related?type=${type}&value=${encodeURIComponent(apiKeyword)}&excludeId=${excludeId}`
-        );
+        const params = new URLSearchParams({
+          type,
+          value: apiKeyword,
+          excludeId,
+          floor,
+        });
+        const res = await fetch(`/api/works/related?${params.toString()}`);
         const json = await res.json();
         setRelated(json.data || []);
       } catch (err) {
@@ -112,7 +117,7 @@ export default function RelatedCarousel({
       }
     };
     fetchRelated();
-  }, [type, apiKeyword, excludeId]);
+  }, [type, apiKeyword, excludeId, floor]);
 
   if (loading) return <div className="text-center py-6">読み込み中...</div>;
   if (!related.length) return null;
