@@ -576,5 +576,39 @@
       "discoveredCount": 0,
       "fixture": null
     }
+  },
+  {
+    "date": "2026-12-11",
+    "startDate": "2026-12-11",
+    "endDate": "2026-12-11",
+    "windowDays": 1,
+    "source": "gsc",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "fetchedAt": "2026-12-12T14:22:11.171Z",
+    "rows": [],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 0,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
+  },
+  {
+    "date": "2026-12-11",
+    "startDate": "2026-11-14",
+    "endDate": "2026-12-11",
+    "windowDays": 28,
+    "source": "gsc",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "fetchedAt": "2026-12-12T14:22:11.448Z",
+    "rows": [],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 0,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
   }
 ]
