@@ -31,19 +31,16 @@ describe("siteDataPaths", () => {
     expect(sites.length).toBeGreaterThanOrEqual(5);
     const enabled = listRankWatchSites(repoRoot, { enabledOnly: true });
     expect(enabled.map((s) => s.id)).toEqual(
-      expect.arrayContaining([
-        "kyonyu-av",
-        "hitodzuma-av",
-        "jukujo-av",
-        "ntr-av",
-        "menseste-videoc",
-      ]),
+      expect.arrayContaining(["kyonyu-av", "hitodzuma-av", "jukujo-av"]),
+    );
+    expect(enabled.map((s) => s.id)).not.toEqual(
+      expect.arrayContaining(["ntr-av", "nanpa-videoc"]),
     );
     expect(enabled.every((s) => s.gscSiteUrl.endsWith("/"))).toBe(true);
   });
 
   it("finds registry entry and resolves --site-id paths", () => {
-    const entry = findRankWatchSite(repoRoot, "menseste-videoc");
+    const entry = findRankWatchSite(repoRoot, "nanpa-videoc");
     expect(entry.origin).toBe("https://nanpa.vercel.app");
     expect(entry.gscSiteUrl).toBe("https://nanpa.vercel.app/");
 

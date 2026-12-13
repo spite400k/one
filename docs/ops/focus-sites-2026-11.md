@@ -27,14 +27,14 @@ FANZA 動画検索需要上位 × 本番200 × ホスト名とジャンルが一
 | SITE_ID | 本番 | 扱い |
 |---------|------|------|
 | `ntr-av` | https://netori.vercel.app | Rank Watch **無効**。落ちたら見るだけ |
-| `menseste-videoc` | https://nanpa.vercel.app | Rank Watch **無効**。ホスト名と中身不一致のため本命外 |
+| `nanpa-videoc` | https://nanpa.vercel.app | Rank Watch **無効**。ナンパジャンルで運用（本命外・監視のみ） |
 
 ## 凍結（新規デプロイ・拡充しない）
 
 | 区分 | SITE_ID |
 |------|---------|
 | videoa 未完 | `nakadashi-av` / `bishojo-av` |
-| videoc | `gyaru-videoc` / `hametori-videoc` / `nanpa-videoc` / `massage-videoc` / `pocchari-videoc` |
+| videoc | `gyaru-videoc` / `hametori-videoc` / `menseste-videoc` / `massage-videoc` / `pocchari-videoc` |
 | comic | `futanari-comic` / `ntr-comic` / `gyaru-comic` / `nyotaika-comic` / `shyuchi-comic` / `kosoku-comic` / `shokushu-comic` |
 | doujin | `hololive-doujin`（2026-11 同人検索1位。定義のみ・デプロイ凍結） |
 

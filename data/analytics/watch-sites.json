@@ -30,11 +30,11 @@
       "pausedReason": "Focus freeze: watch-only until focus trio shows clicks"
     },
     {
-      "id": "one-videoc-nanpa",
+      "id": "nanpa-videoc",
       "origin": "https://nanpa.vercel.app",
       "vercelProjectId": "prj_xzVFx7SIOMC0pPrPKymBjEXYFUZv",
       "enabled": false,
-      "pausedReason": "Focus freeze: hostname/content mismatch; not a focus site"
+      "pausedReason": "Focus freeze: videoc watch-only until focus trio shows clicks"
     }
   ]
 }

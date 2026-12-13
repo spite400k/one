@@ -86,8 +86,11 @@ describe("siteConfig", () => {
     expect(getSiteConfig("ntr-av").seo?.siteUrl).toBe(
       "https://netori.vercel.app",
     );
-    expect(getSiteConfig("menseste-videoc").seo?.siteUrl).toBe(
+    expect(getSiteConfig("nanpa-videoc").seo?.siteUrl).toBe(
       "https://nanpa.vercel.app",
+    );
+    expect(getSiteConfig("menseste-videoc").seo?.siteUrl).toBe(
+      "https://menseste-videoc.vercel.app",
     );
   });
 

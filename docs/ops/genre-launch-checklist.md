@@ -37,9 +37,9 @@
 | SITE_ID | 本番 URL（観測） | Vercel | SITE_URL env | seo.siteUrl | GSC追加 | GSC sitemap | Bing | 専用ロゴ/OG | 備考 |
 |---------|------------------|:------:|:------------:|:-----------:|:------:|:-----------:|:----:|:-----------:|------|
 | `gyaru-videoc` | （未特定）`gyaru.vercel.app` は別アプリ | ○ | ○ | △ | － | － | － | ● | **凍結** |
-| `menseste-videoc` | https://nanpa.vercel.app （中身はメンズエステ） | ● | ● | ● | ？ | ？ | ？ | ○ | **監視のみ** ホスト不一致。Rank Watch OFF |
+| `menseste-videoc` | （未特定）旧 `nanpa.vercel.app` はナンパへ移管 | ○ | ○ | △ | － | － | － | ○ | **凍結** `seo.siteUrl` は `menseste-videoc.vercel.app` |
 | `hametori-videoc` | （未特定） | ○ | ○ | △ | － | － | － | ○ | **凍結** |
-| `nanpa-videoc` | （未特定）`nanpa.vercel.app` は menseste | ○ | ○ | △ | － | － | － | ○ | **凍結** |
+| `nanpa-videoc` | https://nanpa.vercel.app | ● | ● | ● | ？ | ？ | ？ | ○ | **監視のみ** ナンパ運用。Rank Watch OFF |
 | `massage-videoc` | （未特定）`massage.vercel.app` は別アプリ | ○ | ○ | △ | － | － | － | ○ | **凍結** |
 | `pocchari-videoc` | （未特定） | ○ | ○ | △ | － | － | － | ○ | **凍結** |
 

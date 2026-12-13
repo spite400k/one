@@ -34,11 +34,11 @@
       "inspectionPaths": ["/", "/new", "/actress"]
     },
     {
-      "id": "menseste-videoc",
+      "id": "nanpa-videoc",
       "origin": "https://nanpa.vercel.app",
       "gscSiteUrl": "https://nanpa.vercel.app/",
       "enabled": false,
-      "pausedReason": "Focus freeze: hostname/content mismatch; not a focus site",
+      "pausedReason": "Focus freeze: videoc watch-only until focus trio shows clicks",
       "inspectionPaths": ["/", "/new"]
     }
   ]
