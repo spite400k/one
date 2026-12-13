@@ -1,0 +1,46 @@
+[
+  {
+    "date": "2026-12-13",
+    "siteUrl": "https://gyaru-gyaru.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-12-13T12:48:50.689Z",
+    "rows": [
+      {
+        "url": "https://gyaru-gyaru.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-14T14:40:56Z",
+        "googleCanonical": "https://gyaru-gyaru.vercel.app/",
+        "userCanonical": "https://gyaru-gyaru.vercel.app/",
+        "error": null
+      },
+      {
+        "url": "https://gyaru-gyaru.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://gyaru-gyaru.vercel.app/videoc",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL が Google に認識されていません",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
+  }
+]

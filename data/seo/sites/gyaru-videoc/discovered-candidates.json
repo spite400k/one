@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-12",
+  "windowDays": 28,
+  "generatedAt": "2026-12-13T12:48:30.768Z",
+  "note": "Not auto-registered. Review before adding to watchwords.json.",
+  "candidates": [
+    {
+      "keyword": "ギャル 動画ナビ",
+      "page": "/",
+      "position": 14,
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0
+    },
+    {
+      "keyword": "ギャル動画ナビ",
+      "page": "/",
+      "position": 20,
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0
+    }
+  ]
+}

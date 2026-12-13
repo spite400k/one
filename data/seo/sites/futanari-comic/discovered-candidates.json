@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-12",
+  "windowDays": 28,
+  "generatedAt": "2026-12-13T12:48:52.019Z",
+  "note": "Not auto-registered. Review before adding to watchwords.json.",
+  "candidates": [
+    {
+      "keyword": "ふたなり 漫画 おすすめ",
+      "page": "/",
+      "position": 48,
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0
+    },
+    {
+      "keyword": "ふたなり ランキング",
+      "page": "/",
+      "position": 30,
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0
+    }
+  ]
+}
