@@ -1,0 +1,28 @@
+[
+  {
+    "date": "2026-12-13",
+    "startDate": "2026-12-07",
+    "endDate": "2026-12-13",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "siteId": "nanpa-videoc",
+    "projectId": "prj_xzVFx7SIOMC0pPrPKymBjEXYFUZv",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-12-13T14:14:10.703Z",
+    "totals": {
+      "pageviews": 0,
+      "visitors": 0
+    },
+    "daily": [],
+    "topPaths": [],
+    "topRoutes": [],
+    "topReferrers": [],
+    "topCountries": [],
+    "topDevices": [],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
+  }
+]
