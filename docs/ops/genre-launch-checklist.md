@@ -107,7 +107,7 @@
 ### 8. カスタムドメイン + Cloudflare（任意・後段）
 
 - `*.vercel.app` のままなら必須ではない
-- 独自ドメイン時は [cloudflare-setup.md](../infra/cloudflare-setup.md) を参照
+- 独自ドメイン時は [`cloudflare/README.md`](../../cloudflare/README.md) を参照
 
 ---
 

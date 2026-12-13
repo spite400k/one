@@ -5,6 +5,7 @@
 | フォルダ | 内容 |
 |----------|------|
 | [ops/](./ops/) | 量産手順・公開チェック・本命方針・アフィリ運用 |
-| [seo/](./seo/) | GSC 調査・SEO 対策・インデックス保護 |
-| [infra/](./infra/) | Cloudflare・ドメイン遮断 |
+| [seo/](./seo/) | 特化サイトの GSC 調査メモ |
 | [features/](./features/) | 機能設計メモ（ランキング軸・Analytics 等） |
+
+本家 `fanzaportal.com` / `bltl` 向けの旧資料は削除済み。
