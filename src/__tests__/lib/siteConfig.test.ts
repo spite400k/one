@@ -92,6 +92,9 @@ describe("siteConfig", () => {
     expect(getSiteConfig("menseste-videoc").seo?.siteUrl).toBe(
       "https://menseste-videoc.vercel.app",
     );
+    expect(getSiteConfig("gyaru-videoc").seo?.siteUrl).toBe(
+      "https://gyaru-gyaru.vercel.app",
+    );
   });
 
   it.each([
