@@ -1,5 +1,5 @@
 {
-  "note": "Focus sites only (2026-11). See docs/focus-sites-2026-11.md. Add GSC URL-prefix + SA access before enabling.",
+  "note": "Focus sites only (2026-11). See docs/ops/focus-sites-2026-11.md. Add GSC URL-prefix + SA access before enabling.",
   "sites": [
     {
       "id": "kyonyu-av",

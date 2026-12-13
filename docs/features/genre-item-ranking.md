@@ -58,4 +58,4 @@ ID 解決できない場合のみ従来の over-fetch + 名前フィルタにフ
 | `src/lib/ranking/accessLikesRanking.ts` | アクセス／いいね（RPC ジャンル条件） |
 | `src/lib/seo/genreAxisRankingRedirect.ts` | ジャンル軸 301 |
 | `supabase/migrations/20261123000000_genre_axis_ranking_followups.sql` | 表 + RPC |
-| `docs/other-floor-mass-production.md` | 他フロア量産との関係 |
+| `docs/ops/other-floor-mass-production.md` | 他フロア量産との関係 |

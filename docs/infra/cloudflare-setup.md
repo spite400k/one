@@ -51,7 +51,7 @@ Vercel プロジェクトに `fanzaportal.com` / `www.fanzaportal.com` が登録
 Googlebot が apex に来たとき、**Vercel に届く前**にエッジで 301 する。  
 クロール統計の「301 約32% / apex 約31%」を削るための設定。
 
-詳細値: [`cloudflare/redirect-rules.json`](../cloudflare/redirect-rules.json)
+詳細値: [`cloudflare/redirect-rules.json`](../../cloudflare/redirect-rules.json)
 
 1. Cloudflare Dashboard → ゾーン **fanzaportal.com**
 2. **Rules** → **Redirect Rules** → **Create rule** → **Redirect Rule**
@@ -121,7 +121,7 @@ npm run generate:cloudflare-waf
 > **注意 (CF):** `contains` は大文字小文字を区別する。生成式は `lower(http.user_agent)` を使う。ダッシュボードへ貼り直すこと。  
 > **注意 (Vercel):** `vercel.json` の UA 許可は **`{ "re": "(?i)Googlebot|..." }` 必須**。文字列だけの指定だとトークン完全一致になり、実 `Mozilla/...Google-InspectionTool/...` が非 JP deny（GSC ライブテスト 403）になる。  
 > **Bot Fight Mode:** WAF Skip では回避できない。GSC 検査がまだ落ちる場合は Events を確認し、AS15169 Allow か BFM OFF。  
-> 詳細な切り分け手順: [`docs/gsc-403-googlebot-checklist.md`](./gsc-403-googlebot-checklist.md)  
+> 詳細な切り分け手順: [`docs/seo/gsc-403-googlebot-checklist.md`](../seo/gsc-403-googlebot-checklist.md)  
 > 注意: 非 Google IP から `Googlebot` UA を付けた curl が 403/`cf-mitigated: challenge` でも、それだけでは誤爆確定ではない（検証 Bot 扱いにならない）。
 
 ### 4-3. キャッシュ（任意）
@@ -180,7 +180,7 @@ curl -I -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0" https://
 ```
 
 確定確認は **GSC URL 検査のライブテスト** と Cloudflare **Security → Events**（AS15169）。  
-手順: [`docs/gsc-403-googlebot-checklist.md`](./gsc-403-googlebot-checklist.md)
+手順: [`docs/seo/gsc-403-googlebot-checklist.md`](../seo/gsc-403-googlebot-checklist.md)
 
 
 GSC（Google Search Console）でカバレッジ急減がないか **導入後 1 週間** 監視する。
@@ -204,4 +204,4 @@ WAF 式を更新したら `npm run generate:cloudflare-waf` を再実行し、Cl
 
 - [Cloudflare + Vercel](https://vercel.com/docs/integrations/external-platforms/cloudflare)
 - [Bot Fight Mode](https://developers.cloudflare.com/bots/get-started/bot-fight-mode/)
-- 既存プラン: [docs/bot-seo-sns-action-plan.md](./bot-seo-sns-action-plan.md)
+- 既存プラン: [docs/seo/bot-seo-sns-action-plan.md](../seo/bot-seo-sns-action-plan.md)

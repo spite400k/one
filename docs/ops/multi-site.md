@@ -11,23 +11,23 @@
 
 | 順位 | キーワード | SITE_ID | 設定 |
 |------|------------|---------|------|
-| 1 | 熟女 | `jukujo-av` | [`sites/jukujo-av.json`](../sites/jukujo-av.json) |
-| 2 | 人妻・主婦 | `hitodzuma-av` | [`sites/hitodzuma-av.json`](../sites/hitodzuma-av.json) |
-| 3 | 中出し | `nakadashi-av` | [`sites/nakadashi-av.json`](../sites/nakadashi-av.json) |
-| 4 | 巨乳 | `kyonyu-av` | [`sites/kyonyu-av.json`](../sites/kyonyu-av.json) |
-| 5 | 寝取り・寝取られ・NTR | `ntr-av` | [`sites/ntr-av.json`](../sites/ntr-av.json) |
-| 6 | 美少女 | `bishojo-av` | [`sites/bishojo-av.json`](../sites/bishojo-av.json) |
+| 1 | 熟女 | `jukujo-av` | [`sites/jukujo-av.json`](../../sites/jukujo-av.json) |
+| 2 | 人妻・主婦 | `hitodzuma-av` | [`sites/hitodzuma-av.json`](../../sites/hitodzuma-av.json) |
+| 3 | 中出し | `nakadashi-av` | [`sites/nakadashi-av.json`](../../sites/nakadashi-av.json) |
+| 4 | 巨乳 | `kyonyu-av` | [`sites/kyonyu-av.json`](../../sites/kyonyu-av.json) |
+| 5 | 寝取り・寝取られ・NTR | `ntr-av` | [`sites/ntr-av.json`](../../sites/ntr-av.json) |
+| 6 | 美少女 | `bishojo-av` | [`sites/bishojo-av.json`](../../sites/bishojo-av.json) |
 
 ## videoc 試作サイト
 
 | キーワード | SITE_ID | フロア | 設定 |
 |------------|---------|--------|------|
-| ギャル | `gyaru-videoc` | `videoc` | [`sites/gyaru-videoc.json`](../sites/gyaru-videoc.json) |
-| エステ | `menseste-videoc` | `videoc` | [`sites/menseste-videoc.json`](../sites/menseste-videoc.json) |
-| ハメ撮り | `hametori-videoc` | `videoc` | [`sites/hametori-videoc.json`](../sites/hametori-videoc.json) |
-| ナンパ | `nanpa-videoc` | `videoc` | [`sites/nanpa-videoc.json`](../sites/nanpa-videoc.json) |
-| マッサージ・リフレ | `massage-videoc` | `videoc` | [`sites/massage-videoc.json`](../sites/massage-videoc.json) |
-| ぽっちゃり | `pocchari-videoc` | `videoc` | [`sites/pocchari-videoc.json`](../sites/pocchari-videoc.json) |
+| ギャル | `gyaru-videoc` | `videoc` | [`sites/gyaru-videoc.json`](../../sites/gyaru-videoc.json) |
+| エステ | `menseste-videoc` | `videoc` | [`sites/menseste-videoc.json`](../../sites/menseste-videoc.json) |
+| ハメ撮り | `hametori-videoc` | `videoc` | [`sites/hametori-videoc.json`](../../sites/hametori-videoc.json) |
+| ナンパ | `nanpa-videoc` | `videoc` | [`sites/nanpa-videoc.json`](../../sites/nanpa-videoc.json) |
+| マッサージ・リフレ | `massage-videoc` | `videoc` | [`sites/massage-videoc.json`](../../sites/massage-videoc.json) |
+| ぽっちゃり | `pocchari-videoc` | `videoc` | [`sites/pocchari-videoc.json`](../../sites/pocchari-videoc.json) |
 
 ## comic 特化サイト
 
@@ -35,13 +35,13 @@
 
 | キーワード | SITE_ID | 設定 |
 |------------|---------|------|
-| ふたなり | `futanari-comic` | [`sites/futanari-comic.json`](../sites/futanari-comic.json) |
-| 寝取り・寝取られ・NTR | `ntr-comic` | [`sites/ntr-comic.json`](../sites/ntr-comic.json) |
-| ギャル | `gyaru-comic` | [`sites/gyaru-comic.json`](../sites/gyaru-comic.json) |
-| 女体化 | `nyotaika-comic` | [`sites/nyotaika-comic.json`](../sites/nyotaika-comic.json) |
-| 羞恥 | `shyuchi-comic` | [`sites/shyuchi-comic.json`](../sites/shyuchi-comic.json) |
-| 拘束 | `kosoku-comic` | [`sites/kosoku-comic.json`](../sites/kosoku-comic.json) |
-| 触手 | `shokushu-comic` | [`sites/shokushu-comic.json`](../sites/shokushu-comic.json) |
+| ふたなり | `futanari-comic` | [`sites/futanari-comic.json`](../../sites/futanari-comic.json) |
+| 寝取り・寝取られ・NTR | `ntr-comic` | [`sites/ntr-comic.json`](../../sites/ntr-comic.json) |
+| ギャル | `gyaru-comic` | [`sites/gyaru-comic.json`](../../sites/gyaru-comic.json) |
+| 女体化 | `nyotaika-comic` | [`sites/nyotaika-comic.json`](../../sites/nyotaika-comic.json) |
+| 羞恥 | `shyuchi-comic` | [`sites/shyuchi-comic.json`](../../sites/shyuchi-comic.json) |
+| 拘束 | `kosoku-comic` | [`sites/kosoku-comic.json`](../../sites/kosoku-comic.json) |
+| 触手 | `shokushu-comic` | [`sites/shokushu-comic.json`](../../sites/shokushu-comic.json) |
 
 ## doujin 特化サイト
 
@@ -50,7 +50,7 @@ FANZA 同人検索ランキング（2026-11）1位のキーワードから追加
 
 | キーワード | SITE_ID | 設定 |
 |------------|---------|------|
-| ホロライブ | `hololive-doujin` | [`sites/hololive-doujin.json`](../sites/hololive-doujin.json) |
+| ホロライブ | `hololive-doujin` | [`sites/hololive-doujin.json`](../../sites/hololive-doujin.json) |
 
 ## 新しいサイトを追加する
 

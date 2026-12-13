@@ -83,7 +83,7 @@
 
 ### 5b. SEO Rank Watch Daily（測定）
 
-対象は [`data/seo/rank-watch-sites.json`](../data/seo/rank-watch-sites.json) の `enabled` サイト（本命のみ: kyonyu / hitodzuma / jukujo）。
+対象は [`data/seo/rank-watch-sites.json`](../../data/seo/rank-watch-sites.json) の `enabled` サイト（本命のみ: kyonyu / hitodzuma / jukujo）。
 
 各サイトで Workflow 前に:
 
@@ -107,7 +107,7 @@
 ### 8. カスタムドメイン + Cloudflare（任意・後段）
 
 - `*.vercel.app` のままなら必須ではない
-- 独自ドメイン時は [cloudflare-setup.md](./cloudflare-setup.md) を参照
+- 独自ドメイン時は [cloudflare-setup.md](../infra/cloudflare-setup.md) を参照
 
 ---
 

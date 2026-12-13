@@ -54,12 +54,12 @@
 
 | SITE_ID | ジャンル | 設定 |
 |---------|----------|------|
-| `gyaru-videoc` | ギャル | [`sites/gyaru-videoc.json`](../sites/gyaru-videoc.json) |
-| `menseste-videoc` | エステ | [`sites/menseste-videoc.json`](../sites/menseste-videoc.json) |
-| `hametori-videoc` | ハメ撮り | [`sites/hametori-videoc.json`](../sites/hametori-videoc.json) |
-| `nanpa-videoc` | ナンパ | [`sites/nanpa-videoc.json`](../sites/nanpa-videoc.json) |
-| `massage-videoc` | マッサージ・リフレ | [`sites/massage-videoc.json`](../sites/massage-videoc.json) |
-| `pocchari-videoc` | ぽっちゃり | [`sites/pocchari-videoc.json`](../sites/pocchari-videoc.json) |
+| `gyaru-videoc` | ギャル | [`sites/gyaru-videoc.json`](../../sites/gyaru-videoc.json) |
+| `menseste-videoc` | エステ | [`sites/menseste-videoc.json`](../../sites/menseste-videoc.json) |
+| `hametori-videoc` | ハメ撮り | [`sites/hametori-videoc.json`](../../sites/hametori-videoc.json) |
+| `nanpa-videoc` | ナンパ | [`sites/nanpa-videoc.json`](../../sites/nanpa-videoc.json) |
+| `massage-videoc` | マッサージ・リフレ | [`sites/massage-videoc.json`](../../sites/massage-videoc.json) |
+| `pocchari-videoc` | ぽっちゃり | [`sites/pocchari-videoc.json`](../../sites/pocchari-videoc.json) |
 
 共通:
 - `showActressHub: false`（videoc では女優ハブ／ナビ不要）
@@ -122,4 +122,4 @@
 | `src/components/listing/FloorListingClient.tsx` | フロア共通のジャンル固定一覧 |
 | `src/lib/seo/homeListingCopy.ts` | ホーム一覧 intro のフロア／sidebar 文言 |
 | `src/lib/fetchItemsData.ts` | `shouldIncludePeopleFacets` |
-| `docs/multi-site.md` | videoa ジャンル特化の量産手順 |
+| `docs/ops/multi-site.md` | videoa ジャンル特化の量産手順 |

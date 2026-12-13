@@ -12,13 +12,13 @@
 |---------|------|
 | GitHub Secret `VERCEL_TOKEN` | 必須。共通トークン（Read） |
 | GitHub Secret `VERCEL_TEAM_ID` / `VERCEL_TEAM_SLUG` | 任意。チーム配下なら |
-| [`data/analytics/watch-sites.json`](../data/analytics/watch-sites.json) | サイト一覧 + `vercelProjectId` |
+| [`data/analytics/watch-sites.json`](../../data/analytics/watch-sites.json) | サイト一覧 + `vercelProjectId` |
 
 `prj_...` は Vercel → Project → Settings → General の Project ID。Secret には入れず JSON に書く。
 
 前提: 各プロジェクトで **Web Analytics が有効**であること。
 
-旧 FANZA Portal 単一履歴は [`data/analytics/history.json`](../data/analytics/history.json) にアーカイブとして残っている（日次ジョブは触らない）。
+旧 FANZA Portal 単一履歴は [`data/analytics/history.json`](../../data/analytics/history.json) にアーカイブとして残っている（日次ジョブは触らない）。
 
 ## ローカル実行
 

@@ -30,4 +30,4 @@ npm run generate:cloudflare-waf
 - 条件: `http.host eq "fanzaportal.com"`
 - 転送先: `concat("https://www.fanzaportal.com", http.request.uri.path)`（301・クエリ維持）
 
-詳細手順は [docs/cloudflare-setup.md](../docs/cloudflare-setup.md) の「2.1 Single Redirect」を参照。
+詳細手順は [docs/infra/cloudflare-setup.md](../docs/infra/cloudflare-setup.md) の「2.1 Single Redirect」を参照。
