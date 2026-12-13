@@ -2,8 +2,7 @@
 
 このリポジトリは **1コードベース × `sites/<id>.json` × デプロイごとの `SITE_ID`** でジャンル特化サイトを量産します。
 
-> **2026-11 運用:** 全力は本命3本（`kyonyu-av` / `hitodzuma-av` / `jukujo-av`）のみ。  
-> 新規追加・videoc/comic/doujin 拡充デプロイは凍結（定義追加は可）。詳細 → [focus-sites-2026-11.md](./focus-sites-2026-11.md)
+> **2026-12 運用:** 凍結解除。本命3本を最優先に露出拡大。手順 → [exposure-playbook-2026-12.md](./exposure-playbook-2026-12.md) / [focus-sites-2026-11.md](./focus-sites-2026-11.md)
 
 ## FANZA 検索キーワード上位サイト（動画）
 

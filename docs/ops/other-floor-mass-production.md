@@ -1,8 +1,8 @@
 # 検討事項: 他フロアの量産サイトとこのリポジトリ
 
 記録日: 2026-11-14  
-更新日: 2026-11-18  
-ステータス: videoc 6 + comic 7 + doujin 1 サイト定義済み / **拡充は凍結**（本命 videoa 3本優先 → [focus-sites-2026-11.md](./focus-sites-2026-11.md)）。同人は検索1位帯の `hololive-doujin` のみ定義。
+更新日: 2026-12-13  
+ステータス: videoc 6 + comic 7 + doujin 1 サイト定義済み / **凍結解除**（露出拡大 → [exposure-playbook-2026-12.md](./exposure-playbook-2026-12.md)）。ホスト未確定はデプロイ整合が先。
 
 ## 背景
 

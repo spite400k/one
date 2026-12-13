@@ -1,73 +1,64 @@
-# 本命サイト優先方針（2026-11）
+# サイト運用方針（2026-12 更新: 凍結解除）
 
-更新日: 2026-11-18  
-関連: [affiliate-ops-notes-2026-11.md](./affiliate-ops-notes-2026-11.md)（調査・評価の全文） / [genre-launch-checklist.md](./genre-launch-checklist.md) / [multi-site.md](./multi-site.md)
+更新日: 2026-12-13  
+関連: [exposure-playbook-2026-12.md](./exposure-playbook-2026-12.md) / [genre-launch-checklist.md](./genre-launch-checklist.md) / [multi-site.md](./multi-site.md)
 
-## 方針
+## 方針（現行）
 
-**少数公開 → 測定 → 勝ち型を複製。**  
-設定ファイルを増やすことより、本命3本のインデックス・CTR・アフィリクリックを伸ばす。
+**凍結は解除。** 定義済みサイトはデプロイ・GSC・監視・露出施策の対象にしてよい。
 
-- 新規 `sites/*.json` 追加・videoc/comic 追加デプロイは **本命3本が「表示→クリック」を取れるまで凍結**
-- 本家 `fanzaportal.com` はハブとして維持（止めない）
-- Rank Watch / 手作業の改善は本命3本のみ
+優先はなお **検索露出（表示）を増やすこと**。CTR 実験は表示母数が付いてから。
 
-## 本命3本（全力）
+| 優先 | やること |
+|:----:|----------|
+| 1 | ハブ（`/` `/new` フロア `/actress`）のインデックス |
+| 2 | 主ジャンル KW の監視（watchwords）と sitemap 健全化 |
+| 3 | 表示が出たサイトから title/CTR を1本ずつ |
 
-FANZA 動画検索需要上位 × 本番200 × ホスト名とジャンルが一致。
+作品・女優の **大量 noindex 解除はしない**（薄いページ洪水で露出が却って落ちる）。
 
-| 優先 | SITE_ID | キーワード | 本番 | 理由 |
-|:----:|---------|------------|------|------|
-| 1 | `kyonyu-av` | 巨乳 | https://kyonyu.vercel.app | 需要大・代表デプロイ・ブランド画像済 |
-| 2 | `hitodzuma-av` | 人妻・主婦 | https://hitoduma.vercel.app | 需要大・本番安定（ホストは `hitoduma`） |
-| 3 | `jukujo-av` | 熟女 | https://jukujo.vercel.app | 需要1位帯・本番安定 |
+## 全力（本命3本・引き続き最優先）
 
-## 監視のみ（改善は後回し）
+| 優先 | SITE_ID | キーワード | 本番 |
+|:----:|---------|------------|------|
+| 1 | `kyonyu-av` | 巨乳 | https://kyonyu.vercel.app |
+| 2 | `hitodzuma-av` | 人妻・主婦 | https://hitoduma.vercel.app |
+| 3 | `jukujo-av` | 熟女 | https://jukujo.vercel.app |
 
-| SITE_ID | 本番 | 扱い |
+GSC 調査（2026-12-13）時点では jukujo 以外はほぼ未点火。露出プレイブックの Phase A を本命から実施。
+
+## 並行監視・露出対象（凍結解除）
+
+ホストと `seo.siteUrl` が揃っているものから Rank Watch / 露出施策を進める。
+
+| SITE_ID | 本番 | 備考 |
 |---------|------|------|
-| `ntr-av` | https://netori.vercel.app | Rank Watch **無効**。落ちたら見るだけ |
-| `nanpa-videoc` | https://nanpa.vercel.app | Rank Watch **無効**。ナンパジャンルで運用（本命外・監視のみ） |
-| `gyaru-videoc` | https://gyaru-gyaru.vercel.app | Rank Watch **無効**。ギャルジャンル videoc（本命外・監視のみ） |
+| `ntr-av` | https://netori.vercel.app | 複製候補。表示0・未登録236 |
+| `nanpa-videoc` | https://nanpa.vercel.app | ナンパ videoc |
+| `gyaru-videoc` | https://gyaru-gyaru.vercel.app | ギャル videoc |
+| `futanari-comic` | https://futanari.vercel.app | ホストは `futanari`（JSON 要一致確認済み想定） |
 
-## 凍結（新規デプロイ・拡充しない）
+## 定義あり・ホスト未確定（先にデプロイ整合）
+
+JSON はあるが本番ホスト未確定／未デプロイのものは、**ホスト確定 → GSC 追加 → 監視 ON** の順。
 
 | 区分 | SITE_ID |
 |------|---------|
-| videoa 未完 | `nakadashi-av` / `bishojo-av` |
+| videoa | `nakadashi-av` / `bishojo-av` |
 | videoc | `hametori-videoc` / `menseste-videoc` / `massage-videoc` / `pocchari-videoc` |
-| comic | `futanari-comic` / `ntr-comic` / `gyaru-comic` / `nyotaika-comic` / `shyuchi-comic` / `kosoku-comic` / `shokushu-comic` |
-| doujin | `hololive-doujin`（2026-11 同人検索1位。定義のみ・デプロイ凍結） |
+| comic | `ntr-comic` / `gyaru-comic` / `nyotaika-comic` / `shyuchi-comic` / `kosoku-comic` / `shokushu-comic` |
+| doujin | `hololive-doujin` |
 
-JSON 定義の削除は不要。**デプロイ・GSC追加・Rank Watch 有効化だけ止める。**
+※ `futanari-comic` の JSON `seo.siteUrl` が `futanari-comic.vercel.app` のままなら、実ホスト `futanari.vercel.app` に合わせること（調査済み）。
 
-## 本命3本の進捗
-
-| ステップ | 状態 |
-|----------|------|
-| GSC 追加・所有権・SA・sitemap | **済（2026-11-18）** |
-| URL 検査（`/` `/new` 代表作品） | 未確認なら実施 |
-| 週次の表示 / CTR / アフィリクリック | **これから（測定フェーズ）** |
-
-測定中にやること:
-
-1. 未実施ならトップ・新着・代表作品1本の URL 検査（インデックス登録リクエスト可）
-2. アフィリクリック（admin）を週1で確認。本命だけ見る
-3. 28日窓で点火判定（下表）。満たした1本だけ独自ドメインへ
-
-判定（目安・28日窓）:
+## 点火判定（28日窓・変更なし）
 
 | 状態 | 目安 | 次の一手 |
 |------|------|----------|
-| 未点火 | 表示ほぼ0 | sitemap / 内部リンク / インデックス品質のみ |
-| 点火 | 表示はあるが CTR 低 | title/description/H1 のみサイト別にずらす |
-| 収益シグナル | CTA クリックが週単位で出る | 独自ドメイン検討 → 同型を1本だけ複製 |
+| 未点火 | 表示ほぼ0 | ハブ index / sitemap / 内部リンクのみ |
+| 点火 | 表示はあるが CTR 低 | title/description/H1 をサイト別に1施策 |
+| 収益シグナル | CTA クリックが週単位 | 独自ドメイン検討 |
 
-## 複製を再開する条件
+## 旧方針メモ
 
-次を **どれか1本** で満たしたら、凍結解除して同フロアを1本だけ追加してよい。
-
-- 主要KW（ジャンル名）で安定表示がある
-- またはアフィリクリックが週次で継続している
-
-複製順の候補（条件達成後）: `ntr-av` → `nakadashi-av` → videoc 代表1本（ホスト名を中身と一致させてから）。
+2026-11 は「本命3本がクリックを取るまで他を凍結」だった。2026-12-13 に解除。詳細手順は [exposure-playbook-2026-12.md](./exposure-playbook-2026-12.md)。

@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "keyword": "人妻",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "人妻 の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "主ジャンル短縮"
+  },
+  {
+    "keyword": "人妻AV",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "人妻AV の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "主ジャンル+AV"
+  },
+  {
+    "keyword": "人妻 主婦",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "人妻 主婦 の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "公式ジャンル名寄り"
+  },
+  {
+    "keyword": "人妻 新作",
+    "targetPath": "/new",
+    "priority": "high",
+    "status": "active",
+    "intent": "人妻 新作 の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "新着意図"
+  }
+]

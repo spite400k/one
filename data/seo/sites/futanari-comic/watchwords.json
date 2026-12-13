@@ -1,0 +1,32 @@
+[
+  {
+    "keyword": "ふたなり",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "ふたなり の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "主ジャンル"
+  },
+  {
+    "keyword": "ふたなり コミック",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "ふたなり コミック の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "GSC上位クエリ"
+  },
+  {
+    "keyword": "ふたなり 漫画",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "ふたなり 漫画 の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "GSC上位クエリ"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "keyword": "ギャル",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "ギャル の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "主ジャンル"
+  },
+  {
+    "keyword": "ギャル 素人",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "ギャル 素人 の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "videoc 意図"
+  },
+  {
+    "keyword": "ギャル 動画",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "ギャル 動画 の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "動画意図"
+  }
+]

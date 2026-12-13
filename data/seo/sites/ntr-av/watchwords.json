@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "keyword": "NTR",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "NTR の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "主ジャンル略称"
+  },
+  {
+    "keyword": "寝取り",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "寝取り の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "主ジャンル"
+  },
+  {
+    "keyword": "寝取られ",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "寝取られ の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "主ジャンル表記ゆれ"
+  },
+  {
+    "keyword": "NTR AV",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "NTR AV の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "主ジャンル+AV"
+  }
+]

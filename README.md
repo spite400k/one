@@ -3,9 +3,9 @@
 `my-dmm-portal` をベースにした **サイト設定駆動** の 1 コードベースです。  
 FANZA 動画検索キーワード上位（videoa）と、videoc / comic 向けの特化サイト設定を同梱しています。
 
-**現在の運用:** 本命は `kyonyu-av` / `hitodzuma-av` / `jukujo-av` の3本のみ全力。  
-他サイトの新規デプロイは凍結 → [docs/ops/focus-sites-2026-11.md](docs/ops/focus-sites-2026-11.md)  
-調査・方針メモ（toro比較 / vercel.app / 独自ドメイン判断）→ [docs/ops/affiliate-ops-notes-2026-11.md](docs/ops/affiliate-ops-notes-2026-11.md)
+**現在の運用:** 凍結解除。本命3本を最優先に、ホスト確定サイトは露出拡大を並行。  
+方針 → [docs/ops/focus-sites-2026-11.md](docs/ops/focus-sites-2026-11.md) / 手順 → [docs/ops/exposure-playbook-2026-12.md](docs/ops/exposure-playbook-2026-12.md)  
+調査・方針メモ（toro比較 / 独自ドメイン判断）→ [docs/ops/affiliate-ops-notes-2026-11.md](docs/ops/affiliate-ops-notes-2026-11.md)
 
 ## クイックスタート
 

@@ -31,10 +31,15 @@ describe("siteDataPaths", () => {
     expect(sites.length).toBeGreaterThanOrEqual(5);
     const enabled = listRankWatchSites(repoRoot, { enabledOnly: true });
     expect(enabled.map((s) => s.id)).toEqual(
-      expect.arrayContaining(["kyonyu-av", "hitodzuma-av", "jukujo-av"]),
-    );
-    expect(enabled.map((s) => s.id)).not.toEqual(
-      expect.arrayContaining(["ntr-av", "nanpa-videoc"]),
+      expect.arrayContaining([
+        "kyonyu-av",
+        "hitodzuma-av",
+        "jukujo-av",
+        "ntr-av",
+        "nanpa-videoc",
+        "gyaru-videoc",
+        "futanari-comic",
+      ]),
     );
     expect(enabled.every((s) => s.gscSiteUrl.endsWith("/"))).toBe(true);
   });

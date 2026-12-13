@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "keyword": "熟女",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "熟女 の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "主ジャンル"
+  },
+  {
+    "keyword": "熟女AV",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "熟女AV の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "主ジャンル+AV"
+  },
+  {
+    "keyword": "熟女 新作",
+    "targetPath": "/new",
+    "priority": "high",
+    "status": "active",
+    "intent": "熟女 新作 の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "新着意図"
+  }
+]

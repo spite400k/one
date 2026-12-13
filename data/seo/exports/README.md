@@ -15,7 +15,7 @@ data/seo/exports/<SITE_ID>/YYYY-MM-DD/
 | SITE_ID | siteUrl（定義があるもの） |
 |---------|--------------------------|
 | `bishojo-av` | — |
-| `futanari-comic` | https://futanari-comic.vercel.app |
+| `futanari-comic` | https://futanari.vercel.app |
 | `gyaru-comic` | https://gyaru-comic.vercel.app |
 | `gyaru-videoc` | https://gyaru-gyaru.vercel.app |
 | `hametori-videoc` | https://hametori-videoc.vercel.app |

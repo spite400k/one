@@ -95,6 +95,9 @@ describe("siteConfig", () => {
     expect(getSiteConfig("gyaru-videoc").seo?.siteUrl).toBe(
       "https://gyaru-gyaru.vercel.app",
     );
+    expect(getSiteConfig("futanari-comic").seo?.siteUrl).toBe(
+      "https://futanari.vercel.app",
+    );
   });
 
   it.each([

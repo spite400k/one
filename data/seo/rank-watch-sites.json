@@ -1,5 +1,5 @@
 {
-  "note": "Focus sites only (2026-11). See docs/ops/focus-sites-2026-11.md. Add GSC URL-prefix + SA access before enabling.",
+  "note": "Freeze lifted 2026-12. Enable only after GSC URL-prefix + SA access. See docs/ops/exposure-playbook-2026-12.md.",
   "sites": [
     {
       "id": "kyonyu-av",
@@ -7,7 +7,7 @@
       "gscSiteUrl": "https://kyonyu.vercel.app/",
       "enabled": true,
       "priority": 1,
-      "inspectionPaths": ["/", "/new", "/actress"]
+      "inspectionPaths": ["/", "/new", "/actress", "/videoa"]
     },
     {
       "id": "hitodzuma-av",
@@ -15,7 +15,7 @@
       "gscSiteUrl": "https://hitoduma.vercel.app/",
       "enabled": true,
       "priority": 2,
-      "inspectionPaths": ["/", "/new", "/actress"]
+      "inspectionPaths": ["/", "/new", "/actress", "/videoa"]
     },
     {
       "id": "jukujo-av",
@@ -23,23 +23,39 @@
       "gscSiteUrl": "https://jukujo.vercel.app/",
       "enabled": true,
       "priority": 3,
-      "inspectionPaths": ["/", "/new", "/actress"]
+      "inspectionPaths": ["/", "/new", "/actress", "/videoa"]
     },
     {
       "id": "ntr-av",
       "origin": "https://netori.vercel.app",
       "gscSiteUrl": "https://netori.vercel.app/",
-      "enabled": false,
-      "pausedReason": "Focus freeze: watch-only until focus trio shows clicks",
-      "inspectionPaths": ["/", "/new", "/actress"]
+      "enabled": true,
+      "priority": 4,
+      "inspectionPaths": ["/", "/new", "/actress", "/videoa"]
     },
     {
       "id": "nanpa-videoc",
       "origin": "https://nanpa.vercel.app",
       "gscSiteUrl": "https://nanpa.vercel.app/",
-      "enabled": false,
-      "pausedReason": "Focus freeze: videoc watch-only until focus trio shows clicks",
-      "inspectionPaths": ["/", "/new"]
+      "enabled": true,
+      "priority": 5,
+      "inspectionPaths": ["/", "/new", "/videoc"]
+    },
+    {
+      "id": "gyaru-videoc",
+      "origin": "https://gyaru-gyaru.vercel.app",
+      "gscSiteUrl": "https://gyaru-gyaru.vercel.app/",
+      "enabled": true,
+      "priority": 6,
+      "inspectionPaths": ["/", "/new", "/videoc"]
+    },
+    {
+      "id": "futanari-comic",
+      "origin": "https://futanari.vercel.app",
+      "gscSiteUrl": "https://futanari.vercel.app/",
+      "enabled": true,
+      "priority": 7,
+      "inspectionPaths": ["/", "/new", "/comic"]
     }
   ]
 }

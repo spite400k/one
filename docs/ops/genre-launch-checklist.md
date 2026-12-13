@@ -1,9 +1,9 @@
 # ジャンル別 公開チェック星取表
 
-更新日: 2026-11-18（本命3本: GSC追加・sitemap 送信まで実施済み）  
+更新日: 2026-12-13（凍結解除・露出拡大へ）  
 凡例: `●` 済 / `△` 要修正・一部 / `○` 未 / `？` 未確認（手動） / `－` 対象外
 
-**優先方針:** 本命は `kyonyu-av` / `hitodzuma-av` / `jukujo-av` の3本のみ。詳細は [focus-sites-2026-11.md](./focus-sites-2026-11.md)。
+**優先方針:** 本命3本を最優先。ホスト確定サイトは並行で露出拡大。→ [focus-sites-2026-11.md](./focus-sites-2026-11.md) / [exposure-playbook-2026-12.md](./exposure-playbook-2026-12.md)
 
 確認手段のメモ:
 
@@ -29,17 +29,17 @@
 | `hitodzuma-av` | https://hitoduma.vercel.app | ● | ● | ● | ● | ● | ？ | ● | **本命②** ホスト `hitoduma`。GSC＋sitemap 済 |
 | `jukujo-av` | https://jukujo.vercel.app | ● | ● | ● | ● | ● | ？ | ● | **本命③** GSC＋sitemap 済 |
 | `nakadashi-av` | （不明）`nakadashi.vercel.app` は 402 | △ | ○ | ○ | － | － | － | ● | **凍結** 本命達成まで新規対応しない |
-| `ntr-av` | https://netori.vercel.app | ● | ● | ● | ？ | ？ | ？ | ● | **監視のみ** Rank Watch OFF。複製候補1番手 |
+| `ntr-av` | https://netori.vercel.app | ● | ● | ● | ？ | ？ | ？ | ● | **露出対象** Rank Watch ON。複製候補1番手 |
 | `bishojo-av` | （未特定） | ○ | ○ | ○ | － | － | － | ○ | **凍結** |
 
 ## videoc（素人）— 原則凍結
 
 | SITE_ID | 本番 URL（観測） | Vercel | SITE_URL env | seo.siteUrl | GSC追加 | GSC sitemap | Bing | 専用ロゴ/OG | 備考 |
 |---------|------------------|:------:|:------------:|:-----------:|:------:|:-----------:|:----:|:-----------:|------|
-| `gyaru-videoc` | https://gyaru-gyaru.vercel.app | ● | ● | ● | ？ | ？ | ？ | ● | **監視のみ** ギャルジャンル（videoc）。Rank Watch OFF |
+| `gyaru-videoc` | https://gyaru-gyaru.vercel.app | ● | ● | ● | ？ | ？ | ？ | ● | **露出対象** ギャル videoc。Rank Watch ON |
 | `menseste-videoc` | （未特定）旧 `nanpa.vercel.app` はナンパへ移管 | ○ | ○ | △ | － | － | － | ○ | **凍結** `seo.siteUrl` は `menseste-videoc.vercel.app` |
 | `hametori-videoc` | （未特定） | ○ | ○ | △ | － | － | － | ○ | **凍結** |
-| `nanpa-videoc` | https://nanpa.vercel.app | ● | ● | ● | ？ | ？ | ？ | ○ | **監視のみ** ナンパ運用。Rank Watch OFF |
+| `nanpa-videoc` | https://nanpa.vercel.app | ● | ● | ● | ？ | ？ | ？ | ○ | **露出対象** ナンパ videoc。Rank Watch ON |
 | `massage-videoc` | （未特定）`massage.vercel.app` は別アプリ | ○ | ○ | △ | － | － | － | ○ | **凍結** |
 | `pocchari-videoc` | （未特定） | ○ | ○ | △ | － | － | － | ○ | **凍結** |
 
@@ -114,9 +114,9 @@
 ## 優先アクション（この表から）
 
 1. ~~本命3本の GSC / sitemap~~ → **済（2026-11-18）**
-2. **次:** 本命3本の URL 検査（`/` `/new` 代表作品）が未なら実施。数日後にカバレッジ確認
-3. **週次:** 表示・CTR・アフィリクリックを本命だけ見る（点火判定は [focus-sites-2026-11.md](./focus-sites-2026-11.md)）
-4. Bing は任意。独自ドメイン化は点火後
-5. **それ以外の新規デプロイ・GSC追加は凍結**
+2. **次:** 露出プレイブック Phase A（ハブ URL 検査）を本命3本 → 監視サイト順で実施 → [exposure-playbook-2026-12.md](./exposure-playbook-2026-12.md)
+3. **週次:** 表示・CTR・アフィリクリック（本命優先、他も監視）
+4. ホスト未確定サイトはデプロイ整合 → GSC → Rank Watch ON
+5. Bing は任意。独自ドメイン化は点火後
 
 状態が分かったら、このファイルの記号を更新する。

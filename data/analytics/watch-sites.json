@@ -1,5 +1,5 @@
 {
-  "note": "Genre sites for Web Analytics Daily. Fill vercelProjectId (Vercel → Project → Settings → General). Secret is VERCEL_TOKEN only; project IDs live here. Optional teamId/teamSlug per site.",
+  "note": "Freeze lifted 2026-12. Fill vercelProjectId before enabling new sites. See docs/ops/exposure-playbook-2026-12.md.",
   "sites": [
     {
       "id": "kyonyu-av",
@@ -23,18 +23,18 @@
       "priority": 3
     },
     {
-      "id": "one-ntr",
+      "id": "ntr-av",
       "origin": "https://netori.vercel.app",
       "vercelProjectId": "prj_tKMASMczGV2Pxaal8ytW1juOsaWV",
-      "enabled": false,
-      "pausedReason": "Focus freeze: watch-only until focus trio shows clicks"
+      "enabled": true,
+      "priority": 4
     },
     {
       "id": "nanpa-videoc",
       "origin": "https://nanpa.vercel.app",
       "vercelProjectId": "prj_xzVFx7SIOMC0pPrPKymBjEXYFUZv",
-      "enabled": false,
-      "pausedReason": "Focus freeze: videoc watch-only until focus trio shows clicks"
+      "enabled": true,
+      "priority": 5
     }
   ]
 }

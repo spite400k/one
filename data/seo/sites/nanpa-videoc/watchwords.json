@@ -1,0 +1,32 @@
+[
+  {
+    "keyword": "ナンパ",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "ナンパ の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "主ジャンル"
+  },
+  {
+    "keyword": "ナンパ 素人",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "ナンパ 素人 の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "videoc 意図"
+  },
+  {
+    "keyword": "ナンパ 動画",
+    "targetPath": "/",
+    "priority": "high",
+    "status": "active",
+    "intent": "ナンパ 動画 の一覧・新着を探したい",
+    "potential": "high",
+    "improvementCount": 0,
+    "note": "動画意図"
+  }
+]
