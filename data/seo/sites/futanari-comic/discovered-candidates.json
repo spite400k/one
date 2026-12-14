@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "windowDays": 28,
-  "generatedAt": "2026-12-13T12:48:52.019Z",
+  "generatedAt": "2026-12-14T13:28:49.137Z",
   "note": "Not auto-registered. Review before adding to watchwords.json.",
   "candidates": [
     {
@@ -13,9 +13,25 @@
       "ctr": 0
     },
     {
+      "keyword": "ふたなり漫画",
+      "page": "/",
+      "position": 54.5,
+      "impressions": 2,
+      "clicks": 0,
+      "ctr": 0
+    },
+    {
       "keyword": "ふたなり ランキング",
       "page": "/",
       "position": 30,
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0
+    },
+    {
+      "keyword": "フタナリ マンガ",
+      "page": "/",
+      "position": 45,
       "impressions": 1,
       "clicks": 0,
       "ctr": 0
