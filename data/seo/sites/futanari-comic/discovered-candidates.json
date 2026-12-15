@@ -1,9 +1,17 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "windowDays": 28,
-  "generatedAt": "2026-12-14T13:28:49.137Z",
+  "generatedAt": "2026-12-15T19:11:27.627Z",
   "note": "Not auto-registered. Review before adding to watchwords.json.",
   "candidates": [
+    {
+      "keyword": "ふたなり漫画",
+      "page": "/",
+      "position": 53,
+      "impressions": 3,
+      "clicks": 0,
+      "ctr": 0
+    },
     {
       "keyword": "ふたなり 漫画 おすすめ",
       "page": "/",
@@ -13,10 +21,10 @@
       "ctr": 0
     },
     {
-      "keyword": "ふたなり漫画",
+      "keyword": "ふたなり マンガ",
       "page": "/",
-      "position": 54.5,
-      "impressions": 2,
+      "position": 69,
+      "impressions": 1,
       "clicks": 0,
       "ctr": 0
     },
@@ -24,6 +32,14 @@
       "keyword": "ふたなり ランキング",
       "page": "/",
       "position": 30,
+      "impressions": 1,
+      "clicks": 0,
+      "ctr": 0
+    },
+    {
+      "keyword": "ふたなりコミック",
+      "page": "/",
+      "position": 20,
       "impressions": 1,
       "clicks": 0,
       "ctr": 0

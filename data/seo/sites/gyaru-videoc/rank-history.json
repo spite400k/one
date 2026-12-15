@@ -166,5 +166,89 @@
       "discoveredCount": 2,
       "fixture": null
     }
+  },
+  {
+    "date": "2026-12-14",
+    "startDate": "2026-12-14",
+    "endDate": "2026-12-14",
+    "windowDays": 1,
+    "source": "gsc",
+    "siteUrl": "https://gyaru-gyaru.vercel.app/",
+    "fetchedAt": "2026-12-15T19:11:05.896Z",
+    "rows": [
+      {
+        "keyword": "ギャル",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "ギャル 素人",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "ギャル 動画",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      }
+    ],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 3,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
+  },
+  {
+    "date": "2026-12-14",
+    "startDate": "2026-11-17",
+    "endDate": "2026-12-14",
+    "windowDays": 28,
+    "source": "gsc",
+    "siteUrl": "https://gyaru-gyaru.vercel.app/",
+    "fetchedAt": "2026-12-15T19:11:06.333Z",
+    "rows": [
+      {
+        "keyword": "ギャル",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "ギャル 素人",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "ギャル 動画",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      }
+    ],
+    "meta": {
+      "gscRowCount": 2,
+      "matchedCount": 3,
+      "matchedNonZero": 0,
+      "discoveredCount": 2,
+      "fixture": null
+    }
   }
 ]
