@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "windowDays": 28,
-  "generatedAt": "2026-12-15T19:11:27.627Z",
+  "generatedAt": "2026-12-16T11:32:44.997Z",
   "note": "Not auto-registered. Review before adding to watchwords.json.",
   "candidates": [
     {
       "keyword": "ふたなり漫画",
       "page": "/",
-      "position": 53,
-      "impressions": 3,
+      "position": 51.75,
+      "impressions": 4,
       "clicks": 0,
       "ctr": 0
     },

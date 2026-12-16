@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "windowDays": 28,
-  "generatedAt": "2026-12-15T19:10:15.046Z",
+  "generatedAt": "2026-12-16T11:31:30.969Z",
   "note": "Not auto-registered. Review before adding to watchwords.json.",
   "candidates": [
     {
@@ -72,14 +72,6 @@
       "keyword": "dmmプレミアム 特典",
       "page": "/dmm-premium",
       "position": 95,
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0
-    },
-    {
-      "keyword": "dmmプレミアムとは",
-      "page": "/dmm-premium",
-      "position": 87,
       "impressions": 1,
       "clicks": 0,
       "ctr": 0
