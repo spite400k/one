@@ -1030,5 +1030,89 @@
       "discoveredCount": 0,
       "fixture": null
     }
+  },
+  {
+    "date": "2026-12-17",
+    "startDate": "2026-12-17",
+    "endDate": "2026-12-17",
+    "windowDays": 1,
+    "source": "gsc",
+    "siteUrl": "https://kyonyu.vercel.app/",
+    "fetchedAt": "2026-12-18T04:49:04.859Z",
+    "rows": [
+      {
+        "keyword": "巨乳",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "巨乳 新作",
+        "page": "/new",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "巨乳AV",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      }
+    ],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 3,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
+  },
+  {
+    "date": "2026-12-17",
+    "startDate": "2026-11-20",
+    "endDate": "2026-12-17",
+    "windowDays": 28,
+    "source": "gsc",
+    "siteUrl": "https://kyonyu.vercel.app/",
+    "fetchedAt": "2026-12-18T04:49:05.112Z",
+    "rows": [
+      {
+        "keyword": "巨乳",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "巨乳 新作",
+        "page": "/new",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "巨乳AV",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      }
+    ],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 3,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
   }
 ]
