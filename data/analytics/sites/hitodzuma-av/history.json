@@ -1976,5 +1976,97 @@
       "apiVersion": 1,
       "endpoint": "visits"
     }
+  },
+  {
+    "date": "2026-12-19",
+    "startDate": "2026-12-13",
+    "endDate": "2026-12-19",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "siteId": "hitodzuma-av",
+    "projectId": "prj_6FUXddaCLoOKhNwmrJqfH2sUhjVZ",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-12-19T05:58:16.200Z",
+    "totals": {
+      "pageviews": 2,
+      "visitors": 2
+    },
+    "daily": [
+      {
+        "key": "2026-12-13",
+        "pageviews": 2,
+        "visitors": 2
+      },
+      {
+        "key": "2026-12-14",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-15",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-16",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-17",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-18",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-19",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 2,
+        "visitors": 2
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 2,
+        "visitors": 2
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "vercel.com",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 2,
+        "visitors": 2
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 2,
+        "visitors": 2
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
   }
 ]
