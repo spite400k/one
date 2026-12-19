@@ -8,6 +8,7 @@ import {
   isFloorAllowed,
   listRegisteredSiteIds,
   mergeDefaultGenres,
+  resolveConfiguredSiteId,
   resolveSiteId,
 } from "@/lib/siteConfig";
 
@@ -38,6 +39,24 @@ describe("siteConfig", () => {
     vi.stubEnv("SITE_ID", "kyonyu-av");
     expect(resolveSiteId()).toBe("hitodzuma-av");
     expect(getSiteConfig().filters.defaultGenreNames).toEqual(["人妻・主婦"]);
+  });
+
+  it("returns null for access logs when site id is missing or unknown", () => {
+    expect(resolveConfiguredSiteId({} as unknown as NodeJS.ProcessEnv)).toBeNull();
+    expect(
+      resolveConfiguredSiteId({
+        SITE_ID: "not-a-site",
+      } as unknown as NodeJS.ProcessEnv),
+    ).toBeNull();
+  });
+
+  it("returns the registered site id for access logs", () => {
+    expect(
+      resolveConfiguredSiteId({
+        NEXT_PUBLIC_SITE_ID: "jukujo-av",
+        SITE_ID: "kyonyu-av",
+      } as unknown as NodeJS.ProcessEnv),
+    ).toBe("jukujo-av");
   });
 
   it("references process.env.NEXT_PUBLIC_SITE_ID directly so the client bundle can inline it", () => {
