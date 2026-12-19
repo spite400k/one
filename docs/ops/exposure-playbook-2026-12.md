@@ -75,4 +75,40 @@
 - indexingPolicy / 女優 allowlist の一気緩和  
 - 未クロール作品数百件の一括インデックス登録  
 - 表示0のまま title 量産  
-- ホスト未確定サイトへの Rank Watch 強制 ON  
+- ホスト未確定サイトへの Rank Watch 強制 ON
+
+---
+
+## 次の一手一覧（2026-12-19 時点）
+
+### 状況
+
+| フェーズ | 状態 | 備考 |
+|----------|------|------|
+| Phase A | **済** | 本命3本・監視4サイト（ntr-av / nanpa-videoc / gyaru-videoc / futanari-comic）とも確認済み |
+| Phase B | 一部確認 | Rank Watch は `rank-watch-sites.json` の 7 サイト `enabled`。本命3本の主 KW 登録済み。Analytics の `enabled` は未確認 |
+| Phase C | 条件待ち | 主 KW で表示が週次で続くサイトから title / description / H1 を 1 施策ずつ |
+
+### 次にやること（優先順）
+
+| 優先 | 対象 | 内容 | 出典 |
+|:----:|------|------|------|
+| 1 | `kyonyu-av` | 未登録 858 の供給を抑える（sitemap の質の見直し。薄ページは sitemap から外すかは別判断） | [gsc-kyonyu-av-2026-12-13](../seo/gsc-kyonyu-av-2026-12-13.md) |
+| 2 | `kyonyu-av` | `/actress/99999` の供給元確認、noindex 1 件の Drilldown | 同上 |
+| 3 | `jukujo-av` | 誤フロア URL（`/photo`）の供給停止 | [gsc-jukujo-av-2026-12-13](../seo/gsc-jukujo-av-2026-12-13.md) |
+| 4 | `futanari-comic` | 表示が出ているためハブ（`/` `/new` `/comic`）の拡大 | [gsc-futanari-comic-2026-12-13](../seo/gsc-futanari-comic-2026-12-13.md) |
+| 5 | 全サイト | GSC カバレッジ（登録済み / 検出）と表示の週次確認 | 本ファイル Phase B |
+| 6 | 表示が出たサイト | 主 KW 1 本に対し title / description / H1 のうち 1 施策のみ（Phase C） | 本ファイル Phase C |
+
+### 保留（今は触らない）
+
+- ホスト未確定サイト（videoa `nakadashi-av` / `bishojo-av`、videoc `hametori` / `menseste` / `massage` / `pocchari`、comic 6 種、doujin `hololive-doujin`）
+- Bing Webmaster（任意）
+- 独自ドメイン化（点火後。[affiliate-ops-notes-2026-11](./affiliate-ops-notes-2026-11.md) §6）
+- 作品の一括インデックス要請・title / CTR の量産
+
+### 関連ドキュメント（2026-12-19 に現行方針へ更新済み）
+
+- [genre-launch-checklist.md](./genre-launch-checklist.md)
+- [affiliate-ops-notes-2026-11.md](./affiliate-ops-notes-2026-11.md)
+- [seo/seorankwatch.mdc](../../seo/seorankwatch.mdc)（多サイト向けに書き換え）  

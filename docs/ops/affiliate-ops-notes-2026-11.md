@@ -1,6 +1,7 @@
 # アフィリエイト運用メモ（調査・方針整理）
 
 記録日: 2026-11-18  
+更新日: 2026-12-19（§4・§7・§8 を現行方針に更新。§1〜3・§5・§6 は 2026-11-18 時点の記録のまま）  
 対象リポ: `ポータルサイト量産/one`  
 関連: [focus-sites-2026-11.md](./focus-sites-2026-11.md) / [multi-site.md](./multi-site.md)
 
@@ -96,8 +97,8 @@
 | 2 | `hitodzuma-av` | 人妻・主婦 | https://hitoduma.vercel.app |
 | 3 | `jukujo-av` | 熟女 | https://jukujo.vercel.app |
 
-- Rank Watch は上記3本のみ `enabled`
-- videoc / comic / 未完 videoa は **新規デプロイ凍結**
+- Rank Watch は `data/seo/rank-watch-sites.json` の 7 サイトが `enabled`（本命3本 ＋ ntr-av / nanpa-videoc / gyaru-videoc / futanari-comic）
+- 凍結は 2026-12-13 に解除。ただし露出施策は **ホスト確定済みサイトから**。videoc / comic / 未完 videoa のうちホスト未確定のものは未着手（[genre-launch-checklist](./genre-launch-checklist.md)）
 - 本家 `fanzaportal.com` は止めない
 
 観測（2026-11-18）: 本命3本は HTTP 200、`robots.txt` の Sitemap は自オリジンを指す。
@@ -165,11 +166,14 @@
 2. サービスアカウントをプロパティユーザーに追加
 3. `sitemap.xml` 送信
 
+### 露出プレイブック Phase A（2026-12-19 確認: 本命3本・監視4サイトとも済）
+
+4. ~~`/` `/new` フロア `/actress`（AV）の URL 検査~~ → **済**
+
 ### これから（測定フェーズ）
 
-4. 未実施なら `/` と `/new`（必要なら代表作品）を URL 検査
 5. **数日〜1週間後:** GSC カバレッジ（登録済み / 検出）を確認
-6. **週1:** 表示・CTR・アフィリクリックを本命3本だけ確認
+6. **週1:** 表示・CTR・アフィリクリックを本命3本（＋監視4サイト）で確認
 7. 点火条件を満たした1本から独自ドメイン検討（§6）
 
 複製再開条件・凍結リストは [focus-sites-2026-11.md](./focus-sites-2026-11.md) を正とする。
@@ -180,6 +184,6 @@
 
 1. 本命で「表示→CTR→クリック」を取る
 2. シグナルが出た1本だけ独自ドメイン化
-3. 同じ型で横展開（先に `ntr-av` など videoa）
-4. videoc/comic は後回し（ニッチは稼ぎにくい、という外部知見も踏まえる）
+3. 同じ型で横展開（`ntr-av` は露出対象として Phase A 済み）
+4. videoc/comic は本命の点火後に着手（ニッチは稼ぎにくい、という外部知見も踏まえる）
 5. 本家はハブ＆既存インデックス活用用に維持（本家への ASP 横展開も別途検討余地あり）

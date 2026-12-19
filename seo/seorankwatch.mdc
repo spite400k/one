@@ -1,7 +1,8 @@
 # SEO Rank Watch
 
-対象サイト: **https://www.fanzaportal.com**（リポジトリ `my-dmm-portal`）  
-GSC プロパティ: `sc-domain:fanzaportal.com`（Secret `GSC_SITE_URL` で上書き可）
+対象サイト: **`data/seo/rank-watch-sites.json` で `enabled: true` のサイト**（量産ポータル・SITE_ID 単位。本家 fanzaportal.com は対象外）  
+GSC プロパティ: 各サイトの `gscSiteUrl`（URL プレフィックス。例: `https://kyonyu.vercel.app/`）  
+データ: `data/seo/sites/<SITE_ID>/`
 
 対象サイトのGoogle検索パフォーマンスを継続的に監視し、検索流入を増加させるためのSEO改善を自動実行するスキル。
 
@@ -21,16 +22,16 @@ Layer2 は以下を必ず守る。矛盾する場合は本節と `.cursor/rules/
 
 ```text
 ・主キーワードは作品名・女優名・ジャンル名・品番
-・「fanza」「ファンザ」「ふぁんざ」等のブランド系は改善しない（blocked / 監視のみ）
+・対象サイトのブランド名（`sites/<SITE_ID>.json` の `brand.name` / `brand.shortName`）とその表記ゆれは改善しない（blocked / 監視のみ）
 ・discovered-candidates のブランド誤入力も watchwords に active 登録しない
-・bltl / av は停止済みの別サイト。bltl.fanzaportal.com と /tl/ /bl/ は discovered-candidates と改善対象に入れない
+・停止・凍結済みのパス（例: 誤フロアの /photo や旧 URL 体系）は discovered-candidates と改善対象に入れない
 ```
 
 ## メタ・文言
 
 ```text
-・「FANZA」は title 末尾の「｜FANZA Portal」のみ
-・H1 / description の先頭に「FANZA」「FANZAの」を置かない
+・ブランド名は title 末尾の `brand.titleSuffix`（例: 「｜巨乳AVナビ」）のみ
+・H1 / description の先頭にブランド名（`brand.shortName` 等）を置かない
 ・作品 title/H1 はヘルパー共有（buildItemDetailDocumentTitle / buildItemDetailH1）
 ・品番は formatProductCode（例: gqhb00022 → GQHB-00022）
 ・description は目標 80〜120 文字
@@ -44,7 +45,7 @@ Layer2 は以下を必ず守る。矛盾する場合は本節と `.cursor/rules/
 ・対象ページの intro・見出し・FAQ・不足コンテンツ
 ・自然な内部リンク（関連作品・女優・ジャンル・ランキング）
 ・構造化データ（既存パターンに合わせる）
-・data/seo/watchwords.json / improvement-log.json の状態更新
+・data/seo/sites/<SITE_ID>/watchwords.json / improvement-log.json の状態更新
 ```
 
 ## 触ってはいけない（自動適用禁止）
@@ -67,14 +68,13 @@ Layer2 は以下を必ず守る。矛盾する場合は本節と `.cursor/rules/
 ・有望候補が無ければ測定確認レポートのみで終了（コード変更もコミットもしない）
 ```
 
-## Git（コミットまで自動完了）
+## Git（コミットはユーザーの明示依頼時のみ）
 
 ```text
-・デフォルトブランチは master
-・Layer2 の変更は master へ直接 commit & push する（PR で止めない）
-・人間レビュー・PR マージ待ちは不要
-・Guardrails 違反なら commit せず中止する
-・コミットメッセージ例: seo: <keyword> — <actionType>
+・このリポジトリの作業ブランチは cursor/main（master ではない）
+・Layer2 は変更の実装・報告まで行う。commit / push はユーザーが明示的に依頼したときのみ（プロジェクトルール準拠）
+・Guardrails 違反なら変更せず中止する
+・依頼された場合のコミットメッセージ例: seo: <keyword> — <actionType>
 ```
 
 ---
@@ -197,7 +197,7 @@ blockedは一定期間改善対象から除外する。
 
 ```bash
 node scripts/seo/fetch_gsc_ranks.mjs \
-  --repo . --append --window-days 28
+  --repo . --append --site-id <SITE_ID> --window-days 28
 
 # または
 npm run seo:fetch-gsc
@@ -371,7 +371,7 @@ insufficient_data
 ```text
 observing
 blocked
-ブランド系クエリ（fanza / ファンザ / 表記ゆれ）
+ブランド系クエリ（対象サイトのブランド名・表記ゆれ）
 ```
 
 `achieved` は原則除外する。
@@ -481,7 +481,7 @@ SERP上位が非常に強い競合で占められている
 
 ただし、一時的なGoogleアップデートや季節変動だけを理由にblockedにしてはいけない。
 
-blockedにする場合は理由をimprovement-log.jsonに記録する。
+blockedにする場合は理由をサイトの improvement-log.json に記録する。
 
 ---
 
@@ -780,7 +780,7 @@ SEO目的
 GSCから、
 
 ```text
-現在watchwords.jsonに登録されていない検索クエリ
+現在そのサイトの watchwords.json に登録されていない検索クエリ
 ```
 
 を抽出する。
@@ -817,7 +817,7 @@ impressionsが一定以上
 
 # 23. 改善履歴
 
-`data/seo/improvement-log.json` に記録する。
+`data/seo/sites/<SITE_ID>/improvement-log.json` に記録する（未作成なら新規作成）。
 
 例：
 
@@ -850,7 +850,7 @@ impressionsが一定以上
 
 # 24. rank-history.json
 
-`rank-history.json` は追記専用。
+`data/seo/sites/<SITE_ID>/rank-history.json` は追記専用。
 
 過去データを書き換えてはいけない。
 
@@ -858,26 +858,25 @@ impressionsが一定以上
 
 # 25. Git
 
-以下の変更は **master へ直接 commit & push** する（PR 作成で止めない）。
+以下の変更を行う。commit / push はユーザーが明示的に依頼したときのみ。
 
 ```text
-data/seo/watchwords.json
-data/seo/rank-history.json   ※ Layer2 は原則追記しない（Layer1 担当）。誤って書き換えない
-data/seo/improvement-log.json
+data/seo/sites/<SITE_ID>/watchwords.json
+data/seo/sites/<SITE_ID>/rank-history.json   ※ Layer2 は原則追記しない（Layer1 担当）。誤って書き換えない
+data/seo/sites/<SITE_ID>/improvement-log.json
 対象ページのコード変更（主要施策1つのみ）
 ```
 
 手順:
 
 ```text
-1. git fetch origin && git checkout master && git pull
-2. 変更を実装
-3. git add … && git commit -m "seo: <keyword> — <actionType>"
-4. git push origin master
-5. push 成功を確認してから終了（コミットまで完了していない状態で止めない）
+1. 対象 SITE_ID の GSC データ・watchwords・improvement-log を確認
+2. 変更を実装（主要施策 1 つのみ）
+3. 変更内容・improvement-log 追記内容をユーザーに報告して終了
+4. commit / push はユーザーが依頼した場合のみ（依頼時: git add … && git commit -m "seo: <keyword> — <actionType>"）
 ```
 
-秘密情報・認証キーなどをコミットしてはいけない。
+秘密情報・認証キーなどを出力・コミットしてはいけない。
 
 ---
 
@@ -995,7 +994,7 @@ observing中のキーワードしかない
 ・Google SERPを独自スクリプトでスクレイピングしない
 ・GSCまたはWebSearchを使用する
 ・GSCを順位評価の正とする
-・1回につき改善対象キーワードは1つだけ
+・1回につきサイトは1つ（SITE_ID 単位）、改善対象キーワードも1つだけ
 ・1回につき主要SEO施策は1つだけ
 ・observing中は再改善しない
 ・7日だけで効果なしと断定しない
@@ -1013,10 +1012,10 @@ observing中のキーワードしかない
 ・改善対象がなければ何もしない
 ・同じキーワードを無限に改善しない
 ・競合が強すぎるキーワードはblockedを検討する
-・fanza / ファンザ等のブランド系クエリを改善対象にしない
-・H1・description先頭に「FANZA」を置かない
+・対象サイトのブランド名系クエリを改善対象にしない
+・H1・description先頭にブランド名を置かない
 ・indexingPolicy / IndexNow / middleware を勝手に変更しない
-・変更がある場合は master へ commit & push まで完了する（PR で止めない）
+・commit / push はユーザーが明示的に依頼したときのみ行う
 ```
 
 ---

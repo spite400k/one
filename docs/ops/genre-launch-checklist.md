@@ -1,7 +1,7 @@
 # ジャンル別 公開チェック星取表
 
-更新日: 2026-12-13（凍結解除・露出拡大へ）  
-凡例: `●` 済 / `△` 要修正・一部 / `○` 未 / `？` 未確認（手動） / `－` 対象外
+更新日: 2026-12-19（Phase A 完了を反映）  
+凡例: `●` 済 / `△` 要修正・一部 / `○` 未 / `？` 未確認（手動） / `－` 対象外 / **未着手** = ホスト確定後に着手（露出・デプロイ対象外）
 
 **優先方針:** 本命3本を最優先。ホスト確定サイトは並行で露出拡大。→ [focus-sites-2026-11.md](./focus-sites-2026-11.md) / [exposure-playbook-2026-12.md](./exposure-playbook-2026-12.md)
 
@@ -23,31 +23,40 @@
 
 ## videoa（AV）
 
-| SITE_ID | 本番 URL（観測） | Vercel | SITE_URL env | seo.siteUrl | GSC追加 | GSC sitemap | Bing | 専用ロゴ/OG | 備考 |
-|---------|------------------|:------:|:------------:|:-----------:|:------:|:-----------:|:----:|:-----------:|------|
-| `kyonyu-av` | https://kyonyu.vercel.app | ● | ● | ● | ● | ● | ？ | ● | **本命①** Rank Watch ON。GSC＋sitemap 済（2026-11-18） |
-| `hitodzuma-av` | https://hitoduma.vercel.app | ● | ● | ● | ● | ● | ？ | ● | **本命②** ホスト `hitoduma`。GSC＋sitemap 済 |
-| `jukujo-av` | https://jukujo.vercel.app | ● | ● | ● | ● | ● | ？ | ● | **本命③** GSC＋sitemap 済 |
-| `nakadashi-av` | （不明）`nakadashi.vercel.app` は 402 | △ | ○ | ○ | － | － | － | ● | **凍結** 本命達成まで新規対応しない |
-| `ntr-av` | https://netori.vercel.app | ● | ● | ● | ？ | ？ | ？ | ● | **露出対象** Rank Watch ON。複製候補1番手 |
-| `bishojo-av` | （未特定） | ○ | ○ | ○ | － | － | － | ○ | **凍結** |
-
-## videoc（素人）— 原則凍結
+凍結は 2026-12-13 に解除済み。`nakadashi-av` / `bishojo-av` はホスト未確定のため未着手。
 
 | SITE_ID | 本番 URL（観測） | Vercel | SITE_URL env | seo.siteUrl | GSC追加 | GSC sitemap | Bing | 専用ロゴ/OG | 備考 |
 |---------|------------------|:------:|:------------:|:-----------:|:------:|:-----------:|:----:|:-----------:|------|
-| `gyaru-videoc` | https://gyaru-gyaru.vercel.app | ● | ● | ● | ？ | ？ | ？ | ● | **露出対象** ギャル videoc。Rank Watch ON |
-| `menseste-videoc` | （未特定）旧 `nanpa.vercel.app` はナンパへ移管 | ○ | ○ | △ | － | － | － | ○ | **凍結** `seo.siteUrl` は `menseste-videoc.vercel.app` |
-| `hametori-videoc` | （未特定） | ○ | ○ | △ | － | － | － | ○ | **凍結** |
-| `nanpa-videoc` | https://nanpa.vercel.app | ● | ● | ● | ？ | ？ | ？ | ○ | **露出対象** ナンパ videoc。Rank Watch ON |
-| `massage-videoc` | （未特定）`massage.vercel.app` は別アプリ | ○ | ○ | △ | － | － | － | ○ | **凍結** |
-| `pocchari-videoc` | （未特定） | ○ | ○ | △ | － | － | － | ○ | **凍結** |
+| `kyonyu-av` | https://kyonyu.vercel.app | ● | ● | ● | ● | ● | ？ | ● | **本命①** Rank Watch ON。GSC＋sitemap・Phase A 済（2026-11-18 / 2026-12-19） |
+| `hitodzuma-av` | https://hitoduma.vercel.app | ● | ● | ● | ● | ● | ？ | ● | **本命②** ホスト `hitoduma`。GSC＋sitemap・Phase A 済 |
+| `jukujo-av` | https://jukujo.vercel.app | ● | ● | ● | ● | ● | ？ | ● | **本命③** GSC＋sitemap・Phase A 済 |
+| `nakadashi-av` | （不明）`nakadashi.vercel.app` は 402 | △ | ○ | ○ | － | － | － | ● | **未着手** ホスト未確定。本命達成まで新規対応しない |
+| `ntr-av` | https://netori.vercel.app | ● | ● | ● | ● | ● | ？ | ● | **露出対象** Rank Watch ON。GSC＋sitemap・Phase A 済。複製候補1番手 |
+| `bishojo-av` | （未特定） | ○ | ○ | ○ | － | － | － | ○ | **未着手** ホスト未確定 |
 
-## doujin（同人）— 原則凍結
+## videoc（素人）— 凍結解除（露出対象: gyaru / nanpa のみ）
 
 | SITE_ID | 本番 URL（観測） | Vercel | SITE_URL env | seo.siteUrl | GSC追加 | GSC sitemap | Bing | 専用ロゴ/OG | 備考 |
 |---------|------------------|:------:|:------------:|:-----------:|:------:|:-----------:|:----:|:-----------:|------|
-| `hololive-doujin` | （未デプロイ） | ○ | ○ | △ | － | － | － | ○ | **凍結** 2026-11 同人検索1位で定義のみ |
+| `gyaru-videoc` | https://gyaru-gyaru.vercel.app | ● | ● | ● | ● | ● | ？ | ● | **露出対象** ギャル videoc。Rank Watch ON。Phase A 済 |
+| `menseste-videoc` | （未特定）旧 `nanpa.vercel.app` はナンパへ移管 | ○ | ○ | △ | － | － | － | ○ | **未着手** ホスト未確定。`seo.siteUrl` は `menseste-videoc.vercel.app` |
+| `hametori-videoc` | （未特定） | ○ | ○ | △ | － | － | － | ○ | **未着手** ホスト未確定 |
+| `nanpa-videoc` | https://nanpa.vercel.app | ● | ● | ● | ● | ● | ？ | ○ | **露出対象** ナンパ videoc。Rank Watch ON。Phase A 済 |
+| `massage-videoc` | （未特定）`massage.vercel.app` は別アプリ | ○ | ○ | △ | － | － | － | ○ | **未着手** ホスト未確定 |
+| `pocchari-videoc` | （未特定） | ○ | ○ | △ | － | － | － | ○ | **未着手** ホスト未確定 |
+
+## comic（コミック）
+
+| SITE_ID | 本番 URL（観測） | Vercel | SITE_URL env | seo.siteUrl | GSC追加 | GSC sitemap | Bing | 専用ロゴ/OG | 備考 |
+|---------|------------------|:------:|:------------:|:-----------:|:------:|:-----------:|:----:|:-----------:|------|
+| `futanari-comic` | https://futanari.vercel.app | ● | ？ | ● | ● | ● | ？ | ● | **露出対象** Rank Watch ON。Phase A 済。JSON `seo.siteUrl` は実ホストに一致 |
+| `ntr-comic` / `gyaru-comic` / `nyotaika-comic` / `shyuchi-comic` / `kosoku-comic` / `shokushu-comic` | （未特定） | ○ | ○ | △ | － | － | － | ○ | **未着手** ホスト未確定 |
+
+## doujin（同人）
+
+| SITE_ID | 本番 URL（観測） | Vercel | SITE_URL env | seo.siteUrl | GSC追加 | GSC sitemap | Bing | 専用ロゴ/OG | 備考 |
+|---------|------------------|:------:|:------------:|:-----------:|:------:|:-----------:|:----:|:-----------:|------|
+| `hololive-doujin` | （未デプロイ） | ○ | ○ | △ | － | － | － | ○ | **未着手** 2026-11 同人検索1位で定義のみ |
 
 ---
 
@@ -83,7 +92,7 @@
 
 ### 5b. SEO Rank Watch Daily（測定）
 
-対象は [`data/seo/rank-watch-sites.json`](../../data/seo/rank-watch-sites.json) の `enabled` サイト（本命のみ: kyonyu / hitodzuma / jukujo）。
+対象は [`data/seo/rank-watch-sites.json`](../../data/seo/rank-watch-sites.json) の `enabled` サイト（2026-12-19 時点で 7 サイト: kyonyu / hitodzuma / jukujo / ntr-av / nanpa-videoc / gyaru-videoc / futanari-comic）。
 
 各サイトで Workflow 前に:
 
@@ -114,9 +123,10 @@
 ## 優先アクション（この表から）
 
 1. ~~本命3本の GSC / sitemap~~ → **済（2026-11-18）**
-2. **次:** 露出プレイブック Phase A（ハブ URL 検査）を本命3本 → 監視サイト順で実施 → [exposure-playbook-2026-12.md](./exposure-playbook-2026-12.md)
-3. **週次:** 表示・CTR・アフィリクリック（本命優先、他も監視）
-4. ホスト未確定サイトはデプロイ整合 → GSC → Rank Watch ON
-5. Bing は任意。独自ドメイン化は点火後
+2. ~~露出プレイブック Phase A（ハブ URL 検査）~~ → **済（本命3本・監視4サイト / 2026-12-19 確認）**
+3. **次:** Phase B（Rank Watch 7 サイト稼働の確認・主 KW 登録）→ Phase C（表示が出たサイトから title / description / H1 を 1 施策ずつ） → [exposure-playbook-2026-12.md](./exposure-playbook-2026-12.md)
+4. **週次:** 表示・CTR・アフィリクリック（本命優先、他も監視）
+5. ホスト未確定サイトはデプロイ整合 → GSC → Rank Watch ON
+6. Bing は任意。独自ドメイン化は点火後
 
 状態が分かったら、このファイルの記号を更新する。
