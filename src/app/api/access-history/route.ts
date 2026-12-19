@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseServer } from "@/lib/supabaseServer";
+import { resolveConfiguredSiteId } from "@/lib/siteConfig";
 import {
   checkRateLimit,
   getClientIp,
@@ -47,6 +48,7 @@ export async function POST(req: NextRequest) {
     user_id: user_id || null,
     ip_address: ip,
     user_agent,
+    site_id: resolveConfiguredSiteId(),
   });
 
   if (error) {

@@ -64,6 +64,20 @@ export function resolveSiteId(
   return readPublicSiteId(env) || env.SITE_ID?.trim() || DEFAULT_SITE_ID;
 }
 
+/**
+ * アクセスログ用。未設定や未登録 ID はデフォルトサイトへ倒さず null にする。
+ * 誤って kyonyu-av として記録しないため。
+ */
+export function resolveConfiguredSiteId(
+  env: NodeJS.ProcessEnv = process.env,
+): string | null {
+  const siteId = readPublicSiteId(env) || env.SITE_ID?.trim() || "";
+  if (!siteId || !SITE_REGISTRY[siteId]) {
+    return null;
+  }
+  return siteId;
+}
+
 export function getSiteConfig(
   siteId: string = resolveSiteId(),
 ): SiteConfig {

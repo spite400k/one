@@ -1,4 +1,4 @@
-import { beforeEach, describe, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createPostRequest, expectJson } from "@/__tests__/helpers/api";
 import { chainable, mockFrom, mockRpc, mockStorageFrom } from "@/__tests__/helpers/supabaseRouteMock";
 
@@ -25,6 +25,12 @@ describe("POST /api/access-history", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     checkRateLimitMock.mockReturnValue(true);
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "jukujo-av");
+    vi.stubEnv("SITE_ID", "jukujo-av");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
 
   it("returns 429 when rate limited", async () => {
@@ -43,15 +49,42 @@ describe("POST /api/access-history", () => {
   });
 
   it("logs access and returns success", async () => {
-    mockFrom.mockReturnValueOnce(chainable({ error: null }));
+    const chain = chainable({ error: null });
+    mockFrom.mockReturnValueOnce(chain);
     const req = createPostRequest("/api/access-history", {
       access_type: "click",
       screen_id: "Home",
       item_id: "none",
       user_id: "u1",
+      site_id: "kyonyu-av",
     }) as unknown as Request;
     const res = await POST(req as unknown as never);
     await expectJson(res, { status: 200, body: { success: true } });
+    expect(chain.insert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        access_type: "click",
+        screen_id: "Home",
+        item_id: "none",
+        user_id: "u1",
+        site_id: "jukujo-av",
+      }),
+    );
+  });
+
+  it("stores null site_id when the deploy site id is unset", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_ID", "");
+    vi.stubEnv("SITE_ID", "");
+    const chain = chainable({ error: null });
+    mockFrom.mockReturnValueOnce(chain);
+    const req = createPostRequest("/api/access-history", {
+      access_type: "display",
+      screen_id: "Home",
+    }) as unknown as Request;
+    const res = await POST(req as unknown as never);
+    await expectJson(res, { status: 200, body: { success: true } });
+    expect(chain.insert).toHaveBeenCalledWith(
+      expect.objectContaining({ site_id: null }),
+    );
   });
 
   it("returns 500 when insert fails", async () => {
