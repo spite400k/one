@@ -3,10 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { getBrandName } from "@/lib/siteConfig";
 
 interface RecommendItem {
   content_id: string;
   title: string;
+  href: string;
   thumbnail: string;
 }
 
@@ -73,7 +75,7 @@ export default function NotFoundClient() {
             {items.map((item) => (
               <Link
                 key={item.content_id}
-                href={`/comic/${item.content_id}`}
+                href={item.href}
                 className="block p-2 rounded-lg border border-site-border bg-site-surface hover:shadow transition"
               >
                 <Image
@@ -91,7 +93,7 @@ export default function NotFoundClient() {
       )}
 
       <div className="mt-12 mb-6 text-sm text-neutral-500">
-        © {new Date().getFullYear()} FANZAPORTAL
+        © {new Date().getFullYear()} {getBrandName()}
       </div>
 
       <style jsx>{`
