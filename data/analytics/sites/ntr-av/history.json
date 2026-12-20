@@ -180,5 +180,31 @@
       "apiVersion": 1,
       "endpoint": "visits"
     }
+  },
+  {
+    "date": "2026-12-20",
+    "startDate": "2026-12-14",
+    "endDate": "2026-12-20",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "siteId": "ntr-av",
+    "projectId": "prj_tKMASMczGV2Pxaal8ytW1juOsaWV",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-12-20T05:57:38.546Z",
+    "totals": {
+      "pageviews": 0,
+      "visitors": 0
+    },
+    "daily": [],
+    "topPaths": [],
+    "topRoutes": [],
+    "topReferrers": [],
+    "topCountries": [],
+    "topDevices": [],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
   }
 ]
