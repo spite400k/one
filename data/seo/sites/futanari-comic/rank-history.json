@@ -670,5 +670,89 @@
       "discoveredCount": 6,
       "fixture": null
     }
+  },
+  {
+    "date": "2026-12-20",
+    "startDate": "2026-12-20",
+    "endDate": "2026-12-20",
+    "windowDays": 1,
+    "source": "gsc",
+    "siteUrl": "https://futanari.vercel.app/",
+    "fetchedAt": "2026-12-21T04:57:17.183Z",
+    "rows": [
+      {
+        "keyword": "ふたなり",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "ふたなり コミック",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "ふたなり 漫画",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      }
+    ],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 3,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
+  },
+  {
+    "date": "2026-12-20",
+    "startDate": "2026-11-23",
+    "endDate": "2026-12-20",
+    "windowDays": 28,
+    "source": "gsc",
+    "siteUrl": "https://futanari.vercel.app/",
+    "fetchedAt": "2026-12-21T04:57:17.428Z",
+    "rows": [
+      {
+        "keyword": "ふたなり",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "ふたなり コミック",
+        "page": "/",
+        "position": 26.4,
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "ふたなり 漫画",
+        "page": "/",
+        "position": 45.55555555555556,
+        "impressions": 9,
+        "clicks": 0,
+        "ctr": 0
+      }
+    ],
+    "meta": {
+      "gscRowCount": 8,
+      "matchedCount": 3,
+      "matchedNonZero": 2,
+      "discoveredCount": 6,
+      "fixture": null
+    }
   }
 ]

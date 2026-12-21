@@ -1410,5 +1410,105 @@
       "discoveredCount": 0,
       "fixture": null
     }
+  },
+  {
+    "date": "2026-12-20",
+    "startDate": "2026-12-20",
+    "endDate": "2026-12-20",
+    "windowDays": 1,
+    "source": "gsc",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "fetchedAt": "2026-12-21T04:55:40.791Z",
+    "rows": [
+      {
+        "keyword": "人妻",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "人妻 主婦",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "人妻 新作",
+        "page": "/new",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "人妻AV",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      }
+    ],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 4,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
+  },
+  {
+    "date": "2026-12-20",
+    "startDate": "2026-11-23",
+    "endDate": "2026-12-20",
+    "windowDays": 28,
+    "source": "gsc",
+    "siteUrl": "https://hitoduma.vercel.app/",
+    "fetchedAt": "2026-12-21T04:55:40.999Z",
+    "rows": [
+      {
+        "keyword": "人妻",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "人妻 主婦",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "人妻 新作",
+        "page": "/new",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "人妻AV",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      }
+    ],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 4,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
   }
 ]
