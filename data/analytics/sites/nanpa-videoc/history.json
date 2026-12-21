@@ -282,5 +282,107 @@
       "apiVersion": 1,
       "endpoint": "visits"
     }
+  },
+  {
+    "date": "2026-12-21",
+    "startDate": "2026-12-15",
+    "endDate": "2026-12-21",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "siteId": "nanpa-videoc",
+    "projectId": "prj_xzVFx7SIOMC0pPrPKymBjEXYFUZv",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-12-21T06:59:04.069Z",
+    "totals": {
+      "pageviews": 3,
+      "visitors": 1
+    },
+    "daily": [
+      {
+        "key": "2026-12-19",
+        "pageviews": 3,
+        "visitors": 1
+      },
+      {
+        "key": "2026-12-15",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-16",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-17",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-18",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-20",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-21",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/peep211",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 2,
+        "visitors": 1
+      },
+      {
+        "key": "/videoc/[content_id]",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "vercel.com",
+        "pageviews": 2,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 3,
+        "visitors": 1
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 3,
+        "visitors": 1
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
   }
 ]
