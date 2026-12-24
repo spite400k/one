@@ -1534,5 +1534,89 @@
       "discoveredCount": 8,
       "fixture": null
     }
+  },
+  {
+    "date": "2026-12-23",
+    "startDate": "2026-12-23",
+    "endDate": "2026-12-23",
+    "windowDays": 1,
+    "source": "gsc",
+    "siteUrl": "https://jukujo.vercel.app/",
+    "fetchedAt": "2026-12-24T05:39:00.920Z",
+    "rows": [
+      {
+        "keyword": "熟女",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "熟女 新作",
+        "page": "/new",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "熟女AV",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      }
+    ],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 3,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
+  },
+  {
+    "date": "2026-12-23",
+    "startDate": "2026-11-26",
+    "endDate": "2026-12-23",
+    "windowDays": 28,
+    "source": "gsc",
+    "siteUrl": "https://jukujo.vercel.app/",
+    "fetchedAt": "2026-12-24T05:39:01.153Z",
+    "rows": [
+      {
+        "keyword": "熟女",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "熟女 新作",
+        "page": "/new",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "熟女AV",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      }
+    ],
+    "meta": {
+      "gscRowCount": 8,
+      "matchedCount": 3,
+      "matchedNonZero": 0,
+      "discoveredCount": 7,
+      "fixture": null
+    }
   }
 ]

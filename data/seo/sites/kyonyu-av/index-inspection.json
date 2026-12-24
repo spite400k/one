@@ -1406,5 +1406,61 @@
         "error": null
       }
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "siteUrl": "https://kyonyu.vercel.app/",
+    "source": "gsc-url-inspection",
+    "fetchedAt": "2026-12-24T05:38:32.642Z",
+    "rows": [
+      {
+        "url": "https://kyonyu.vercel.app/",
+        "verdict": "PASS",
+        "coverageState": "送信して登録されました",
+        "indexingState": "INDEXING_ALLOWED",
+        "robotsTxtState": "ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-19T04:16:46Z",
+        "googleCanonical": "https://kyonyu.vercel.app/",
+        "userCanonical": "https://kyonyu.vercel.app/",
+        "error": null
+      },
+      {
+        "url": "https://kyonyu.vercel.app/new",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://kyonyu.vercel.app/actress",
+        "verdict": "NEUTRAL",
+        "coverageState": "検出 - インデックス未登録",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      },
+      {
+        "url": "https://kyonyu.vercel.app/videoa",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL が Google に認識されていません",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED",
+        "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+        "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
+        "lastCrawlTime": null,
+        "googleCanonical": null,
+        "userCanonical": null,
+        "error": null
+      }
+    ]
   }
 ]

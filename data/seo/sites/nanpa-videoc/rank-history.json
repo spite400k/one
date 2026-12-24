@@ -922,5 +922,89 @@
       "discoveredCount": 0,
       "fixture": null
     }
+  },
+  {
+    "date": "2026-12-23",
+    "startDate": "2026-12-23",
+    "endDate": "2026-12-23",
+    "windowDays": 1,
+    "source": "gsc",
+    "siteUrl": "https://nanpa.vercel.app/",
+    "fetchedAt": "2026-12-24T05:39:29.631Z",
+    "rows": [
+      {
+        "keyword": "ナンパ",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "ナンパ 素人",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "ナンパ 動画",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      }
+    ],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 3,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
+  },
+  {
+    "date": "2026-12-23",
+    "startDate": "2026-11-26",
+    "endDate": "2026-12-23",
+    "windowDays": 28,
+    "source": "gsc",
+    "siteUrl": "https://nanpa.vercel.app/",
+    "fetchedAt": "2026-12-24T05:39:29.843Z",
+    "rows": [
+      {
+        "keyword": "ナンパ",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "ナンパ 素人",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      },
+      {
+        "keyword": "ナンパ 動画",
+        "page": "/",
+        "position": null,
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0
+      }
+    ],
+    "meta": {
+      "gscRowCount": 0,
+      "matchedCount": 3,
+      "matchedNonZero": 0,
+      "discoveredCount": 0,
+      "fixture": null
+    }
   }
 ]
