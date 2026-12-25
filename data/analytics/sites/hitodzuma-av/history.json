@@ -2234,5 +2234,117 @@
       "apiVersion": 1,
       "endpoint": "visits"
     }
+  },
+  {
+    "date": "2026-12-25",
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-25",
+    "windowDays": 7,
+    "source": "vercel-web-analytics",
+    "siteId": "hitodzuma-av",
+    "projectId": "prj_6FUXddaCLoOKhNwmrJqfH2sUhjVZ",
+    "teamId": null,
+    "teamSlug": null,
+    "fetchedAt": "2026-12-25T07:29:42.462Z",
+    "totals": {
+      "pageviews": 7,
+      "visitors": 2
+    },
+    "daily": [
+      {
+        "key": "2026-12-24",
+        "pageviews": 7,
+        "visitors": 2
+      },
+      {
+        "key": "2026-12-19",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-20",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-21",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-22",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-23",
+        "pageviews": 0,
+        "visitors": 0
+      },
+      {
+        "key": "2026-12-25",
+        "pageviews": 0,
+        "visitors": 0
+      }
+    ],
+    "topPaths": [
+      {
+        "key": "/",
+        "pageviews": 5,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/1dldss00507",
+        "pageviews": 1,
+        "visitors": 1
+      },
+      {
+        "key": "/videoa/roe00273",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topRoutes": [
+      {
+        "key": "/",
+        "pageviews": 5,
+        "visitors": 2
+      },
+      {
+        "key": "/videoa/[content_id]",
+        "pageviews": 2,
+        "visitors": 1
+      }
+    ],
+    "topReferrers": [
+      {
+        "key": "search.yahoo.co.jp",
+        "pageviews": 1,
+        "visitors": 1
+      }
+    ],
+    "topCountries": [
+      {
+        "key": "JP",
+        "pageviews": 7,
+        "visitors": 2
+      }
+    ],
+    "topDevices": [
+      {
+        "key": "desktop",
+        "pageviews": 5,
+        "visitors": 1
+      },
+      {
+        "key": "mobile",
+        "pageviews": 2,
+        "visitors": 1
+      }
+    ],
+    "meta": {
+      "apiVersion": 1,
+      "endpoint": "visits"
+    }
   }
 ]
