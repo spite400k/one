@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "windowDays": 28,
-  "generatedAt": "2026-12-25T05:26:53.152Z",
+  "generatedAt": "2026-12-26T05:22:47.953Z",
   "note": "Not auto-registered. Review before adding to watchwords.json.",
   "candidates": [
-    {
-      "keyword": "dmmプレミアム アダルト",
-      "page": "/dmm-premium",
-      "position": 46.5,
-      "impressions": 2,
-      "clicks": 0,
-      "ctr": 0
-    },
     {
       "keyword": "jukujo new av",
       "page": "/new",
       "position": 52,
       "impressions": 2,
+      "clicks": 0,
+      "ctr": 0
+    },
+    {
+      "keyword": "dmmプレミアム アダルト",
+      "page": "/dmm-premium",
+      "position": 47,
+      "impressions": 1,
       "clicks": 0,
       "ctr": 0
     },
@@ -48,14 +48,6 @@
       "keyword": "アダルトナビ熟女",
       "page": "/",
       "position": 29,
-      "impressions": 1,
-      "clicks": 0,
-      "ctr": 0
-    },
-    {
-      "keyword": "熟ナビ",
-      "page": "/",
-      "position": 21,
       "impressions": 1,
       "clicks": 0,
       "ctr": 0
